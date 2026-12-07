@@ -27,3 +27,6 @@ This is metadata access and exact representation only; no scientific worker is l
 Acquire exact upstream bytes from an authorized source and record source-specific artifact hashes, retrieval date, precise edition and redistribution decision; keep raw artifacts out of public storage unless cleared. Confirm selected row transformations, missing/rounded/exact-value handling, units, uncertainties and covariance/interpretation against independently verified source data. Pin PDG artifact/API version and review rights before adding a parser. Treat changed bytes or unavailable editions as a hold rather than silently updating. Real check records must bind actual source/evidence bytes and actual execution, applicable model, uncertainty and independently justified tolerances.
 
 Run the standard foundation tests, metadata validator and both platform CI workflows. No external reference retrieval occurs during normal tests.
+
+## Source acceptance extension
+[UNCERTAINTY_CONTRACT.md](UNCERTAINTY_CONTRACT.md) describes the new synthetic affine covariance checker and the [machine-readable acceptance holds](../state/reference_acceptance.json). This is separate from actual reference-data use. No CODATA covariance has been acquired, no upstream artifact is verified, and no source is approved. All six gates for each source remain HOLD.

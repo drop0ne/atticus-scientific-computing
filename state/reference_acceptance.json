@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_REQUIRED",
+  "production_enabled": false,
+  "approved_datasets": [],
+  "source_gates": [
+    {
+      "source_id": "BIPM-SI-2019",
+      "edition": "26th CGPM Resolution 1 (2018); effective 2019-05-20",
+      "rights_status": "FACTUAL_VALUES_ONLY",
+      "raw_artifact_sha256": null,
+      "decision": "HOLD",
+      "gates": [
+        {
+          "id": "ARTIFACT_IDENTITY",
+          "status": "HOLD",
+          "next": "Obtain exact source artifact bytes, edition and SHA-256 from the reviewed publisher; compare pinned identity before use."
+        },
+        {
+          "id": "USAGE_RIGHTS",
+          "status": "HOLD",
+          "next": "Record permitted acquisition/use and separate redistribution terms for the exact artifact; preserve attribution."
+        },
+        {
+          "id": "TRANSFORMATION",
+          "status": "HOLD",
+          "next": "Independently verify row mappings, missing values, unit dimensions, precision, signs, exact definitions and asymmetric errors."
+        },
+        {
+          "id": "UNCERTAINTY_COVARIANCE",
+          "status": "HOLD",
+          "next": "Establish applicable uncertainty type, covariance completeness, correlation/source identity and interpretation; do not impute independence."
+        },
+        {
+          "id": "MODEL_APPLICABILITY",
+          "status": "HOLD",
+          "next": "Identify applicable model, regime, reference independence and comparison criterion/tolerance."
+        },
+        {
+          "id": "PRODUCTION_APPROVAL",
+          "status": "HOLD",
+          "next": "Review all predecessor gates and actual capability evidence with maintainer authority; no automatic promotion."
+        }
+      ]
+    },
+    {
+      "source_id": "NIST-CODATA-2022",
+      "edition": "2022 adjustment; NIST Web Version 9.0 (2024)",
+      "rights_status": "FULL_DATASET_RIGHTS_HOLD",
+      "raw_artifact_sha256": null,
+      "decision": "HOLD",
+      "gates": [
+        {
+          "id": "ARTIFACT_IDENTITY",
+          "status": "HOLD",
+          "next": "Obtain exact source artifact bytes, edition and SHA-256 from the reviewed publisher; compare pinned identity before use."
+        },
+        {
+          "id": "USAGE_RIGHTS",
+          "status": "HOLD",
+          "next": "Record permitted acquisition/use and separate redistribution terms for the exact artifact; preserve attribution."
+        },
+        {
+          "id": "TRANSFORMATION",
+          "status": "HOLD",
+          "next": "Independently verify row mappings, missing values, unit dimensions, precision, signs, exact definitions and asymmetric errors."
+        },
+        {
+          "id": "UNCERTAINTY_COVARIANCE",
+          "status": "HOLD",
+          "next": "Establish applicable uncertainty type, covariance completeness, correlation/source identity and interpretation; do not impute independence."
+        },
+        {
+          "id": "MODEL_APPLICABILITY",
+          "status": "HOLD",
+          "next": "Identify applicable model, regime, reference independence and comparison criterion/tolerance."
+        },
+        {
+          "id": "PRODUCTION_APPROVAL",
+          "status": "HOLD",
+          "next": "Review all predecessor gates and actual capability evidence with maintainer authority; no automatic promotion."
+        }
+      ]
+    },
+    {
+      "source_id": "PDG-RPP-2026",
+      "edition": "2026 Review of Particle Physics; mass/width file generated 2026-05-11",
+      "rights_status": "ARTIFACT_SPECIFIC_REVIEW_PENDING",
+      "raw_artifact_sha256": null,
+      "decision": "HOLD",
+      "gates": [
+        {
+          "id": "ARTIFACT_IDENTITY",
+          "status": "HOLD",
+          "next": "Obtain exact source artifact bytes, edition and SHA-256 from the reviewed publisher; compare pinned identity before use."
+        },
+        {
+          "id": "USAGE_RIGHTS",
+          "status": "HOLD",
+          "next": "Record permitted acquisition/use and separate redistribution terms for the exact artifact; preserve attribution."
+        },
+        {
+          "id": "TRANSFORMATION",
+          "status": "HOLD",
+          "next": "Independently verify row mappings, missing values, unit dimensions, precision, signs, exact definitions and asymmetric errors."
+        },
+        {
+          "id": "UNCERTAINTY_COVARIANCE",
+          "status": "HOLD",
+          "next": "Establish applicable uncertainty type, covariance completeness, correlation/source identity and interpretation; do not impute independence."
+        },
+        {
+          "id": "MODEL_APPLICABILITY",
+          "status": "HOLD",
+          "next": "Identify applicable model, regime, reference independence and comparison criterion/tolerance."
+        },
+        {
+          "id": "PRODUCTION_APPROVAL",
+          "status": "HOLD",
+          "next": "Review all predecessor gates and actual capability evidence with maintainer authority; no automatic promotion."
+        }
+      ]
+    }
+  ]
+}

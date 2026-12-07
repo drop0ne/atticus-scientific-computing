@@ -157,6 +157,18 @@ class FoundationTests(unittest.TestCase):
     def test_reference_status_cannot_be_promoted(self):
         self.mutate("development.json", lambda d: d.update(reference_data_status="VERIFIED"))
 
+    def test_reference_acceptance_cannot_promote(self):
+        self.mutate("reference_acceptance.json", lambda d: d.update(production_enabled=True))
+
+    def test_reference_acceptance_gate_cannot_disappear(self):
+        self.mutate("reference_acceptance.json", lambda d: d["source_gates"][0]["gates"].pop())
+
+    def test_reference_acceptance_identity(self):
+        self.mutate("reference_acceptance.json", lambda d: d["source_gates"][0].update(edition="different"))
+
+    def test_reference_acceptance_gate_cannot_pass_without_evidence(self):
+        self.mutate("reference_acceptance.json", lambda d: d["source_gates"][0]["gates"][0].update(status="PASS"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
@@ -167,5 +179,6 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)
         self.assertEqual(result["counts"]["capabilities"], 0)
         self.assertEqual(result["counts"]["required_execution_controls"], 7)
-        self.assertEqual(result["counts"]["verification_prototypes"], 3)
+        self.assertEqual(result["counts"]["verification_prototypes"], 4)
+        self.assertEqual(result["counts"]["reference_acceptance_gates"], 18)
         self.assertEqual(result["counts"]["reference_observations"], 10)

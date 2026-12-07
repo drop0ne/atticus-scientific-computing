@@ -30,6 +30,15 @@
       "entry_point": "asc.formal.validate_boolean_fixture",
       "status": "SYNTHETIC_ONLY",
       "limitations": "Bounded classical propositional entailment only; inconsistent premises yield UNKNOWN for nonvacuous verification; no external proof-checker or manuscript equivalence verification."
+    },
+    {
+      "id": "ASC-CHECK-COVARIANCE-001",
+      "revision": "1",
+      "dimension": "numerical",
+      "criterion": "AFFINE_COVARIANCE_CONSISTENCY",
+      "entry_point": "asc.uncertainty.validate_affine_uncertainty_fixture",
+      "status": "SYNTHETIC_ONLY",
+      "limitations": "Exact affine same-unit variance only. Supplied covariance required, symmetric PSD and diagonal consistency; no authenticated uncertainty data, nonlinear propagation, coverage interval or production scientific claim."
     }
   ]
 }
