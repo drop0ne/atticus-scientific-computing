@@ -58,6 +58,33 @@ def validate_runtime(root, candidates):
         raise ValueError("Invalid candidate runtime evidence")
     return len(observations)
 
+def validate_backend_profiles(root, candidates):
+    """Validate non-executable profile grouping and exact candidate coverage."""
+    registry = load("backend_profiles.json", root)
+    runtime = load("runtime.json", root)
+    if registry.get("policy") != "LANGUAGE_NEUTRAL_BEST_FIT" or registry.get("status") != "PROPOSED_PROFILES_NOT_EXECUTABLE" or registry.get("orchestration_runtime") != "state/runtime.json":
+        raise ValueError("Backend policy mismatch")
+    profiles = registry["profiles"]
+    ids = [p["id"] for p in profiles]
+    if not profiles or len(set(ids)) != len(ids):
+        raise ValueError("Invalid or duplicate backend profile")
+    expected = {r["repository"]: r["runtime"] for r in runtime["candidate_observations"]}
+    assigned = {}
+    for p in profiles:
+        if not p.get("languages") or not all(isinstance(x, str) and x.strip() for x in p["languages"]) or not p.get("purpose"):
+            raise ValueError("Incomplete profile rationale")
+        if p.get("selection_status") != "CANDIDATE_GROUPING" or p.get("approved") is not False or p.get("execution_enabled") is not False or p.get("runtime_pin") is not None or p.get("dependency_lock") is not None or p.get("compatibility") != "NOT_VERIFIED" or p.get("isolation") != "REQUIRED_BEFORE_EXECUTION":
+            raise ValueError("Unapproved profile promotion")
+        if not p.get("candidate_repositories"):
+            raise ValueError("Empty candidate profile")
+        for repo in p["candidate_repositories"]:
+            if repo in assigned or repo not in expected or p["runtime_kind"] != expected[repo]:
+                raise ValueError("Invalid candidate profile assignment")
+            assigned[repo] = p["runtime_kind"]
+    if set(assigned) != {c["repository"] for c in candidates}:
+        raise ValueError("Incomplete backend candidate coverage")
+    return len(profiles)
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -84,9 +111,12 @@ def validate(root=ROOT):
     if d.get("runtime_registry") != "state/runtime.json" or d.get("runtime_compatibility_status") != "PROVISIONAL":
         raise ValueError("Runtime registry mismatch")
     runtime_count = validate_runtime(root, candidates)
+    if d.get("backend_profile_registry") != "state/backend_profiles.json" or d.get("execution_contract_status") != "PROPOSED":
+        raise ValueError("Backend contract state mismatch")
+    profile_count = validate_backend_profiles(root, candidates)
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))

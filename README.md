@@ -10,6 +10,7 @@ ASC is designed to reuse established scientific software through provider-neutra
 
 - [AGENTS.md](AGENTS.md): rules for human and AI contributors.
 - [Architecture](docs/ARCHITECTURE.md): proposed components and scope.
+- [Language-neutral backend contract](docs/BACKEND_CONTRACT.md): proposed execution profiles and interfaces.
 - [Scientific verification](docs/SCIENTIFIC_VERIFICATION.md): validation model and limitations.
 - [Upstream candidates](docs/UPSTREAM.md): proposed software, not approved dependencies.
 - [Development state](state/development.json) and [task queue](state/tasks.json): machine-readable continuity.
@@ -24,7 +25,7 @@ The ASC project is open source. The documentation collection is accessible to an
 
 ## Bootstrap
 
-The provisional development/CI target is CPython 3.14.10 (standard GIL, 64-bit). Read [runtime compatibility and limitations](docs/RUNTIME_COMPATIBILITY.md). No full dependency compatibility is certified.
+The provisional development/CI target is CPython 3.14.10 (standard GIL, 64-bit). Read [runtime compatibility and limitations](docs/RUNTIME_COMPATIBILITY.md). No full dependency compatibility is certified. Python is the orchestration baseline, not a language restriction; specialist toolchains are selected and verified independently.
 
 From a checkout with the pinned interpreter:
 

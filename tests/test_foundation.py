@@ -20,6 +20,7 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(counts["license_observations"], counts["candidates"])
         self.assertGreaterEqual(counts["candidates"], 23)
         self.assertEqual(counts["runtime_observations"], counts["candidates"])
+        self.assertGreater(counts["backend_profiles"], 0)
 
     def mutate(self, name, function):
         with tempfile.TemporaryDirectory() as temp:
@@ -71,6 +72,21 @@ class FoundationTests(unittest.TestCase):
 
     def test_runtime_pin_mismatch(self):
         self.mutate("runtime.json", lambda d: d.update(development_target="3.15.2"))
+
+    def test_unapproved_backend_execution(self):
+        self.mutate("backend_profiles.json", lambda d: d["profiles"][0].update(execution_enabled=True))
+
+    def test_unapproved_backend_promotion(self):
+        self.mutate("backend_profiles.json", lambda d: d["profiles"][0].update(approved=True))
+
+    def test_backend_candidate_omission(self):
+        self.mutate("backend_profiles.json", lambda d: d["profiles"].pop())
+
+    def test_backend_candidate_duplication(self):
+        self.mutate("backend_profiles.json", lambda d: d["profiles"][1]["candidate_repositories"].append(d["profiles"][0]["candidate_repositories"][0]))
+
+    def test_backend_runtime_mismatch(self):
+        self.mutate("backend_profiles.json", lambda d: d["profiles"][0].update(runtime_kind="JULIA"))
 
     def test_resume(self):
         result = report()
