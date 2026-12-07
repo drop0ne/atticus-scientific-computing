@@ -16,6 +16,12 @@ ASC is designed to reuse established scientific software through provider-neutra
 - [Resumption](RESUME.md): inspect current Git state and run verification.
 - [Changelog](CHANGELOG.md) and [developer log](docs/DEVELOPER_LOG.md).
 
+## Maintainer documentation
+
+- [Google Drive development and research archive (restricted access)](https://drive.google.com/drive/folders/1dM8HfWaRd9BVZceWkTlvnrf4W4tbGW2-)
+
+This maintainer-authorized reference does not grant access to the private archive. Public contributors can use the repository documentation and tests without Drive access.
+
 ## Bootstrap
 
 From a checkout with Python 3.11 or newer:
