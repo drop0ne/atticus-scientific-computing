@@ -20,3 +20,6 @@ Operator expressly permitted whatever programming languages fit the task. Establ
 
 ## 2026-12-07 — ASC-DEV-003 / symbolic release trial
 Selected stable SymPy 1.14.0 with mpmath 1.3.0 under its declared dependency range. Read exact release licenses and source packaging metadata; recorded PyPI wheel checksums, publisher provenance limitations and preliminary advisory screening. Added bounded wheel inspection, temporary environment and fixed analytic benchmarks on pinned CPython 3.14.10. Evaluation only; read back both CI workflows at the exact head before merge. No production approval, public solver, or full stack compatibility claim.
+
+### ASC-TRIAL-SYMBOLIC-001 — corrective iteration
+PR #6 head 412f27654110ac81ab035092831cfc5f6b14aaeb: foundation run 47909644834 passed Linux/Windows; symbolic trial run 47909644919 failed on both platforms before installing scientific packages. Wheel downloads passed pip's locked hashes, but a documented optional mpmath gmpy2 marker was not recognized. Corrected this narrow marker case after checking release metadata, added negative regression tests and moved state validation ahead of download. Do not infer benchmark success from the first run. Both workflows must be reverified at the new head.

@@ -12,7 +12,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from check_runtime import observed_runtime, verify_runtime
-from validate_state import ROOT, load
+from validate_state import ROOT, load, validate
 
 def require(condition, message):
     if not condition:
@@ -21,6 +21,37 @@ def require(condition, message):
 def blob_hash(data):
     """Git SHA-1 blob identity, not a cryptographic security guarantee."""
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data, usedforsecurity=False).hexdigest()
+
+def mandatory_dependencies(requirements, record):
+    """Recognize reviewed optional markers without executing marker text.
+
+    Only simple extra-equality clauses and mpmath 1.3.0's documented
+    gmpy extra conjunction may be omitted from this no-extras trial.
+    Other conditional requirements fail closed for explicit review.
+    """
+    required = []
+    for dep in requirements:
+        specification, separator, marker = dep.partition(";")
+        if separator:
+            if re.fullmatch(r"\s*extra\s*==\s*(['\"])[A-Za-z0-9_.-]+\1\s*", marker):
+                continue
+            compact_marker = re.sub(r"\s+", "", marker).replace('"', "'")
+            compact_spec = re.sub(r"\s+", "", specification).lower()
+            if (
+                record["name"] == "mpmath"
+                and record["version"] == "1.3.0"
+                and compact_spec in {"gmpy2(>=2.1.0a4)", "gmpy2>=2.1.0a4"}
+                and compact_marker in {
+                    "(platform_python_implementation!='PyPy')andextra=='gmpy'",
+                    "platform_python_implementation!='PyPy'andextra=='gmpy'",
+                }
+            ):
+                continue
+            raise ValueError("Unexpected conditional mandatory requirement")
+        match = re.match(r"\s*([A-Za-z0-9_.-]+)", specification)
+        require(match is not None, "Malformed dependency")
+        required.append(match.group(1).lower())
+    return required
 
 def verify_wheel(path, record):
     """Compare artifact digest, packaging metadata and original license before import."""
@@ -35,15 +66,7 @@ def verify_wheel(path, record):
         tags = BytesParser(policy=policy.default).parsebytes(z.read(prefix + "WHEEL"))
         require(meta["Name"].lower() == record["name"] and meta["Version"] == record["version"], "Package identity mismatch")
         require("py3-none-any" in tags.get_all("Tag", []) and tags.get("Root-Is-Purelib", "").lower() == "true", "Non-universal or native wheel")
-        required = []
-        for dep in meta.get_all("Requires-Dist", []):
-            specification, separator, marker = dep.partition(";")
-            if separator and re.fullmatch(r"\s*extra\s*==\s*['\"][A-Za-z0-9_.-]+['\"]\s*", marker):
-                continue
-            require(not separator, "Unexpected conditional mandatory requirement")
-            match = re.match(r"\s*([A-Za-z0-9_.-]+)", specification)
-            require(match is not None, "Malformed dependency")
-            required.append(match.group(1).lower())
+        required = mandatory_dependencies(meta.get_all("Requires-Dist", []), record)
         require(sorted(required) == sorted(record["declared_required"]), "Unexpected mandatory dependency graph")
         license_paths = [n for n in names if n.startswith(prefix) and n.rsplit("/", 1)[-1].upper() in {"LICENSE", "LICENSE.TXT", "LICENSE.RST"}]
         require(bool(license_paths), "Wheel license missing")
@@ -55,6 +78,7 @@ def run(python, *args, timeout=180):
     subprocess.run([str(python), *args], cwd=ROOT, check=True, timeout=timeout)
 
 def main():
+    validate(ROOT)
     target = load("runtime.json")
     verify_runtime(observed_runtime(), target)
     trial = load("symbolic_trial.json")
