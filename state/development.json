@@ -37,5 +37,7 @@
   "result_contract_status": "SYNTHETIC_SUCCESS_FIXTURES_ONLY",
   "resource_policy_registry": "state/resource_policy.json",
   "resource_enforcement_status": "NOT_IMPLEMENTED",
-  "verification_prototype_registry": "state/verification_prototypes.json"
+  "verification_prototype_registry": "state/verification_prototypes.json",
+  "reference_source_registry": "state/reference_sources.json",
+  "reference_data_status": "REVIEWED_TRANSCRIPTIONS_ONLY"
 }
