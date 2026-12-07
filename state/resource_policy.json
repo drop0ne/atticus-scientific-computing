@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "policy_id": "ASC-RESOURCE-POLICY-001",
+  "revision": "1",
+  "status": "PLANNING_ONLY",
+  "execution_enabled": false,
+  "enforcement_status": "NOT_IMPLEMENTED",
+  "ceilings": {
+    "wall_time_ms": 5000,
+    "memory_bytes": 134217728,
+    "result_bytes": 65536
+  },
+  "required_controls": [
+    "monotonic_deadline",
+    "process_tree_containment",
+    "hard_memory_limit",
+    "bounded_output",
+    "restricted_filesystem",
+    "network_denial",
+    "environment_allowlist"
+  ],
+  "scope": "Local maintainer policy ceiling proposal; cannot grant execution authority."
+}

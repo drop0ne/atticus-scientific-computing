@@ -33,5 +33,8 @@
   "request_validation_status": "PROTOTYPE_NO_EXECUTION",
   "capability_proposal_registry": "state/capability_proposals.json",
   "capability_discovery_status": "PROPOSALS_ONLY_NO_EXECUTION",
-  "scientific_evidence_contract_status": "SCALAR_PROTOTYPE"
+  "scientific_evidence_contract_status": "SCALAR_PROTOTYPE",
+  "result_contract_status": "SYNTHETIC_SUCCESS_FIXTURES_ONLY",
+  "resource_policy_registry": "state/resource_policy.json",
+  "resource_enforcement_status": "NOT_IMPLEMENTED"
 }

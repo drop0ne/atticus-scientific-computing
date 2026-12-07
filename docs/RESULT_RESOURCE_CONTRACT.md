@@ -1,0 +1,22 @@
+# Result and resource contract — v0.1 prototype
+
+## Scope
+The active capability registry is empty and the symbolic production hold remains unchanged. [asc/results.py](../asc/results.py) validates explicitly synthetic success records only. It does not execute a solver, verify a signature, authenticate a source or approve a result. A real successful-result acceptance path is intentionally absent. This is a preparatory contract, not scientific runtime functionality.
+
+### Wire and evidence rules
+- Input identity: SHA-256 of exact validated UTF-8 request bytes; different whitespace or encoding means different byte identity. No claim of semantic or cross-language JSON canonicalization.
+- The synthetic envelope binds schema/request/capability/revision to the proposal descriptor, exact output type, dimensionless units, precision, caller assumptions and descriptor assumptions. Backend profile, runtime, method, immutable-looking source revision and dependency identities are required or recorded as an explicit list. Provenance status is DECLARED_NOT_AUTHENTICATED.
+- Each of the four scientific dimensions has an independent check record. A conclusive mathematical/numerical comparison must target output_scalar and match the output value and unit. Conclusive physical/empirical checks are not supported by these exact-arithmetic fixtures. A synthetically successful execution may have FAIL, UNKNOWN or NOT_RUN checks; it is not a scientific pass.
+- Synthetic execution-evidence references and limitations are mandatory. Hash-format checking is not authentication. Declared resource usage is synthetic, not measurement.
+- Strict UTF-8 JSON rejects duplicate keys, unsupported numbers, unknown fields, malformed records and oversized result bytes. Exact scalar format inherits the 128-digit component limit. Output that cannot be encoded within the current bound will require an explicit resource/error result in the real runtime.
+
+### Resource planning
+The checked-in [resource policy](../state/resource_policy.json) sets provisional local ceilings: 5,000 ms wall time, 128 MiB memory and 64 KiB result JSON. Effective wall and memory limits are the minimum of the local ceiling and the validated request; the local policy sets the result byte ceiling. These values are initial engineering defaults, not measured scientific requirements. The planner returns execution_permitted=false and enforcement_status=NOT_IMPLEMENTED. No request may provide its own local policy or executable. A local policy argument is for trusted integration/testing only and cannot enable execution. The fixture validator checks the actual serialized result length and consistency of declared usage with planned limits, not OS consumption.
+
+### Required actual enforcement before production
+A future worker supervisor must enforce a monotonic deadline, containment/termination of the entire worker process tree, hard memory limits with documented platform semantics, bounded stdout/stderr and serialized output, restricted filesystem access, network denial and an allowlisted environment. It must use fixed reviewed executables and bounded structured input, not shell/eval or user-supplied paths. Prove controls before launch; unsupported OS/runtime or missing controls must deny execution. A timeout alone or a temporary environment is not a sandbox. On Linux and Windows, validate actual platform mechanisms separately with adversarial synthetic tests (timeout, descendant cleanup, memory exhaustion, output flood, prohibited I/O) and preserve readback evidence. Real implementation and portability review are a separate workspace-scale packet, not provided here.
+
+## Functions
+`asc.resources.validate_policy(policy)`: checks local planning-only schema and mandatory controls. `read_policy()`: loads fixed checked-in policy. `plan_resources(payload, policy=None)`: computes a detached non-executing resource plan. `asc.results.request_digest(payload)`: validates and hashes exact request bytes. `decode_success_fixture(request_payload, result_payload, policy=None, catalog=None)`: validates a synthetic success envelope, returning detached data or raising ContractError. No scientific packages are imported; optional local arguments are not wire fields.
+
+Run `python -m unittest discover -s tests -v` and `python tools/validate_state.py` for regression and state validation. See the synthetic fixture tests for a complete record. Both Linux/Windows foundation and symbolic trial CI gates remain required. Do not promote a production capability from these tests.

@@ -66,3 +66,6 @@ Proposed execution statuses: SUCCESS, INVALID_REQUEST, UNAVAILABLE, DENIED, TIME
 6. Version the contract and keep backward-compatibility/migration tests when adding languages or transports.
 
 This PR specifies the contract and validates profile metadata only. No JSON transport parser, scheduler, sandbox, native bindings, scientific solver or dependency is implemented or approved. Subsequent implementation must specify serialization rigor and hard execution boundaries before accepting untrusted inputs. See [scientific verification](SCIENTIFIC_VERIFICATION.md) and [dependency acceptance](DEPENDENCY_ACCEPTANCE.md).
+
+## Synthetic success and resource policy extension
+See [RESULT_RESOURCE_CONTRACT.md](RESULT_RESOURCE_CONTRACT.md). The success-record fixture contract binds exact request bytes, typed output, backend identity, separate scientific checks and planned resources. It cannot certify execution or accept production success. The local policy computes ceilings without granting permission; actual OS-level containment, memory/output limits, network/filesystem restrictions and platform acceptance are required before dispatch.

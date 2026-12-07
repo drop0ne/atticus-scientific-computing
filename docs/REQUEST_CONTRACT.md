@@ -14,3 +14,6 @@ Unit tests cover round-trip validation, duplicate keys, bounds, exact encoding, 
 
 ## Candidate discovery extension
 See [CAPABILITY_EVIDENCE_CONTRACT.md](CAPABILITY_EVIDENCE_CONTRACT.md) for the separate proposed-capability catalog, candidate-specific argument checks and non-executing result validator. The original `preview_request` remains unchanged. The new preview cannot dispatch or promote a proposal. General successful-result schemas and enforced execution limits remain pending.
+
+## Result and resource extension
+See [RESULT_RESOURCE_CONTRACT.md](RESULT_RESOURCE_CONTRACT.md) for the strict synthetic success-record contract and local resource ceiling planning. Existing request and non-executing preview semantics are unchanged. No actual worker is launched or certified.

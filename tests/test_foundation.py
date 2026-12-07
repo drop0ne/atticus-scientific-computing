@@ -130,6 +130,15 @@ class FoundationTests(unittest.TestCase):
     def test_evidence_contract_not_certified(self):
         self.mutate("development.json", lambda d: d.update(scientific_evidence_contract_status="PHYSICS_CERTIFIED"))
 
+    def test_resource_policy_cannot_enable_execution(self):
+        self.mutate("resource_policy.json", lambda d: d.update(execution_enabled=True))
+
+    def test_no_fabricated_enforcement(self):
+        self.mutate("development.json", lambda d: d.update(resource_enforcement_status="VERIFIED"))
+
+    def test_result_fixture_not_production(self):
+        self.mutate("development.json", lambda d: d.update(result_contract_status="PRODUCTION"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
@@ -139,3 +148,4 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)
         self.assertEqual(result["counts"]["capabilities"], 0)
+        self.assertEqual(result["counts"]["required_execution_controls"], 7)

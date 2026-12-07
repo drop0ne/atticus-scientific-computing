@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from asc.registry import validate_catalog
+from asc.resources import validate_policy
 TASK_STATES = {"OPEN", "IN_REVIEW", "PENDING_EXTERNAL_VERIFICATION", "PARTIAL", "BLOCKED", "DONE"}
 
 def load(name, root=ROOT):
@@ -201,9 +202,12 @@ def validate(root=ROOT):
         raise ValueError('Proposal or evidence state mismatch')
     profile_ids = {p['id'] for p in load('backend_profiles.json', root)['profiles']}
     proposal_count = validate_catalog(load('capability_proposals.json', root), profile_ids)
+    if d.get('resource_policy_registry') != 'state/resource_policy.json' or d.get('resource_enforcement_status') != 'NOT_IMPLEMENTED' or d.get('result_contract_status') != 'SYNTHETIC_SUCCESS_FIXTURES_ONLY':
+        raise ValueError('Invalid result or resource enforcement state')
+    resource_policy = validate_policy(load('resource_policy.json', root))
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"])}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))
