@@ -27,3 +27,6 @@ See [FORMAL_VERIFICATION_CONTRACT.md](FORMAL_VERIFICATION_CONTRACT.md). The boun
 
 ## Reviewed physical reference observations
 [REFERENCE_DATA.md](REFERENCE_DATA.md) records source editions and ten independently normalized facts from the revised SI and CODATA 2022, plus PDG 2026 source selection. No raw upstream artifact or production dataset is verified. Preserve exact definitions, reported standard uncertainties and model applicability separately; full-table rights, covariance, unit and provenance verification remain open.
+
+## Affine uncertainty and covariance prototype
+[UNCERTAINTY_CONTRACT.md](UNCERTAINTY_CONTRACT.md) implements exact synthetic affine variance checks, including full symmetric PSD matrix and diagonal validation. Missing covariance remains UNKNOWN; no independence is inferred. Nonlinear propagation, uncertainty-data authentication, actual model verification and production integration remain open.

@@ -13,6 +13,7 @@ ASC is designed to reuse established scientific software through provider-neutra
 - [Language-neutral backend contract](docs/BACKEND_CONTRACT.md): proposed execution profiles and interfaces.
 - [Scientific verification](docs/SCIENTIFIC_VERIFICATION.md): validation model and limitations.
 - [Physical reference sources](docs/REFERENCE_DATA.md): reviewed SI/CODATA facts and PDG source selection; no production dataset approval.
+- [Uncertainty and covariance](docs/UNCERTAINTY_CONTRACT.md): exact affine uncertainty fixtures and reference acceptance holds.
 - [Refinement and dimensional checks](docs/REFINEMENT_DIMENSION_CONTRACT.md): bounded synthetic verification prototypes.
 - [Formal verification](docs/FORMAL_VERIFICATION_CONTRACT.md): bounded Boolean entailment and counterexample checks.
 - [Upstream candidates](docs/UPSTREAM.md): proposed software, not approved dependencies.

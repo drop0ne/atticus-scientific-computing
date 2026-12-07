@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 from asc.registry import validate_catalog
 from asc.resources import validate_policy
 from asc.references import validate_reference_catalog
+from asc.reference_acceptance import validate_reference_acceptance
 TASK_STATES = {"OPEN", "IN_REVIEW", "PENDING_EXTERNAL_VERIFICATION", "PARTIAL", "BLOCKED", "DONE"}
 
 def load(name, root=ROOT):
@@ -199,7 +200,7 @@ def validate(root=ROOT):
     trial_count = validate_symbolic_trial(root)
     packet_count = validate_resumption(root, d, tasks)
     release_gates = validate_release_decision(root, d)
-    if d.get('capability_proposal_registry') != 'state/capability_proposals.json' or d.get('capability_discovery_status') != 'PROPOSALS_ONLY_NO_EXECUTION' or d.get('scientific_evidence_contract_status') != 'SCALAR_REFINEMENT_DIMENSION_BOOLEAN_PROTOTYPES':
+    if d.get('capability_proposal_registry') != 'state/capability_proposals.json' or d.get('capability_discovery_status') != 'PROPOSALS_ONLY_NO_EXECUTION' or d.get('scientific_evidence_contract_status') != 'SCALAR_REFINEMENT_DIMENSION_BOOLEAN_COVARIANCE_PROTOTYPES':
         raise ValueError('Proposal or evidence state mismatch')
     profile_ids = {p['id'] for p in load('backend_profiles.json', root)['profiles']}
     proposal_count = validate_catalog(load('capability_proposals.json', root), profile_ids)
@@ -208,7 +209,11 @@ def validate(root=ROOT):
     resource_policy = validate_policy(load('resource_policy.json', root))
     if d.get('reference_source_registry') != 'state/reference_sources.json' or d.get('reference_data_status') != 'REVIEWED_TRANSCRIPTIONS_ONLY':
         raise ValueError('Reference source state mismatch')
-    reference_count = validate_reference_catalog(load('reference_sources.json', root))
+    reference_catalog = load('reference_sources.json', root)
+    reference_count = validate_reference_catalog(reference_catalog)
+    if d.get("reference_acceptance_registry") != "state/reference_acceptance.json":
+        raise ValueError("Missing reference acceptance registry")
+    reference_gates = validate_reference_acceptance(load("reference_acceptance.json", root), reference_catalog)
     if d.get("verification_prototype_registry") != "state/verification_prototypes.json":
         raise ValueError("Missing verification prototype registry")
     verification = load("verification_prototypes.json", root)
@@ -219,13 +224,14 @@ def validate(root=ROOT):
         ("ASC-CHECK-REFINEMENT-001", "1", "numerical", "FINITE_REFERENCE_ERROR_CONTRACTION", "asc.verification.validate_refinement_fixture"),
         ("ASC-CHECK-DIMENSION-001", "1", "physical", "DECLARED_DIMENSION_HOMOGENEITY", "asc.verification.validate_dimension_fixture"),
         ("ASC-CHECK-BOOLEAN-001", "1", "mathematical", "FINITE_BOOLEAN_ENTAILMENT", "asc.formal.validate_boolean_fixture"),
+        ("ASC-CHECK-COVARIANCE-001", "1", "numerical", "AFFINE_COVARIANCE_CONSISTENCY", "asc.uncertainty.validate_affine_uncertainty_fixture"),
     }
     actual_checks = {(c["id"], c["revision"], c["dimension"], c["criterion"], c["entry_point"]) for c in checks}
     if len(checks) != len(expected_checks) or actual_checks != expected_checks or any(c["status"] != "SYNTHETIC_ONLY" or not c["limitations"].strip() for c in checks):
         raise ValueError("Unexpected verification prototype")
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R12",
+  "checkpoint_id": "ASC-CP-20261207-R13",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R11.json",
-    "sha256": "d48dff9920c170f5ae03eb106a13338f8ed1041b723f71892f1f1d76686aec4f"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R12.json",
+    "sha256": "5fe40e02fb6624fc82fde9d2c10f6ce20fb606b6d3379a7424ab9f57aa530270"
   },
   "bootstrap": [
     "README.md",
@@ -76,7 +76,8 @@
     "state/capability_proposals.json",
     "state/resource_policy.json",
     "state/verification_prototypes.json",
-    "state/reference_sources.json"
+    "state/reference_sources.json",
+    "state/reference_acceptance.json"
   ],
   "next_packet": "ASC-WP-005A",
   "parallel_ready": [
@@ -173,7 +174,9 @@
         "state/verification_prototypes.json",
         "docs/FORMAL_VERIFICATION_CONTRACT.md",
         "docs/REFERENCE_DATA.md",
-        "state/reference_sources.json"
+        "state/reference_sources.json",
+        "docs/UNCERTAINTY_CONTRACT.md",
+        "state/reference_acceptance.json"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -184,11 +187,11 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Boolean verification fixture verified at R11. Selected BIPM, CODATA 2022 and PDG 2026 source editions; recorded ten reviewed observations, source-rights/raw-byte holds and strict reference catalog lookup. Pending exact-head CI.",
+      "progress": "R12 reviewed reference catalog verified. Added bounded affine covariance consistency, exact PSD and uncertainty representation, explicit missing-covariance UNKNOWN state, and machine-readable reference acceptance holds; pending exact-head CI.",
       "remaining": [
-        "Acquire and hash exact source artifacts, resolve full-dataset redistribution rights, independently validate transformations, units, uncertainties and covariance; no production reference dataset approved.",
-        "Define and verify external Lean/Z3 proof receipts; verify toolchain, evidence and correspondence.",
-        "Extend actual model-specific scientific validation and numerical conditioning/uncertainty checks."
+        "Acquire exact upstream reference artifacts and satisfy source-specific usage rights, transformation, uncertainty/covariance, applicability and production approval gates; no real dataset approved.",
+        "Define external Lean/Z3 proof receipts and verify actual checker/provenance and manuscript correspondence.",
+        "Extend model-specific numerical verification, including conditioning, nonlinear uncertainty and actual solver evidence."
       ]
     },
     {
@@ -300,11 +303,11 @@
     }
   ],
   "verified_continuation": {
-    "main": "f9b4919b8e2128db082f969c84cfbf370901eab9",
-    "pr": 12,
+    "main": "d649b4504ae05fca0141f6ec326a4dcb8ab36495",
+    "pr": 13,
     "ci_runs": [
-      47946381159,
-      47946381129
+      47947996620,
+      47947996540
     ],
     "status": "MERGED_VERIFIED"
   }
