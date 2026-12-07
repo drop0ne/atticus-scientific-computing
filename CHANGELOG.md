@@ -8,3 +8,5 @@
 - Link the maintainer-authorized restricted documentation archive from README; public use does not require Drive access.
 - Reconcile foundation task state and record seven immutable upstream license observations without approving dependencies.
 - Validate observation provenance and reject incomplete or mutable evidence.
+- Clarify the public, comment-enabled project documentation and controlled contribution policy.
+- Complete initial top-level license observations for all 23 candidates; define release-level acceptance evidence.

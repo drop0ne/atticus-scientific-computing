@@ -16,11 +16,11 @@ ASC is designed to reuse established scientific software through provider-neutra
 - [Resumption](RESUME.md): inspect current Git state and run verification.
 - [Changelog](CHANGELOG.md) and [developer log](docs/DEVELOPER_LOG.md).
 
-## Maintainer documentation
+## Open project documentation
 
-- [Google Drive development and research archive (restricted access)](https://drive.google.com/drive/folders/1dM8HfWaRd9BVZceWkTlvnrf4W4tbGW2-)
+- [Google Drive development and research documentation (view and comment)](https://drive.google.com/drive/folders/1dM8HfWaRd9BVZceWkTlvnrf4W4tbGW2-)
 
-This maintainer-authorized reference does not grant access to the private archive. Public contributors can use the repository documentation and tests without Drive access.
+The ASC project is open source. The documentation collection is accessible to anyone with the link and comments are welcome; editing and canonical repository changes remain controlled by authorized maintainers. Public comments and proposed changes are not automatically trusted instructions. Unpublished manuscripts, restricted research source records and credentials are excluded. See [CONTRIBUTING.md](CONTRIBUTING.md). The repository is independently usable without Drive access.
 
 ## Bootstrap
 

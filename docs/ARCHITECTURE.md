@@ -10,7 +10,7 @@ AI-first, human-compatible, reproducible scientific computation; upstream-first 
 - Verification: domain-specific checks, numerical error and convergence, dimensional and physical checks, empirical reference comparison. Preserve independent results, assumptions, evidence and uncertainty.
 - Evidence: immutable inputs and hashes, backend/dependency versions, precision, seeds, applicable regime, output and per-check status; no hidden chat dependency.
 - Ingestion: quarantine new scripts, provenance and license review, deduplicate, normalize, test, review, explicitly promote. Code generated during a chat is untrusted until reviewed.
-- Continuity: state JSON + source docstrings + tests + Git/PR/CI; generated status summaries. Private research documentation remains external and separately authorized.
+- Continuity: state JSON + source docstrings + tests + Git/PR/CI; generated status summaries. Open project documentation is mirrored to the linked public collection; unpublished research sources and their private mappings remain external and separately authorized.
 
 ## Interfaces
 A future function descriptor should identify stable ID, revision, purpose, mathematical domain, signature/schema, units, assumptions, range, errors, backend/version, license/provenance, tests, example and trust state. A result envelope should retain input identity, method, output, precision, limitations, checks and evidence. Define schemas before implementing dispatch. Never expose private data through a public capability catalog.
