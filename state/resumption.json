@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R08",
+  "checkpoint_id": "ASC-CP-20261207-R09",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R07.json",
-    "sha256": "353d9cf9a5f4697fe2246139ac8a185c9917cabb25fd40b8b99f0bd9a686486e"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R08.json",
+    "sha256": "aba8ec9a2e6248c4837c29742b4b636897848eec0d5ea7a8250e7a1565b6f752"
   },
   "bootstrap": [
     "README.md",
@@ -73,7 +73,8 @@
     "state/upstream.json",
     "state/symbolic_trial.json",
     "state/release_acceptance.json",
-    "state/capability_proposals.json"
+    "state/capability_proposals.json",
+    "state/resource_policy.json"
   ],
   "next_packet": "ASC-WP-006A",
   "parallel_ready": [
@@ -135,7 +136,9 @@
         "state/backend_profiles.json",
         "state/capabilities.json",
         "docs/CAPABILITY_EVIDENCE_CONTRACT.md",
-        "state/capability_proposals.json"
+        "state/capability_proposals.json",
+        "docs/RESULT_RESOURCE_CONTRACT.md",
+        "state/resource_policy.json"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -146,12 +149,12 @@
         "Round-trip and negative fixtures, deterministic schema semantics, no public execution or claim of hard sandboxing.",
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
-      "effort": "BOUNDED_CODE",
-      "progress": "Typed requests, four candidate descriptors, non-executing discovery/preview and preview-result validation implemented; pending exact-head verification.",
+      "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
+      "progress": "Request/proposal/preview and scalar evidence prototypes verified at R08; synthetic success-record contract and non-executing resource planning added, pending exact-head CI.",
       "remaining": [
-        "Specify and verify enforceable process/resource controls and a full successful-result envelope, separately from input ceilings.",
-        "Complete capability-specific acceptance and execution adapter conformance after production dependency holds are resolved.",
-        "Keep active registry empty until gates pass."
+        "Implement and verify real process-tree containment, monotonic deadlines, hard memory and output limits, filesystem/network restrictions and environment allowlisting on each supported platform; assess this as workspace-scale work.",
+        "Bind real successful-result records to actual verified runtime, artifact identity, usage measurements and capability-specific evidence; do not accept production success through synthetic fixture schema.",
+        "Resolve release acceptance and adapter conformance before enabling an active capability."
       ]
     },
     {
@@ -174,10 +177,10 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Bounded scalar check schema and positive/negative synthetic evidence fixtures implemented; pending exact-head verification.",
+      "progress": "Scalar check prototype verified at R08. Synthetic result checks can now be bound to exact scalar output; no actual scientific execution claimed.",
       "remaining": [
-        "Extend to proof/counterexample, convergence, dimensions and non-scalar model-specific evidence.",
-        "Pin independently sourced reference datasets and verify actual scientific checks; distinguish reported evidence identity from authenticity."
+        "Extend to proof/counterexample, convergence, dimensional analysis and non-scalar model-specific evidence.",
+        "Pin independent reference datasets and verify actual observations, applicability and uncertainty."
       ]
     },
     {
@@ -289,11 +292,11 @@
     }
   ],
   "verified_continuation": {
-    "main": "3549afdf4c258ed8304a89ec02454cf935a08f3f",
-    "pr": 8,
+    "main": "a1347054f5ddf613f451fc156655abbff27544e3",
+    "pr": 9,
     "ci_runs": [
-      47919005815,
-      47919005517
+      47938377003,
+      47938377143
     ],
     "status": "MERGED_VERIFIED"
   }

@@ -17,6 +17,7 @@ ASC is designed to reuse established scientific software through provider-neutra
 - [Release acceptance](docs/RELEASE_ACCEPTANCE.md): reviewed trial evidence and production hold.
 - [Request contract prototype](docs/REQUEST_CONTRACT.md): strict typed input validation without execution.
 - [Capability discovery and scientific evidence](docs/CAPABILITY_EVIDENCE_CONTRACT.md): proposed capability descriptors, non-executing previews and scalar evidence validation.
+- [Result and resource contract](docs/RESULT_RESOURCE_CONTRACT.md): synthetic success-record validation and non-executing resource planning.
 - [Development state](state/development.json) and [task queue](state/tasks.json): machine-readable continuity.
 - [Universal resumption](RESUME.md): start here in any fresh human or AI workspace. [Machine-readable work packets](state/resumption.json) contain next actions, dependencies, evidence and acceptance gates.
 - [Changelog](CHANGELOG.md) and [developer log](docs/DEVELOPER_LOG.md).

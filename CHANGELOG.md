@@ -18,3 +18,5 @@
 - Implement bounded typed request-validation and non-executing unavailable-response prototype with regression tests.
 - Add non-executing proposal discovery, capability-specific argument validation and preview-result validation.
 - Add a bounded scalar scientific evidence-record contract and positive/negative fixtures; retain independent check statuses.
+- Add strict synthetic successful-result record validation and request-byte binding, with independent scientific check states.
+- Add local resource ceiling planning, explicit missing enforcement controls and regression fixtures; no execution enabled.
