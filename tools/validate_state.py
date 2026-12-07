@@ -104,6 +104,46 @@ def validate_symbolic_trial(root):
         raise ValueError("Trial lock and registry disagree")
     return len(packages)
 
+def validate_resumption(root, development, tasks):
+    """Validate work-packet references and explicit historical-evidence scope."""
+    record = load("resumption.json", root)
+    if development.get("resumption_registry") != "state/resumption.json":
+        raise ValueError("Missing resumption registry")
+    if record.get("authority") != "NOT_INFERRED_FROM_RECORD":
+        raise ValueError("Resumption record must not infer authority")
+    packets = record["packets"]
+    ids = [p["id"] for p in packets]
+    if not packets or len(set(ids)) != len(ids):
+        raise ValueError("Duplicate or empty work packets")
+    by_id = {p["id"]: p for p in packets}
+    unfinished = {t["id"] for t in tasks if t["status"] != "DONE"}
+    if {p["task"] for p in packets} != unfinished:
+        raise ValueError("Unfinished task coverage mismatch")
+    for p in packets:
+        if p["status"] not in {"READY", "BLOCKED", "HOLD_PRIVATE_SCOPE", "DONE"} or not p["read"] or not p["deliverables"] or not p["acceptance"]:
+            raise ValueError("Incomplete work packet")
+        if p["id"] in p["depends_on"] or not set(p["depends_on"]) <= set(ids):
+            raise ValueError("Unknown or self prerequisite")
+        if p["status"] == "READY" and any(by_id[x]["status"] != "DONE" for x in p["depends_on"]):
+            raise ValueError("Ready packet has unfinished prerequisite")
+    def walk(packet_id, ancestors):
+        if packet_id in ancestors:
+            raise ValueError("Work packet dependency cycle")
+        for dep in by_id[packet_id]["depends_on"]:
+            walk(dep, ancestors | {packet_id})
+    for pid in ids:
+        walk(pid, set())
+    next_id = record.get("next_packet")
+    if next_id not in by_id or by_id[next_id]["status"] != "READY" or development.get("next_work_packet") != next_id or development["next_task"] != by_id[next_id]["task"]:
+        raise ValueError("Next packet and task state disagree")
+    baseline = record["baseline"]
+    for key in ("verified_main", "tested_pr_head"):
+        if not isinstance(baseline.get(key), str) or not re.fullmatch(r"[0-9a-f]{40}", baseline[key]):
+            raise ValueError("Historical baseline must be immutable")
+    if baseline["symbolic_trial"]["production_enabled"] is not False:
+        raise ValueError("Historical trial is not production approval")
+    return len(packets)
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -136,9 +176,10 @@ def validate(root=ROOT):
     if d.get("symbolic_trial_registry") != "state/symbolic_trial.json":
         raise ValueError("Missing symbolic trial registry")
     trial_count = validate_symbolic_trial(root)
+    packet_count = validate_resumption(root, d, tasks)
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))

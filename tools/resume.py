@@ -16,6 +16,8 @@ def report():
     counts = validate()
     state = load("development.json")
     tasks = load("tasks.json")["tasks"]
+    resumption = load("resumption.json")
+    next_packet = next(p for p in resumption["packets"] if p["id"] == resumption["next_packet"])
     return {"revision": git(["rev-parse", "HEAD"]), "branch": git(["rev-parse", "--abbrev-ref", "HEAD"]),
             "worktree": git(["status", "--porcelain"]), "counts": counts,
             "stage": state["stage"], "release_status": state["release_status"],
@@ -24,7 +26,9 @@ def report():
             "backend_policy": load("backend_profiles.json")["policy"],
             "execution_contract_status": state["execution_contract_status"],
             "symbolic_trial_status": load("symbolic_trial.json")["status"],
-            "next_proposed_task": state["next_task"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],
+            "next_proposed_task": state["next_task"], "next_work_packet": next_packet,
+            "checkpoint_id": resumption["checkpoint_id"], "baseline_evidence": resumption["baseline"],
+            "work_packets": resumption["packets"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],
             "ci_evidence": "VERIFY_EXTERNALLY", "authority": "NOT_INFERRED"}
 
 if __name__ == "__main__":
