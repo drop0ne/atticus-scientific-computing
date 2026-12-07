@@ -112,10 +112,19 @@ class FoundationTests(unittest.TestCase):
     def test_unknown_resumption_packet(self):
         self.mutate("resumption.json", lambda d: d.update(next_packet="UNKNOWN"))
 
+    def test_release_production_hold(self):
+        self.mutate("release_acceptance.json", lambda d: d.update(production_approved=True))
+
+    def test_release_evidence_identity(self):
+        self.mutate("release_acceptance.json", lambda d: d["packages"][0].update(sha256="0"*64))
+
+    def test_release_hold_cannot_disappear(self):
+        self.mutate("release_acceptance.json", lambda d: next(g for g in d["gates"] if g["id"] == "EXECUTION_BOUNDARY").update(status="PASS_BOUNDED"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
         self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
         self.assertTrue(result["outstanding_tasks"])
-        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-003A")
+        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-006A")
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")

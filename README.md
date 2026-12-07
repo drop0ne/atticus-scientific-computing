@@ -14,6 +14,8 @@ ASC is designed to reuse established scientific software through provider-neutra
 - [Scientific verification](docs/SCIENTIFIC_VERIFICATION.md): validation model and limitations.
 - [Upstream candidates](docs/UPSTREAM.md): proposed software, not approved dependencies.
 - [Symbolic release trial](docs/SYMBOLIC_TRIAL.md): hash-pinned dependency evaluation with fixed benchmarks.
+- [Release acceptance](docs/RELEASE_ACCEPTANCE.md): reviewed trial evidence and production hold.
+- [Request contract prototype](docs/REQUEST_CONTRACT.md): strict typed input validation without execution.
 - [Development state](state/development.json) and [task queue](state/tasks.json): machine-readable continuity.
 - [Universal resumption](RESUME.md): start here in any fresh human or AI workspace. [Machine-readable work packets](state/resumption.json) contain next actions, dependencies, evidence and acceptance gates.
 - [Changelog](CHANGELOG.md) and [developer log](docs/DEVELOPER_LOG.md).

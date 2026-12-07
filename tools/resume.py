@@ -26,6 +26,8 @@ def report():
             "backend_policy": load("backend_profiles.json")["policy"],
             "execution_contract_status": state["execution_contract_status"],
             "symbolic_trial_status": load("symbolic_trial.json")["status"],
+            "release_decision": load("release_acceptance.json")["decision"],
+            "request_validation_status": state["request_validation_status"],
             "next_proposed_task": state["next_task"], "next_work_packet": next_packet,
             "checkpoint_id": resumption["checkpoint_id"], "baseline_evidence": resumption["baseline"],
             "work_packets": resumption["packets"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],

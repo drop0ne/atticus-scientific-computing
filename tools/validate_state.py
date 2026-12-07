@@ -144,6 +144,22 @@ def validate_resumption(root, development, tasks):
         raise ValueError("Historical trial is not production approval")
     return len(packets)
 
+def validate_release_decision(root, development):
+    """Check trial identity and preserve production-hold boundary."""
+    record = load("release_acceptance.json", root)
+    trial = load("symbolic_trial.json", root)
+    if development.get("release_acceptance_registry") != "state/release_acceptance.json" or development.get("request_validation_status") != "PROTOTYPE_NO_EXECUTION":
+        raise ValueError("Missing release or contract state")
+    if record.get("trial_id") != trial["id"] or record.get("profile") != trial["profile"] or record.get("decision") != "HOLD_PRODUCTION" or record.get("production_approved") is not False:
+        raise ValueError("Invalid release promotion")
+    keys = ("name", "version", "source_commit", "sha256", "license_blob")
+    if [{k:p[k] for k in keys} for p in record["packages"]] != [{k:p[k] for k in keys} for p in trial["packages"]]:
+        raise ValueError("Release decision and trial identity disagree")
+    holds = {g["id"] for g in record["gates"] if g["status"] == "HOLD" and g.get("next")}
+    if holds != {"PUBLISH_PROVENANCE", "UPSTREAM_RUNTIME_SUPPORT", "EXECUTION_BOUNDARY"}:
+        raise ValueError("Missing production hold or next verification")
+    return len(record["gates"])
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -177,9 +193,10 @@ def validate(root=ROOT):
         raise ValueError("Missing symbolic trial registry")
     trial_count = validate_symbolic_trial(root)
     packet_count = validate_resumption(root, d, tasks)
+    release_gates = validate_release_decision(root, d)
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))
