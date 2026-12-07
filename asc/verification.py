@@ -17,14 +17,14 @@ COMMON_FIELDS = {"schema_version", "record_scope", "check_id", "revision",
                  "status", "target", "regime", "assumptions", "reference",
                  "evidence", "limitations", "method"}
 
-def common(record, extra):
+def common(record, extra, *, allowed_statuses=("PASS", "FAIL")):
     """Require a completed, explicitly synthetic check record with evidence IDs."""
     fields(record, COMMON_FIELDS | set(extra))
     require(record["schema_version"] == "0.1", "Unsupported verification schema")
     require(record["record_scope"] == "SYNTHETIC_FIXTURE", "Only synthetic fixtures supported")
     identifier(record["check_id"], r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}")
     identifier(record["revision"], r"[1-9][0-9]{0,8}")
-    require(record["status"] in ("PASS", "FAIL"), "Completed synthetic comparison required")
+    require(record["status"] in allowed_statuses, "Unsupported synthetic check status")
     for key in ("target", "regime", "method"):
         text_field(record[key])
     text_list(record["assumptions"])

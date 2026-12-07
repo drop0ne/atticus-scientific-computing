@@ -148,6 +148,9 @@ class FoundationTests(unittest.TestCase):
     def test_verification_prototype_identity(self):
         self.mutate("verification_prototypes.json", lambda d: d["checks"][0].update(status="CERTIFIED"))
 
+    def test_formal_prototype_cannot_be_promoted(self):
+        self.mutate("verification_prototypes.json", lambda d: next(c for c in d["checks"] if c["id"] == "ASC-CHECK-BOOLEAN-001").update(status="CERTIFIED"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
@@ -158,4 +161,4 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)
         self.assertEqual(result["counts"]["capabilities"], 0)
         self.assertEqual(result["counts"]["required_execution_controls"], 7)
-        self.assertEqual(result["counts"]["verification_prototypes"], 2)
+        self.assertEqual(result["counts"]["verification_prototypes"], 3)
