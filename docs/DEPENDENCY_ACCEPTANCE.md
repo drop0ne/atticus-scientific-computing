@@ -18,3 +18,6 @@ Use the newest stable compatible interpreter, based on `state/runtime.json` and 
 
 ## Language-neutral profiles
 Candidate groupings in `state/backend_profiles.json` are for evaluation, not shared environment locks. Evaluate toolchains and platform/artifact/ABI compatibility for each approved profile. Use the best-fit language, not automatic porting to Python. Verify boundary conformance before adding any executable adapter. See [BACKEND_CONTRACT.md](BACKEND_CONTRACT.md).
+
+## First release trial
+[ASC-TRIAL-SYMBOLIC-001](SYMBOLIC_TRIAL.md) is a specifically scoped, hash-pinned CI evaluation. It is not production approval. Read back both foundation and symbolic trial workflows at the exact PR head before merging changes to this trial. Keep the release evidence and trial result separate from capability approval.

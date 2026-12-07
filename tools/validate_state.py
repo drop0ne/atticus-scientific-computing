@@ -85,6 +85,25 @@ def validate_backend_profiles(root, candidates):
         raise ValueError("Incomplete backend candidate coverage")
     return len(profiles)
 
+def validate_symbolic_trial(root):
+    """Validate the pinned trial scope, identities and hash lock."""
+    trial = load("symbolic_trial.json", root)
+    if trial.get("status") != "TRIAL_ONLY_NOT_APPROVED" or trial.get("production_enabled") is not False or trial.get("profile") != "asc-python-symbolic":
+        raise ValueError("Invalid trial promotion")
+    if trial.get("runtime") != load("runtime.json", root)["development_target"] or trial.get("lock_path") != "requirements/symbolic-trial.txt":
+        raise ValueError("Trial runtime or lock mismatch")
+    packages = trial["packages"]
+    if [(p["name"], p["version"]) for p in packages] != [("sympy", "1.14.0"), ("mpmath", "1.3.0")]:
+        raise ValueError("Unreviewed trial package")
+    for p in packages:
+        if not re.fullmatch(r"[0-9a-f]{64}", p["sha256"]) or not re.fullmatch(r"[0-9a-f]{40}", p["source_commit"]) or not re.fullmatch(r"[0-9a-f]{40}", p["license_blob"]):
+            raise ValueError("Invalid trial artifact provenance")
+    expected = {f"{p['name']}=={p['version']} --hash=sha256:{p['sha256']}" for p in packages}
+    actual = [line.strip() for line in (root / trial["lock_path"]).read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    if set(actual) != expected or len(actual) != len(expected):
+        raise ValueError("Trial lock and registry disagree")
+    return len(packages)
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -114,9 +133,12 @@ def validate(root=ROOT):
     if d.get("backend_profile_registry") != "state/backend_profiles.json" or d.get("execution_contract_status") != "PROPOSED":
         raise ValueError("Backend contract state mismatch")
     profile_count = validate_backend_profiles(root, candidates)
+    if d.get("symbolic_trial_registry") != "state/symbolic_trial.json":
+        raise ValueError("Missing symbolic trial registry")
+    trial_count = validate_symbolic_trial(root)
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))
