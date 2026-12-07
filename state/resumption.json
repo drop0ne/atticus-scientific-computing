@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R10",
+  "checkpoint_id": "ASC-CP-20261207-R11",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R09.json",
-    "sha256": "fba817eb7e08599616ef9ab42f932706dd532e2970146e63234394a9b85f1596"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R10.json",
+    "sha256": "6ae165862594da867692b5ab08eb34f07d27fd1aa9e03aa0e2c572d68cb2f37e"
   },
   "bootstrap": [
     "README.md",
@@ -169,7 +169,8 @@
         "docs/BACKEND_CONTRACT.md",
         "docs/CAPABILITY_EVIDENCE_CONTRACT.md",
         "docs/REFINEMENT_DIMENSION_CONTRACT.md",
-        "state/verification_prototypes.json"
+        "state/verification_prototypes.json",
+        "docs/FORMAL_VERIFICATION_CONTRACT.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -180,11 +181,11 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Scalar evidence prototype verified at R08; finite refinement-error contraction and structured dimensional-homogeneity fixture checks added, pending exact-head verification.",
+      "progress": "Scalar, finite refinement and dimensional-homogeneity fixtures verified at R10. Added bounded exhaustive Boolean entailment and counterexample evidence, with nonvacuity and exact formalization digest checks; pending exact-head CI.",
       "remaining": [
-        "Specify and validate proof/counterexample evidence and non-scalar model-specific checks; do not equate finite observations with proof.",
-        "Select and pin independent scientific reference datasets, verify licenses, reference identities, units and applicable regimes.",
-        "Extend numerical validation to conditioning, uncertainty, model-specific convergence and actual solver results."
+        "Select and pin independently maintained scientific reference datasets and their licenses, exact editions, units and applicable regimes.",
+        "Define external Lean/Z3 proof/counterexample receipts and independently verify checker, proof artifacts, assumptions and formalization correspondence before accepting actual proofs.",
+        "Extend numerical checks to conditioning, uncertainty and model-specific solver evidence."
       ]
     },
     {
@@ -296,11 +297,11 @@
     }
   ],
   "verified_continuation": {
-    "main": "f7c05c1dc10dcc4b8c867ca551f3e272bd62ab82",
-    "pr": 10,
+    "main": "d2d4a24d97cddda1aa416d63b5fdabc7f2e290af",
+    "pr": 11,
     "ci_runs": [
-      47941153687,
-      47941153464
+      47944014362,
+      47944014504
     ],
     "status": "MERGED_VERIFIED"
   }

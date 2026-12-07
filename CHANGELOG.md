@@ -21,3 +21,4 @@
 - Add strict synthetic successful-result record validation and request-byte binding, with independent scientific check states.
 - Add local resource ceiling planning, explicit missing enforcement controls and regression fixtures; no execution enabled.
 - Add finite reference-error contraction and declared dimensional-homogeneity synthetic verification prototypes with negative regression fixtures.
+- Add bounded finite Boolean entailment and counterexample validation with exact formalization identity and explicit vacuous-entailment handling.

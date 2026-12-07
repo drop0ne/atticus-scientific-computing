@@ -198,7 +198,7 @@ def validate(root=ROOT):
     trial_count = validate_symbolic_trial(root)
     packet_count = validate_resumption(root, d, tasks)
     release_gates = validate_release_decision(root, d)
-    if d.get('capability_proposal_registry') != 'state/capability_proposals.json' or d.get('capability_discovery_status') != 'PROPOSALS_ONLY_NO_EXECUTION' or d.get('scientific_evidence_contract_status') != 'SCALAR_REFINEMENT_DIMENSION_PROTOTYPES':
+    if d.get('capability_proposal_registry') != 'state/capability_proposals.json' or d.get('capability_discovery_status') != 'PROPOSALS_ONLY_NO_EXECUTION' or d.get('scientific_evidence_contract_status') != 'SCALAR_REFINEMENT_DIMENSION_BOOLEAN_PROTOTYPES':
         raise ValueError('Proposal or evidence state mismatch')
     profile_ids = {p['id'] for p in load('backend_profiles.json', root)['profiles']}
     proposal_count = validate_catalog(load('capability_proposals.json', root), profile_ids)
@@ -214,6 +214,7 @@ def validate(root=ROOT):
     expected_checks = {
         ("ASC-CHECK-REFINEMENT-001", "1", "numerical", "FINITE_REFERENCE_ERROR_CONTRACTION", "asc.verification.validate_refinement_fixture"),
         ("ASC-CHECK-DIMENSION-001", "1", "physical", "DECLARED_DIMENSION_HOMOGENEITY", "asc.verification.validate_dimension_fixture"),
+        ("ASC-CHECK-BOOLEAN-001", "1", "mathematical", "FINITE_BOOLEAN_ENTAILMENT", "asc.formal.validate_boolean_fixture"),
     }
     actual_checks = {(c["id"], c["revision"], c["dimension"], c["criterion"], c["entry_point"]) for c in checks}
     if len(checks) != len(expected_checks) or actual_checks != expected_checks or any(c["status"] != "SYNTHETIC_ONLY" or not c["limitations"].strip() for c in checks):

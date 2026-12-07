@@ -21,3 +21,6 @@ The [capability and evidence contract](CAPABILITY_EVIDENCE_CONTRACT.md) now prov
 
 ## Finite refinement and dimensional consistency prototypes
 See [REFINEMENT_DIMENSION_CONTRACT.md](REFINEMENT_DIMENSION_CONTRACT.md) for finite reference-error contraction on supplied samples and dimensional homogeneity on structured sums of products. Both are explicitly synthetic, bounded checks. Finite contraction does not prove asymptotic convergence; equal declared dimensions do not establish physical validity. No actual reference dataset or backend is approved. Proof/counterexample evidence, non-scalar verification, source authentication, unit conversion and full numerical error analysis remain open.
+
+## Finite propositional proof and counterexample prototype
+See [FORMAL_VERIFICATION_CONTRACT.md](FORMAL_VERIFICATION_CONTRACT.md). The bounded Boolean checker exhausts all assignments of a validated formalization and verifies optional counterexamples. It separates nonvacuous entailment from inconsistent premises and retains exact formalization identity. This establishes only the result in the specified finite Boolean fragment, not correspondence to a manuscript or authenticated external proof. Lean/Z3 integration and reference datasets remain open.

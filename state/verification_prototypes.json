@@ -21,6 +21,15 @@
       "entry_point": "asc.verification.validate_dimension_fixture",
       "status": "SYNTHETIC_ONLY",
       "limitations": "Declared integer SI dimension vectors; no unit conversion or physical certification."
+    },
+    {
+      "id": "ASC-CHECK-BOOLEAN-001",
+      "revision": "1",
+      "dimension": "mathematical",
+      "criterion": "FINITE_BOOLEAN_ENTAILMENT",
+      "entry_point": "asc.formal.validate_boolean_fixture",
+      "status": "SYNTHETIC_ONLY",
+      "limitations": "Bounded classical propositional entailment only; inconsistent premises yield UNKNOWN for nonvacuous verification; no external proof-checker or manuscript equivalence verification."
     }
   ]
 }
