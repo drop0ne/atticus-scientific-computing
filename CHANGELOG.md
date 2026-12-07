@@ -14,3 +14,5 @@
 - Establish best-fit language policy, proposed backend profiles and draft language-neutral request/result contract.
 - Add hash-pinned symbolic dependency evaluation with artifact/license verification and fixed analytic benchmarks; no production promotion.
 - Add universal resumption checkpoint, machine-readable work packets, prerequisite and acceptance rules, and read-only resumption reporting.
+- Record the symbolic release acceptance decision and explicit production holds.
+- Implement bounded typed request-validation and non-executing unavailable-response prototype with regression tests.

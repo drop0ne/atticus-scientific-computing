@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R06",
+  "checkpoint_id": "ASC-CP-20261207-R07",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R05.json",
-    "sha256": "96b28a7820ca1bea962746c65b8e3c675e55e273be7b54cad013d8740eb6d8c3"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R06.json",
+    "sha256": "f458411389654ffb5ed77cf05c75816e921bf6220baec2fd18cfa813ee9d253a"
   },
   "bootstrap": [
     "README.md",
@@ -71,11 +71,11 @@
     "state/backend_profiles.json",
     "state/capabilities.json",
     "state/upstream.json",
-    "state/symbolic_trial.json"
+    "state/symbolic_trial.json",
+    "state/release_acceptance.json"
   ],
-  "next_packet": "ASC-WP-003A",
+  "next_packet": "ASC-WP-006A",
   "parallel_ready": [
-    "ASC-WP-006A",
     "ASC-WP-005A",
     "ASC-WP-007A",
     "ASC-WP-010A"
@@ -94,14 +94,15 @@
     {
       "id": "ASC-WP-003A",
       "task": "ASC-DEV-003",
-      "status": "READY",
+      "status": "BLOCKED",
       "title": "Complete first release acceptance record",
       "depends_on": [],
       "read": [
         "docs/DEPENDENCY_ACCEPTANCE.md",
         "docs/SYMBOLIC_TRIAL.md",
         "state/symbolic_trial.json",
-        "state/runtime.json"
+        "state/runtime.json",
+        "state/release_acceptance.json"
       ],
       "deliverables": [
         "Record exact release, source, wheel hashes, observed license/notice files, mandatory dependency closure and selected platform evidence.",
@@ -113,7 +114,13 @@
         "No blanket security, upstream support, full-stack or scientific certification claim.",
         "Only authorized, reviewed release promotion; otherwise report blockers."
       ],
-      "effort": "BOUNDED_REVIEW"
+      "effort": "BOUNDED_REVIEW",
+      "progress": "Bounded release review complete; HOLD_PRODUCTION recorded in state/release_acceptance.json.",
+      "blockers": [
+        "Artifact provenance gaps",
+        "Official runtime-support uncertainty",
+        "Production execution controls and capability verification"
+      ]
     },
     {
       "id": "ASC-WP-006A",
@@ -136,7 +143,13 @@
         "Round-trip and negative fixtures, deterministic schema semantics, no public execution or claim of hard sandboxing.",
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
-      "effort": "BOUNDED_CODE"
+      "effort": "BOUNDED_CODE",
+      "progress": "Standard-library request-validation prototype and non-executing unavailable response implemented; exact-head verification required.",
+      "remaining": [
+        "Define machine-readable capability descriptors, registry discovery and capability-specific argument checks.",
+        "Complete result-validation contract and formal resource enforcement design; verify negative cases and interface conformance.",
+        "Do not implement public dispatch before acceptance and execution controls."
+      ]
     },
     {
       "id": "ASC-WP-005A",
@@ -265,5 +278,14 @@
       ],
       "effort": "BOUNDED_REVIEW"
     }
-  ]
+  ],
+  "verified_continuation": {
+    "main": "5e36239a85398ea569d99579f31d18ecd808284e",
+    "pr": 7,
+    "ci_runs": [
+      47912354372,
+      47912354473
+    ],
+    "status": "MERGED_VERIFIED"
+  }
 }

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "ASC-ACCEPT-SYMBOLIC-001",
+  "date": "2026-12-07",
+  "trial_id": "ASC-TRIAL-SYMBOLIC-001",
+  "profile": "asc-python-symbolic",
+  "decision": "HOLD_PRODUCTION",
+  "review_status": "BOUNDED_RELEASE_REVIEW_COMPLETE",
+  "production_approved": false,
+  "permitted_scope": "Existing fixed synthetic CI trial only; no production dispatch or new dependencies.",
+  "packages": [
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "source_commit": "16fa855354eb7bcabd3fe10993841e03b1382692",
+      "wheel": "sympy-1.14.0-py3-none-any.whl",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "license_blob": "0744f229d697ca3ed1b1b257bfdb70e3eecf0b9e",
+      "license_observation": "BSD-3-Clause plus bundled BSD-3-Clause and MIT notices",
+      "provenance": "PUBLISH_ATTESTATION_REPORTED_BY_PYPI"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "source_commit": "b5c04506ef0cd4a1f1213f8389ee21c9c3551582",
+      "wheel": "mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "license_blob": "9ecdc7586d08805bc984539f6672476e86e538b6",
+      "license_observation": "BSD-3-Clause source text",
+      "provenance": "NO_PUBLISH_ATTESTATION_AVAILABLE"
+    }
+  ],
+  "evidence": {
+    "trial_merge": "0df9c16146c182d114e80c36e9ab20e638fff4ed",
+    "tested_pr_head": "e3486659c28033d65333f16a72d66e3135abcf94",
+    "ci_runs": [
+      47909972069,
+      47909971966,
+      47910228102,
+      47910228018
+    ],
+    "revalidated_main": "5e36239a85398ea569d99579f31d18ecd808284e",
+    "main_ci_runs": [
+      47912354372,
+      47912354473
+    ],
+    "runtime": "CPython 3.14.10 x64 standard GIL",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "trial_tests_per_platform": 11,
+    "scope": "fixed fixtures only"
+  },
+  "gates": [
+    {
+      "id": "ARTIFACT_IDENTITY",
+      "status": "PASS_BOUNDED",
+      "basis": "Exact pinned wheels passed SHA-256 checks on both platforms."
+    },
+    {
+      "id": "SOURCE_LICENSE_AND_WHEEL",
+      "status": "PASS_BOUNDED",
+      "basis": "Release license blob matched wheel license; original BSD/MIT bundled notices identified. No vendoring or wheel redistribution. Future distribution-specific notice obligations remain reviewable."
+    },
+    {
+      "id": "REQUIRED_DEPENDENCY_CLOSURE",
+      "status": "PASS_BOUNDED",
+      "basis": "No-extras trial: SymPy requires mpmath; mpmath requires no mandatory runtime package; pip check passed. Optional/native backends not included."
+    },
+    {
+      "id": "PROJECT_TESTED_RUNTIME",
+      "status": "PASS_BOUNDED",
+      "basis": "Exact pair installed and passed 11 tests per platform. Not official upstream support or full-stack compatibility."
+    },
+    {
+      "id": "ADVISORY_SCREEN",
+      "status": "LIMITED",
+      "basis": "OSV PYSEC-2021-427 lists mpmath 1.3.0 as fixed; Snyk direct-version screens did not identify a direct vulnerability affecting selected versions, but this is not an exhaustive or independently machine-queried assessment.",
+      "sources": [
+        "https://osv.dev/vulnerability/PYSEC-2021-427",
+        "https://security.snyk.io/package/pip/sympy",
+        "https://security.snyk.io/package/pip/mpmath/1.3.0"
+      ]
+    },
+    {
+      "id": "PUBLISH_PROVENANCE",
+      "status": "HOLD",
+      "basis": "PyPI reports SymPy wheel publish attestation; independent attestation verification not performed. mpmath wheel has no publish attestation. Published digest is integrity evidence, not source-build provenance.",
+      "sources": [
+        "https://pypi.org/project/sympy/1.14.0/",
+        "https://pypi.org/project/mpmath/1.3.0/"
+      ],
+      "next": "Verify SymPy attestation independently; investigate mpmath artifact provenance or document a justified alternative evidence policy."
+    },
+    {
+      "id": "UPSTREAM_RUNTIME_SUPPORT",
+      "status": "HOLD",
+      "basis": "Released metadata does not explicitly establish official Python 3.14 support for both selected versions.",
+      "next": "Obtain current upstream release/support evidence; assess project-tested support as a clearly scoped maintainer decision if warranted."
+    },
+    {
+      "id": "EXECUTION_BOUNDARY",
+      "status": "HOLD",
+      "basis": "No production adapter, enforced isolation/resource controls or capability-specific verification. SymPy documents eval-based parsing risks.",
+      "sources": [
+        "https://docs.sympy.org/latest/modules/parsing.html",
+        "https://docs.sympy.org/latest/tutorials/intro-tutorial/basic_operations.html"
+      ],
+      "next": "Implement and verify strict typed interfaces, approved backend routing, enforceable limits and capability tests before promotion."
+    }
+  ],
+  "next": "Continue non-executing request contract and scientific evidence contract independently. Reopen production acceptance when holds are resolved; do not automatically promote."
+}
