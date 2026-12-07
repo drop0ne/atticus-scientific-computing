@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R09",
+  "checkpoint_id": "ASC-CP-20261207-R10",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R08.json",
-    "sha256": "aba8ec9a2e6248c4837c29742b4b636897848eec0d5ea7a8250e7a1565b6f752"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R09.json",
+    "sha256": "fba817eb7e08599616ef9ab42f932706dd532e2970146e63234394a9b85f1596"
   },
   "bootstrap": [
     "README.md",
@@ -74,11 +74,12 @@
     "state/symbolic_trial.json",
     "state/release_acceptance.json",
     "state/capability_proposals.json",
-    "state/resource_policy.json"
+    "state/resource_policy.json",
+    "state/verification_prototypes.json"
   ],
-  "next_packet": "ASC-WP-006A",
+  "next_packet": "ASC-WP-005A",
   "parallel_ready": [
-    "ASC-WP-005A",
+    "ASC-WP-006A",
     "ASC-WP-007A",
     "ASC-WP-010A"
   ],
@@ -150,7 +151,7 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Request/proposal/preview and scalar evidence prototypes verified at R08; synthetic success-record contract and non-executing resource planning added, pending exact-head CI.",
+      "progress": "Synthetic success records and resource planning verified at R09. Real process and resource isolation still unimplemented.",
       "remaining": [
         "Implement and verify real process-tree containment, monotonic deadlines, hard memory and output limits, filesystem/network restrictions and environment allowlisting on each supported platform; assess this as workspace-scale work.",
         "Bind real successful-result records to actual verified runtime, artifact identity, usage measurements and capability-specific evidence; do not accept production success through synthetic fixture schema.",
@@ -166,7 +167,9 @@
       "read": [
         "docs/SCIENTIFIC_VERIFICATION.md",
         "docs/BACKEND_CONTRACT.md",
-        "docs/CAPABILITY_EVIDENCE_CONTRACT.md"
+        "docs/CAPABILITY_EVIDENCE_CONTRACT.md",
+        "docs/REFINEMENT_DIMENSION_CONTRACT.md",
+        "state/verification_prototypes.json"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -177,10 +180,11 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Scalar check prototype verified at R08. Synthetic result checks can now be bound to exact scalar output; no actual scientific execution claimed.",
+      "progress": "Scalar evidence prototype verified at R08; finite refinement-error contraction and structured dimensional-homogeneity fixture checks added, pending exact-head verification.",
       "remaining": [
-        "Extend to proof/counterexample, convergence, dimensional analysis and non-scalar model-specific evidence.",
-        "Pin independent reference datasets and verify actual observations, applicability and uncertainty."
+        "Specify and validate proof/counterexample evidence and non-scalar model-specific checks; do not equate finite observations with proof.",
+        "Select and pin independent scientific reference datasets, verify licenses, reference identities, units and applicable regimes.",
+        "Extend numerical validation to conditioning, uncertainty, model-specific convergence and actual solver results."
       ]
     },
     {
@@ -292,11 +296,11 @@
     }
   ],
   "verified_continuation": {
-    "main": "a1347054f5ddf613f451fc156655abbff27544e3",
-    "pr": 9,
+    "main": "f7c05c1dc10dcc4b8c867ca551f3e272bd62ab82",
+    "pr": 10,
     "ci_runs": [
-      47938377003,
-      47938377143
+      47941153687,
+      47941153464
     ],
     "status": "MERGED_VERIFIED"
   }

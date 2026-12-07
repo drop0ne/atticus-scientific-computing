@@ -1,0 +1,21 @@
+# Finite refinement and dimensional homogeneity — v0.1 prototypes
+
+The two functions in [asc/verification.py](../asc/verification.py) are bounded, standard-library checks of explicitly synthetic records. The [prototype registry](../state/verification_prototypes.json) lists their stable IDs. No scientific backend is launched or approved. These checks do not authenticate source identities or certify physical laws. Existing scalar evidence and result schemas remain unchanged; integration with real execution is pending.
+
+## ASC-CHECK-REFINEMENT-001 — finite reference-error contraction
+
+For supplied scalar observations y_i on positive decreasing steps h_i, with a declared fixed reference y*, calculate exact errors e_i = |y_i - y*|. Require 3–16 levels with h_i / h_(i+1) = r > 1. Given 0 < q < 1 and epsilon >= 0, the finite criterion passes exactly when every e_(i+1) <= q e_i and the last error <= epsilon. Zero error may stay zero. A nonzero plateau, failed contraction or unmet final tolerance fails. Inputs use existing bounded exact integer/rational encodings; derived errors are returned as rational text, not binary floats. Step and observation unit labels, precision, target, regime, assumptions, tolerance rationale, reference and evidence identities and limitations are required.
+
+For the synthetic reference 1, steps (1, 1/2, 1/4, 1/8) and observations (2, 5/4, 17/16, 65/64) give errors (1, 1/4, 1/16, 1/64). With r=2, q=1/4 and epsilon=1/64 the finite test passes. This example demonstrates a criterion, not a solver run. A finite sequence satisfying this condition is not proof of convergence as h tends to zero; reference independence and accuracy, discretization regime, conditioning, roundoff and uncertainty need separate verification. No order estimate is certified. The tolerance and ratio are declared choices, not universal defaults.
+
+## ASC-CHECK-DIMENSION-001 — declared dimensional homogeneity
+
+A factor carries a declared SI base-dimension signature in the order L (length), M (mass), T (time), I (electric current), Theta (thermodynamic temperature), N (amount of substance), J (luminous intensity). These keys are dimension labels, not unit symbols. All seven integer exponents must be present; input factor components are bounded to [-16,16]. A factor's integer power lies in [-8,8]. A product term adds powered exponent vectors, and an equation's additive terms on both sides must all have the same vector. An empty factor list represents a dimensionless constant. Each side has 1–16 terms and each term up to 16 factors. A named quantity must have a consistent declared signature throughout a record. Unknown dimensions, arbitrary expression strings, malformed and contradictory declarations are rejected.
+
+Example: force [M L T^-2] and mass times acceleration [M][L T^-2] have identical signatures. Replacing acceleration with velocity [L T^-1] fails. Homogeneity is a necessary consistency test for this class of quantity equations, not a proof that an equation is correct. This prototype does not verify the declared units, conversion factors, offsets, logarithmic units, fractional exponents, tensor transformation laws, equation semantics, cancellation, zero-valued terms or domain definedness. The use of a dimensionless constant is explicit; a zero term with physical units must retain its declared dimension.
+
+## Record semantics and tests
+
+Both validators require schema 0.1, SYNTHETIC_FIXTURE scope, stable check identity/revision, a declared PASS or FAIL, target, regime, method, assumptions, reference/evidence identity fields and limitations. The claimed outcome must agree with the derived arithmetic or dimensional comparison. Incomplete, unknown or inapplicable real checks must remain in separate nonconclusive records; do not force them into this completed-fixture schema. SHA-256 format is checked, not source bytes. Actual observations and scientific reference datasets remain unverified.
+
+Run `python -m unittest discover -s tests -v` and `python tools/validate_state.py`. The test module exercises passing and failing synthetic examples, tolerance boundaries, malformed sequences, missing references, dimensional mismatch, additive homogeneity, repeated inconsistent declarations and false success claims. Full foundation and symbolic trial CI remain required. Production registry stays empty.
