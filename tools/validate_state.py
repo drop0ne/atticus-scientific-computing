@@ -54,6 +54,12 @@ def validate(root=ROOT):
     if len(set(repos)) != len(repos) or not all(c["status"] == "CANDIDATE" and c["version"] is None and c["license"] is None and c["review"] == "NOT_RUN" for c in candidates):
         raise ValueError("Invalid candidate status")
     observations = sum(validate_license_observation(c) for c in candidates)
+    if not isinstance(d.get("upstream_top_level_inventory_complete"), bool):
+        raise ValueError("Missing or invalid inventory completion flag")
+    if d["upstream_top_level_inventory_complete"] and (not candidates or observations != len(candidates)):
+        raise ValueError("Incomplete declared license inventory")
+    if d.get("documentation_access_policy") != "PUBLIC_LINK_COMMENTER" or d.get("private_source_boundary") != "SEPARATE_RESTRICTED_SOURCE_RECORDS" or d.get("contribution_policy") != "PUBLIC_PROPOSALS_MAINTAINER_AUTHORIZED_WRITES":
+        raise ValueError("Project disclosure or contribution policy mismatch")
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
     return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations}

@@ -17,5 +17,9 @@
   "capability_registry": "state/capabilities.json",
   "upstream_registry": "state/upstream.json",
   "next_task": "ASC-DEV-003",
-  "evidence_policy": "Git commit and CI evidence; no inferred completion"
+  "evidence_policy": "Git commit and CI evidence; no inferred completion",
+  "upstream_top_level_inventory_complete": true,
+  "documentation_access_policy": "PUBLIC_LINK_COMMENTER",
+  "private_source_boundary": "SEPARATE_RESTRICTED_SOURCE_RECORDS",
+  "contribution_policy": "PUBLIC_PROPOSALS_MAINTAINER_AUTHORIZED_WRITES"
 }

@@ -115,7 +115,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "41248aef215d24cf10a889586301cf5fa4b4981d",
+        "path": "LICENSE.md",
+        "blob_sha": "dbb6b47ab672ec8fc4de79371afa1e885d9d0c8a",
+        "url": "https://github.com/JuliaDynamics/Attractors.jl/blob/41248aef215d24cf10a889586301cf5fa4b4981d/LICENSE.md",
+        "observed_license_family": "MIT",
+        "limitations": "Review selected Julia release and all solver, plotting and native transitive artifacts."
+      }
     },
     {
       "repository": "JuliaDynamics/DynamicalSystems.jl",
@@ -123,7 +133,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "f5d5ad3ad6a6dc16a9a9ec3a7072071b3670b381",
+        "path": "LICENSE.md",
+        "blob_sha": "b0e21264be39f8bf7ce05b0746f73518a73bcf09",
+        "url": "https://github.com/JuliaDynamics/DynamicalSystems.jl/blob/f5d5ad3ad6a6dc16a9a9ec3a7072071b3670b381/LICENSE.md",
+        "observed_license_family": "MIT",
+        "limitations": "Review component packages and version-compatible Julia environment."
+      }
     },
     {
       "repository": "SciML/DifferentialEquations.jl",
@@ -131,7 +151,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "315408726434ae798ed778f76f15b143adccbda5",
+        "path": "LICENSE.md",
+        "blob_sha": "142a5b76dcc5fe45e8194f3b48a3154810162938",
+        "url": "https://github.com/SciML/DifferentialEquations.jl/blob/315408726434ae798ed778f76f15b143adccbda5/LICENSE.md",
+        "observed_license_family": "MIT",
+        "limitations": "Metapackage; audit the actual solver graph and native libraries."
+      }
     },
     {
       "repository": "pymc-devs/pymc",
@@ -139,7 +169,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "2175bce566b50d3a451e542505103f4e1fb97102",
+        "path": "LICENSE",
+        "blob_sha": "8a53247c40c863c3abb13c2e9fb059af7c1e0e47",
+        "url": "https://github.com/pymc-devs/pymc/blob/2175bce566b50d3a451e542505103f4e1fb97102/LICENSE",
+        "observed_license_family": "Apache-2.0 with MIT and historical AFL notices",
+        "limitations": "Preserve AePPL MIT and historical copyright/license notices; audit selected release, computational backends and dependencies."
+      }
     },
     {
       "repository": "networkx/networkx",
@@ -147,7 +187,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "path": "LICENSE.txt",
+        "blob_sha": "02547fc890c22287c5cacfc4ec6bfc384e6ce785",
+        "url": "https://github.com/networkx/networkx/blob/b09a78d3536eb08b0874abe621c22eb7771a5c7c/LICENSE.txt",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Review selected package and optional backends."
+      }
     },
     {
       "repository": "FEniCS/dolfinx",
@@ -155,7 +205,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "e0814276fe73a9f77f24f6cf10fc644a68ba7798",
+        "path": "COPYING.LESSER",
+        "blob_sha": "491226c85a9daa933e5c290754c31a85560df91a",
+        "url": "https://github.com/FEniCS/dolfinx/blob/e0814276fe73a9f77f24f6cf10fc644a68ba7798/COPYING.LESSER",
+        "observed_license_family": "LGPL-3.0 license text; GPL-3.0 companion text",
+        "limitations": "Companion COPYING blob 85f73fd70a9c642529e8aeb726c3109eab8c6fea at same revision. Verify source-file terms, combined-work obligations and native stack; no incorporation approval."
+      }
     },
     {
       "repository": "leanprover/lean4",
@@ -163,7 +223,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "533c87d270e34c5697ee71305d66dcbd863ea8dc",
+        "path": "LICENSE",
+        "blob_sha": "813da297567374691eaae7a88739dbbefd2afdfd",
+        "url": "https://github.com/leanprover/lean4/blob/533c87d270e34c5697ee71305d66dcbd863ea8dc/LICENSE",
+        "observed_license_family": "Apache-2.0",
+        "limitations": "Review LICENSES directory, compiler/toolchain artifacts and bundled notices."
+      }
     },
     {
       "repository": "leanprover-community/mathlib4",
@@ -171,7 +241,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "475d1b919b5edd716dfb8217c4495a632616e700",
+        "path": "LICENSE",
+        "blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/475d1b919b5edd716dfb8217c4495a632616e700/LICENSE",
+        "observed_license_family": "Apache-2.0",
+        "limitations": "Pin compatible Lean toolchain and library revision; review imported dependencies and proof assumptions."
+      }
     },
     {
       "repository": "Z3Prover/z3",
@@ -179,7 +259,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "8d800bdedf13cc745ae4ad80c91eeac374631b47",
+        "path": "LICENSE.txt",
+        "blob_sha": "cc90bed7477d0809f4309b718e920d411e1f3da8",
+        "url": "https://github.com/Z3Prover/z3/blob/8d800bdedf13cc745ae4ad80c91eeac374631b47/LICENSE.txt",
+        "observed_license_family": "MIT",
+        "limitations": "Review native executable, bindings, optional dependencies and solver limitations."
+      }
     },
     {
       "repository": "qutip/qutip",
@@ -187,7 +277,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "ee9bdce5de2357b0d46a83ee59893f5dd51a52be",
+        "path": "LICENSE.txt",
+        "blob_sha": "c436d4c1b43d33d6c7dafd8a53f2a64f2a3f6cd1",
+        "url": "https://github.com/qutip/qutip/blob/ee9bdce5de2357b0d46a83ee59893f5dd51a52be/LICENSE.txt",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Review native and optional quantum solver backends; benchmark defined physical models."
+      }
     },
     {
       "repository": "einsteinpy/einsteinpy",
@@ -195,7 +295,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "677dfefd3b9baab7e62245021f38d8717041f45b",
+        "path": "COPYING",
+        "blob_sha": "bcd46cb9bc7415c1742f408c7cd58407d269ec5b",
+        "url": "https://github.com/einsteinpy/einsteinpy/blob/677dfefd3b9baab7e62245021f38d8717041f45b/COPYING",
+        "observed_license_family": "MIT",
+        "limitations": "Review current package compatibility, maintenance and independent relativistic benchmarks."
+      }
     },
     {
       "repository": "astropy/astropy",
@@ -203,7 +313,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "997ece3d2a7f4de84a60e3bcb1580859a0c3a946",
+        "path": "LICENSE.rst",
+        "blob_sha": "5945355a71905c7f88387398591d1df67162e7a3",
+        "url": "https://github.com/astropy/astropy/blob/997ece3d2a7f4de84a60e3bcb1580859a0c3a946/LICENSE.rst",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Audit licenses directory, bundled data and native extensions; pin constant reference versions."
+      }
     },
     {
       "repository": "scikit-hep/particle",
@@ -211,7 +331,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "791f5b499e211e73e010d0ff5dd2a4ffc5136772",
+        "path": "LICENSE",
+        "blob_sha": "0c2c625648e59f2323a889f2b497ccaa09798904",
+        "url": "https://github.com/scikit-hep/particle/blob/791f5b499e211e73e010d0ff5dd2a4ffc5136772/LICENSE",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Review data-table attribution, data rights, edition and units separately from software license."
+      }
     },
     {
       "repository": "modelcontextprotocol/python-sdk",
@@ -219,7 +349,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "77001c96f9507be0f4d009b83210a384a5e08bda",
+        "path": "LICENSE",
+        "blob_sha": "3d48435454b105021b4f777c11b6b07d8d2ffea3",
+        "url": "https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/LICENSE",
+        "observed_license_family": "MIT",
+        "limitations": "Review protocol version, dependency graph and explicit transport/authentication boundaries."
+      }
     },
     {
       "repository": "HypothesisWorks/hypothesis",
@@ -227,7 +367,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "67f037206e731f0b5f5d3de9c3ea0c038c25bb6c",
+        "path": "LICENSE.txt",
+        "blob_sha": "a37c2bca372e6c2c58fba6ddb50122d0d4536793",
+        "url": "https://github.com/HypothesisWorks/hypothesis/blob/67f037206e731f0b5f5d3de9c3ea0c038c25bb6c/LICENSE.txt",
+        "observed_license_family": "MPL-2.0 with explicitly noted exceptions",
+        "limitations": "Development-only candidate; preserve file-level copyleft and third-party notices as applicable; audit selected package."
+      }
     },
     {
       "repository": "pytest-dev/pytest",
@@ -253,7 +403,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "8c9249af83a5625d04deba682e7771ba2937b55c",
+        "path": "COPYING.txt",
+        "blob_sha": "a394b06a43e5bc99f6f972fbc9e8cf9c2047371f",
+        "url": "https://github.com/sagemath/sage/blob/8c9249af83a5625d04deba682e7771ba2937b55c/COPYING.txt",
+        "observed_license_family": "GPL-3.0 distribution; GPL-2.0-or-later original library; CC BY-SA 3.0 documentation",
+        "limitations": "Mixed component and optional-package terms. Treat as a separate candidate backend; assess actual integration and distribution before approval. Process isolation alone is not a legal conclusion."
+      }
     }
   ]
 }

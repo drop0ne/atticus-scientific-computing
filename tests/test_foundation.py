@@ -17,7 +17,8 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(counts["capabilities"], 0)
         self.assertGreater(counts["tasks"], 0)
         self.assertGreater(counts["candidates"], 0)
-        self.assertGreaterEqual(counts["license_observations"], 7)
+        self.assertEqual(counts["license_observations"], counts["candidates"])
+        self.assertGreaterEqual(counts["candidates"], 23)
 
     def mutate(self, name, function):
         with tempfile.TemporaryDirectory() as temp:
@@ -50,6 +51,15 @@ class FoundationTests(unittest.TestCase):
 
     def test_license_evidence_missing_limitations(self):
         self.mutate("upstream.json", lambda d: d["candidates"][0]["license_observation"].pop("limitations"))
+
+    def test_declared_inventory_missing_evidence(self):
+        self.mutate("upstream.json", lambda d: d["candidates"][-1].pop("license_observation"))
+
+    def test_private_source_policy_regression(self):
+        self.mutate("development.json", lambda d: d.update(private_source_boundary="PUBLIC"))
+
+    def test_contribution_authority_regression(self):
+        self.mutate("development.json", lambda d: d.update(contribution_policy="PUBLIC_WRITES"))
 
     def test_resume(self):
         result = report()
