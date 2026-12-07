@@ -15,3 +15,6 @@ Statuses: PASS, FAIL, UNKNOWN, NOT_APPLICABLE, NOT_RUN. Record each dimension se
 
 ## Initial benchmark backlog
 Exact algebra identity and counterexample; analytic derivative/integral cross-check; ODE convergence and energy conservation where applicable; unit mismatch rejection; Newtonian limit of a specified relativistic model; reproducibility under pinned dependencies. These are proposed test cases, not executed results. Avoid any claim that the foundation is physics-certified.
+
+## Implemented scalar evidence prototype
+The [capability and evidence contract](CAPABILITY_EVIDENCE_CONTRACT.md) now provides strict check-record validation and exact scalar comparison consistency for synthetic fixtures. All four dimensions retain separate statuses; reference and evidence identities are required for PASS/FAIL. This is not proof of source authenticity, unit compatibility, valid model applicability, or scientific execution. Full proof/model-specific and reference-dataset verification remain open.

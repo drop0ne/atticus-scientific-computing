@@ -121,6 +121,15 @@ class FoundationTests(unittest.TestCase):
     def test_release_hold_cannot_disappear(self):
         self.mutate("release_acceptance.json", lambda d: next(g for g in d["gates"] if g["id"] == "EXECUTION_BOUNDARY").update(status="PASS_BOUNDED"))
 
+    def test_proposal_not_executable(self):
+        self.mutate("capability_proposals.json", lambda d: d["proposals"][0].update(execution_enabled=True))
+
+    def test_proposal_profile_not_known(self):
+        self.mutate("capability_proposals.json", lambda d: d["proposals"][0].update(backend_profile="unknown"))
+
+    def test_evidence_contract_not_certified(self):
+        self.mutate("development.json", lambda d: d.update(scientific_evidence_contract_status="PHYSICS_CERTIFIED"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
@@ -128,3 +137,5 @@ class FoundationTests(unittest.TestCase):
         self.assertTrue(result["outstanding_tasks"])
         self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-006A")
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")
+        self.assertEqual(result["counts"]["proposed_capabilities"], 4)
+        self.assertEqual(result["counts"]["capabilities"], 0)

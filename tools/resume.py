@@ -28,6 +28,8 @@ def report():
             "symbolic_trial_status": load("symbolic_trial.json")["status"],
             "release_decision": load("release_acceptance.json")["decision"],
             "request_validation_status": state["request_validation_status"],
+            "capability_discovery_status": state["capability_discovery_status"],
+            "scientific_evidence_contract_status": state["scientific_evidence_contract_status"],
             "next_proposed_task": state["next_task"], "next_work_packet": next_packet,
             "checkpoint_id": resumption["checkpoint_id"], "baseline_evidence": resumption["baseline"],
             "work_packets": resumption["packets"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],

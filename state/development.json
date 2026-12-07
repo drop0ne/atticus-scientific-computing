@@ -4,7 +4,7 @@
   "stage": "foundation",
   "target_version": "0.1.0-alpha.1",
   "release_status": "unreleased",
-  "implementation_status": "metadata_bootstrap_only",
+  "implementation_status": "FOUNDATION_CONTRACT_PROTOTYPES",
   "scientific_runtime": false,
   "public_boundary": "public-approved-only",
   "required_merge_gates": [
@@ -30,5 +30,8 @@
   "resumption_registry": "state/resumption.json",
   "next_work_packet": "ASC-WP-006A",
   "release_acceptance_registry": "state/release_acceptance.json",
-  "request_validation_status": "PROTOTYPE_NO_EXECUTION"
+  "request_validation_status": "PROTOTYPE_NO_EXECUTION",
+  "capability_proposal_registry": "state/capability_proposals.json",
+  "capability_discovery_status": "PROPOSALS_ONLY_NO_EXECUTION",
+  "scientific_evidence_contract_status": "SCALAR_PROTOTYPE"
 }
