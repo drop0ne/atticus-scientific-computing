@@ -22,6 +22,7 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(counts["runtime_observations"], counts["candidates"])
         self.assertGreater(counts["backend_profiles"], 0)
         self.assertEqual(counts["trial_packages"], 2)
+        self.assertGreater(counts["work_packets"], 0)
 
     def mutate(self, name, function):
         with tempfile.TemporaryDirectory() as temp:
@@ -99,8 +100,22 @@ class FoundationTests(unittest.TestCase):
     def test_symbolic_trial_unreviewed_version(self):
         self.mutate("symbolic_trial.json", lambda d: d["packages"][1].update(version="1.4.1"))
 
+    def test_resumption_no_inferred_authority(self):
+        self.mutate("resumption.json", lambda d: d.update(authority="GRANTED"))
+
+    def test_missing_work_packet(self):
+        self.mutate("resumption.json", lambda d: d["packets"].pop())
+
+    def test_blocked_packet_cannot_be_ready(self):
+        self.mutate("resumption.json", lambda d: next(p for p in d["packets"] if p["id"] == "ASC-WP-008A").update(status="READY"))
+
+    def test_unknown_resumption_packet(self):
+        self.mutate("resumption.json", lambda d: d.update(next_packet="UNKNOWN"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
         self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
         self.assertTrue(result["outstanding_tasks"])
+        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-003A")
+        self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")

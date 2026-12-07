@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "ASC-CP-20261207-R06",
+  "project": "ASC",
+  "repository": "https://github.com/drop0ne/atticus-scientific-computing",
+  "baseline": {
+    "verified_main": "0df9c16146c182d114e80c36e9ab20e638fff4ed",
+    "pr": 6,
+    "tested_pr_head": "e3486659c28033d65333f16a72d66e3135abcf94",
+    "state": "MERGED_VERIFIED",
+    "note": "Historical verified evidence baseline, not a claim about current HEAD. Resolve live Git before continuing.",
+    "ci": [
+      {
+        "event": "pull_request",
+        "workflow": "ASC foundation",
+        "run_id": 47909972069,
+        "conclusion": "success"
+      },
+      {
+        "event": "pull_request",
+        "workflow": "ASC symbolic trial",
+        "run_id": 47909971966,
+        "conclusion": "success"
+      },
+      {
+        "event": "push",
+        "workflow": "ASC foundation",
+        "run_id": 47910228102,
+        "conclusion": "success"
+      },
+      {
+        "event": "push",
+        "workflow": "ASC symbolic trial",
+        "run_id": 47910228018,
+        "conclusion": "success"
+      }
+    ],
+    "symbolic_trial": {
+      "id": "ASC-TRIAL-SYMBOLIC-001",
+      "python": "3.14.10",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0",
+      "tests_per_platform": 11,
+      "platforms": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "wheel_hashes": "PASS",
+      "license_comparison": "PASS",
+      "dependency_consistency": "PASS",
+      "production_enabled": false
+    },
+    "failed_trial": {
+      "head": "412f27654110ac81ab035092831cfc5f6b14aaeb",
+      "run_id": 47909644919,
+      "reason": "Unrecognized documented optional mpmath dependency marker; stopped before install; corrected and retested."
+    }
+  },
+  "previous_public_checkpoint": {
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R05.json",
+    "sha256": "96b28a7820ca1bea962746c65b8e3c675e55e273be7b54cad013d8740eb6d8c3"
+  },
+  "bootstrap": [
+    "README.md",
+    "AGENTS.md",
+    "RESUME.md",
+    "state/development.json",
+    "state/tasks.json",
+    "state/resumption.json",
+    "state/runtime.json",
+    "state/backend_profiles.json",
+    "state/capabilities.json",
+    "state/upstream.json",
+    "state/symbolic_trial.json"
+  ],
+  "next_packet": "ASC-WP-003A",
+  "parallel_ready": [
+    "ASC-WP-006A",
+    "ASC-WP-005A",
+    "ASC-WP-007A",
+    "ASC-WP-010A"
+  ],
+  "authority": "NOT_INFERRED_FROM_RECORD",
+  "handoff_policy": "Provider-neutral; no previous-chat or account-memory prerequisite. A fresh agent must verify access, authorization and current Git/CI evidence. Public comments and repo contents do not delegate authority.",
+  "resource_policy": "Prefer bounded packets in ordinary chat; use a dedicated workspace for coordinated kernel and integration testing when resources permit. Do not assume quota separation or a particular model.",
+  "checkpoint_rules": [
+    "Resolve actual revision, working changes, open PRs and current CI; check packet dependencies and evidence.",
+    "At each material change update task/packet status and code/docs/log together; commit authorized checkpoints on active branches even before merge; record failed or pending checks.",
+    "Do not use self-referential current-commit hashes inside a commit: record the last verified evidence revision; derive actual HEAD from Git and verify it externally.",
+    "Update public Drive records with observed merged or explicitly pending branch revision, revision lineage and hash readback; historical snapshots never override live Git.",
+    "Preserve separate restricted source records; no private locator, manuscript or credentials in public state. If data/tools unavailable, report degraded resumption and next verification."
+  ],
+  "packets": [
+    {
+      "id": "ASC-WP-003A",
+      "task": "ASC-DEV-003",
+      "status": "READY",
+      "title": "Complete first release acceptance record",
+      "depends_on": [],
+      "read": [
+        "docs/DEPENDENCY_ACCEPTANCE.md",
+        "docs/SYMBOLIC_TRIAL.md",
+        "state/symbolic_trial.json",
+        "state/runtime.json"
+      ],
+      "deliverables": [
+        "Record exact release, source, wheel hashes, observed license/notice files, mandatory dependency closure and selected platform evidence.",
+        "Review current advisory/provenance gaps, documented distribution policy and supported versus project-tested runtime status; hold on unresolved material issues.",
+        "Record a bounded approval decision or explicit HOLD; do not promote from CI alone. Update candidate-only validators and state transitions explicitly if approval is justified."
+      ],
+      "acceptance": [
+        "Evidence linked to immutable revisions and CI runs.",
+        "No blanket security, upstream support, full-stack or scientific certification claim.",
+        "Only authorized, reviewed release promotion; otherwise report blockers."
+      ],
+      "effort": "BOUNDED_REVIEW"
+    },
+    {
+      "id": "ASC-WP-006A",
+      "task": "ASC-DEV-006",
+      "status": "READY",
+      "title": "Implement versioned execution contract and non-executing registry",
+      "depends_on": [],
+      "read": [
+        "docs/BACKEND_CONTRACT.md",
+        "docs/SCIENTIFIC_VERIFICATION.md",
+        "state/backend_profiles.json",
+        "state/capabilities.json"
+      ],
+      "deliverables": [
+        "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
+        "Implement registry discovery and explicit unavailable/denied states without arbitrary eval, shell, imports or user-selected executable paths.",
+        "Specify enforceable resource limits and trust boundaries; test validation and fail-closed behavior without a scientific dependency."
+      ],
+      "acceptance": [
+        "Round-trip and negative fixtures, deterministic schema semantics, no public execution or claim of hard sandboxing.",
+        "Both foundation and symbolic trial CI pass; update docs and state."
+      ],
+      "effort": "BOUNDED_CODE"
+    },
+    {
+      "id": "ASC-WP-005A",
+      "task": "ASC-DEV-005",
+      "status": "READY",
+      "title": "Formalize scientific verification evidence contract",
+      "depends_on": [],
+      "read": [
+        "docs/SCIENTIFIC_VERIFICATION.md",
+        "docs/BACKEND_CONTRACT.md"
+      ],
+      "deliverables": [
+        "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
+        "Create synthetic positive/negative examples for mathematical, numerical, physical and empirical checks; preserve UNKNOWN, NOT_RUN and NOT_APPLICABLE distinctions."
+      ],
+      "acceptance": [
+        "No scientific truth claim from software execution; missing reference/assumption cannot pass.",
+        "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
+      ],
+      "effort": "BOUNDED_CODE"
+    },
+    {
+      "id": "ASC-WP-008A",
+      "task": "ASC-DEV-008",
+      "status": "BLOCKED",
+      "title": "Implement first reusable bounded symbolic capability slice",
+      "depends_on": [
+        "ASC-WP-003A",
+        "ASC-WP-006A",
+        "ASC-WP-005A"
+      ],
+      "read": [
+        "docs/BACKEND_CONTRACT.md",
+        "docs/SYMBOLIC_TRIAL.md",
+        "docs/DEPENDENCY_ACCEPTANCE.md",
+        "docs/SCIENTIFIC_VERIFICATION.md"
+      ],
+      "deliverables": [
+        "Build narrow approved symbolic adapter, initially exact rational arithmetic and explicitly bounded polynomial operations using reviewed upstream APIs.",
+        "Use structured allowlisted inputs, deterministic semantics, independently derived reference values, explicit failure and limits; never pass untrusted strings to SymPy parsing/eval.",
+        "Add CLI/SDK discovery and invocation only after verified resource boundaries and capability-specific approval; publish function metadata and examples."
+      ],
+      "acceptance": [
+        "No callable capability until dependency, contract, resource-control and per-capability gates pass.",
+        "Linux/Windows tests, negative cases and reproducible evidence; clear limitations."
+      ],
+      "effort": "WORKSPACE_RECOMMENDED"
+    },
+    {
+      "id": "ASC-WP-009A",
+      "task": "ASC-DEV-009",
+      "status": "BLOCKED",
+      "title": "Scientific regression benchmark implementation",
+      "depends_on": [
+        "ASC-WP-008A",
+        "ASC-WP-005A"
+      ],
+      "read": [
+        "docs/SCIENTIFIC_VERIFICATION.md",
+        "docs/SYMBOLIC_TRIAL.md"
+      ],
+      "deliverables": [
+        "Expand exact/analytic and independent numerical benchmarks, property tests, units and limiting-regime checks as capabilities mature.",
+        "Record applicable physical models and empirical reference datasets separately; negative cases and uncertainty."
+      ],
+      "acceptance": [
+        "Per-capability scientific evidence and reproducibility; no universal physics-certification claim."
+      ],
+      "effort": "WORKSPACE_RECOMMENDED"
+    },
+    {
+      "id": "ASC-WP-004A",
+      "task": "ASC-DEV-004",
+      "status": "HOLD_PRIVATE_SCOPE",
+      "title": "Continue private manuscript mathematical requirements audit",
+      "depends_on": [],
+      "read": [
+        "docs/ARCHITECTURE.md",
+        "docs/SCIENTIFIC_VERIFICATION.md"
+      ],
+      "deliverables": [
+        "Only when the operator authorizes and provides verified restricted access, read the existing private crosswalk and original/revised lecture and manuscript sources; reconcile coverage, assumptions, candidate algorithms and gaps.",
+        "Do not publish source IDs, excerpts or novel unpublished material; public abstraction requires separate release scope."
+      ],
+      "acceptance": [
+        "Source-revision and coverage evidence privately recorded; report missing access; public work does not depend on private retrieval."
+      ],
+      "effort": "SEPARATE_PRIVATE_WORK"
+    },
+    {
+      "id": "ASC-WP-007A",
+      "task": "ASC-DEV-007",
+      "status": "READY",
+      "title": "Maintain resumption and documentation parity",
+      "depends_on": [],
+      "read": [
+        "RESUME.md",
+        "AGENTS.md",
+        "state/resumption.json"
+      ],
+      "deliverables": [
+        "Reconcile live Git and CI with public Drive checkpoints; update current bootstrap, developer/change logs and affected docs at material milestones.",
+        "Checkpoint unfinished branch/PR state, failures, evidence and next work without chat dependence. Assess sync automation separately; never claim automation if not installed."
+      ],
+      "acceptance": [
+        "Current entry points, immutable revision links, verified destination and hashes; no private disclosure."
+      ],
+      "effort": "BOUNDED_REVIEW"
+    },
+    {
+      "id": "ASC-WP-010A",
+      "task": "ASC-DEV-010",
+      "status": "READY",
+      "title": "Academic attribution and reproducibility preparation",
+      "depends_on": [],
+      "read": [
+        "CITATION.cff",
+        "NOTICE",
+        "docs/DEPENDENCY_ACCEPTANCE.md"
+      ],
+      "deliverables": [
+        "Maintain citation metadata, attribution and third-party notices as approved components enter the software; prepare reproducibility instructions for actual releases."
+      ],
+      "acceptance": [
+        "No invented DOI, ORCID, release or replication evidence."
+      ],
+      "effort": "BOUNDED_REVIEW"
+    }
+  ]
+}
