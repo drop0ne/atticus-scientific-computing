@@ -1,2 +1,39 @@
-# atticus-scientific-computing
-AI-first, open-source scientific computing infrastructure for advanced mathematics, physics consistency testing, formal verification, and reproducible theoretical research.
+# ATTICUS Scientific Computing (ASC)
+
+Open-source, AI-first scientific computing infrastructure for advanced mathematics, physical consistency testing, formal verification and reproducible theoretical research.
+
+**Status: pre-alpha / foundation.** No scientific solver or physics validation capability is certified or implemented at this stage.
+
+ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): rules for human and AI contributors.
+- [Architecture](docs/ARCHITECTURE.md): proposed components and scope.
+- [Scientific verification](docs/SCIENTIFIC_VERIFICATION.md): validation model and limitations.
+- [Upstream candidates](docs/UPSTREAM.md): proposed software, not approved dependencies.
+- [Development state](state/development.json) and [task queue](state/tasks.json): machine-readable continuity.
+- [Resumption](RESUME.md): inspect current Git state and run verification.
+- [Changelog](CHANGELOG.md) and [developer log](docs/DEVELOPER_LOG.md).
+
+## Maintainer documentation
+
+- [Google Drive development and research archive (restricted access)](https://drive.google.com/drive/folders/1dM8HfWaRd9BVZceWkTlvnrf4W4tbGW2-)
+
+This maintainer-authorized reference does not grant access to the private archive. Public contributors can use the repository documentation and tests without Drive access.
+
+## Bootstrap
+
+From a checkout with Python 3.11 or newer:
+
+```sh
+python tools/validate_state.py
+python -m unittest discover -s tests -v
+python tools/resume.py
+```
+
+These commands validate project metadata and generate a current-state report, not scientific conclusions.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE). Third-party components retain their own licenses. Experimental research software is provided as-is; independently verify results before relying on them.

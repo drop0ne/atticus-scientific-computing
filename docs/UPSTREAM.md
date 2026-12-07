@@ -1,0 +1,5 @@
+# Upstream software policy
+
+Prefer importing maintained libraries and using their public APIs to copying implementations. Candidate records in state/upstream.json are discovery only, not approved dependencies. Verify current source release, SPDX license and full transitive distribution implications; preserve copyright/NOTICE and attribution; audit platform, Python and backend compatibility, security, correctness, precision, maintenance, reproducibility and benchmark evidence. Pin approved versions and hashes in a lock or equivalent artifact. Copyleft, dual licensing, patents and bundled data require explicit review before incorporation or redistribution. Use separate optional adapters where appropriate; process separation does not automatically resolve licensing.
+
+Acceptance: explicit purpose, pinned source and license evidence, supported environments, reproducible test, independently reviewed limitations, provenance and maintainer decision. Candidate libraries are not automatically installed or executed. No dependencies have been approved in this foundation.

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the exact release or commit and applicable upstream software."
+title: "ATTICUS Scientific Computing"
+type: software
+authors:
+  - family-names: Dougherty
+    given-names: Jacob
+repository-code: "https://github.com/drop0ne/atticus-scientific-computing"
+license: Apache-2.0
