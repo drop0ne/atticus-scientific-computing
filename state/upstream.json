@@ -7,7 +7,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "82631a22492fb580b410927e17593b7d6b6fdac0",
+        "path": "LICENSE",
+        "blob_sha": "68911b22b5d974019fd781220a87a9e2e13c210f",
+        "url": "https://github.com/sympy/sympy/blob/82631a22492fb580b410927e17593b7d6b6fdac0/LICENSE",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Top-level text follows the three-clause BSD form; audit third-party notices and selected package."
+      }
     },
     {
       "repository": "numpy/numpy",
@@ -15,7 +25,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "c7ec8415ddf60962cea8a183baaaa25fca4aea35",
+        "path": "LICENSE.txt",
+        "blob_sha": "25784aa10df37635b7f6a1f87781b767dabcff4d",
+        "url": "https://github.com/numpy/numpy/blob/c7ec8415ddf60962cea8a183baaaa25fca4aea35/LICENSE.txt",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Audit bundled libraries, wheel notices, BLAS/LAPACK implementation and native distribution."
+      }
     },
     {
       "repository": "scipy/scipy",
@@ -23,7 +43,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "b8d0ded7ec9a98e8effc1b6396597c1da6ad870b",
+        "path": "LICENSE.txt",
+        "blob_sha": "1032aece8a8109d67f238de6865d8b08e750a8c0",
+        "url": "https://github.com/scipy/scipy/blob/b8d0ded7ec9a98e8effc1b6396597c1da6ad870b/LICENSE.txt",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Audit bundled native libraries and selected wheel distribution."
+      }
     },
     {
       "repository": "mpmath/mpmath",
@@ -31,7 +61,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "dfcd449c983d8634619bdaac99fd4f622579026c",
+        "path": "LICENSE",
+        "blob_sha": "98f8d7cb0c8a5a997a19f726296d651edbd2f0de",
+        "url": "https://github.com/mpmath/mpmath/blob/dfcd449c983d8634619bdaac99fd4f622579026c/LICENSE",
+        "observed_license_family": "BSD-3-Clause",
+        "limitations": "Audit selected release and optional backends."
+      }
     },
     {
       "repository": "hgrecco/pint",
@@ -39,7 +79,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "072281c5f1b3d5fe30d097cbb0791be03ee24d45",
+        "path": "LICENSE",
+        "blob_sha": "49aec52e352cb22ac004957001830297944c6a0f",
+        "url": "https://github.com/hgrecco/pint/blob/072281c5f1b3d5fe30d097cbb0791be03ee24d45/LICENSE",
+        "observed_license_family": "BSD-3-Clause-style",
+        "limitations": "Text includes software and documentation; verify exact SPDX classification and selected release obligations."
+      }
     },
     {
       "repository": "flintlib/python-flint",
@@ -47,7 +97,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "328221a46d669118dbfa0668d48f590b1ca840a6",
+        "path": "LICENSE",
+        "blob_sha": "43c2ad50508d733c02b4ad33297aebad0ec04cca",
+        "url": "https://github.com/flintlib/python-flint/blob/328221a46d669118dbfa0668d48f590b1ca840a6/LICENSE",
+        "observed_license_family": "MIT",
+        "limitations": "Python wrapper license is not the license of FLINT or other native dependencies; inspect selected distribution separately."
+      }
     },
     {
       "repository": "JuliaDynamics/Attractors.jl",
@@ -175,7 +235,17 @@
       "status": "CANDIDATE",
       "version": null,
       "license": null,
-      "review": "NOT_RUN"
+      "review": "NOT_RUN",
+      "license_observation": {
+        "status": "TOP_LEVEL_TEXT_REVIEWED",
+        "observed_on": "2026-12-07",
+        "source_commit": "26a3e489cd504a7302540d0fd929fa91c54b0b20",
+        "path": "LICENSE",
+        "blob_sha": "c3f1657fce94589bd1ec7cead810639047f3d359",
+        "url": "https://github.com/pytest-dev/pytest/blob/26a3e489cd504a7302540d0fd929fa91c54b0b20/LICENSE",
+        "observed_license_family": "MIT",
+        "limitations": "Development-only candidate; audit selected release and dependencies."
+      }
     },
     {
       "repository": "sagemath/sage",

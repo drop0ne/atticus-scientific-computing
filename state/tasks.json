@@ -4,17 +4,17 @@
     {
       "id": "ASC-DEV-001",
       "title": "Repository governance and foundation",
-      "status": "IN_REVIEW"
+      "status": "DONE"
     },
     {
       "id": "ASC-DEV-002",
       "title": "Authorized external documentation initialization",
-      "status": "PENDING_EXTERNAL_VERIFICATION"
+      "status": "DONE"
     },
     {
       "id": "ASC-DEV-003",
       "title": "Upstream software inventory and licensing audit",
-      "status": "OPEN"
+      "status": "PARTIAL"
     },
     {
       "id": "ASC-DEV-004",
