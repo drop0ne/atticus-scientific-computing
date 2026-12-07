@@ -10,3 +10,4 @@
 - Validate observation provenance and reject incomplete or mutable evidence.
 - Clarify the public, comment-enabled project documentation and controlled contribution policy.
 - Complete initial top-level license observations for all 23 candidates; define release-level acceptance evidence.
+- Pin provisional CPython 3.14.10 x64 development target, record candidate runtime compatibility and verify the interpreter in CI.

@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-07",
+  "implementation": "CPython",
+  "development_target": "3.14.10",
+  "target_status": "PROVISIONAL_MAXIMUM_COMPATIBILITY_TARGET",
+  "architecture": "x64",
+  "free_threaded": false,
+  "release_level": "final",
+  "platforms": [
+    "ubuntu-latest",
+    "windows-latest"
+  ],
+  "latest_observed_stable": "3.15.2",
+  "reference": "https://www.python.org/doc/versions/",
+  "target_reference": "https://www.python.org/downloads/release/python-31410/",
+  "full_dependency_compatibility": "NOT_VERIFIED",
+  "approved_dependencies": 0,
+  "upgrade_rule": "Use newest stable CPython release demonstrated compatible with every approved dependency and profile. No prerelease, implicit downgrade or unsupported promotion. Re-evaluate on release and dependency changes.",
+  "separate_runtime_rule": "Julia, Lean and native specialist packages are optional isolated profiles; do not force all candidate libraries into one Python process. Do not claim any profile is supported until resolved and tested.",
+  "limiting_observations": [
+    "PyMC 6.4.0 and SageMath 10.10 require Python below 3.15.",
+    "Python-FLINT 0.9.0 publishes a CPython range ending at 3.14.",
+    "Stable SymPy 1.14.0 permits 3.14 in Requires-Python but explicitly lists only up to 3.13; its mpmath <1.4 requirement prevents selecting mpmath 1.4.1 in the same environment without another compatible SymPy release.",
+    "FEniCSx release/native environment and full transitive dependency compatibility remain unresolved."
+  ],
+  "sympy_mpmath_pair": {
+    "sympy_version": "1.14.0",
+    "sympy_release_commit": "16fa855354eb7bcabd3fe10993841e03b1382692",
+    "source_url": "https://github.com/sympy/sympy/blob/16fa855354eb7bcabd3fe10993841e03b1382692/setup.py",
+    "declared_mpmath_range": ">=1.1.0,<1.4",
+    "proposed_trial_mpmath": "1.3.0",
+    "mpmath_release_commit": "b5c04506ef0cd4a1f1213f8389ee21c9c3551582",
+    "compatibility": "NOT_VERIFIED",
+    "newer_release_hold": "No assumption that mpmath 1.4.1 works with this SymPy release."
+  },
+  "candidate_observations": [
+    {
+      "repository": "sympy/sympy",
+      "runtime": "PYTHON",
+      "observed_release": "1.14.0",
+      "status": "METADATA_PERMITS_UNCONFIRMED",
+      "source": "https://pypi.org/project/sympy/1.14.0/",
+      "limitations": "Requires Python >=3.9; classifiers explicitly stop at 3.13. Release source requires mpmath >=1.1,<1.4. Test exact supported pair before approval.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "numpy/numpy",
+      "runtime": "PYTHON",
+      "observed_release": "2.5.5",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/numpy/2.5.5/",
+      "limitations": "3.14 and 3.15 classifiers/wheels; exact dependent version constraints not resolved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "scipy/scipy",
+      "runtime": "PYTHON",
+      "observed_release": "1.18.1",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/scipy/1.18.1/",
+      "limitations": "CPython 3.14 Windows and Linux wheels; resolve compatible NumPy.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "mpmath/mpmath",
+      "runtime": "PYTHON",
+      "observed_release": "1.4.1",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/mpmath/1.4.1/",
+      "limitations": "3.14 classifier. SymPy 1.14.0 requires <1.4, so its shared environment instead needs a 1.3.0 compatibility trial. Do not assume the latest mpmath is compatible with stable SymPy.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "hgrecco/pint",
+      "runtime": "PYTHON",
+      "observed_release": "0.26.2",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/Pint/0.26.2/",
+      "limitations": "3.14 classifier; dependencies not resolved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "flintlib/python-flint",
+      "runtime": "PYTHON",
+      "observed_release": "0.9.0",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/python-flint/0.9.0/",
+      "limitations": "Published CPython 3.10–3.14 range; Windows/Linux 3.14 wheels. Native FLINT licensing remains a separate hold.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "JuliaDynamics/Attractors.jl",
+      "runtime": "JULIA",
+      "observed_release": null,
+      "status": "SEPARATE_RUNTIME_REQUIRED",
+      "source": "https://github.com/JuliaDynamics/Attractors.jl",
+      "limitations": "Julia backend; pin and test independent environment and adapter.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "JuliaDynamics/DynamicalSystems.jl",
+      "runtime": "JULIA",
+      "observed_release": null,
+      "status": "SEPARATE_RUNTIME_REQUIRED",
+      "source": "https://github.com/JuliaDynamics/DynamicalSystems.jl",
+      "limitations": "Julia backend; independently resolve Julia and package compatibility.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "SciML/DifferentialEquations.jl",
+      "runtime": "JULIA",
+      "observed_release": null,
+      "status": "SEPARATE_RUNTIME_REQUIRED",
+      "source": "https://github.com/SciML/DifferentialEquations.jl",
+      "limitations": "Julia solver stack; independently resolve version and native packages.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "pymc-devs/pymc",
+      "runtime": "PYTHON",
+      "observed_release": "6.4.0",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/pymc/6.4.0/",
+      "limitations": "Requires >=3.12,<3.15 and classifies 3.14. Resolve PyTensor and remaining dependency tree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "networkx/networkx",
+      "runtime": "PYTHON",
+      "observed_release": "3.7",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/networkx/3.7/",
+      "limitations": "Requires >=3.12, excludes 3.14.1; 3.14.10 is not excluded.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "FEniCS/dolfinx",
+      "runtime": "NATIVE_PYTHON",
+      "observed_release": "0.11.0",
+      "status": "PLATFORM_RESOLUTION_REQUIRED",
+      "source": "https://anaconda.org/conda-forge/fenics-dolfinx/files",
+      "limitations": "DOLFINx development CI includes 3.14, but that does not certify released 0.11.0 binary availability; independently resolve conda/container/native MPI and PETSc environments.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "runtime": "LEAN",
+      "observed_release": null,
+      "status": "SEPARATE_RUNTIME_REQUIRED",
+      "source": "https://github.com/leanprover/lean4",
+      "limitations": "Lean toolchain, not a CPython dependency.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "runtime": "LEAN",
+      "observed_release": null,
+      "status": "SEPARATE_RUNTIME_REQUIRED",
+      "source": "https://github.com/leanprover-community/mathlib4",
+      "limitations": "Pin matching Lean toolchain and library revision.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "Z3Prover/z3",
+      "runtime": "PYTHON",
+      "observed_release": "5.5.0.0",
+      "status": "METADATA_PERMITS_UNCONFIRMED",
+      "source": "https://pypi.org/project/z3-solver/5.5.0.0/",
+      "limitations": "Generic Python 3 platform wheels observed; no exact 3.14 execution evidence collected.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "qutip/qutip",
+      "runtime": "PYTHON",
+      "observed_release": "5.3.1",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/qutip/5.3.1/",
+      "limitations": "3.14 Windows/Linux artifacts reported; resolve NumPy/SciPy constraints.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "einsteinpy/einsteinpy",
+      "runtime": "PYTHON",
+      "observed_release": "0.5.0",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/einsteinpy/0.5.0/",
+      "limitations": "Project reports testing Python 3.10–3.15; Numba, Astropy and other constraints require independent resolution.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "astropy/astropy",
+      "runtime": "PYTHON",
+      "observed_release": "8.0.3",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/astropy/8.0.3/",
+      "limitations": "3.14 classifier; exact compatible artifact and transitive versions not checked.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "scikit-hep/particle",
+      "runtime": "PYTHON",
+      "observed_release": "1.1.0",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/particle/1.1.0/",
+      "limitations": "3.14 and 3.15 classifiers; separately assess data provenance.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "modelcontextprotocol/python-sdk",
+      "runtime": "PYTHON",
+      "observed_release": "2.3.0",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/mcp/2.3.0/",
+      "limitations": "3.14 classifier; resolve transport dependencies later.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "HypothesisWorks/hypothesis",
+      "runtime": "PYTHON",
+      "observed_release": "6.170.32",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/hypothesis/6.170.32/",
+      "limitations": "3.14 Windows/Linux wheels observed; development candidate only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "runtime": "PYTHON",
+      "observed_release": "9.2.0",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/pytest/9.2.0/",
+      "limitations": "3.14/3.15 classifiers; development candidate only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "repository": "sagemath/sage",
+      "runtime": "NATIVE_PYTHON",
+      "observed_release": "10.10",
+      "status": "DECLARED_OR_WHEEL_EVIDENCE",
+      "source": "https://pypi.org/project/sagemath/10.10/",
+      "limitations": "Requires >=3.12,<3.15, 3.14 classifier. Separate native environment, no assumption of native Windows support; licensing and distribution review remain pending.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

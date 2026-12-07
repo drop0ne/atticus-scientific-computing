@@ -12,3 +12,6 @@ The initial 23 source-license observations are complete; dependency approval is 
 
 ## State transitions
 CANDIDATE -> reviewed release evidence -> approval decision -> pinned integration PR -> verification -> callable capability registration. A missing required item is a hold, not an implicit pass. Existing foundation validator deliberately permits only CANDIDATE records until the approval contract is implemented. Public evidence must use synthetic or released inputs.
+
+## Runtime selection gate
+Use the newest stable compatible interpreter, based on `state/runtime.json` and the [runtime compatibility register](RUNTIME_COMPATIBILITY.md). Candidate metadata and interpreter-only CI do not satisfy full dependency support. Resolve compatible release pairs and transitive constraints, including platform-native dependencies. Block approval on unresolved compatibility, rather than silently switching runtime or accepting a pre-release. Optional backends require separate explicit profiles and integration tests.
