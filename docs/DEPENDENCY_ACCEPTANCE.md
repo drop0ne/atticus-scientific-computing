@@ -15,3 +15,6 @@ CANDIDATE -> reviewed release evidence -> approval decision -> pinned integratio
 
 ## Runtime selection gate
 Use the newest stable compatible interpreter, based on `state/runtime.json` and the [runtime compatibility register](RUNTIME_COMPATIBILITY.md). Candidate metadata and interpreter-only CI do not satisfy full dependency support. Resolve compatible release pairs and transitive constraints, including platform-native dependencies. Block approval on unresolved compatibility, rather than silently switching runtime or accepting a pre-release. Optional backends require separate explicit profiles and integration tests.
+
+## Language-neutral profiles
+Candidate groupings in `state/backend_profiles.json` are for evaluation, not shared environment locks. Evaluate toolchains and platform/artifact/ABI compatibility for each approved profile. Use the best-fit language, not automatic porting to Python. Verify boundary conformance before adding any executable adapter. See [BACKEND_CONTRACT.md](BACKEND_CONTRACT.md).

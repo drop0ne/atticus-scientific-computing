@@ -21,6 +21,8 @@ def report():
             "stage": state["stage"], "release_status": state["release_status"],
             "runtime_target": load("runtime.json")["development_target"],
             "dependency_compatibility": load("runtime.json")["full_dependency_compatibility"],
+            "backend_policy": load("backend_profiles.json")["policy"],
+            "execution_contract_status": state["execution_contract_status"],
             "next_proposed_task": state["next_task"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],
             "ci_evidence": "VERIFY_EXTERNALLY", "authority": "NOT_INFERRED"}
 

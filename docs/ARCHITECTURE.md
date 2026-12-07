@@ -1,7 +1,7 @@
 # Architecture — proposed foundation
 
 ## Goals
-AI-first, human-compatible, reproducible scientific computation; upstream-first reuse; portable state; independently verifiable results. Begin with a Python orchestration core; isolate optional specialist backends behind stable adapters. No GUI requirement or vendor lock-in.
+AI-first, human-compatible, reproducible scientific computation; upstream-first reuse; portable state; independently verifiable results. Begin with a Python orchestration core, not a Python-only project; select best-fit specialist languages and isolate their independently verified environments behind stable language-neutral adapters. No GUI requirement or vendor lock-in.
 
 ## Layers
 - Discovery: compact versioned capability manifests and typed input/output schemas; search by task, mathematical domain, units, verification status and backend.
@@ -20,3 +20,4 @@ ADR-001: Python-first, backend-neutral, headless core (proposed).
 ADR-002: Git is authoritative for implementation; documentation follows immutable revisions.
 ADR-003: experimental and established reference models remain separate. A conflicting hypothesis may be evaluated and explicitly classified; it must not be certified as established physics.
 ADR-004: Apache-2.0 project; dependency approval is component-specific. No upstream code copied in this foundation.
+ADR-005: Best-fit languages with independent profiles and a language-neutral execution contract; see [BACKEND_CONTRACT.md](BACKEND_CONTRACT.md).

@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "policy": "LANGUAGE_NEUTRAL_BEST_FIT",
+  "status": "PROPOSED_PROFILES_NOT_EXECUTABLE",
+  "orchestration_runtime": "state/runtime.json",
+  "selection_criteria": [
+    "mathematical applicability and independent verification",
+    "reuse established implementation",
+    "license and provenance",
+    "reproducibility and supported platforms",
+    "measured performance and resource cost",
+    "maintainability and integration complexity"
+  ],
+  "language_extensions": [
+    {
+      "language": "C / C++",
+      "purpose": "Native high-performance algorithms and scientific library integration"
+    },
+    {
+      "language": "Rust",
+      "purpose": "Memory-safe systems components when justified"
+    },
+    {
+      "language": "Fortran",
+      "purpose": "Established numerical kernels and scientific libraries"
+    },
+    {
+      "language": "CUDA or other accelerator languages",
+      "purpose": "Optional GPU backends after demonstrated need and hardware-specific validation"
+    }
+  ],
+  "extension_policy": "Any language may be proposed with a documented rationale, independently pinned compatible toolchain, interface conformance tests, security and licensing review; no language is compulsory merely because it appears here.",
+  "profiles": [
+    {
+      "id": "asc-python-orchestration",
+      "runtime_kind": "PYTHON",
+      "languages": [
+        "Python"
+      ],
+      "purpose": "Foundation metadata, future capability dispatch and AI/client adapters",
+      "candidate_repositories": [
+        "modelcontextprotocol/python-sdk"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-python-symbolic",
+      "runtime_kind": "PYTHON",
+      "languages": [
+        "Python"
+      ],
+      "purpose": "Symbolic expressions and arbitrary precision",
+      "candidate_repositories": [
+        "sympy/sympy",
+        "mpmath/mpmath"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-python-numerical",
+      "runtime_kind": "PYTHON",
+      "languages": [
+        "Python"
+      ],
+      "purpose": "Numerical operations, optimization, units and rigorous arithmetic",
+      "candidate_repositories": [
+        "numpy/numpy",
+        "scipy/scipy",
+        "hgrecco/pint",
+        "flintlib/python-flint"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-python-probability-graphs",
+      "runtime_kind": "PYTHON",
+      "languages": [
+        "Python"
+      ],
+      "purpose": "Statistical inference and graph analysis",
+      "candidate_repositories": [
+        "pymc-devs/pymc",
+        "networkx/networkx"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-python-constraints",
+      "runtime_kind": "PYTHON",
+      "languages": [
+        "Python"
+      ],
+      "purpose": "Constraint-solving interface",
+      "candidate_repositories": [
+        "Z3Prover/z3"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-python-physics",
+      "runtime_kind": "PYTHON",
+      "languages": [
+        "Python"
+      ],
+      "purpose": "Quantum, relativistic, astronomical and particle reference adapters",
+      "candidate_repositories": [
+        "qutip/qutip",
+        "einsteinpy/einsteinpy",
+        "astropy/astropy",
+        "scikit-hep/particle"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-python-test",
+      "runtime_kind": "PYTHON",
+      "languages": [
+        "Python"
+      ],
+      "purpose": "Development-only property and regression test candidates",
+      "candidate_repositories": [
+        "HypothesisWorks/hypothesis",
+        "pytest-dev/pytest"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-julia-dynamics",
+      "runtime_kind": "JULIA",
+      "languages": [
+        "Julia"
+      ],
+      "purpose": "Dynamical systems, basins and differential equations",
+      "candidate_repositories": [
+        "JuliaDynamics/Attractors.jl",
+        "JuliaDynamics/DynamicalSystems.jl",
+        "SciML/DifferentialEquations.jl"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-lean-proof",
+      "runtime_kind": "LEAN",
+      "languages": [
+        "Lean"
+      ],
+      "purpose": "Machine-checked proofs and mathematical library",
+      "candidate_repositories": [
+        "leanprover/lean4",
+        "leanprover-community/mathlib4"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-native-dolfinx",
+      "runtime_kind": "NATIVE_PYTHON",
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "purpose": "Finite-element and native solver environment",
+      "candidate_repositories": [
+        "FEniCS/dolfinx"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "id": "asc-native-sage",
+      "runtime_kind": "NATIVE_PYTHON",
+      "languages": [
+        "Python",
+        "C",
+        "C++",
+        "Cython"
+      ],
+      "purpose": "Separate mixed-license computer algebra environment",
+      "candidate_repositories": [
+        "sagemath/sage"
+      ],
+      "selection_status": "CANDIDATE_GROUPING",
+      "runtime_pin": null,
+      "dependency_lock": null,
+      "approved": false,
+      "execution_enabled": false,
+      "compatibility": "NOT_VERIFIED",
+      "isolation": "REQUIRED_BEFORE_EXECUTION"
+    }
+  ]
+}

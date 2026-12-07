@@ -14,3 +14,6 @@ Maintainer clarified that ASC is fully open source and the linked project docume
 
 ## 2026-12-07 — ASC-DEV-003 / runtime selection
 Operator requested the newest Python version supported by the dependency stack. Observed current Python 3.15.2 and release constraints excluding 3.15 for PyMC and SageMath plus the Python-FLINT 3.14 upper support bound. Pin CPython 3.14.10 x64 standard build as provisional development and CI target. Stable SymPy support and mpmath version constraints require direct validation, and native/Julia/Lean profiles and transitive resolution are incomplete. Record all 23 candidate runtime observations and enforce exact runtime in CI. No packages approved or installed by this change.
+
+## 2026-12-07 — ASC-DEV-006 / language-neutral backend design
+Operator expressly permitted whatever programming languages fit the task. Establish proposed language-neutral interface and eleven non-executable evaluation profiles covering all 23 candidates. Python 3.14.10 remains the provisional orchestration target; specialist environments are evaluated independently. Add metadata validation and negative tests. Draft request/result semantics distinguish execution from scientific verification; no transport, scientific execution, dependency installation or approval delivered. ASC-DEV-006 remains partial; release-level dependency audit is still the next task.

@@ -23,5 +23,7 @@
   "private_source_boundary": "SEPARATE_RESTRICTED_SOURCE_RECORDS",
   "contribution_policy": "PUBLIC_PROPOSALS_MAINTAINER_AUTHORIZED_WRITES",
   "runtime_registry": "state/runtime.json",
-  "runtime_compatibility_status": "PROVISIONAL"
+  "runtime_compatibility_status": "PROVISIONAL",
+  "backend_profile_registry": "state/backend_profiles.json",
+  "execution_contract_status": "PROPOSED"
 }
