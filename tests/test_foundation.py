@@ -17,6 +17,7 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(counts["capabilities"], 0)
         self.assertGreater(counts["tasks"], 0)
         self.assertGreater(counts["candidates"], 0)
+        self.assertGreaterEqual(counts["license_observations"], 7)
 
     def mutate(self, name, function):
         with tempfile.TemporaryDirectory() as temp:
@@ -40,6 +41,15 @@ class FoundationTests(unittest.TestCase):
 
     def test_unreviewed_promotion(self):
         self.mutate("upstream.json", lambda d: d["candidates"][0].update(status="APPROVED"))
+
+    def test_mutable_license_evidence(self):
+        self.mutate("upstream.json", lambda d: d["candidates"][0]["license_observation"].update(source_commit="main"))
+
+    def test_license_evidence_url_mismatch(self):
+        self.mutate("upstream.json", lambda d: d["candidates"][0]["license_observation"].update(url="https://github.com/example/repo/blob/main/LICENSE"))
+
+    def test_license_evidence_missing_limitations(self):
+        self.mutate("upstream.json", lambda d: d["candidates"][0]["license_observation"].pop("limitations"))
 
     def test_resume(self):
         result = report()

@@ -5,3 +5,6 @@ Initial repository established with Apache-2.0, Python ignore rules and README. 
 
 ## 2026-12-07 — ASC-DEV-001 / maintainer documentation reference
 Maintainer explicitly authorized the restricted Google Drive archive link in README. Folder readback showed owner-only access. No manuscript content or other private locator was authorized. This changes the PR head; all required gates must be verified again.
+
+## 2026-12-07 — ASC-DEV-003 / initial license evidence
+Reconciled completed foundation and documentation initialization from PR #1, merged revision e099bbd44ad4d0b0f2c49820b878525d4aa6202a, Linux/Windows pre- and post-merge CI, and authorized archive verification. Recorded seven top-level license observations at immutable source and blob revisions; no dependency approval, installation, copied code or scientific capability. Added validation and negative regression tests for observation provenance. Public repository access is not equivalent to write access; collaborator and deploy-key enumeration was unavailable, and main had no branch protection or rulesets at the time of review. No permissions were modified. Private archive details remain restricted apart from the previously authorized README link.
