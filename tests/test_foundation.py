@@ -151,6 +151,12 @@ class FoundationTests(unittest.TestCase):
     def test_formal_prototype_cannot_be_promoted(self):
         self.mutate("verification_prototypes.json", lambda d: next(c for c in d["checks"] if c["id"] == "ASC-CHECK-BOOLEAN-001").update(status="CERTIFIED"))
 
+    def test_reference_dataset_not_approved(self):
+        self.mutate("reference_sources.json", lambda d: d.update(production_enabled=True))
+
+    def test_reference_status_cannot_be_promoted(self):
+        self.mutate("development.json", lambda d: d.update(reference_data_status="VERIFIED"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
@@ -162,3 +168,4 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(result["counts"]["capabilities"], 0)
         self.assertEqual(result["counts"]["required_execution_controls"], 7)
         self.assertEqual(result["counts"]["verification_prototypes"], 3)
+        self.assertEqual(result["counts"]["reference_observations"], 10)

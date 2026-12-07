@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from asc.registry import validate_catalog
 from asc.resources import validate_policy
+from asc.references import validate_reference_catalog
 TASK_STATES = {"OPEN", "IN_REVIEW", "PENDING_EXTERNAL_VERIFICATION", "PARTIAL", "BLOCKED", "DONE"}
 
 def load(name, root=ROOT):
@@ -205,6 +206,9 @@ def validate(root=ROOT):
     if d.get('resource_policy_registry') != 'state/resource_policy.json' or d.get('resource_enforcement_status') != 'NOT_IMPLEMENTED' or d.get('result_contract_status') != 'SYNTHETIC_SUCCESS_FIXTURES_ONLY':
         raise ValueError('Invalid result or resource enforcement state')
     resource_policy = validate_policy(load('resource_policy.json', root))
+    if d.get('reference_source_registry') != 'state/reference_sources.json' or d.get('reference_data_status') != 'REVIEWED_TRANSCRIPTIONS_ONLY':
+        raise ValueError('Reference source state mismatch')
+    reference_count = validate_reference_catalog(load('reference_sources.json', root))
     if d.get("verification_prototype_registry") != "state/verification_prototypes.json":
         raise ValueError("Missing verification prototype registry")
     verification = load("verification_prototypes.json", root)
@@ -221,7 +225,7 @@ def validate(root=ROOT):
         raise ValueError("Unexpected verification prototype")
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks)}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))

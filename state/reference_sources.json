@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "status": "REVIEWED_TRANSCRIPTIONS_ONLY",
+  "production_enabled": false,
+  "verified_reference_datasets": [],
+  "sources": [
+    {
+      "id": "BIPM-SI-2019",
+      "publisher": "BIPM / CGPM",
+      "edition": "26th CGPM Resolution 1 (2018); effective 2019-05-20",
+      "source_url": "https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1",
+      "supporting_url": "https://www.bipm.org/en/measurement-units/si-defining-constants",
+      "artifact_url": "https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1",
+      "raw_artifact_sha256": null,
+      "source_bytes_status": "NOT_VERIFIED",
+      "review_status": "SOURCE_FACTS_REVIEWED",
+      "rights_status": "FACTUAL_VALUES_ONLY",
+      "rights_notes": "Seven numerical definitions transcribed as independent factual records with attribution; no upstream document copied. No assertion that the entire BIPM publication has been cleared for redistribution.",
+      "scope": "Exact revised SI definitions, with the specified conditions for Cs-133 frequency and K_cd."
+    },
+    {
+      "id": "NIST-CODATA-2022",
+      "publisher": "CODATA / NIST",
+      "edition": "2022 adjustment; NIST Web Version 9.0 (2024)",
+      "source_url": "https://physics.nist.gov/cuu/Reference/versioncon.shtml",
+      "supporting_url": "https://physics.nist.gov/cuu/Constants/",
+      "artifact_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "raw_artifact_sha256": null,
+      "source_bytes_status": "NOT_VERIFIED",
+      "review_status": "SOURCE_FACTS_REVIEWED",
+      "rights_status": "FULL_DATASET_RIGHTS_HOLD",
+      "rights_notes": "NIST identifies this resource as SRD 121. Review its specific terms and NIST Standard Reference Data copyright policy before full-data redistribution. Only three independently normalized numerical observations and their uncertainties are recorded here; no source table redistributed. Raw download attempt failed.",
+      "scope": "Recommended constants from the adjustment based on data through 2022-12-31; standard uncertainties are not universal acceptance tolerances; correlations not ingested."
+    },
+    {
+      "id": "PDG-RPP-2026",
+      "publisher": "Particle Data Group",
+      "edition": "2026 Review of Particle Physics; mass/width file generated 2026-05-11",
+      "source_url": "https://pdg.lbl.gov/2026/",
+      "supporting_url": "https://pdg.lbl.gov/2026/api/index.html",
+      "artifact_url": "https://pdg.lbl.gov/2026/mcdata/mass_width_2026.txt",
+      "raw_artifact_sha256": null,
+      "source_bytes_status": "NOT_VERIFIED",
+      "review_status": "METADATA_REVIEWED",
+      "rights_status": "ARTIFACT_SPECIFIC_REVIEW_PENDING",
+      "rights_notes": "The 2026 Review states CC BY 4.0 except where otherwise noted. The selected file directs distribution questions to PDG. Verify file-specific terms and exact bytes before redistribution. No particle table rows copied.",
+      "scope": "Candidate masses, decay widths, MC identifiers, asymmetric errors in GeV. Preserve missing values, sign conventions, confidence limits and edition-specific interpretations; do not infer particle stability from a blank field."
+    }
+  ],
+  "observations": [
+    {
+      "id": "si.cs133_frequency",
+      "source_id": "BIPM-SI-2019",
+      "name": "Caesium-133 hyperfine transition frequency",
+      "symbol": "delta_nu_Cs",
+      "value": "9192631770",
+      "uncertainty": {
+        "kind": "DEFINITION_EXACT",
+        "value": "0"
+      },
+      "unit": "Hz",
+      "dimensions": {
+        "L": 0,
+        "M": 0,
+        "T": -1,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "Unperturbed ground-state hyperfine transition of caesium-133.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "si.speed_of_light",
+      "source_id": "BIPM-SI-2019",
+      "name": "Speed of light in vacuum",
+      "symbol": "c",
+      "value": "299792458",
+      "uncertainty": {
+        "kind": "DEFINITION_EXACT",
+        "value": "0"
+      },
+      "unit": "m s^-1",
+      "dimensions": {
+        "L": 1,
+        "M": 0,
+        "T": -1,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "Vacuum; revised SI definition.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "si.planck_constant",
+      "source_id": "BIPM-SI-2019",
+      "name": "Planck constant",
+      "symbol": "h",
+      "value": "6.62607015e-34",
+      "uncertainty": {
+        "kind": "DEFINITION_EXACT",
+        "value": "0"
+      },
+      "unit": "J s",
+      "dimensions": {
+        "L": 2,
+        "M": 1,
+        "T": -1,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "Revised SI definition.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "si.elementary_charge",
+      "source_id": "BIPM-SI-2019",
+      "name": "Elementary charge magnitude",
+      "symbol": "e",
+      "value": "1.602176634e-19",
+      "uncertainty": {
+        "kind": "DEFINITION_EXACT",
+        "value": "0"
+      },
+      "unit": "C",
+      "dimensions": {
+        "L": 0,
+        "M": 0,
+        "T": 1,
+        "I": 1,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "Positive elementary charge magnitude; revised SI definition.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "si.boltzmann_constant",
+      "source_id": "BIPM-SI-2019",
+      "name": "Boltzmann constant",
+      "symbol": "k",
+      "value": "1.380649e-23",
+      "uncertainty": {
+        "kind": "DEFINITION_EXACT",
+        "value": "0"
+      },
+      "unit": "J K^-1",
+      "dimensions": {
+        "L": 2,
+        "M": 1,
+        "T": -2,
+        "I": 0,
+        "Theta": -1,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "Revised SI definition.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "si.avogadro_constant",
+      "source_id": "BIPM-SI-2019",
+      "name": "Avogadro constant",
+      "symbol": "N_A",
+      "value": "6.02214076e23",
+      "uncertainty": {
+        "kind": "DEFINITION_EXACT",
+        "value": "0"
+      },
+      "unit": "mol^-1",
+      "dimensions": {
+        "L": 0,
+        "M": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": -1,
+        "J": 0
+      },
+      "regime": "Specified elementary entities; revised SI definition.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "si.luminous_efficacy",
+      "source_id": "BIPM-SI-2019",
+      "name": "Luminous efficacy",
+      "symbol": "K_cd",
+      "value": "683",
+      "uncertainty": {
+        "kind": "DEFINITION_EXACT",
+        "value": "0"
+      },
+      "unit": "lm W^-1",
+      "dimensions": {
+        "L": -2,
+        "M": -1,
+        "T": 3,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 1
+      },
+      "regime": "Monochromatic radiation of frequency 540e12 Hz; solid angle dimensionless in SI dimension algebra.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "codata.gravitational_constant",
+      "source_id": "NIST-CODATA-2022",
+      "name": "Newtonian gravitational constant",
+      "symbol": "G",
+      "value": "6.67430e-11",
+      "uncertainty": {
+        "kind": "STANDARD_UNCERTAINTY",
+        "value": "1.5e-15"
+      },
+      "unit": "m^3 kg^-1 s^-2",
+      "dimensions": {
+        "L": 3,
+        "M": -1,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "2022 CODATA recommendation; applicability of gravitational model must be established separately.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "codata.fine_structure_constant",
+      "source_id": "NIST-CODATA-2022",
+      "name": "Fine-structure constant",
+      "symbol": "alpha",
+      "value": "7.2973525643e-3",
+      "uncertainty": {
+        "kind": "STANDARD_UNCERTAINTY",
+        "value": "1.1e-12"
+      },
+      "unit": "1",
+      "dimensions": {
+        "L": 0,
+        "M": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "2022 CODATA recommended dimensionless constant; do not treat as a coupling at arbitrary energy scale.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    },
+    {
+      "id": "codata.electron_mass",
+      "source_id": "NIST-CODATA-2022",
+      "name": "Electron mass",
+      "symbol": "m_e",
+      "value": "9.1093837139e-31",
+      "uncertainty": {
+        "kind": "STANDARD_UNCERTAINTY",
+        "value": "2.8e-40"
+      },
+      "unit": "kg",
+      "dimensions": {
+        "L": 0,
+        "M": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "regime": "2022 CODATA recommended electron rest mass; distinct from energy equivalent or other mass conventions.",
+      "status": "REVIEWED_TRANSCRIPTION_ONLY"
+    }
+  ]
+}

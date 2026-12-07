@@ -24,3 +24,6 @@ See [REFINEMENT_DIMENSION_CONTRACT.md](REFINEMENT_DIMENSION_CONTRACT.md) for fin
 
 ## Finite propositional proof and counterexample prototype
 See [FORMAL_VERIFICATION_CONTRACT.md](FORMAL_VERIFICATION_CONTRACT.md). The bounded Boolean checker exhausts all assignments of a validated formalization and verifies optional counterexamples. It separates nonvacuous entailment from inconsistent premises and retains exact formalization identity. This establishes only the result in the specified finite Boolean fragment, not correspondence to a manuscript or authenticated external proof. Lean/Z3 integration and reference datasets remain open.
+
+## Reviewed physical reference observations
+[REFERENCE_DATA.md](REFERENCE_DATA.md) records source editions and ten independently normalized facts from the revised SI and CODATA 2022, plus PDG 2026 source selection. No raw upstream artifact or production dataset is verified. Preserve exact definitions, reported standard uncertainties and model applicability separately; full-table rights, covariance, unit and provenance verification remain open.

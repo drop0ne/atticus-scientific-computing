@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R11",
+  "checkpoint_id": "ASC-CP-20261207-R12",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R10.json",
-    "sha256": "6ae165862594da867692b5ab08eb34f07d27fd1aa9e03aa0e2c572d68cb2f37e"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R11.json",
+    "sha256": "d48dff9920c170f5ae03eb106a13338f8ed1041b723f71892f1f1d76686aec4f"
   },
   "bootstrap": [
     "README.md",
@@ -75,7 +75,8 @@
     "state/release_acceptance.json",
     "state/capability_proposals.json",
     "state/resource_policy.json",
-    "state/verification_prototypes.json"
+    "state/verification_prototypes.json",
+    "state/reference_sources.json"
   ],
   "next_packet": "ASC-WP-005A",
   "parallel_ready": [
@@ -170,7 +171,9 @@
         "docs/CAPABILITY_EVIDENCE_CONTRACT.md",
         "docs/REFINEMENT_DIMENSION_CONTRACT.md",
         "state/verification_prototypes.json",
-        "docs/FORMAL_VERIFICATION_CONTRACT.md"
+        "docs/FORMAL_VERIFICATION_CONTRACT.md",
+        "docs/REFERENCE_DATA.md",
+        "state/reference_sources.json"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -181,11 +184,11 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Scalar, finite refinement and dimensional-homogeneity fixtures verified at R10. Added bounded exhaustive Boolean entailment and counterexample evidence, with nonvacuity and exact formalization digest checks; pending exact-head CI.",
+      "progress": "Boolean verification fixture verified at R11. Selected BIPM, CODATA 2022 and PDG 2026 source editions; recorded ten reviewed observations, source-rights/raw-byte holds and strict reference catalog lookup. Pending exact-head CI.",
       "remaining": [
-        "Select and pin independently maintained scientific reference datasets and their licenses, exact editions, units and applicable regimes.",
-        "Define external Lean/Z3 proof/counterexample receipts and independently verify checker, proof artifacts, assumptions and formalization correspondence before accepting actual proofs.",
-        "Extend numerical checks to conditioning, uncertainty and model-specific solver evidence."
+        "Acquire and hash exact source artifacts, resolve full-dataset redistribution rights, independently validate transformations, units, uncertainties and covariance; no production reference dataset approved.",
+        "Define and verify external Lean/Z3 proof receipts; verify toolchain, evidence and correspondence.",
+        "Extend actual model-specific scientific validation and numerical conditioning/uncertainty checks."
       ]
     },
     {
@@ -297,11 +300,11 @@
     }
   ],
   "verified_continuation": {
-    "main": "d2d4a24d97cddda1aa416d63b5fdabc7f2e290af",
-    "pr": 11,
+    "main": "f9b4919b8e2128db082f969c84cfbf370901eab9",
+    "pr": 12,
     "ci_runs": [
-      47944014362,
-      47944014504
+      47946381159,
+      47946381129
     ],
     "status": "MERGED_VERIFIED"
   }
