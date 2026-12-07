@@ -12,6 +12,7 @@ ASC is designed to reuse established scientific software through provider-neutra
 - [Architecture](docs/ARCHITECTURE.md): proposed components and scope.
 - [Language-neutral backend contract](docs/BACKEND_CONTRACT.md): proposed execution profiles and interfaces.
 - [Scientific verification](docs/SCIENTIFIC_VERIFICATION.md): validation model and limitations.
+- [Refinement and dimensional checks](docs/REFINEMENT_DIMENSION_CONTRACT.md): bounded synthetic verification prototypes.
 - [Upstream candidates](docs/UPSTREAM.md): proposed software, not approved dependencies.
 - [Symbolic release trial](docs/SYMBOLIC_TRIAL.md): hash-pinned dependency evaluation with fixed benchmarks.
 - [Release acceptance](docs/RELEASE_ACCEPTANCE.md): reviewed trial evidence and production hold.

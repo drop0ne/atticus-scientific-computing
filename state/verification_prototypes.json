@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "SYNTHETIC_PROTOTYPES_ONLY",
+  "production_enabled": false,
+  "verified_reference_datasets": [],
+  "checks": [
+    {
+      "id": "ASC-CHECK-REFINEMENT-001",
+      "revision": "1",
+      "dimension": "numerical",
+      "criterion": "FINITE_REFERENCE_ERROR_CONTRACTION",
+      "entry_point": "asc.verification.validate_refinement_fixture",
+      "status": "SYNTHETIC_ONLY",
+      "limitations": "Finite supplied samples; no asymptotic proof or authenticated reference."
+    },
+    {
+      "id": "ASC-CHECK-DIMENSION-001",
+      "revision": "1",
+      "dimension": "physical",
+      "criterion": "DECLARED_DIMENSION_HOMOGENEITY",
+      "entry_point": "asc.verification.validate_dimension_fixture",
+      "status": "SYNTHETIC_ONLY",
+      "limitations": "Declared integer SI dimension vectors; no unit conversion or physical certification."
+    }
+  ]
+}

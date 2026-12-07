@@ -18,3 +18,6 @@ Exact algebra identity and counterexample; analytic derivative/integral cross-ch
 
 ## Implemented scalar evidence prototype
 The [capability and evidence contract](CAPABILITY_EVIDENCE_CONTRACT.md) now provides strict check-record validation and exact scalar comparison consistency for synthetic fixtures. All four dimensions retain separate statuses; reference and evidence identities are required for PASS/FAIL. This is not proof of source authenticity, unit compatibility, valid model applicability, or scientific execution. Full proof/model-specific and reference-dataset verification remain open.
+
+## Finite refinement and dimensional consistency prototypes
+See [REFINEMENT_DIMENSION_CONTRACT.md](REFINEMENT_DIMENSION_CONTRACT.md) for finite reference-error contraction on supplied samples and dimensional homogeneity on structured sums of products. Both are explicitly synthetic, bounded checks. Finite contraction does not prove asymptotic convergence; equal declared dimensions do not establish physical validity. No actual reference dataset or backend is approved. Proof/counterexample evidence, non-scalar verification, source authentication, unit conversion and full numerical error analysis remain open.

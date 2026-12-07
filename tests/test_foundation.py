@@ -139,13 +139,23 @@ class FoundationTests(unittest.TestCase):
     def test_result_fixture_not_production(self):
         self.mutate("development.json", lambda d: d.update(result_contract_status="PRODUCTION"))
 
+    def test_verification_not_production(self):
+        self.mutate("verification_prototypes.json", lambda d: d.update(production_enabled=True))
+
+    def test_reference_datasets_not_inferred(self):
+        self.mutate("verification_prototypes.json", lambda d: d.update(verified_reference_datasets=["unverified"]))
+
+    def test_verification_prototype_identity(self):
+        self.mutate("verification_prototypes.json", lambda d: d["checks"][0].update(status="CERTIFIED"))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
         self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
         self.assertTrue(result["outstanding_tasks"])
-        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-006A")
+        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-005A")
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)
         self.assertEqual(result["counts"]["capabilities"], 0)
         self.assertEqual(result["counts"]["required_execution_controls"], 7)
+        self.assertEqual(result["counts"]["verification_prototypes"], 2)
