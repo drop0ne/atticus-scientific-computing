@@ -37,6 +37,27 @@ def validate_license_observation(candidate):
             raise ValueError("Incomplete license observation")
     return True
 
+def validate_runtime(root, candidates):
+    """Validate the candidate runtime coverage and provisional-target boundary."""
+    runtime = load("runtime.json", root)
+    target = runtime.get("development_target")
+    if not isinstance(target, str) or not re.fullmatch(r"3\.\d+\.\d+", target):
+        raise ValueError("An exact stable Python version is required")
+    if (root / ".python-version").read_text(encoding="utf-8").strip() != target:
+        raise ValueError("Runtime pin mismatch")
+    if runtime.get("implementation") != "CPython" or runtime.get("architecture") != "x64" or runtime.get("free_threaded") is not False or runtime.get("release_level") != "final":
+        raise ValueError("Unsupported provisional interpreter profile")
+    if runtime.get("target_status") != "PROVISIONAL_MAXIMUM_COMPATIBILITY_TARGET" or runtime.get("full_dependency_compatibility") != "NOT_VERIFIED" or runtime.get("approved_dependencies") != 0:
+        raise ValueError("Foundation must not certify an untested dependency stack")
+    observations = runtime["candidate_observations"]
+    seen = [r["repository"] for r in observations]
+    if len(set(seen)) != len(seen) or set(seen) != {c["repository"] for c in candidates}:
+        raise ValueError("Incomplete runtime candidate coverage")
+    valid = {"DECLARED_OR_WHEEL_EVIDENCE", "METADATA_PERMITS_UNCONFIRMED", "SEPARATE_RUNTIME_REQUIRED", "PLATFORM_RESOLUTION_REQUIRED"}
+    if not all(r["status"] in valid and r["execution"] == "NOT_RUN" and r["source"].startswith("https://") and r["limitations"].strip() for r in observations):
+        raise ValueError("Invalid candidate runtime evidence")
+    return len(observations)
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -60,9 +81,12 @@ def validate(root=ROOT):
         raise ValueError("Incomplete declared license inventory")
     if d.get("documentation_access_policy") != "PUBLIC_LINK_COMMENTER" or d.get("private_source_boundary") != "SEPARATE_RESTRICTED_SOURCE_RECORDS" or d.get("contribution_policy") != "PUBLIC_PROPOSALS_MAINTAINER_AUTHORIZED_WRITES":
         raise ValueError("Project disclosure or contribution policy mismatch")
+    if d.get("runtime_registry") != "state/runtime.json" or d.get("runtime_compatibility_status") != "PROVISIONAL":
+        raise ValueError("Runtime registry mismatch")
+    runtime_count = validate_runtime(root, candidates)
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))

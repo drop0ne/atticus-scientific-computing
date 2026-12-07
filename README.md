@@ -24,9 +24,12 @@ The ASC project is open source. The documentation collection is accessible to an
 
 ## Bootstrap
 
-From a checkout with Python 3.11 or newer:
+The provisional development/CI target is CPython 3.14.10 (standard GIL, 64-bit). Read [runtime compatibility and limitations](docs/RUNTIME_COMPATIBILITY.md). No full dependency compatibility is certified.
+
+From a checkout with the pinned interpreter:
 
 ```sh
+python tools/check_runtime.py
 python tools/validate_state.py
 python -m unittest discover -s tests -v
 python tools/resume.py

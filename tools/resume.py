@@ -19,6 +19,8 @@ def report():
     return {"revision": git(["rev-parse", "HEAD"]), "branch": git(["rev-parse", "--abbrev-ref", "HEAD"]),
             "worktree": git(["status", "--porcelain"]), "counts": counts,
             "stage": state["stage"], "release_status": state["release_status"],
+            "runtime_target": load("runtime.json")["development_target"],
+            "dependency_compatibility": load("runtime.json")["full_dependency_compatibility"],
             "next_proposed_task": state["next_task"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],
             "ci_evidence": "VERIFY_EXTERNALLY", "authority": "NOT_INFERRED"}
 

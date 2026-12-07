@@ -19,11 +19,13 @@ class FoundationTests(unittest.TestCase):
         self.assertGreater(counts["candidates"], 0)
         self.assertEqual(counts["license_observations"], counts["candidates"])
         self.assertGreaterEqual(counts["candidates"], 23)
+        self.assertEqual(counts["runtime_observations"], counts["candidates"])
 
     def mutate(self, name, function):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             shutil.copytree(ROOT / "state", root / "state")
+            shutil.copy2(ROOT / ".python-version", root / ".python-version")
             path = root / "state" / name
             record = json.loads(path.read_text(encoding="utf-8"))
             function(record)
@@ -60,6 +62,15 @@ class FoundationTests(unittest.TestCase):
 
     def test_contribution_authority_regression(self):
         self.mutate("development.json", lambda d: d.update(contribution_policy="PUBLIC_WRITES"))
+
+    def test_false_runtime_certification(self):
+        self.mutate("runtime.json", lambda d: d.update(full_dependency_compatibility="PASS"))
+
+    def test_missing_runtime_observation(self):
+        self.mutate("runtime.json", lambda d: d["candidate_observations"].pop())
+
+    def test_runtime_pin_mismatch(self):
+        self.mutate("runtime.json", lambda d: d.update(development_target="3.15.2"))
 
     def test_resume(self):
         result = report()
