@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSALS_ONLY",
+  "proposals": [
+    {
+      "capability_id": "math.rational.add",
+      "revision": "1",
+      "title": "Exact rational addition",
+      "purpose": "Add two exact rational or integer values.",
+      "domain": "exact_arithmetic",
+      "backend_profile": "asc-python-symbolic",
+      "status": "PROPOSED",
+      "execution_enabled": false,
+      "arguments": {
+        "a": {
+          "types": [
+            "integer",
+            "rational"
+          ],
+          "nonzero": false
+        },
+        "b": {
+          "types": [
+            "integer",
+            "rational"
+          ],
+          "nonzero": false
+        }
+      },
+      "output_type": "rational",
+      "precision": "exact",
+      "units": "dimensionless",
+      "assumptions": [
+        "Operands are dimensionless exact scalars."
+      ],
+      "verification_plan": [
+        "Independent exact-fraction reference.",
+        "Zero, negative and reduced-fraction cases."
+      ]
+    },
+    {
+      "capability_id": "math.rational.multiply",
+      "revision": "1",
+      "title": "Exact rational multiplication",
+      "purpose": "Multiply two exact rational or integer values.",
+      "domain": "exact_arithmetic",
+      "backend_profile": "asc-python-symbolic",
+      "status": "PROPOSED",
+      "execution_enabled": false,
+      "arguments": {
+        "a": {
+          "types": [
+            "integer",
+            "rational"
+          ],
+          "nonzero": false
+        },
+        "b": {
+          "types": [
+            "integer",
+            "rational"
+          ],
+          "nonzero": false
+        }
+      },
+      "output_type": "rational",
+      "precision": "exact",
+      "units": "dimensionless",
+      "assumptions": [
+        "Operands are dimensionless exact scalars."
+      ],
+      "verification_plan": [
+        "Independent exact-fraction reference.",
+        "Zero, sign and reduction cases."
+      ]
+    },
+    {
+      "capability_id": "math.rational.divide",
+      "revision": "1",
+      "title": "Exact rational division",
+      "purpose": "Divide one exact rational or integer by a nonzero exact scalar.",
+      "domain": "exact_arithmetic",
+      "backend_profile": "asc-python-symbolic",
+      "status": "PROPOSED",
+      "execution_enabled": false,
+      "arguments": {
+        "a": {
+          "types": [
+            "integer",
+            "rational"
+          ],
+          "nonzero": false
+        },
+        "b": {
+          "types": [
+            "integer",
+            "rational"
+          ],
+          "nonzero": true
+        }
+      },
+      "output_type": "rational",
+      "precision": "exact",
+      "units": "dimensionless",
+      "assumptions": [
+        "Operands are dimensionless exact scalars.",
+        "Divisor is nonzero."
+      ],
+      "verification_plan": [
+        "Independent exact-fraction reference.",
+        "Zero divisor rejection and sign cases."
+      ]
+    },
+    {
+      "capability_id": "math.integer.gcd",
+      "revision": "1",
+      "title": "Integer greatest common divisor",
+      "purpose": "Compute the nonnegative greatest common divisor of two integers; gcd(0,0)=0 by convention.",
+      "domain": "exact_arithmetic",
+      "backend_profile": "asc-python-symbolic",
+      "status": "PROPOSED",
+      "execution_enabled": false,
+      "arguments": {
+        "a": {
+          "types": [
+            "integer"
+          ],
+          "nonzero": false
+        },
+        "b": {
+          "types": [
+            "integer"
+          ],
+          "nonzero": false
+        }
+      },
+      "output_type": "integer",
+      "precision": "exact",
+      "units": "dimensionless",
+      "assumptions": [
+        "Operands are dimensionless integers.",
+        "The nonnegative gcd convention is used."
+      ],
+      "verification_plan": [
+        "Independent Euclidean-algorithm reference.",
+        "Zero, sign and coprime cases."
+      ]
+    }
+  ]
+}

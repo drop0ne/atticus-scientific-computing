@@ -11,3 +11,6 @@ The standard-library implementation in [asc/contracts.py](../asc/contracts.py) i
 ## Verification and remaining work
 
 Unit tests cover round-trip validation, duplicate keys, bounds, exact encoding, malformed and deeply nested inputs, unknown fields, invalid revisions and unavailable responses. CI must pass on the pinned Python runtime before acceptance. Capability-specific descriptor validation, registry discovery, general result schemas, enforced process/resource controls and scientific evidence contracts remain open. These functions are development tooling, not registered scientific capabilities.
+
+## Candidate discovery extension
+See [CAPABILITY_EVIDENCE_CONTRACT.md](CAPABILITY_EVIDENCE_CONTRACT.md) for the separate proposed-capability catalog, candidate-specific argument checks and non-executing result validator. The original `preview_request` remains unchanged. The new preview cannot dispatch or promote a proposal. General successful-result schemas and enforced execution limits remain pending.

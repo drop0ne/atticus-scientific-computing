@@ -16,3 +16,5 @@
 - Add universal resumption checkpoint, machine-readable work packets, prerequisite and acceptance rules, and read-only resumption reporting.
 - Record the symbolic release acceptance decision and explicit production holds.
 - Implement bounded typed request-validation and non-executing unavailable-response prototype with regression tests.
+- Add non-executing proposal discovery, capability-specific argument validation and preview-result validation.
+- Add a bounded scalar scientific evidence-record contract and positive/negative fixtures; retain independent check statuses.

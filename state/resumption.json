@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R07",
+  "checkpoint_id": "ASC-CP-20261207-R08",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R06.json",
-    "sha256": "f458411389654ffb5ed77cf05c75816e921bf6220baec2fd18cfa813ee9d253a"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R07.json",
+    "sha256": "353d9cf9a5f4697fe2246139ac8a185c9917cabb25fd40b8b99f0bd9a686486e"
   },
   "bootstrap": [
     "README.md",
@@ -72,7 +72,8 @@
     "state/capabilities.json",
     "state/upstream.json",
     "state/symbolic_trial.json",
-    "state/release_acceptance.json"
+    "state/release_acceptance.json",
+    "state/capability_proposals.json"
   ],
   "next_packet": "ASC-WP-006A",
   "parallel_ready": [
@@ -132,7 +133,9 @@
         "docs/BACKEND_CONTRACT.md",
         "docs/SCIENTIFIC_VERIFICATION.md",
         "state/backend_profiles.json",
-        "state/capabilities.json"
+        "state/capabilities.json",
+        "docs/CAPABILITY_EVIDENCE_CONTRACT.md",
+        "state/capability_proposals.json"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -144,11 +147,11 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Standard-library request-validation prototype and non-executing unavailable response implemented; exact-head verification required.",
+      "progress": "Typed requests, four candidate descriptors, non-executing discovery/preview and preview-result validation implemented; pending exact-head verification.",
       "remaining": [
-        "Define machine-readable capability descriptors, registry discovery and capability-specific argument checks.",
-        "Complete result-validation contract and formal resource enforcement design; verify negative cases and interface conformance.",
-        "Do not implement public dispatch before acceptance and execution controls."
+        "Specify and verify enforceable process/resource controls and a full successful-result envelope, separately from input ceilings.",
+        "Complete capability-specific acceptance and execution adapter conformance after production dependency holds are resolved.",
+        "Keep active registry empty until gates pass."
       ]
     },
     {
@@ -159,7 +162,8 @@
       "depends_on": [],
       "read": [
         "docs/SCIENTIFIC_VERIFICATION.md",
-        "docs/BACKEND_CONTRACT.md"
+        "docs/BACKEND_CONTRACT.md",
+        "docs/CAPABILITY_EVIDENCE_CONTRACT.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -169,7 +173,12 @@
         "No scientific truth claim from software execution; missing reference/assumption cannot pass.",
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
-      "effort": "BOUNDED_CODE"
+      "effort": "BOUNDED_CODE",
+      "progress": "Bounded scalar check schema and positive/negative synthetic evidence fixtures implemented; pending exact-head verification.",
+      "remaining": [
+        "Extend to proof/counterexample, convergence, dimensions and non-scalar model-specific evidence.",
+        "Pin independently sourced reference datasets and verify actual scientific checks; distinguish reported evidence identity from authenticity."
+      ]
     },
     {
       "id": "ASC-WP-008A",
@@ -280,11 +289,11 @@
     }
   ],
   "verified_continuation": {
-    "main": "5e36239a85398ea569d99579f31d18ecd808284e",
-    "pr": 7,
+    "main": "3549afdf4c258ed8304a89ec02454cf935a08f3f",
+    "pr": 8,
     "ci_runs": [
-      47912354372,
-      47912354473
+      47919005815,
+      47919005517
     ],
     "status": "MERGED_VERIFIED"
   }
