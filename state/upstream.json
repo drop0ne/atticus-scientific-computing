@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "repository": "sympy/sympy",
+      "purpose": "symbolic mathematics",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "numpy/numpy",
+      "purpose": "numerical arrays",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "scipy/scipy",
+      "purpose": "scientific algorithms",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "mpmath/mpmath",
+      "purpose": "arbitrary precision",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "hgrecco/pint",
+      "purpose": "units",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "flintlib/python-flint",
+      "purpose": "rigorous/exact arithmetic",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "JuliaDynamics/Attractors.jl",
+      "purpose": "basins and attractors",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "JuliaDynamics/DynamicalSystems.jl",
+      "purpose": "nonlinear dynamics",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "SciML/DifferentialEquations.jl",
+      "purpose": "differential equations",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "pymc-devs/pymc",
+      "purpose": "Bayesian computation",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "networkx/networkx",
+      "purpose": "graph analysis",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "FEniCS/dolfinx",
+      "purpose": "finite elements",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "purpose": "formal proof",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "purpose": "formal mathematics",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "Z3Prover/z3",
+      "purpose": "constraint solving",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "qutip/qutip",
+      "purpose": "quantum mechanics",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "einsteinpy/einsteinpy",
+      "purpose": "relativistic mathematics",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "astropy/astropy",
+      "purpose": "astronomy and quantities",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "scikit-hep/particle",
+      "purpose": "particle metadata",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "modelcontextprotocol/python-sdk",
+      "purpose": "AI tool adapter",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "HypothesisWorks/hypothesis",
+      "purpose": "property testing",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "purpose": "testing",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    },
+    {
+      "repository": "sagemath/sage",
+      "purpose": "computer algebra suite",
+      "status": "CANDIDATE",
+      "version": null,
+      "license": null,
+      "review": "NOT_RUN"
+    }
+  ]
+}

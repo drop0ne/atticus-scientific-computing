@@ -1,0 +1,48 @@
+"""Metadata integrity tests; no scientific validation is implied."""
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from validate_state import validate
+from resume import report
+
+class FoundationTests(unittest.TestCase):
+    def test_state(self):
+        counts = validate()
+        self.assertEqual(counts["capabilities"], 0)
+        self.assertGreater(counts["tasks"], 0)
+        self.assertGreater(counts["candidates"], 0)
+
+    def mutate(self, name, function):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copytree(ROOT / "state", root / "state")
+            path = root / "state" / name
+            record = json.loads(path.read_text(encoding="utf-8"))
+            function(record)
+            path.write_text(json.dumps(record), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                validate(root)
+
+    def test_unknown_task(self):
+        self.mutate("development.json", lambda d: d.update(next_task="UNKNOWN"))
+
+    def test_duplicate_task(self):
+        self.mutate("tasks.json", lambda d: d["tasks"].append(d["tasks"][0]))
+
+    def test_false_scientific_claim(self):
+        self.mutate("development.json", lambda d: d.update(scientific_runtime=True))
+
+    def test_unreviewed_promotion(self):
+        self.mutate("upstream.json", lambda d: d["candidates"][0].update(status="APPROVED"))
+
+    def test_resume(self):
+        result = report()
+        self.assertEqual(result["authority"], "NOT_INFERRED")
+        self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
+        self.assertTrue(result["outstanding_tasks"])

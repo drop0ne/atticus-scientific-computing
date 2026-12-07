@@ -1,0 +1,26 @@
+"""Report current Git and ASC task state without executing tasks."""
+import json
+import subprocess
+from validate_state import ROOT, load, validate
+
+def git(args):
+    """Return Git output or an explicit unknown status; bounded, read-only."""
+    try:
+        result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=10, check=True)
+        return {"status": "OBSERVED", "value": result.stdout.strip()}
+    except (OSError, subprocess.SubprocessError):
+        return {"status": "UNKNOWN", "value": None}
+
+def report():
+    """Return structured resumption context; no authorization is implied."""
+    counts = validate()
+    state = load("development.json")
+    tasks = load("tasks.json")["tasks"]
+    return {"revision": git(["rev-parse", "HEAD"]), "branch": git(["rev-parse", "--abbrev-ref", "HEAD"]),
+            "worktree": git(["status", "--porcelain"]), "counts": counts,
+            "stage": state["stage"], "release_status": state["release_status"],
+            "next_proposed_task": state["next_task"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],
+            "ci_evidence": "VERIFY_EXTERNALLY", "authority": "NOT_INFERRED"}
+
+if __name__ == "__main__":
+    print(json.dumps(report(), indent=2, sort_keys=True))

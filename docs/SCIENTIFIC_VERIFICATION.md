@@ -1,0 +1,17 @@
+# Scientific verification specification — proposed
+
+ASC cannot guarantee universal physical consistency or establish that a theory is true. The Standard Model covers electromagnetic, weak and strong interactions, not gravitation. Use independently maintained, applicable reference models (classical mechanics, special/general relativity, quantum mechanics and field theory, electromagnetism, thermodynamics, statistical mechanics, particle physics and measured constraints). Source candidate references: Particle Data Group (https://pdg.lbl.gov/), NIST CODATA (https://physics.nist.gov/cuu/Constants/). Pin actual reference editions and data provenance during implementation.
+
+## Required evidence per applicable check
+Stable check ID/version, target quantity/equation, mathematical assumptions, reference and edition, applicable regime and bounds, expected and observed value, units and uncertainty, tolerance rationale, method/backend/version, numerical precision, result, reproducibility instructions and limitations. Missing assumptions or reference coverage are not passes.
+
+## Independent dimensions
+- Mathematical: domain, definedness, identities, proof or counterexample, constraints.
+- Numerical: precision, error bounds, convergence, conditioning, independent cross-check.
+- Physical: dimensions, symmetries, relevant conservation laws, causality and limiting regimes. Do not apply a law outside its domain.
+- Empirical: explicit measurements, uncertainties, validity ranges and experimental tests; not inferred from successful computation.
+
+Statuses: PASS, FAIL, UNKNOWN, NOT_APPLICABLE, NOT_RUN. Record each dimension separately; do not aggregate UNKNOWN into PASS. Report conflict magnitude and source; experimental theories may be assessed without promotion. Formal proofs are conditional on formalization and axioms, and numerical agreement is not a proof.
+
+## Initial benchmark backlog
+Exact algebra identity and counterexample; analytic derivative/integral cross-check; ODE convergence and energy conservation where applicable; unit mismatch rejection; Newtonian limit of a specified relativistic model; reproducibility under pinned dependencies. These are proposed test cases, not executed results. Avoid any claim that the foundation is physics-certified.

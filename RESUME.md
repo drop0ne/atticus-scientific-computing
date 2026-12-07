@@ -1,0 +1,12 @@
+# Independent resumption
+
+A fresh human or AI contributor can reconstruct the current project from the repository without a chat-specific handoff.
+
+1. Verify repository identity, default branch, exact HEAD, branch and worktree status. Review open PRs, CI and outstanding changes. Do not assume a proposed branch is merged.
+2. Read AGENTS.md, state/development.json, state/tasks.json, state/capabilities.json and state/upstream.json. Consult docs for the relevant scope.
+3. Run `python tools/validate_state.py`, `python -m unittest discover -s tests -v`, and `python tools/resume.py`. The latter reads current Git metadata and outstanding tasks; it does not execute tasks.
+4. Compare current evidence with the task records. Identify blocked dependencies and the next explicitly authorized action. Preserve uncommitted work; do not reset or overwrite it.
+5. With authorization, open a branch/PR, update task records and evidence, and verify CI before merge. Record failures and outstanding work durably. Reconcile authorized private documentation separately; never publish its locator or contents.
+6. If local checkout, private records, CI evidence or other necessary sources are inaccessible, report degraded reconstruction and proceed only within the verified scope.
+
+Public code and tests are canonical for implementation. Private research mappings are not part of this public bootstrap.

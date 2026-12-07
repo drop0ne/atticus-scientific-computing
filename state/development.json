@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project": "ASC",
+  "stage": "foundation",
+  "target_version": "0.1.0-alpha.1",
+  "release_status": "unreleased",
+  "implementation_status": "metadata_bootstrap_only",
+  "scientific_runtime": false,
+  "public_boundary": "public-approved-only",
+  "required_merge_gates": [
+    "state-validation",
+    "foundation-tests",
+    "exact-head-ci-success",
+    "scope-privacy-license-review"
+  ],
+  "task_queue": "state/tasks.json",
+  "capability_registry": "state/capabilities.json",
+  "upstream_registry": "state/upstream.json",
+  "next_task": "ASC-DEV-003",
+  "evidence_policy": "Git commit and CI evidence; no inferred completion"
+}

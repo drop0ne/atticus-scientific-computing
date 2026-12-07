@@ -1,0 +1,22 @@
+# Architecture — proposed foundation
+
+## Goals
+AI-first, human-compatible, reproducible scientific computation; upstream-first reuse; portable state; independently verifiable results. Begin with a Python orchestration core; isolate optional specialist backends behind stable adapters. No GUI requirement or vendor lock-in.
+
+## Layers
+- Discovery: compact versioned capability manifests and typed input/output schemas; search by task, mathematical domain, units, verification status and backend.
+- Execution: SDK and CLI first, structured JSON contracts; later optional MCP/HTTP adapters. Explicit allowlist, no arbitrary shell or eval, timeout/resource limits, deterministic seeds where applicable, no implicit external writes/network. Sandboxing requires separate implementation and verification.
+- Mathematical adapters: exact/symbolic algebra and calculus, numerical linear algebra, ODE/PDE, optimization, probability/Bayesian inference, nonlinear dynamics and basins of attraction, tensor calculus, geometry, discrete mathematics and proof systems.
+- Verification: domain-specific checks, numerical error and convergence, dimensional and physical checks, empirical reference comparison. Preserve independent results, assumptions, evidence and uncertainty.
+- Evidence: immutable inputs and hashes, backend/dependency versions, precision, seeds, applicable regime, output and per-check status; no hidden chat dependency.
+- Ingestion: quarantine new scripts, provenance and license review, deduplicate, normalize, test, review, explicitly promote. Code generated during a chat is untrusted until reviewed.
+- Continuity: state JSON + source docstrings + tests + Git/PR/CI; generated status summaries. Private research documentation remains external and separately authorized.
+
+## Interfaces
+A future function descriptor should identify stable ID, revision, purpose, mathematical domain, signature/schema, units, assumptions, range, errors, backend/version, license/provenance, tests, example and trust state. A result envelope should retain input identity, method, output, precision, limitations, checks and evidence. Define schemas before implementing dispatch. Never expose private data through a public capability catalog.
+
+## Decisions
+ADR-001: Python-first, backend-neutral, headless core (proposed).
+ADR-002: Git is authoritative for implementation; documentation follows immutable revisions.
+ADR-003: experimental and established reference models remain separate. A conflicting hypothesis may be evaluated and explicitly classified; it must not be certified as established physics.
+ADR-004: Apache-2.0 project; dependency approval is component-specific. No upstream code copied in this foundation.

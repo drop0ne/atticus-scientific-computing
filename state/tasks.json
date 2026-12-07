@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "ASC-DEV-001",
+      "title": "Repository governance and foundation",
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "ASC-DEV-002",
+      "title": "Authorized external documentation initialization",
+      "status": "PENDING_EXTERNAL_VERIFICATION"
+    },
+    {
+      "id": "ASC-DEV-003",
+      "title": "Upstream software inventory and licensing audit",
+      "status": "OPEN"
+    },
+    {
+      "id": "ASC-DEV-004",
+      "title": "Requirements crosswalk (authorized private research mapping; public only if approved)",
+      "status": "OPEN"
+    },
+    {
+      "id": "ASC-DEV-005",
+      "title": "Scientific verification contracts and reference datasets",
+      "status": "OPEN"
+    },
+    {
+      "id": "ASC-DEV-006",
+      "title": "Provider-independent execution contracts",
+      "status": "OPEN"
+    },
+    {
+      "id": "ASC-DEV-007",
+      "title": "Dynamic resumption and documentation synchronization",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ASC-DEV-008",
+      "title": "Computational kernel implementation",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "ASC-DEV-009",
+      "title": "Scientific regression benchmarks",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "ASC-DEV-010",
+      "title": "Academic attribution and reproducibility",
+      "status": "PARTIAL"
+    }
+  ]
+}
