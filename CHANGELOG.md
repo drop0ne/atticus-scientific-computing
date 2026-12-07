@@ -12,3 +12,4 @@
 - Complete initial top-level license observations for all 23 candidates; define release-level acceptance evidence.
 - Pin provisional CPython 3.14.10 x64 development target, record candidate runtime compatibility and verify the interpreter in CI.
 - Establish best-fit language policy, proposed backend profiles and draft language-neutral request/result contract.
+- Add hash-pinned symbolic dependency evaluation with artifact/license verification and fixed analytic benchmarks; no production promotion.

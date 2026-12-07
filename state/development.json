@@ -25,5 +25,6 @@
   "runtime_registry": "state/runtime.json",
   "runtime_compatibility_status": "PROVISIONAL",
   "backend_profile_registry": "state/backend_profiles.json",
-  "execution_contract_status": "PROPOSED"
+  "execution_contract_status": "PROPOSED",
+  "symbolic_trial_registry": "state/symbolic_trial.json"
 }

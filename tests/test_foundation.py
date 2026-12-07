@@ -21,12 +21,14 @@ class FoundationTests(unittest.TestCase):
         self.assertGreaterEqual(counts["candidates"], 23)
         self.assertEqual(counts["runtime_observations"], counts["candidates"])
         self.assertGreater(counts["backend_profiles"], 0)
+        self.assertEqual(counts["trial_packages"], 2)
 
     def mutate(self, name, function):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             shutil.copytree(ROOT / "state", root / "state")
             shutil.copy2(ROOT / ".python-version", root / ".python-version")
+            shutil.copytree(ROOT / "requirements", root / "requirements")
             path = root / "state" / name
             record = json.loads(path.read_text(encoding="utf-8"))
             function(record)
@@ -87,6 +89,15 @@ class FoundationTests(unittest.TestCase):
 
     def test_backend_runtime_mismatch(self):
         self.mutate("backend_profiles.json", lambda d: d["profiles"][0].update(runtime_kind="JULIA"))
+
+    def test_symbolic_trial_promotion(self):
+        self.mutate("symbolic_trial.json", lambda d: d.update(production_enabled=True))
+
+    def test_symbolic_trial_hash_mismatch(self):
+        self.mutate("symbolic_trial.json", lambda d: d["packages"][0].update(sha256="0"*64))
+
+    def test_symbolic_trial_unreviewed_version(self):
+        self.mutate("symbolic_trial.json", lambda d: d["packages"][1].update(version="1.4.1"))
 
     def test_resume(self):
         result = report()
