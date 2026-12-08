@@ -1,16 +1,20 @@
 # ASC project maturity and current verified scope
 
-**Unreleased scientific research prototype.** The proposed release target is `0.1.0-alpha.1`. The R37 Debian userland scientific cycle ran and replayed at producer `c6696e9557c73f6ffd62be5555071aa9c8731cbb`, with 27 capture hashes. The submitted and merged CI jobs belong to their respective revisions in GitHub and the public checkpoint. [Complete scientific capture manifest](../evidence/interface_statistics_001/manifest.json) · [Live resumption state](../state/resumption.json)
+**Unreleased scientific research prototype.** R38's Debian 13.7 userland cycle replayed all 37 files (36 original captures and their manifest) at `7012cc263ebfdecca0b1b8062a742dfff79f2d69`. The proposed release target remains `0.1.0-alpha.1`. Hosted results are separately bound to each submitted or merged revision. [R38 manifest](../evidence/nonseparable_copula_001/manifest.json) · [Resumption register](../state/resumption.json)
 
 | Capability | Measured scope or remaining requirement |
 | --- | --- |
-| Exact SDK and packaging | 20 supervised Linux operation IDs and 21 capability-revision contracts. The offline developer-wheel trial compared repeated builds and exercised installation, installed requests, malformed inputs and removal on shared-kernel Debian. [Package guide](LINUX_DEVELOPER_PACKAGE.md) |
+| Exact SDK and packaging | 20 supervised Linux operation IDs and 21 capability-revision contracts. The first package trial failed while setting up the virtual environment before installation. The retry with the resolved CPython 3.14.10 executable reproduced the wheel, exercised all 21 installed contracts and malformed inputs, and verified removal. [Both attempts](../evidence/r38_linux_devkit_001/attempts.json) · [Package guide](LINUX_DEVELOPER_PACKAGE.md) |
 | Numerical foundations | Dense binary64 solves through dimension 64, sparse stencil products, independent residual and error checks, scalar and vector adaptive trajectories. |
-| Fixed physical benchmarks | Symmetric/asymmetric rods and a homogeneous rectangular plate. R37 adds seven two-material interface partitions and a second steady layered Poisson problem. Every interface cell, both material inventories and each side's heat transfer are checked. [Interface evidence](THERMAL_INTERFACE_BENCHMARK.md) · [Poisson evidence](THERMAL_POISSON.md) |
-| Synthetic statistics and measurement | Fixed covariance/PSD checks, a 512-pair stream and restart, Markov powers, OU moments, a two-scale measurement fixture and a four-tick directed simulation. All parameters are synthetic. [Statistical trial](STATISTICAL_FOUNDATIONS.md) · [Downstream trial](SYNTHETIC_MEASUREMENT_TRIAL.md) |
+| Fixed physical benchmarks | Symmetric/asymmetric rods and a homogeneous rectangular plate. R37 adds seven two-material interface partitions and a second steady layered Poisson problem. R38 adds a three-mode transient whose signed normal heat flow varies along the contact. Six complete field histories verify 3,312 cell temperatures, both material budgets and each contact strip. [Nonseparable benchmark](NONSEPARABLE_HEAT.md) · [Interface evidence](THERMAL_INTERFACE_BENCHMARK.md) · [Poisson evidence](THERMAL_POISSON.md) |
+| Synthetic statistics and measurement | Fixed covariance/PSD checks, a 512-pair stream and restart, Markov powers, OU moments, a two-scale measurement fixture and a four-tick directed simulation. Three further Gaussian copula cases each retain 512 pairs, marginal, quadrant and concordance checks and stream restart. All parameters are synthetic. [Gaussian copulas](GAUSSIAN_COPULA.md) · [Statistical trial](STATISTICAL_FOUNDATIONS.md) · [Downstream trial](SYNTHETIC_MEASUREMENT_TRIAL.md) |
 | FEM | DOLFINx, PETSc, MPI, form compilation and the Debian-native dependency closure require separate qualification. FEM execution remains NOT_RUN. |
 | Platform qualification | Debian 13.7 userland shares the host kernel. Independently booted Debian and the six routed Windows peer cells plus their repeat remain open. Ordinary Windows default-deny execution returns PROFILE_NOT_ADMITTED. |
 | Release | Formal alpha designation, production dependency approval, empirical validation and untrusted/public execution remain held. |
+
+## Historical R37 evidence
+
+R37 added the uniform-flux two-material transient, the steady Poisson benchmark, statistical foundation cases, and the fixed measurement and simulation derivation. Its archived cycle at `c6696e9557c73f6ffd62be5555071aa9c8731cbb` retains 27 captures plus their manifest. The R37 acceptance records bind their original statistics and measurement receipts. [R37 manifest](../evidence/interface_statistics_001/manifest.json) · [Hosted predecessor checkpoint](https://drive.google.com/open?id=1bQr-icCmvp_tTIfT5fYqw2Dn6le5tFQ8)
 
 ## Historical R36 evidence
 
@@ -20,7 +24,7 @@ R36 all six required jobs passed at the submitted and merged revisions. The foun
 
 ## Current direction
 
-The next proposed ASC-WP-005A benchmark is a nonseparable 2D field with normal heat flow that varies along the material interface. The independent statistical proposal is a fixed Gaussian copula with a separately registered reference and sampling budget. Release engineers can continue the exact SDK qualification on an independently booted Debian machine when one is available. [Next construction packet](NEXT_CONSTRUCTION_PACKET.md)
+The next physical proposal uses unequal thermal diffusivities with an independently solved coupled interface reference. The statistical proposal tests a fixed Student-t copula with preregistered tail checks. This executor had no guest boot kernel, VM monitor or reusable boot image. Its system MPI launcher was present, while DOLFINx, PETSc Python bindings and the form stack were unavailable. The independent Debian, native FEM and Windows peer runs remain open. [Next packet](NEXT_CONSTRUCTION_PACKET.md) · [Observed platform availability](../evidence/r38_platform_availability/local.json)
 
 ## Documentation registration after R36
 
