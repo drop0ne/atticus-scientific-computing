@@ -20,7 +20,8 @@
     "windows_status": "WAITING_FOR_VERIFIED_ISOLATED_PEER",
     "foundation_before_simulation": true,
     "initial_construction_primary": "ASC-WP-006A",
-    "independence": "Use current trusted developer scope for independent foundations; do not bypass blocked production prerequisites. Review numerical and solver dependency and execution profiles in scoped increments."
+    "independence": "Use current trusted developer scope for independent foundations; do not bypass blocked production prerequisites. Review numerical and solver dependency and execution profiles in scoped increments.",
+    "statistical_parallel_entry": "ASC-WP-011A"
   },
   "stages": [
     {
@@ -198,5 +199,14 @@
   },
   "production_enabled": false,
   "simulation_implemented": true,
-  "authority": "NOT_INFERRED_FROM_ROADMAP"
+  "authority": "NOT_INFERRED_FROM_ROADMAP",
+  "supplementary_roadmaps": [
+    {
+      "id": "ASC-SCI-STAT-ROADMAP-001",
+      "path": "state/statistical_roadmap.json",
+      "status": "AUTHORIZED_OBJECTIVE_PLANNED",
+      "parallel_entry": "ASC-WP-011A",
+      "does_not_replace_primary": true
+    }
+  ]
 }

@@ -90,5 +90,8 @@
   "simulation_status": "FIXED_1D_AND_2D_HEAT_BENCHMARKS_ONLY",
   "numerical_cycle": "state/workspace_construction.json#numerical_cycle",
   "heat_benchmark": "state/workspace_construction.json#heat_benchmark",
-  "spatial_heat": "state/workspace_construction.json#spatial_heat"
+  "spatial_heat": "state/workspace_construction.json#spatial_heat",
+  "statistical_roadmap_registry": "state/statistical_roadmap.json",
+  "statistical_extension_status": "AUTHORIZED_OBJECTIVE_PLANNED",
+  "statistical_registration": "ASC-REG-20261208-STAT-001"
 }

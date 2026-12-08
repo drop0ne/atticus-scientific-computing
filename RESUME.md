@@ -12,6 +12,8 @@
 
 ## Current development direction — R36
 
+Read [current project maturity](docs/PROJECT_STATUS.md). Supplementary operator-directed statistical track: [human roadmap](docs/STATISTICAL_BEHAVIORAL_ROADMAP.md) and [machine roadmap](state/statistical_roadmap.json). ASC-WP-011A is the ready bounded statistics entry; ASC-WP-012A and ASC-WP-013A depend on applicable accepted slices. Do not replace ASC-WP-005A or infer new execution, dataset or production authority. The current checkpoint remains the last verified merged R36 until a successor is verified.
+
 ASC-WP-005A has entered ASC-SCI-S2. The fixed asymmetric rod and rectangular plate have verified fields, independent spatial and temporal convergence, signed boundary powers, integrated boundary heats and dimensional energy balances. The [construction record](state/workspace_construction.json) identifies both preregistrations and the complete Debian userland run. The [R35 predecessor checkpoint](https://drive.google.com/open?id=1EYya2dGnO1psPtMfSBAGxEj0SnLEYQd4) identifies the preceding main and CI jobs.
 
 For offline replay, start from this repository and use a fresh checkout at the revision in the [original capture manifest](evidence/spatial_heat_001/manifest.json).

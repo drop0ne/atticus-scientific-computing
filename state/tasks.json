@@ -62,6 +62,24 @@
       "id": "ASC-DEV-010",
       "title": "Academic attribution and reproducibility",
       "status": "PARTIAL"
+    },
+    {
+      "id": "ASC-DEV-011",
+      "title": "Probability, statistical and stochastic mathematical foundations",
+      "status": "OPEN",
+      "progress": "R36 overlap audit completed; initial bounded synthetic statistical contract and implementation next."
+    },
+    {
+      "id": "ASC-DEV-012",
+      "title": "Psychometrics, measurement and empirical parameter governance",
+      "status": "BLOCKED",
+      "progress": "Applicable statistical slice required; source and rights research may proceed separately; no empirical data admitted."
+    },
+    {
+      "id": "ASC-DEV-013",
+      "title": "Synthetic personality and behavioral simulation adapter",
+      "status": "BLOCKED",
+      "progress": "Applicable statistical and synthetic measurement contracts required; no identifiable-person application."
     }
   ]
 }

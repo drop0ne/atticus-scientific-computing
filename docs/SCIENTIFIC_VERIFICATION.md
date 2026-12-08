@@ -28,7 +28,7 @@ See [REFINEMENT_DIMENSION_CONTRACT.md](REFINEMENT_DIMENSION_CONTRACT.md) for fin
 See [FORMAL_VERIFICATION_CONTRACT.md](FORMAL_VERIFICATION_CONTRACT.md). The bounded Boolean checker exhausts all assignments of a validated formalization and verifies optional counterexamples. It separates nonvacuous entailment from inconsistent premises and retains exact formalization identity. This establishes only the result in the specified finite Boolean fragment, not correspondence to a manuscript or authenticated external proof. Lean/Z3 integration and reference datasets remain open.
 
 ## Reviewed physical reference observations
-[REFERENCE_DATA.md](REFERENCE_DATA.md) records source editions and ten independently normalized facts from the revised SI and CODATA 2022, plus PDG 2026 source selection. No raw upstream artifact or production dataset is verified. Preserve exact definitions, reported standard uncertainties and model applicability separately; full-table rights, covariance, unit and provenance verification remain open.
+[REFERENCE_DATA.md](REFERENCE_DATA.md) records source editions and ten independently normalized facts from the revised SI and CODATA 2022, plus PDG 2026 source selection. First-observed CODATA and PDG artifact hashes and scoped rechecks are recorded; source authentication, BIPM raw artifact and production dataset approval remain open. Preserve exact definitions, reported standard uncertainties and model applicability separately; full-table rights, covariance, unit and provenance verification remain open.
 
 ## Affine uncertainty and covariance prototype
 [UNCERTAINTY_CONTRACT.md](UNCERTAINTY_CONTRACT.md) implements exact synthetic affine variance checks, including full symmetric PSD matrix and diagonal validation. Missing covariance remains UNKNOWN; no independence is inferred. Nonlinear propagation, uncertainty-data authentication, actual model verification and production integration remain open.
@@ -48,3 +48,7 @@ The scaled dense trial checks error against both the original rational system an
 ## Fixed physical heat benchmark
 
 The six histories in ASC-SCI-S1 distinguish continuum discretization error, temporal error against the semi-discrete operator, the fully discrete field, and dimensional heat balance. Independent replay checks each boundary heat separately and reconstructs internal energy from every saved field. A physical apparatus has not supplied measurements for empirical comparison. [Verified model, bounds and reproduction](HEAT_ROD_BENCHMARK.md)
+
+## R36 and statistical verification extension
+
+R36 verifies both an asymmetric rod with signed end powers and a 2D plate with four edge balances and independent spatial/temporal references. See [project maturity](PROJECT_STATUS.md), [rod](ASYMMETRIC_ROD_BENCHMARK.md) and [plate](HEAT_PLATE_BENCHMARK.md). Statistical verification planned in [ASC-SCI-STAT-ROADMAP-001](STATISTICAL_BEHAVIORAL_ROADMAP.md) adds preregistered distribution/moment error budgets, reproducible streams, covariance diagnostics, identifiability, measurement invariance and model validation, separate from empirical evidence and execution authenticity. No new statistical validation is claimed.

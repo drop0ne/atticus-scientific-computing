@@ -1,6 +1,6 @@
 # ASC-CONSTRUCT-001 — First workspace construction packet
 
-**Target:** `0.1.0-alpha.1` (unreleased). **Status:** trusted developer milestone implemented. See the phase records and verified CI for each platform. Production acceptance is held. **Primary assignment:** ASC-WP-006A. Related kernel and benchmark packets ASC-WP-008A/009A remain blocked for production until applicable gates pass. The machine-readable controlling packet is [state/workspace_construction.json](../state/workspace_construction.json).
+**Target:** `0.1.0-alpha.1` (unreleased). **Status:** trusted developer milestone implemented. See the phase records and verified CI for each platform. Production acceptance is held. **Current primary assignment at R36:** ASC-WP-005A / ASC-SCI-S2; ASC-WP-006A was the original construction assignment and retains independent qualification work. Related kernel and benchmark packets ASC-WP-008A/009A remain blocked for production until applicable gates pass. The machine-readable controlling packet is [state/workspace_construction.json](../state/workspace_construction.json).
 
 ## Objective
 
@@ -52,7 +52,7 @@ Acceptance:
 
 ## Boundary and release decision
 
-The proposed arithmetic descriptor IDs are math.rational.add, math.rational.multiply, math.rational.divide and math.integer.gcd. They are not registered capabilities at handoff. Use established standard-library exact arithmetic as the first executable reference; this choice avoids requiring a new scientific package for simple arithmetic. It does not approve SymPy, waive resource controls for untrusted inputs or alter the existing candidate-only foundation validator silently. Separate the developer-test path from production dispatch and explicitly evolve state contracts as evidence is delivered. A real production-ready slice may require multiple PRs. No physics-dataset hold should be falsely claimed as resolved merely because arithmetic works; no private manuscript work is needed for this packet.
+The proposed arithmetic descriptor IDs are math.rational.add, math.rational.multiply, math.rational.divide and math.integer.gcd. They were not registered capabilities at the original handoff; current trusted scope is documented in [LOCAL_INTERFACE.md](LOCAL_INTERFACE.md). Use established standard-library exact arithmetic as the first executable reference; this choice avoids requiring a new scientific package for simple arithmetic. It does not approve SymPy, waive resource controls for untrusted inputs or alter the existing candidate-only foundation validator silently. Separate the developer-test path from production dispatch and explicitly evolve state contracts as evidence is delivered. A real production-ready slice may require multiple PRs. No physics-dataset hold should be falsely claimed as resolved merely because arithmetic works; no private manuscript work is needed for this packet.
 
 - Publishing unpublished manuscripts, private source IDs or private research data.
 - General-purpose arbitrary-code execution or unrestricted public AI endpoint.
@@ -98,3 +98,7 @@ R28 measured the confined arithmetic worker under temporary loopback filters. TC
 The fixed addition returned 1/6 with matching broker and worker request hashes. The broker verified temporary filter removal, worker cleanup and audit restoration. The separate R26 unforced TCP and UDP observations retain their hold. General Windows dispatch and untrusted execution remain on hold pending independent isolation verification. Production release requires the existing dependency, scientific acceptance and release gates.
 
 Independently review a bounded Windows developer worker profile with default-deny outbound network policy. Verify the intended host and OS coverage, IPv4 and IPv6, protocol scope, scoped filesystem access, resource limits, cancellation, cleanup and repeatability before considering a separate admission decision. [Native receipt](../evidence/construction_001/windows_filtered_arithmetic.json) · [Windows job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/47990880152/job/147222563618)
+
+## Supplementary development track
+
+The operator-directed [statistical and stochastic roadmap](STATISTICAL_BEHAVIORAL_ROADMAP.md) adds ASC-WP-011A–013A without changing the primary material-interface assignment. See [project maturity](PROJECT_STATUS.md) for the verified R36 scope.

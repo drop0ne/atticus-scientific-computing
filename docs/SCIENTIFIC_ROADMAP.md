@@ -12,17 +12,17 @@ ASC is intended to grow from reusable verified mathematics into an open, AI-firs
 
 ## Foundation-first delivery
 
-The 19-operation ASC-LOCAL-1 trusted Linux interface and R31 research benchmark are the starting point. Advance useful foundational capabilities and independent verification before actual simulation capability. Implement small, testable slices, not an entire mathematical library in advance of the first simple simulation. Each phase requires the applicable prerequisites for its workload; unrelated mathematical or physical reference domains do not unnecessarily block it.
+The current ASC-LOCAL-1 trusted Linux interface has 20 operation IDs and 21 capability-revision contracts; the R31 19-operation benchmark is historical. Advance useful foundational capabilities and independent verification before actual simulation capability. Implement small, testable slices, not an entire mathematical library in advance of the first simple simulation. Each phase requires the applicable prerequisites for its workload; unrelated mathematical or physical reference domains do not unnecessarily block it.
 
 ### 1. Exact and verified research foundations — current foundation
 
-- Preserve the existing 19 trusted Linux operations and their independent verification.
+- Preserve the existing 20 trusted Linux operations and their independent verification.
 - Complete R31 benchmark-driven improvements: exact linear inconsistency witness and bounded scalar definite polynomial integral; version changed contracts and test negative cases.
 - Extend typed shapes, units/dimensions, uncertainty and precision semantics as needed; measure safe composition and overhead.
 
 Acceptance: Reproducible local results, independent checks and no regression or inferred production promotion.
 
-### 2. Numerical scientific foundations — fixed dense trial
+### 2. Numerical scientific foundations — fixed scaled dense and sparse trials
 
 - Evaluate the existing asc-python-numerical candidate profile and its applicable dependencies, runtime and execution gates.
 - Add approximate scalar/array semantics, larger dense/sparse matrices, conditioning/residuals, error tolerances, multivariate derivatives, vectors/tensors, quadrature, optimization, probability and uncertainty propagation in bounded slices.
@@ -71,6 +71,10 @@ Define equations, material laws, geometry, initial and boundary conditions, appl
 The existing exact worker's 5 s / 128 MiB / 64 KiB ceilings and narrow syscall scope are not a simulation runtime. Preserve them. Introduce independently reviewed numerical and simulation execution profiles with justified bounded deadlines, memory/CPU/output/storage quotas, controlled scientific files and native libraries, safe cancellation and restart, and separately reviewed parallel execution when required. Retain enforceable network/filesystem and process boundaries; no arbitrary code dispatch or insecure fallback. Pin compatible toolchains per profile, not silently change orchestration runtime.
 
 Use the existing numerical, symbolic, Julia dynamics and DOLFINx candidate profiles as evaluation starting points. Review applicable dependency closure, licenses/provenance, runtime compatibility, resource enforcement and per-capability evidence before admission. No dependency is approved here. Keep mathematical validity, numerical accuracy, physical consistency and empirical validation separate. Verify units, initial/boundary conditions, discretization, independent error and convergence checks, uncertainty, conservation laws and model/reference applicability. A converged solver does not establish scientific truth. Preserve UNKNOWN, NOT_RUN and NOT_APPLICABLE.
+
+## Supplementary statistical sciences track
+
+[ASC-SCI-STAT-ROADMAP-001](STATISTICAL_BEHAVIORAL_ROADMAP.md) extends probability, inference, covariance, graph mathematics and stochastic dynamics with a synthetic psychometrics/personality adapter. ASC-WP-011A is a separate ready entry; ASC-WP-012A and 013A follow applicable accepted slices. Preserve current physical priorities and execution/dependency/empirical holds. These are planning records, not implemented capabilities.
 
 ## Current routing
 

@@ -1,8 +1,8 @@
 # ATTICUS Scientific Computing (ASC)
 
-Open-source, AI-first scientific computing infrastructure for advanced mathematics, physical consistency testing, formal verification and reproducible theoretical research.
+Open-source, AI-first scientific computing infrastructure for advanced mathematics, numerical modeling, physical consistency testing, formal verification, statistical sciences and reproducible research.
 
-**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. A supervised Linux x86-64 worker records real resource use and independently checks each result. Windows supports direct developer examples and the separately scoped reviewed-scalar profile. The `windows-default-deny` candidate has hosted filesystem, loopback and lifecycle evidence; its six required routed-peer cells remain NOT_RUN. Ordinary calls to this candidate return `PROFILE_NOT_ADMITTED`. The local SDK exposes 20 supervised exact operations on Linux x86-64. Public, untrusted and production execution remain on hold.
+**Unreleased scientific research prototype — verified developer capabilities.** Target release `0.1.0-alpha.1`. The supervised Linux SDK supports 20 exact operation IDs (21 capability-revision contracts), including rational arithmetic, polynomial calculus and exact matrix solutions. Separate fixed Linux trials verify dense/sparse numerical computation, adaptive scalar/vector time evolution and transient 1D/2D heat conduction with independent reference and conservation checks. Debian userland and Ubuntu CI are measured; independently booted Debian qualification remains open. Windows supports direct examples and scoped diagnostics; six required routed-peer cells remain NOT_RUN and ordinary default-deny candidate execution returns `PROFILE_NOT_ADMITTED`. General native dispatch, public/untrusted execution and production approval remain held. See [current project maturity and evidence](docs/PROJECT_STATUS.md).
 
 ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
 
@@ -17,6 +17,8 @@ The fixed heat benchmark evolves a homogeneous rod with both ends held at 293.15
 Two further fixed Linux benchmarks solve heat conduction with sparse Crank–Nicolson stepping. A rod with unequal end temperatures verifies a reversal of heat flow at one end. A rectangular plate records complete nodal fields at three times, heat transfer at each of four edges and interval energy balance. Independent continuum and discrete references check both refinement studies. [Asymmetric rod](docs/ASYMMETRIC_ROD_BENCHMARK.md) · [Rectangular plate](docs/HEAT_PLATE_BENCHMARK.md) · [Finite element candidate review](docs/DOLFINX_BACKEND_REVIEW.md)
 
 ## Scientific direction
+
+The [statistical and stochastic research roadmap](docs/STATISTICAL_BEHAVIORAL_ROADMAP.md) adds planned general-purpose probability, psychometrics, graph and stochastic simulation capabilities and a synthetic personality adapter. It does not replace the physical-modeling assignment or imply new solver admission.
 
 Linux-first scientific development, with Debian as the preferred separately verified deployment target and Ubuntu CI; Windows compatibility is maintained independently. Extend mathematical and numerical foundations toward reproducible time-dependent PDE, finite element and coupled multiphysics modeling. COMSOL-class capability is a long-term ambition, not a current feature claim. See [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [machine-readable phase plan](state/scientific_roadmap.json).
 
