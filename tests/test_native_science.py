@@ -83,6 +83,9 @@ class NativeScienceTests(unittest.TestCase):
     def test_exposed_dispatch_is_finite(self):
         self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse", "heat",
                          "asymmetric", "spatial_controls", "plate_space_1", "plate_space_2", "plate_space_3",
-                         "plate_time_1", "plate_time_2", "plate_time_3"})
+                         "plate_time_1", "plate_time_2", "plate_time_3",
+                         "interface_space_1", "interface_space_2", "interface_space_3",
+                         "interface_time_1", "interface_time_2", "interface_time_3",
+                         "interface_homogeneous", "interface_controls", "statistics"})
         with self.assertRaisesRegex(ValueError, "UNSUPPORTED_PROFILE"):
             profile.run("/unused", "arbitrary")

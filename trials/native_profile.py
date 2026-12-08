@@ -19,12 +19,15 @@ sys.path.insert(0, str(ROOT))
 
 from asc.contracts import unique_object
 from asc.dev_worker_child import Filter, Instruction, checked_prctl
+from trials.interface_operations import INTERFACE_OPERATIONS
 from trials.spatial_operations import PLATE_OPERATIONS
 
 TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution", "sparse": "trials.sparse_stencil",
            "heat": "trials.heat_rod", "asymmetric": "trials.asymmetric_rod",
-           **dict.fromkeys(PLATE_OPERATIONS, "trials.heat_plate")}
-SPARSE_SOLVES = {"heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS}
+           **dict.fromkeys(PLATE_OPERATIONS, "trials.heat_plate"),
+           **dict.fromkeys(INTERFACE_OPERATIONS, "trials.thermal_interface"),
+           "statistics": "trials.statistical_foundations"}
+SPARSE_SOLVES = {"heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS, *INTERFACE_OPERATIONS, "cancel_interface"}
 SCIPY_ROLES = {"evolution", "sparse", "cancel_evolution", *SPARSE_SOLVES}
 PROBES = ("traits", "memory", "cpu", "file", "stdout", "stderr", "wait", "cancel", "malformed", "unsupported", "oversized", "cancel_evolution")
 MEMORY = 512 * 1024 * 1024
@@ -133,15 +136,20 @@ def blas_readers(packages):
 def fixed_probe(operation, fd):
     if operation in {"wait", "cancel"}:
         time.sleep(65)
-    elif operation == "cancel_asymmetric":
-        from trials.asymmetric_rod import cancel_probe
+    elif operation in ("cancel_asymmetric", "cancel_interface"):
+        if operation == "cancel_asymmetric":
+            from trials.asymmetric_rod import cancel_probe
+            frame = "ROD_STEP"
+        else:
+            from trials.thermal_interface import cancel_probe
+            frame = "INTERFACE_STEP"
 
         def acknowledge(step, temperature):
-            emit({"frame": "ROD_STEP", "observation": [step, float(temperature)]})
+            emit({"frame": frame, "observation": [step, float(temperature)]})
             time.sleep(65)  # The supervisor cancels at this actual post-solve checkpoint.
 
         cancel_probe(acknowledge)
-        raise RuntimeError("asymmetric cancellation checkpoint missed")
+        raise RuntimeError("thermal cancellation checkpoint missed")
     elif operation == "cancel_evolution":
         import scipy.integrate
         def rhs(time_point, state):
@@ -181,7 +189,7 @@ def fixed_probe(operation, fd):
 def child():
     start = time.monotonic_ns()
     role, parent = sys.argv[1:]
-    if role not in (*TARGETS, *PROBES, "cancel_asymmetric") or platform.machine() != "x86_64" or sys.platform != "linux":
+    if role not in (*TARGETS, *PROBES, "cancel_asymmetric", "cancel_interface") or platform.machine() != "x86_64" or sys.platform != "linux":
         return 61
     libc = ct.CDLL(None, use_errno=True)
     checked_prctl(libc, 1, signal.SIGKILL)
@@ -195,6 +203,8 @@ def child():
     load_start = time.monotonic_ns()
     import numpy as np
     versions = {"numpy": np.__version__}
+    if role == "statistics":
+        import numpy.random
     packages = [(np, "scipy_openblas_get_num_threads64_")]
     if role in SCIPY_ROLES:
         import scipy
@@ -239,7 +249,7 @@ def child():
         return 0
     emit({"frame": "BOUND", "request_sha256": binding})
     before = time.monotonic_ns()
-    if role in PLATE_OPERATIONS:
+    if role in (*PLATE_OPERATIONS, *INTERFACE_OPERATIONS):
         result = mod.run(role)
     elif mod:
         result = mod.run()

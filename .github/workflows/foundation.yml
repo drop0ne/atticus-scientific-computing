@@ -116,7 +116,7 @@ jobs:
           freethreaded: false
       - name: Create the locked numerical environment
         run: python -I -B tools/prepare_numerical_evolution.py --venv "$RUNNER_TEMP/numerical-venv" --output "$RUNNER_TEMP/science-prep.json"
-      - name: Execute and replay fixed numerical, spatial heat and control fixtures
+      - name: Execute and replay fixed physics, statistics, readiness and control fixtures
         run: |
           python -I -B tools/numerical_cycle.py run --directory "$RUNNER_TEMP/science" --python "$RUNNER_TEMP/numerical-venv/bin/python" --preparation "$RUNNER_TEMP/science-prep.json"
           python -I -B tools/numerical_cycle.py verify --directory "$RUNNER_TEMP/science" --revision "$(git rev-parse HEAD)"

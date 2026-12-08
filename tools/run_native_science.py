@@ -18,19 +18,24 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from trials.native_profile import (DIAGNOSTIC, FILE, MEMORY, OUTPUT, PROBES, REQUEST, SCHEMA, SCIPY_ROLES,
-                                  PLATE_OPERATIONS, TARGETS,
+                                  INTERFACE_OPERATIONS, PLATE_OPERATIONS, TARGETS,
                                   canonical, decode, digest)
 
 CHILD = ROOT / "trials/native_profile.py"
-OPERATIONS = (*TARGETS, "controls", "spatial_controls")
+R35_OPERATIONS = ("controls", "dense", "evolution", "sparse", "heat")
+R36_OPERATIONS = (*R35_OPERATIONS, "asymmetric", "spatial_controls", *PLATE_OPERATIONS)
+OPERATIONS = (*TARGETS, "controls", "spatial_controls", "interface_controls")
 EXPECTED = {"traits": "OK", "memory": "OK", "file": "OK", "cpu": "CPU_LIMIT", "wait": "DEADLINE",
             "cancel": "CANCELLED", "stdout": "OUTPUT_LIMIT", "stderr": "DIAGNOSTIC_LIMIT",
             "malformed": "INVALID_REQUEST", "unsupported": "UNSUPPORTED_REQUEST", "oversized": "INVALID_REQUEST", "cancel_evolution": "CANCELLED",
-            "cancel_asymmetric": "CANCELLED"}
+            "cancel_asymmetric": "CANCELLED", "cancel_interface": "CANCELLED"}
 SEQUENCE = (*PROBES, "traits")
-CONTROL_SUITES = {"controls": SEQUENCE, "spatial_controls": ("cancel_asymmetric", "traits")}
+CONTROL_SUITES = {"controls": SEQUENCE, "spatial_controls": ("cancel_asymmetric", "traits"),
+                  "interface_controls": ("cancel_interface", "traits")}
 LEGACY_ENVELOPE = "ASC-NATIVE-TRIAL-1"
-ENVELOPE = "ASC-NATIVE-TRIAL-2"
+SPATIAL_ENVELOPE = "ASC-NATIVE-TRIAL-2"
+ENVELOPE = "ASC-NATIVE-TRIAL-3"
+THERMAL_CHECKPOINT = {"cancel_asymmetric": "ROD_STEP", "cancel_interface": "INTERFACE_STEP"}
 
 
 def need(condition, reason):
@@ -83,6 +88,14 @@ def input_paths(operation, schema):
     if operation in PLATE_OPERATIONS:
         paths += ("trials/heat_plate.py", "trials/heat_plate_v1.json",
                   "asc/spatial_mesh.py", "tools/verify_heat_plate.py")
+    if schema == ENVELOPE:
+        paths += ("trials/interface_operations.py",)
+    if operation in (*INTERFACE_OPERATIONS, "interface_controls"):
+        paths += ("trials/thermal_interface.py", "trials/thermal_interface_v1.json", "asc/spatial_mesh.py",
+                  "tools/verify_thermal_interface.py")
+    if operation == "statistics":
+        paths += ("trials/statistical_foundations.py", "trials/statistical_foundations_v1.json",
+                  "tools/verify_statistical_foundations.py", "asc/statistical_arrays.py", "asc/uncertainty.py")
     return paths
 
 
@@ -210,9 +223,9 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
                                 code = "CANCELLED"
                         elif count == 2 and frame == {"frame": "REJECT", "request_sha256": binding, "code": EXPECTED.get(role)}:
                             record["terminal"] = frame
-                        elif count == 3 and role == "cancel_asymmetric" and frame.get("frame") == "ROD_STEP":
+                        elif count == 3 and role in THERMAL_CHECKPOINT and frame.get("frame") == THERMAL_CHECKPOINT[role]:
                             need(set(frame) == {"frame", "observation"}, "rod checkpoint frame")
-                            check_rod_step(frame["observation"])
+                            check_thermal_step(role, frame["observation"])
                             record["step_observation"] = frame["observation"]
                             code = "CANCELLED"
                         elif count == 3 and role == "cancel_evolution" and frame == {"frame": "RHS", "observation": [0.0, 1.0, -1.0]}:
@@ -258,9 +271,12 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
     return record
 
 
-def check_rod_step(observation):
+def check_thermal_step(role, observation):
     """Check the completed CN step and its physical temperature using the independent oracle."""
-    from tools.verify_asymmetric_rod import check_cancel_sample
+    if role == "cancel_interface":
+        from tools.verify_thermal_interface import check_cancel_sample
+    else:
+        from tools.verify_asymmetric_rod import check_cancel_sample
     check_cancel_sample(observation)
 
 
@@ -282,13 +298,13 @@ def check_case(row, role, result=None):
     need(0 < u["stdout_bytes"] <= caps["stdout"]+1 and 0 <= u["stderr_bytes"] <= caps["stderr"]+1, "channel count")
     rejected = role in ("malformed", "unsupported", "oversized")
     need(row["rhs_observation"] == ([0.0, 1.0, -1.0] if role == "cancel_evolution" else None), "numerical cancellation acknowledgement")
-    if role == "cancel_asymmetric":
-        check_rod_step(row["step_observation"])
+    if role in THERMAL_CHECKPOINT:
+        check_thermal_step(role, row["step_observation"])
     else:
         need("step_observation" not in row, "unexpected spatial checkpoint")
     need(row["bound_sha256"] == (None if rejected else binding), "worker input binding")
     frame = row["terminal"]
-    if role in ("cpu", "stdout", "stderr", "wait", "cancel", "cancel_evolution", "cancel_asymmetric"):
+    if role in ("cpu", "stdout", "stderr", "wait", "cancel", "cancel_evolution", *THERMAL_CHECKPOINT):
         need(frame is None and u["exit"] == -signal.SIGKILL, "negative lifecycle")
         if role == "wait":
             need(u["wall_ns"] >= caps["wall_ms"]*1_000_000, "premature deadline")
@@ -329,8 +345,8 @@ def verify(report, revision=None):
     """Offline envelope checks. Direct process observation and mathematics have separate evidence."""
     op = report["operation"]
     schema = report["schema"]
-    allowed = ("controls", "dense", "evolution", "sparse", "heat") if schema == LEGACY_ENVELOPE else OPERATIONS
-    need(op in allowed and schema in (LEGACY_ENVELOPE, ENVELOPE) and report["admission"] == "HOLD"
+    allowed = {LEGACY_ENVELOPE: R35_OPERATIONS, SPATIAL_ENVELOPE: R36_OPERATIONS, ENVELOPE: OPERATIONS}
+    need(op in allowed.get(schema, ()) and report["admission"] == "HOLD"
          and report["status"] == "PASS" and report["execution_authenticity"] == "UNKNOWN", "envelope")
     identity = report["source"]
     sha = identity["revision"]
@@ -339,6 +355,8 @@ def verify(report, revision=None):
     if revision is not None:
         if schema == LEGACY_ENVELOPE:
             need(not git("ls-tree", "--name-only", sha, "--", "trials/spatial_operations.py"), "legacy producer")
+        if schema == SPATIAL_ENVELOPE:
+            need(not git("ls-tree", "--name-only", sha, "--", "trials/interface_operations.py"), "spatial producer")
         need(revision == sha and identity["clean"] is True and source_matches(sha, identity["sha256"], input_paths(op, schema)),
              "producer revision/clean source closure")
     if op in CONTROL_SUITES:

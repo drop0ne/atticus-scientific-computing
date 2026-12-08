@@ -7,14 +7,14 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.numerical_cycle import FILES, R35_FILES
+from tools.numerical_cycle import FILES, R35_FILES, R36_FILES
 from tools.recover_numerical_checkpoint import recover
 
 
 class HeatCheckpointTests(unittest.TestCase):
     def checkpoint(self, revision="R35"):
         files = {}
-        inventory = R35_FILES if revision == "R35" else FILES
+        inventory = {"R35": R35_FILES, "R36": R36_FILES, "R37": FILES}[revision]
         for name in (*inventory, "manifest.json"):
             data = name.encode("ascii")
             packed = gzip.compress(data, mtime=0)
@@ -43,6 +43,15 @@ class HeatCheckpointTests(unittest.TestCase):
             source.write_text(json.dumps(archive))
             with self.assertRaisesRegex(ValueError, "inventory"):
                 recover(source, "push", "a"*40, Path(temp)/"incomplete")
+
+    def test_interface_and_statistics_inventory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, dest = Path(temp)/"archive", Path(temp)/"captures"
+            archive = self.checkpoint("R37")
+            source.write_text(json.dumps(archive))
+            self.assertEqual(recover(source, "push", "a"*40, dest), len(FILES) + 1)
+            self.assertTrue(all((dest/name).read_bytes() == name.encode("ascii")
+                                for name in ("statistics.json", "interface_homogeneous.json", "readiness.json")))
 
     def test_invalid_payload_or_inventory_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temp:
