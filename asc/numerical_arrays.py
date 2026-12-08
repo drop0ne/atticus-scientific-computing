@@ -13,19 +13,19 @@ def binding(obj):
     return hashlib.sha256(data.encode("ascii")).hexdigest()
 
 
-def _layout(shape, axes, values):
+def _layout(shape, axes, values, allowed_axes):
     if (type(shape) is not list or type(axes) is not list or type(values) is not list
             or len(shape) != len(axes) or len(shape) > 3
             or any(type(n) is not int or not 1 <= n <= 64 for n in shape)
-            or any(type(axis) is not str or axis not in AXES for axis in axes)
+            or any(type(axis) is not str or axis not in allowed_axes for axis in axes)
             or len(axes) != len(set(axes)) or math.prod(shape) > 4096
             or math.prod(shape) != len(values)):
         raise ValueError("ARRAY_LAYOUT")
 
 
-def array(shape, axes, values):
-    """Encode an in-bounds dimensionless scalar or row-major tensor, canonicalizing zero."""
-    _layout(shape, axes, values)
+def _encode(shape, axes, values, schema, allowed_axes):
+    """Encode one dimensionless binary64 array using the selected axis vocabulary."""
+    _layout(shape, axes, values, allowed_axes)
     numbers = []
     for v in values:
         if type(v) not in (int, float):
@@ -37,22 +37,32 @@ def array(shape, axes, values):
         if not math.isfinite(x) or (type(v) is int and int(x) != v):
             raise ValueError("ARRAY_VALUE")
         numbers.append(x if x else 0.0)
-    return {"schema": SCHEMA, "dtype": "float64", "units": "1",
+    return {"schema": schema, "dtype": "float64", "units": "1",
             "shape": shape.copy(), "axes": axes.copy(), "values": numbers}
 
 
-def unpack(obj, axes):
-    """Validate physical dimension, ordered axes, shape and canonical binary64 values."""
+def _decode(obj, axes, schema, allowed_axes):
+    """Decode one array under its exact registered schema and axis vocabulary."""
     if (type(obj) is not dict or set(obj) != {"schema", "dtype", "units", "shape", "axes", "values"}
-            or obj["schema"] != SCHEMA or obj["dtype"] != "float64" or obj["units"] != "1"
+            or obj["schema"] != schema or obj["dtype"] != "float64" or obj["units"] != "1"
             or obj["axes"] != axes):
         raise ValueError("ARRAY_CONTRACT")
     shape, values = obj["shape"], obj["values"]
-    _layout(shape, obj["axes"], values)
+    _layout(shape, obj["axes"], values, allowed_axes)
     for x in values:
         if type(x) is not float or not math.isfinite(x) or (x == 0.0 and math.copysign(1.0, x) < 0):
             raise ValueError("ARRAY_VALUE")
     return shape.copy(), values.copy()
+
+
+def array(shape, axes, values):
+    """Encode an in-bounds dimensionless scalar or row-major tensor, canonicalizing zero."""
+    return _encode(shape, axes, values, SCHEMA, AXES)
+
+
+def unpack(obj, axes):
+    """Validate physical dimension, ordered axes, shape and canonical binary64 values."""
+    return _decode(obj, axes, SCHEMA, AXES)
 
 
 QUANTITY_SCHEMA = "ASC-SI-ARRAY-1"
