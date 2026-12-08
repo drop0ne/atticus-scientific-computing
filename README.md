@@ -75,3 +75,7 @@ Start with `python -m asc.local discover`. The [local SDK and CLI guide](docs/LO
 ## Current Windows verification boundary
 
 See the [default-deny candidate tracker](docs/WINDOWS_DEFAULT_DENY_PROFILE.md), [isolated peer lab](docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md) and [next-action review](docs/NEXT_MILESTONE_R30.md). The PR #31 hosted diagnostic passed on Windows Server Datacenter build 26100; the required isolated-peer evidence is still missing. Do not infer general Windows admission or production readiness from green CI. Resolve the live state before choosing new work.
+
+## Scientific workflow benchmark
+
+Run three synthetic workflows through the trusted Linux x86-64 interface and check their exact rational results independently. The guide describes the polynomial round trip, the full affine solution and the arithmetic chain, with reproducible measurement boundaries. [Benchmark and replay instructions](docs/RESEARCH_REUSE_BENCHMARK.md)

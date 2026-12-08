@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R30",
-  "next_action": "ASC-WP-006A-PEER-EVIDENCE: verify authorized disposable offline host and guest availability, then collect six routed cells and a separate repeat for the intended build. If unavailable retain HOLD and continue independent authorized trusted Linux verification tasks. See docs/NEXT_MILESTONE_R30.md.",
+  "checkpoint": "ASC-CP-20261208-R31",
+  "next_action": "ASC-WP-006A-PEER-EVIDENCE requires access to the authorized isolated Windows pair and an independent repeat. ASC-WP-005A provides the independent trusted Linux scientific verification path. See docs/RESEARCH_REUSE_BENCHMARK.md.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -561,12 +561,72 @@
       "id": "ASC-WP-006A-PEER-EVIDENCE",
       "parent": "ASC-WP-006A",
       "status": "WAITING_FOR_VERIFIED_ISOLATED_PEER",
-      "environment_availability": "NOT_ESTABLISHED_IN_R30_REVIEW",
+      "environment_availability": "UNAVAILABLE_IN_THIS_WORKSPACE",
       "required_scope": "Six routed TCP/UDP cells on IPv4, IPv6 and IPv4-mapped isolated peer; repeat on independently prepared fixture, with existing required checks retained.",
       "entry": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
       "required_outcome": "Native per-cell observations and independent replay, exact build/revision, no missing required evidence, explicit separate scoped admission review.",
       "when_unavailable": "Keep HOLD/NOT_RUN. Do not regenerate worker code solely to replace missing native observations. Continue authorized independent trusted Linux scientific verification work without production promotion.",
-      "parallel_work": "ASC-WP-005A: bounded reproducible workflows using the existing 19-operation ASC-LOCAL-1 interface; compare independent exact expected values, measure reuse costs, preserve failed cases, and propose capability gaps. Do not mark production kernel or benchmark packets DONE or bypass their dependencies."
+      "parallel_work": "ASC-WP-005A: bounded reproducible workflows using the existing 19-operation ASC-LOCAL-1 interface; compare independent exact expected values, measure reuse costs, preserve failed cases, and propose capability gaps. Do not mark production kernel or benchmark packets DONE or bypass their dependencies.",
+      "external_lab_existence": "UNKNOWN",
+      "availability_evidence": "evidence/research_reuse_001/peer_availability.json"
+    }
+  },
+  "scientific_reuse_benchmark": {
+    "packet": "ASC-WP-005A",
+    "interface": "ASC-LOCAL-1",
+    "workloads": [
+      "Polynomial differentiation and normalized integration",
+      "Complete affine solution of a rational linear system",
+      "Exact arithmetic chain"
+    ],
+    "guide": "docs/RESEARCH_REUSE_BENCHMARK.md",
+    "production_enabled": false,
+    "runner": "tools/run_research_reuse.py",
+    "offline_checker": "tools/verify_research_reuse.py",
+    "fixtures": "tools/research_reuse_cases.py",
+    "controls": [
+      "polynomial_degree_limit",
+      "inconsistent_system",
+      "scalar_zero_divisor"
+    ],
+    "local_evidence": {
+      "path": "evidence/research_reuse_001/local.json",
+      "producer_revision": "194047bfb2f5177aa0bedb447b98524f4f0f9821",
+      "bytes": 163004,
+      "sha256": "0585c8845b0f1cdedd93374780b8a0d85f385e65e6b2620bb0fb35f521bd36b0",
+      "fixture_repeats": 3,
+      "workflow_samples": 18,
+      "worker_calls": 33,
+      "distinct_capabilities": 7,
+      "successful_exact_results": 27,
+      "expected_errors": {
+        "OUTPUT_LIMIT_EXCEEDED": 3,
+        "INVALID_OPERATION": 3
+      },
+      "independent_fixture_checks_passed": 18,
+      "in_process_baselines_passed": 18,
+      "offline_replay": "VERIFIED",
+      "scientific_checks": {
+        "empirical": "NOT_APPLICABLE",
+        "execution_authenticity": "UNKNOWN",
+        "mathematical": "PASS",
+        "numerical": "NOT_APPLICABLE",
+        "physical": "NOT_APPLICABLE"
+      }
+    },
+    "next_proposals": [
+      "Checkable exact contradiction witness for an inconsistent linear system",
+      "Bounded exact definite integral returning a scalar"
+    ],
+    "proposal_status": "PROPOSED_ONLY",
+    "ci_evidence": "The Linux foundation job emits its independent report for each measured revision. Use the R31 public checkpoint for verified post-merge job and report identities.",
+    "windows_peer_preflight": {
+      "path": "evidence/research_reuse_001/peer_availability.json",
+      "bytes": 2204,
+      "sha256": "666392dbbb757e03d0889c251e2f418e755220dfc9170530d1ca6f432ea33e43",
+      "packets_sent": 0,
+      "routed_cells": "NOT_RUN",
+      "independent_repeat": "NOT_RUN"
     }
   }
 }

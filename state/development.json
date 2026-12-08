@@ -75,5 +75,12 @@
     "tracker": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
     "hosted_evidence": "evidence/construction_001/windows_default_profile_hosted.json",
     "routed_coverage": "SIX_REQUIRED_CELLS_NOT_RUN"
+  },
+  "scientific_reuse_benchmark": {
+    "packet": "ASC-WP-005A",
+    "scope": "TRUSTED_LINUX_DEVELOPER_VERIFICATION",
+    "guide": "docs/RESEARCH_REUSE_BENCHMARK.md",
+    "evidence": "evidence/research_reuse_001/local.json",
+    "local_replay": "VERIFIED"
   }
 }
