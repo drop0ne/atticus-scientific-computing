@@ -267,6 +267,15 @@ def validate(root=ROOT):
             and combined.get("general_windows_dispatch") is False
             and combined.get("production_enabled") is False):
         raise ValueError("Invalid Windows combined GCD scope")
+    python_trial = construction.get("windows_python_arithmetic_trial", {})
+    if (d.get("windows_python_arithmetic_scope") != "FIXED_TRUSTED_TRIAL_ONLY"
+            or python_trial.get("scope") != d["windows_python_arithmetic_scope"]
+            or python_trial.get("entry_point") != "asc.dev_windows_python.run_python_trial"
+            or python_trial.get("implementation") != "asc.dev_arithmetic.compute_trusted"
+            or python_trial.get("network") != "UNVERIFIED"
+            or any(python_trial.get(key) is not False for key in
+                   ("general_windows_dispatch", "public_execution", "untrusted_execution", "production_enabled"))):
+        raise ValueError("Invalid Windows CPython arithmetic trial scope")
     resumption = load("resumption.json", root)
     if (construction.get("checkpoint") != resumption.get("checkpoint_id")
             or resumption["workspace_construction"].get("status") != construction["status"]):

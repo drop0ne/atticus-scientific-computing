@@ -32,3 +32,4 @@
 - Add a fixed Windows Job Object control trial, native evidence, cross-platform refusal tests and the R18 resumption checkpoint.
 - Add Windows AppContainer identity, protected-file and controlled IPv4 loopback diagnostics with separate observations and R19 resumption evidence.
 - Exercise a fixed .NET GCD under both Windows controls in one process, and independently verify its scalar result in the CPython supervisor.
+- Exercise the pinned Windows CPython interpreter and ASC exact arithmetic together under the Job Object and AppContainer in a fixed developer trial. Add independent result checks and R20 resumption evidence.

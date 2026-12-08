@@ -74,3 +74,5 @@ The definition of done is actual verified computation and evidence for the suppo
 [Windows control construction](WINDOWS_WORKER_CONSTRUCTION.md) extends C001-C. Run fixed native control probes under the pinned Windows runtime. The versioned developer acceptance record requires Windows arithmetic refusal.
 
 The [Windows AppContainer trial](WINDOWS_APPCONTAINER_TRIAL.md) extends the control evidence. Read its per-control limits and actual CI outcome together with the Job Object receipt before evaluating the integrated worker.
+
+R20 moves the fixed Windows calculation to the pinned CPython interpreter and the same ASC arithmetic module used by the direct examples. Reproduce and interpret the per-run measurements using the [Windows CPython trial guide](WINDOWS_PYTHON_ARITHMETIC.md).

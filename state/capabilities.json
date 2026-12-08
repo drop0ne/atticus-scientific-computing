@@ -1,5 +1,5 @@
 {
   "schema_version": 1,
   "capabilities": [],
-  "note": "No callable mathematical or physical capabilities implemented or approved."
+  "note": "The public production registry has zero approved capabilities. See state/developer_acceptance.json for the separately tested developer arithmetic."
 }
