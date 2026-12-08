@@ -14,6 +14,8 @@ Stable check ID/version, target quantity/equation, mathematical assumptions, ref
 Statuses: PASS, FAIL, UNKNOWN, NOT_APPLICABLE, NOT_RUN. Record each dimension separately; do not aggregate UNKNOWN into PASS. Report conflict magnitude and source; experimental theories may be assessed without promotion. Formal proofs are conditional on formalization and axioms, and numerical agreement is not a proof.
 
 ## Initial benchmark backlog
+
+The [trusted Linux research reuse benchmark](RESEARCH_REUSE_BENCHMARK.md) records exact polynomial, affine-system and scalar workflow checks, their error controls, and measured verification costs. Its measurements apply to the specified dimensionless fixtures.
 Exact algebra identity and counterexample; analytic derivative/integral cross-check; ODE convergence and energy conservation where applicable; unit mismatch rejection; Newtonian limit of a specified relativistic model; reproducibility under pinned dependencies. These are proposed test cases, not executed results. Avoid any claim that the foundation is physics-certified.
 
 ## Implemented scalar evidence prototype

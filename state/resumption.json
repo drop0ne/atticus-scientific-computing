@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R30",
+  "checkpoint_id": "ASC-CP-20261208-R31",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,13 +57,13 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R29.json",
-    "drive_id": "1zdjDfUNe2t9kYUl2AOsi9g5vlPSqYA-t",
-    "sha256": "e9e7eaf4aa9463b720587e7a154117a569504780bf5b9977ac8a36bab6983891",
-    "bytes": 88998,
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R30.json",
+    "drive_id": "1aeccoarWnxaWFg7p4ra6bOq_zVKhjYq0",
+    "bytes": 5408,
+    "sha256": "e7de506b3a3ee3d862d8cae01bd9ce7d14e1c96f34dd72972038b53229487469",
     "digest_scope": "Exact downloaded file bytes",
-    "main": "b05df3206a3c4a2523721015a898aab3b1d0a419",
-    "disposition": "MERGED_VERIFIED_DEVELOPER_DIAGNOSTIC_ONLY_ADMISSION_HOLD"
+    "main": "33d89144d9733b798cb8f13e11132c0cf7340346",
+    "disposition": "MERGED_VERIFIED_DOCUMENTATION_ONLY_ADMISSION_HOLD"
   },
   "bootstrap": [
     "README.md",
@@ -197,12 +197,14 @@
         "id": "ASC-WP-006A-PEER-EVIDENCE",
         "parent": "ASC-WP-006A",
         "status": "WAITING_FOR_VERIFIED_ISOLATED_PEER",
-        "environment_availability": "NOT_ESTABLISHED_IN_R30_REVIEW",
+        "environment_availability": "UNAVAILABLE_IN_THIS_WORKSPACE",
         "required_scope": "Six routed TCP/UDP cells on IPv4, IPv6 and IPv4-mapped isolated peer; repeat on independently prepared fixture, with existing required checks retained.",
         "entry": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
         "required_outcome": "Native per-cell observations and independent replay, exact build/revision, no missing required evidence, explicit separate scoped admission review.",
         "when_unavailable": "Keep HOLD/NOT_RUN. Do not regenerate worker code solely to replace missing native observations. Continue authorized independent trusted Linux scientific verification work without production promotion.",
-        "parallel_work": "ASC-WP-005A: bounded reproducible workflows using the existing 19-operation ASC-LOCAL-1 interface; compare independent exact expected values, measure reuse costs, preserve failed cases, and propose capability gaps. Do not mark production kernel or benchmark packets DONE or bypass their dependencies."
+        "parallel_work": "R31 exercised the independent ASC-WP-005A developer benchmark. Replay its public evidence separately from the Windows admission decision.",
+        "external_lab_existence": "UNKNOWN",
+        "availability_evidence": "evidence/research_reuse_001/peer_availability.json"
       }
     },
     {
@@ -225,7 +227,8 @@
         "docs/REFERENCE_ARTIFACT_TRIAL.md",
         "state/reference_artifact_trial.json",
         "state/reference_artifact_receipts.json",
-        "docs/NEXT_MILESTONE_R30.md"
+        "docs/NEXT_MILESTONE_R30.md",
+        "docs/RESEARCH_REUSE_BENCHMARK.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -236,12 +239,13 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "PR #16 recheck matched both observed pins (run 47954686931); CODATA three rows and PDG header/date/data presence only.",
+      "progress": "PR #16 recheck matched both observed pins (run 47954686931); CODATA three rows and PDG header/date/data presence only. R31 adds the trusted Linux scientific reuse benchmark.",
       "remaining": [
         "Independently authenticate sources and resolve rights, transformations, uncertainty and applicability.",
         "External Lean/Z3 receipts and actual model-specific verification remain open."
       ],
-      "parallel_developer_benchmark": "When the lab is unavailable, measure existing trusted Linux ASC-LOCAL-1 reuse with public/synthetic problems and independent expected values. Preserve scope and actual measurements; no new approval."
+      "parallel_developer_benchmark": "R31 local receipt verified at 194047bfb2f5177aa0bedb447b98524f4f0f9821. Its 18 samples made 33 supervised calls and returned 27 exact values and six expected errors. Replay evidence/research_reuse_001/local.json at its producer revision. An independently checkable exact contradiction witness is the next proposed mathematical capability.",
+      "local_receipt": "evidence/research_reuse_001/local.json"
     },
     {
       "id": "ASC-WP-008A",
@@ -354,25 +358,18 @@
     }
   ],
   "verified_continuation": {
-    "main": "b05df3206a3c4a2523721015a898aab3b1d0a419",
-    "tested_pr_head": "6aafc07e606d5ba2eb1db2c3a7e1218d56135824",
-    "pr": 31,
-    "tree": "ae3c97bf4d74785ff396aa764421e624bcfe55b5",
+    "pr": 32,
+    "tested_pr_head": "b88f5e638a97dca91bdb98ade90c9ce4d7133a27",
+    "main": "33d89144d9733b798cb8f13e11132c0cf7340346",
+    "tree": "2b131f12f31e94c6c6ba0b2937c7d1f9def796ef",
     "ci_runs": [
-      48070889642,
-      48070889857,
-      48071616908,
-      48071616673
+      48076989747,
+      48076989872,
+      48077382665,
+      48077382652
     ],
-    "status": "MERGED_VERIFIED_AFTER_SAME_REVISION_RETRY",
-    "scope": "Hosted Windows candidate diagnostic, not admission",
-    "final_pr_windows_retry": {
-      "run": 48070889642,
-      "initial_failed_job": 147493134066,
-      "successful_retry_job": 147494485774,
-      "observed": "Older structured GCD exceeded 1,000 ms; no accepted output, cleanup recorded.",
-      "underlying_cause": "UNKNOWN"
-    }
+    "status": "MERGED_VERIFIED",
+    "scope": "R30 documentation reconciliation. Windows candidate admission remained on hold."
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -466,7 +463,14 @@
       "network": "UNKNOWN",
       "admission": "HOLD",
       "ordinary_execution": "PROFILE_NOT_ADMITTED",
-      "archive_sha256": "e9e7eaf4aa9463b720587e7a154117a569504780bf5b9977ac8a36bab6983891"
+      "archive_sha256": "e9e7eaf4aa9463b720587e7a154117a569504780bf5b9977ac8a36bab6983891",
+      "preceding_pr_retry": {
+        "run": 48070889642,
+        "initial_failed_job": 147493134066,
+        "successful_retry_job": 147494485774,
+        "observed": "Older structured GCD exceeded 1,000 ms; no accepted output, cleanup recorded.",
+        "underlying_cause": "UNKNOWN"
+      }
     }
   }
 }

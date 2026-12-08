@@ -1,0 +1,57 @@
+# Exact research workflows through ASC-LOCAL-1
+
+ASC-WP-005A uses three synthetic research workflows and three controls to measure what a local developer can compute, verify and reuse with the existing 19-operation catalog. The benchmark calls the supervised Linux x86-64 SDK with pinned standard-GIL CPython 3.14.10. No additional scientific backend or reference dataset is required. The Windows peer lab remains an external prerequisite for a different packet. [Lab availability record](../evidence/research_reuse_001/peer_availability.json)
+
+## Mathematical results
+
+All inputs are exact and dimensionless. Polynomial coefficients are in ascending order in ℚ[x]. Matrix column indices start at zero. Each dependent request consumes the actual preceding result. Each successful step is verified from its original request bytes, then the completed workflow is compared with a hand-derived answer and a separate standard-library calculation.
+
+| Workflow | Expected result and independent check |
+| --- | --- |
+| Polynomial round trip | Differentiate P = 7/3 − 2x/5 + 5x³/4 − 3x⁴/7, then integrate with F(0) = 0. The result is P − 7/3. Five distinct exact evaluations and the degree-four bound determine the polynomial. A nonzero recovered constant fails. |
+| Complete affine system | For A with rows (2,−1,0,3), (0,0,3,−2), (4,−2,3,4) and b = (5,−1,9), the solutions are (5/2,0,−1/3,0) + s(1/2,1,0,0) + t(−3/2,0,2/3,1), for rational s,t. A nonzero minor and the row dependency give rank two. Residuals and the independent unit coordinates in columns 1 and 3 prove the basis spans the nullspace. The baseline uses rational elimination for rank and Cramer's rule for the pivot coordinates. |
+| Scalar chain | Compute gcd(−84,30) = 6, multiply by −7/15, add 11/6, then divide by −29/14. The result is 7/15. An independent integer identity checks the final value. |
+| Degree ceiling | Integrating x³² with zero constant would require coefficient 1/33 at degree 33. The bounded polynomial operation returns OUTPUT_LIMIT_EXCEEDED with no output. |
+| Inconsistent system | Change only the last component of b to 10. The third row of A equals twice the first plus the second, while 10 ≠ 2(5) − 1. The solver returns a successful INCONSISTENT classification, rank 2 and augmented rank 3. |
+| Zero divisor | Add −5/7 and 5/7, then pass the computed zero into a division. The division returns INVALID_OPERATION with no output. |
+
+The local run produced 18 workflow samples in three repetitions. All 27 successful worker outputs passed SDK verification. All six expected error receipts matched the worker's input digest and preserved their specific codes. Their output-level mathematical checks are NOT_RUN. The verifier also checks that every expected step occurred and that a measured receipt was never substituted for a second execution. Physical consistency, numerical approximation and empirical confirmation are NOT_APPLICABLE for the fixtures. Execution authenticity remains UNKNOWN on offline replay. [Fixture definitions and oracles](../tools/research_reuse_cases.py) · [Original local report](../evidence/research_reuse_001/local.json)
+
+## Execution and verification costs
+
+Local medians in milliseconds, n = 3 per workflow. Each SDK execute call launches one constrained worker and includes control setup, computation, the supervisor's checks and teardown. SDK recheck measures a separate offline verify_result call per step. Final check measures the workflow-specific certificate. The in-process baseline constructs the same result or detects the same domain boundary with Python integers, math.gcd and fractions.Fraction. It uses the fixed synthetic cases, omits the worker and receipt machinery, and excludes final comparison. These timings compare the cost of obtaining the answers through the two paths. They do not estimate algorithm-only speed, engineering hours or model tokens.
+
+| Workflow | Calls per repetition | Direct baseline | SDK execute, summed | SDK recheck, summed | Final check | End-to-end ASC workflow |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Polynomial round trip | 2 | 0.050 | 208.628 | 0.180 | 0.151 | 209.049 |
+| Complete affine system | 1 | 0.066 | 105.331 | 0.630 | 0.094 | 106.123 |
+| Scalar chain | 4 | 0.008 | 371.069 | 0.267 | 0.026 | 371.761 |
+| Degree ceiling | 1 | 0.005 | 94.009 | 0.259 | 0.002 | 94.405 |
+| Inconsistent system | 1 | 0.060 | 94.937 | 0.432 | 0.010 | 95.538 |
+| Zero divisor | 2 | 0.011 | 186.789 | 0.129 | 0.001 | 187.117 |
+
+Setup in a fresh driver process took 18.717 ms for the SDK import and 0.960 ms for discovery. The largest measured worker peak RSS was 21,008,384 bytes. Timing uses a monotonic clock. End-to-end covers input construction, serialization, execution, SDK rechecks and collecting step evidence. It excludes baseline execution, final workflow verification, report serialization and disk I/O. Each column is independently aggregated. No warm worker or batch mode was used. Three sequential observations on one host give a local cost comparison; repeat on the deployment host for a performance decision.
+
+## Reuse and capability priorities
+
+The six workflows used seven distinct catalog operations in 33 actual worker invocations. Integration was reused for a valid round trip and its degree boundary. The same general solver classified both systems, and the same add and divide operations served the scalar chain and zero-divisor control. Clients supplied only typed arguments and chaining logic. All 33 calls reused the existing OS controls, request binding, typed receipts and result-verification API. The comparison baseline and independent certificates live in the benchmark only.
+
+1. **Expose an exact inconsistency witness.** The solver already answers consistency and rank. To certify the inconsistent example independently, the caller supplies y = (−2,−1,1) and checks yᵀA = 0 and yᵀb = 1. A solver result carrying such a witness would give consumers a short, checkable certificate without reconstructing the row dependence. Existing transpose and homogeneous-solve operations can help construct candidates. A follow-up should test witness correctness and absence on consistent systems.
+2. **Evaluate a bounded definite polynomial integral with scalar output.** The degree-32 control demonstrates an output representation boundary. On the same input, the definite integral over [0,1] would be 1/33 and fits the scalar contract. This is a proposed extension; its performance and demand beyond this fixture are unmeasured. Keep the degree-32 output ceiling for polynomial-valued antiderivatives.
+
+The three positive workflows needed no new primitive. The four-call scalar chain had the highest execution cost. This supports evaluating the engineering cost of supervised composition separately from adding mathematical operations. No change to isolation or the production and untrusted-execution holds follows from these measurements.
+
+## Reproduce and replay
+
+Use a clean checkout with the pinned interpreter. The local report was produced on revision `194047bfb2f5177aa0bedb447b98524f4f0f9821`. Its 163,004 original bytes, including the final LF, have SHA-256 `0585c8845b0f1cdedd93374780b8a0d85f385e65e6b2620bb0fb35f521bd36b0`. Each request is stored as its exact ASCII string. Each receipt hash covers compact, sorted, ASCII JSON bytes without a trailing newline.
+
+```sh
+python tools/verify_research_reuse.py evidence/research_reuse_001/local.json --revision 194047bfb2f5177aa0bedb447b98524f4f0f9821
+python tools/summarize_research_reuse.py evidence/research_reuse_001/local.json
+python tools/run_research_reuse.py --repeats 3 --output /tmp/asc-reuse-fresh.json
+python tools/verify_research_reuse.py /tmp/asc-reuse-fresh.json --revision "$(git rev-parse HEAD)"
+```
+
+Use a fresh output filename for each run. The driver accepts one to five repeats and records unsuccessful worker receipts. A failed scientific or control check gives the command a nonzero exit status. The verifier requires the measured source digests, reproduces exact requests from the previous verified outputs and checks every error disposition and workflow certificate. A changed output, dropped basis vector, substituted digest or duplicated receipt fails replay. Reported timings and process identities are observations whose internal consistency can be checked offline.
+
+The Linux foundation job repeats the entire measurement and offline replay on a separate runner. Its log contains numbered `ASC_REUSE_PART` lines followed by the complete report's byte length and SHA-256. To recover the original file, remove the CI timestamp and the marker and index from each line, concatenate the JSON fragments in index order, append one LF, and verify the resulting digest. Final CI identities and checkpoint links appear in the R31 public archive. [Measurement driver](../tools/run_research_reuse.py) · [Offline verifier](../tools/verify_research_reuse.py) · [Resumption](../RESUME.md)

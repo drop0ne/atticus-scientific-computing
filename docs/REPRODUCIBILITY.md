@@ -4,6 +4,8 @@ ASC is pre-alpha and unreleased. Cite Jacob Dougherty, *ATTICUS Scientific Compu
 
 ## Reproduce the verified foundation
 
+For the ASC-WP-005A trusted Linux benchmark, the frozen workload, separate in-process baseline, full worker receipts, cost breakdown and commands for running and replaying the three repetitions are in the [research reuse benchmark](RESEARCH_REUSE_BENCHMARK.md).
+
 Use an authorized checkout at an immutable commit, standard CPython 3.14.10 x64, a clean understood worktree, and record OS/architecture/toolchain. Run:
 
 ```sh

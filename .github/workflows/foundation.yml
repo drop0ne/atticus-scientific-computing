@@ -61,6 +61,11 @@ jobs:
         run: python tools/run_exact_kernel_examples.py
       - name: Verify the developer interface catalog on this platform
         run: python tools/run_local_math_examples.py
+      - name: Measure and independently replay trusted Linux research workflows
+        if: runner.os == 'Linux'
+        run: |
+          python tools/run_research_reuse.py --output "$RUNNER_TEMP/asc-reuse.json" --emit-evidence
+          python tools/verify_research_reuse.py "$RUNNER_TEMP/asc-reuse.json" --revision "$(git rev-parse HEAD)"
       - name: Resume report
         run: python tools/resume.py
 
