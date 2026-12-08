@@ -18,6 +18,7 @@ from . import dev_windows_appcontainer as container
 from . import dev_windows_combined as combined
 from . import dev_windows_job as jobs
 from .contracts import ContractError, decode_request, fields, require, unique_object
+from .dev_windows_loopback_audit import observe_loopback_block
 from .dev_windows_python_child import fixed_request
 from .dev_windows_staging import stage_python
 from .dev_worker import _check_math
@@ -222,9 +223,16 @@ def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, 
     usage.update(exit_code=exit_code.value, live_peak_process_memory_bytes=peak_process,
                  live_peak_job_memory_bytes=peak_job, peak_job_memory_bytes=max(peak_job, terminal.PeakJobMemoryUsed),
                  peak_process_memory_bytes=max(peak_process, terminal.PeakProcessMemoryUsed))
-    obs["active_processes_after"] = jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses
-    if obs["active_processes_after"] != 0:
-        raise container._Unavailable("TRANSPORT_JOB_NOT_EMPTY")
+    # A signaled process can precede its removal from the Job accounting table.
+    # Keep the Job handle open and require an actual zero readback during cleanup.
+    cleanup_deadline = time.monotonic() + 5
+    while True:
+        obs["active_processes_after"] = jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses
+        if obs["active_processes_after"] == 0:
+            break
+        if time.monotonic() >= cleanup_deadline:
+            raise container._Unavailable("TRANSPORT_JOB_NOT_EMPTY")
+        time.sleep(0.005)
     return bytes(data) if not failure else b"", failure
 
 
@@ -266,6 +274,25 @@ def _terminal(data, row, request):
                    code=None if passed else "VERIFICATION_FAILED", output=reply["output"] if passed else None)
 
 
+def _corroborate_loopback(row, port, executable):
+    """Attribute a socket timeout only if the event service identifies this exact flow."""
+    obs = row["observations"]
+    reply = obs.get("child_controls", {})
+    if (row["network"] != "HOLD_PENDING_EXPLICIT_DENIAL" or not row["worker_request_sha256"]
+            or obs.get("positive_before") is not True or obs.get("positive_after") is not True
+            or obs.get("restricted_loopback_accepted") is not False
+            or obs.get("loopback_policy", {}).get("status") != "NOT_EXEMPT"
+            or (reply.get("network_outcome"), reply.get("network_winerror"))
+            not in (("WAIT_EXPIRED", None), ("WINSOCK_ERROR", 10060))):
+        return
+    audit = observe_loopback_block(row["usage"]["worker_pid"], port, executable,
+                                   obs["resume_utc_ns"], obs["reaped_utc_ns"])
+    obs["loopback_audit"] = audit
+    if audit == {"status": "MATCHED", "event_id": 5157, "filter_origin": "AppContainer Loopback",
+                 "native_error": None, "policy_modified": False}:
+        row["network"] = "IPV4_LOOPBACK_WFP_BLOCK_OBSERVED"
+
+
 def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
     limits, obs, usage = row["limits"], row["observations"], row["usage"]
     start = time.monotonic_ns()
@@ -285,10 +312,12 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
                 raise container._Unavailable("STAGED_PROGRAM_IDENTITY_MISMATCH")
             row["identity"] = {"program_sha256": digest, "stage_manifest_sha256": staged.identity["manifest_sha256"],
                                "python_version": platform.python_version()}
+            obs["resume_utc_ns"] = time.time_ns()
 
         def wait_for_exit(context, proc):
             nonlocal data, failure
             data, failure = _observe(context, proc, native, job, pipes, staged.executable, payload, cancel, start, deadline, row)
+            obs["reaped_utc_ns"] = time.time_ns()
 
         try:
             exit_code = container._launch_confined(api, env, cwd, obs, sid, name, workload="transport",
@@ -347,9 +376,10 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
             marker.write_bytes(b"*")
             listener.bind(("127.0.0.1", 0))
             listener.listen(3)
+            port = listener.getsockname()[1]
             obs["positive_before"] = _positive(listener, marker)
             env = {"SystemRoot": str(cwd.parent), "ASC_MARKER": str(marker),
-                   "ASC_PORT": str(listener.getsockname()[1])}
+                   "ASC_PORT": str(port)}
             with container._temporary_profile(api) as (sid, name):
                 with stage_python(sid, name, structured=True) as staged:
                     if not staged.identity["pre_launch_readback"]:
@@ -365,6 +395,7 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
             row.update(status="CANCELLED" if failure == "CANCELLED" else "ERROR", code=failure)
         else:
             _terminal(data, row, request)
+            _corroborate_loopback(row, port, staged.executable)
     except container._Unavailable as failure:
         row.update(code=failure.step, native_error=failure.error)
     except (KeyError, UnicodeError, TypeError, ValueError, RecursionError):

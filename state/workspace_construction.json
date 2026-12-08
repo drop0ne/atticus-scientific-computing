@@ -254,6 +254,10 @@
     "worker_digest": "SHA-256",
     "general_dispatch": false,
     "production_enabled": false,
-    "untrusted_execution": false
+    "untrusted_execution": false,
+    "receipts": [
+      "evidence/construction_001/windows_structured_initial_runs.json",
+      "evidence/construction_001/windows_structured_transport.json"
+    ]
   }
 }

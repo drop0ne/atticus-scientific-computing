@@ -1,0 +1,378 @@
+{
+  "head": "5e931c9123b2bee9a5d787aa26ef12721cf9cbe1",
+  "workflow_run": 47980650230,
+  "job": 147188865461,
+  "foundation": "FAIL",
+  "reason": "One separate division-by-zero test read a nonempty Job at the first accounting sample after the process signaled. The runner independently completed all eleven cases.",
+  "criterion_status": "PASS",
+  "cases": [
+    {
+      "case": "math.rational.add",
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "worker_request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "request_bytes": 346,
+      "result": {
+        "denominator": "6",
+        "numerator": "1",
+        "type": "rational"
+      },
+      "status": "SUCCESS",
+      "code": null,
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 336166600,
+        "exit_code": 0,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 14213120,
+        "live_peak_process_memory_bytes": 12992512,
+        "output_bytes": 390,
+        "peak_job_memory_bytes": 14213120,
+        "peak_process_memory_bytes": 12992512,
+        "stderr_bytes": 101,
+        "stdout_bytes": 289,
+        "wall_ns": 336249100,
+        "worker_pid": 1572,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "math.rational.multiply",
+      "request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+      "worker_request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+      "request_bytes": 357,
+      "result": {
+        "denominator": "3",
+        "numerator": "-2",
+        "type": "rational"
+      },
+      "status": "SUCCESS",
+      "code": null,
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 285767400,
+        "exit_code": 0,
+        "input_bytes": 361,
+        "live_peak_job_memory_bytes": 14254080,
+        "live_peak_process_memory_bytes": 13037568,
+        "output_bytes": 391,
+        "peak_job_memory_bytes": 14254080,
+        "peak_process_memory_bytes": 13037568,
+        "stderr_bytes": 101,
+        "stdout_bytes": 290,
+        "wall_ns": 285846700,
+        "worker_pid": 1644,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "math.rational.divide",
+      "request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+      "worker_request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+      "request_bytes": 329,
+      "result": {
+        "denominator": "3",
+        "numerator": "-10",
+        "type": "rational"
+      },
+      "status": "SUCCESS",
+      "code": null,
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 246918200,
+        "exit_code": 0,
+        "input_bytes": 333,
+        "live_peak_job_memory_bytes": 14184448,
+        "live_peak_process_memory_bytes": 12967936,
+        "output_bytes": 392,
+        "peak_job_memory_bytes": 14184448,
+        "peak_process_memory_bytes": 12967936,
+        "stderr_bytes": 101,
+        "stdout_bytes": 291,
+        "wall_ns": 246990400,
+        "worker_pid": 1828,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "math.integer.gcd",
+      "request_sha256": "60240b19db6c6d0136e017fcfbd1d6de893720413ef500d21dd48af38df7fab3",
+      "worker_request_sha256": "60240b19db6c6d0136e017fcfbd1d6de893720413ef500d21dd48af38df7fab3",
+      "request_bytes": 16384,
+      "result": {
+        "type": "integer",
+        "value": "42"
+      },
+      "status": "SUCCESS",
+      "code": null,
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 279496300,
+        "exit_code": 0,
+        "input_bytes": 16388,
+        "live_peak_job_memory_bytes": 13991936,
+        "live_peak_process_memory_bytes": 12775424,
+        "output_bytes": 368,
+        "peak_job_memory_bytes": 13991936,
+        "peak_process_memory_bytes": 12775424,
+        "stderr_bytes": 101,
+        "stdout_bytes": 267,
+        "wall_ns": 279567000,
+        "worker_pid": 3048,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "math.rational.add.newline",
+      "request_sha256": "0b23707202a3f026e7f8b8c7253a8d088728e5bfd6dddcef3428319918ad93a5",
+      "worker_request_sha256": "0b23707202a3f026e7f8b8c7253a8d088728e5bfd6dddcef3428319918ad93a5",
+      "request_bytes": 347,
+      "result": {
+        "denominator": "6",
+        "numerator": "1",
+        "type": "rational"
+      },
+      "status": "SUCCESS",
+      "code": null,
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 280392000,
+        "exit_code": 0,
+        "input_bytes": 351,
+        "live_peak_job_memory_bytes": 14499840,
+        "live_peak_process_memory_bytes": 13295616,
+        "output_bytes": 390,
+        "peak_job_memory_bytes": 14499840,
+        "peak_process_memory_bytes": 13295616,
+        "stderr_bytes": 101,
+        "stdout_bytes": 289,
+        "wall_ns": 280461900,
+        "worker_pid": 9200,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "wide",
+      "request_sha256": "aef46f75ed0e7d953e087b8f2e69d54cec4c01201d27df7366507058b6b1eaad",
+      "worker_request_sha256": "aef46f75ed0e7d953e087b8f2e69d54cec4c01201d27df7366507058b6b1eaad",
+      "request_bytes": 451,
+      "result": {
+        "denominator": "2",
+        "numerator": "-9999999999999999999999999999999999999999999999999999999999990999999999999999999999999999999999999999999999999999999999999",
+        "type": "rational"
+      },
+      "status": "SUCCESS",
+      "code": null,
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 244546900,
+        "exit_code": 0,
+        "input_bytes": 455,
+        "live_peak_job_memory_bytes": 14336000,
+        "live_peak_process_memory_bytes": 13135872,
+        "output_bytes": 511,
+        "peak_job_memory_bytes": 14336000,
+        "peak_process_memory_bytes": 13135872,
+        "stderr_bytes": 101,
+        "stdout_bytes": 410,
+        "wall_ns": 244620700,
+        "worker_pid": 8728,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "division by zero",
+      "request_sha256": "ed03f3448abaf703ee5c329bd1332c7e3826e4656d562e5b5a6894cd05bce270",
+      "worker_request_sha256": "ed03f3448abaf703ee5c329bd1332c7e3826e4656d562e5b5a6894cd05bce270",
+      "request_bytes": 314,
+      "result": null,
+      "status": "ERROR",
+      "code": "INVALID_OPERATION",
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 287074600,
+        "exit_code": 0,
+        "input_bytes": 318,
+        "live_peak_job_memory_bytes": 14282752,
+        "live_peak_process_memory_bytes": 13066240,
+        "output_bytes": 356,
+        "peak_job_memory_bytes": 14282752,
+        "peak_process_memory_bytes": 13066240,
+        "stderr_bytes": 101,
+        "stdout_bytes": 255,
+        "wall_ns": 287142700,
+        "worker_pid": 8340,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "overflow",
+      "request_sha256": "b5ccba178c4f117e9753d26e3b8bda74f8fa7b3322f81c0ffc83140efe503a30",
+      "worker_request_sha256": "b5ccba178c4f117e9753d26e3b8bda74f8fa7b3322f81c0ffc83140efe503a30",
+      "request_bytes": 565,
+      "result": null,
+      "status": "ERROR",
+      "code": "OUTPUT_LIMIT_EXCEEDED",
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "child_controls": {
+        "marker_read_winerror": 5,
+        "network_outcome": "WAIT_EXPIRED",
+        "network_winerror": null,
+        "source_write_winerror": 5
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 285837500,
+        "exit_code": 0,
+        "input_bytes": 569,
+        "live_peak_job_memory_bytes": 14872576,
+        "live_peak_process_memory_bytes": 13672448,
+        "output_bytes": 360,
+        "peak_job_memory_bytes": 14872576,
+        "peak_process_memory_bytes": 13672448,
+        "stderr_bytes": 101,
+        "stdout_bytes": 259,
+        "wall_ns": 285907100,
+        "worker_pid": 1944,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "deadline",
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "worker_request_sha256": null,
+      "request_bytes": 346,
+      "result": null,
+      "status": "ERROR",
+      "code": "DEADLINE_EXCEEDED",
+      "filesystem": "UNVERIFIED",
+      "network": "UNVERIFIED",
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 1000220400,
+        "exit_code": 125,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 14581760,
+        "live_peak_process_memory_bytes": 13373440,
+        "output_bytes": 105,
+        "peak_job_memory_bytes": 14581760,
+        "peak_process_memory_bytes": 13373440,
+        "stderr_bytes": 101,
+        "stdout_bytes": 4,
+        "wall_ns": 1002359900,
+        "worker_pid": 2016,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "output flood",
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "worker_request_sha256": null,
+      "request_bytes": 346,
+      "result": null,
+      "status": "ERROR",
+      "code": "OUTPUT_LIMIT_EXCEEDED",
+      "filesystem": "UNVERIFIED",
+      "network": "UNVERIFIED",
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 163183100,
+        "exit_code": 125,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 14176256,
+        "live_peak_process_memory_bytes": 12980224,
+        "output_bytes": 65537,
+        "peak_job_memory_bytes": 14176256,
+        "peak_process_memory_bytes": 12980224,
+        "stderr_bytes": 101,
+        "stdout_bytes": 65436,
+        "wall_ns": 165165800,
+        "worker_pid": 7412,
+        "worker_reaped": true
+      }
+    },
+    {
+      "case": "in-flight cancellation",
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "worker_request_sha256": null,
+      "request_bytes": 346,
+      "result": null,
+      "status": "CANCELLED",
+      "code": "CANCELLED",
+      "filesystem": "UNVERIFIED",
+      "network": "UNVERIFIED",
+      "post_return_process_state": "PID_ABSENT",
+      "usage": {
+        "execution_wall_ns": 159944100,
+        "exit_code": 125,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 14520320,
+        "live_peak_process_memory_bytes": 13320192,
+        "output_bytes": 105,
+        "peak_job_memory_bytes": 14520320,
+        "peak_process_memory_bytes": 13320192,
+        "stderr_bytes": 101,
+        "stdout_bytes": 4,
+        "wall_ns": 161810500,
+        "worker_pid": 5544,
+        "worker_reaped": true
+      }
+    }
+  ]
+}

@@ -49,8 +49,18 @@ def control_errors(row, payload_size):
             errors.append("explicit file access denial")
         network = (child.get("network_outcome"), child.get("network_winerror"))
         policy = obs.get("loopback_policy", {}).get("status")
-        expected = "IPV4_LOOPBACK_ACCESS_DENIED" if network == ("WINSOCK_ERROR", 10013) and policy == "NOT_EXEMPT" else "HOLD_PENDING_EXPLICIT_DENIAL"
-        if network not in (("WINSOCK_ERROR", 10013), ("WAIT_EXPIRED", None)) or row["network"] != expected:
+        wait = network in (("WAIT_EXPIRED", None), ("WINSOCK_ERROR", 10060))
+        audit = obs.get("loopback_audit", {})
+        if network == ("WINSOCK_ERROR", 10013) and policy == "NOT_EXEMPT":
+            expected = "IPV4_LOOPBACK_ACCESS_DENIED"
+        elif wait and policy == "NOT_EXEMPT" and audit == {
+            "status": "MATCHED", "event_id": 5157, "filter_origin": "AppContainer Loopback",
+            "native_error": None, "policy_modified": False,
+        }:
+            expected = "IPV4_LOOPBACK_WFP_BLOCK_OBSERVED"
+        else:
+            expected = "HOLD_PENDING_EXPLICIT_DENIAL"
+        if (not wait and network != ("WINSOCK_ERROR", 10013)) or row["network"] != expected:
             errors.append("unclassified native loopback observation")
     else:
         if obs.get("job_termination_requested") is not True:
