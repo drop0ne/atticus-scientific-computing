@@ -1,0 +1,34 @@
+{
+  "id": "ASC-SYNTHETIC-MEASUREMENT-1",
+  "unit": "dimensionless construction units",
+  "population": "invented calibration rows only",
+  "evidence_class": "SYNTHETIC_EXPERIMENTAL_PARAMETER",
+  "items": ["a_forward", "a_reverse", "b_forward", "b_reverse"],
+  "scales": [{"id":"a","range":[1,5],"center":3},{"id":"b","range":[1,9],"center":5}],
+  "scoring": "Reverse the second of each pair. Mean of observed keyed responses minus center, minimum one per pair. Preserve missing reason. Both scale scores required for projection.",
+  "train": [[1,5,1,9],[2,4,3,7],[4,2,7,3],[5,1,9,1]],
+  "holdout": [[3,3,5,5],[4,"PLANNED",7,3],["UNAVAILABLE",4,3,"PLANNED"],[5,1,"PLANNED","UNAVAILABLE"]],
+  "training_latent_reference": [-2,-1,1,2],
+  "heldout_latent_reference": [0,1,-1,null],
+  "fit": "Two-dimensional population covariance on complete training rows; first unit eigenvector oriented toward positive A. No held-out observations enter fitting.",
+  "absolute_tolerance": 1e-12,
+  "adapter": {
+    "id": "ASC-SYNTHETIC-ADAPTER-1",
+    "entities": ["unit_a","unit_b"],
+    "layers": {"T":[1,0],"F":[0,1],"V":[1,1],"H":[0,0],"G":[[0,1],[0,0]]},
+    "initial_state_source": "calibration scale A from holdout rows 1 and 2 (zero-based)",
+    "contexts": [0,1,0,-1],
+    "event_order": "time increasing, fixed entity order unit_a then unit_b; both read the prior time slice",
+    "law": "P(active)=(4+prior S+T-F+V-H+C+sum of directed outgoing edge weight times prior target S)/10. A draw below P gives S=1, otherwise S=-1.",
+    "draw_source": "first eight X values from verified ASC-STAT-FOUNDATIONS-1, ordered by time then entity",
+    "checkpoint_after_ticks": 2,
+    "scope": "authored two-entity mathematical demonstrator; empirical calibration unavailable"
+  },
+  "parameter_provenance": {
+    "authored": {"layers":["T","F","V","H","G","C"],"evidence_class":"AUTHOR_DEFINED_CONSTRAINT","source":"this synthetic fixture","uncertainty":"fixed by construction"},
+    "measurement": {"layer":"S(0)","evidence_class":"SYNTHETIC_EXPERIMENTAL_PARAMETER","source":"held-out score using the versioned item key","uncertainty":"exact fixture score"},
+    "transition": {"layer":"B","evidence_class":"ENGINEERING_ASSUMPTION","source":"registered probability law and bound uniform observations","uncertainty":"model assumption; no population estimate"},
+    "rights":"original public synthetic inputs under repository license",
+    "empirical_validation":"NOT_RUN"
+  }
+}

@@ -47,5 +47,9 @@ The fixed `heat` selector loads the reviewed SciPy sparse linear algebra module 
 | Interface | Input, result and verification |
 | --- | --- |
 | `input_paths(operation, schema)` | Maps a fixed operation and envelope revision to the exact code, fixture and dependency files to hash. Field values and numerical tolerances come from the separately hashed fixture. Strict replay rehashes the original Git files. |
-| `check_rod_step(observation)` | Takes a completed integer step and one binary64 interior temperature in kelvin. The independent modal verifier checks both before the supervisor accepts the cancellation milestone. |
-| `verify_plate_study(directory)` | Reads the six bound captures in a cycle directory and passes their complete computed results to the independent verifier. It prints measured refinement and error statistics or raises on any missing or inconsistent partition. |
+| `check_thermal_step(role, observation)` | Takes a completed integer step and one binary64 interior temperature in kelvin. The independent modal verifier checks both before the supervisor accepts the cancellation milestone. |
+| `verify_spatial_studies(directory)` | Reads the six bound captures in a cycle directory and passes their complete computed results to the independent verifier. It prints measured refinement and error statistics or raises on any missing or inconsistent partition. |
+
+## Material interface and statistics
+
+The seven registered `interface_*` requests each return a complete fixed two-material field history. A fresh `interface_controls` sequence enters the real first time step, reports the lower-left cell temperature in kelvin and blocks. The parent compares the observation with the scalar interface reference before cancellation, termination and recovery. The statistical selector `statistics` imports the reviewed NumPy random module at startup. It accepts the fixed seeded fixture only. The parent checks the bound samples before running the separate measurement adapter. Both selectors use the original process, pipe, memory, CPU, file and wall-time ceilings. Strict replay binds the distinct source closure for each result to its immutable producer. Historical V1 and V2 envelopes retain their respective source closures.

@@ -1,0 +1,2791 @@
+{
+  "identical_builds": 2,
+  "platform": {
+    "debian_version": "13.7",
+    "distribution": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "kvm_device_present": false,
+    "machine": "x86_64",
+    "python": "3.14.10",
+    "separate_debian_boot": "NOT_QUALIFIED",
+    "virtualization_observed": "container-other"
+  },
+  "release": "UNRELEASED",
+  "revision": "0cd416a66d24f1830eb6ec5f007b22058e17233f",
+  "schema": "ASC-DEVKIT-QUALIFICATION-1",
+  "smoke": {
+    "cases": [
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "374bc32e8f47b0abac47e464c05d53cc5c093784f5b006cb3db9c1625e15719c"
+        },
+        "expected": {
+          "denominator": "6",
+          "numerator": "1",
+          "type": "rational"
+        },
+        "id": "math.rational.add",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.rational.add",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "denominator": "6",
+            "numerator": "1",
+            "type": "rational"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "374bc32e8f47b0abac47e464c05d53cc5c093784f5b006cb3db9c1625e15719c",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 21762048,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2327,
+            "system_cpu_s": 0.012282999999999999,
+            "user_cpu_s": 0.06114,
+            "wall_ns": 73953924,
+            "worker_pid": 18
+          },
+          "worker_request_sha256": "374bc32e8f47b0abac47e464c05d53cc5c093784f5b006cb3db9c1625e15719c"
+        },
+        "request": "{\"arguments\":{\"a\":{\"denominator\":\"2\",\"numerator\":\"1\",\"type\":\"rational\"},\"b\":{\"denominator\":\"3\",\"numerator\":\"-1\",\"type\":\"rational\"}},\"assumptions\":[],\"capability_id\":\"math.rational.add\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "68cab30be49675066aa1550f6bf765e6e72b508cdbd8712f5aee23c09dbfdb83"
+        },
+        "expected": {
+          "denominator": "3",
+          "numerator": "-2",
+          "type": "rational"
+        },
+        "id": "math.rational.multiply",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.rational.multiply",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "denominator": "3",
+            "numerator": "-2",
+            "type": "rational"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "68cab30be49675066aa1550f6bf765e6e72b508cdbd8712f5aee23c09dbfdb83",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22269952,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2328,
+            "system_cpu_s": 0.021353999999999998,
+            "user_cpu_s": 0.054217999999999995,
+            "wall_ns": 75934817,
+            "worker_pid": 19
+          },
+          "worker_request_sha256": "68cab30be49675066aa1550f6bf765e6e72b508cdbd8712f5aee23c09dbfdb83"
+        },
+        "request": "{\"arguments\":{\"a\":{\"denominator\":\"5\",\"numerator\":\"-3\",\"type\":\"rational\"},\"b\":{\"denominator\":\"9\",\"numerator\":\"10\",\"type\":\"rational\"}},\"assumptions\":[],\"capability_id\":\"math.rational.multiply\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "9da9ad35a52874adf92c7720d22c356bbad2db40705f62d84777ed1e4ed7778e"
+        },
+        "expected": {
+          "denominator": "3",
+          "numerator": "-10",
+          "type": "rational"
+        },
+        "id": "math.rational.divide",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.rational.divide",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "denominator": "3",
+            "numerator": "-10",
+            "type": "rational"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "9da9ad35a52874adf92c7720d22c356bbad2db40705f62d84777ed1e4ed7778e",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22269952,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2329,
+            "system_cpu_s": 0.020482999999999998,
+            "user_cpu_s": 0.048523,
+            "wall_ns": 69240285,
+            "worker_pid": 20
+          },
+          "worker_request_sha256": "9da9ad35a52874adf92c7720d22c356bbad2db40705f62d84777ed1e4ed7778e"
+        },
+        "request": "{\"arguments\":{\"a\":{\"type\":\"integer\",\"value\":\"4\"},\"b\":{\"denominator\":\"5\",\"numerator\":\"-6\",\"type\":\"rational\"}},\"assumptions\":[],\"capability_id\":\"math.rational.divide\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "c043b38c6665f7693317f1842c8ba08b918cdab4cdf0f5f1f9beb3d21d36f06f"
+        },
+        "expected": {
+          "type": "integer",
+          "value": "42"
+        },
+        "id": "math.integer.gcd",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.integer.gcd",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "type": "integer",
+            "value": "42"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "c043b38c6665f7693317f1842c8ba08b918cdab4cdf0f5f1f9beb3d21d36f06f",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22269952,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2305,
+            "system_cpu_s": 0.007346999999999999,
+            "user_cpu_s": 0.063757,
+            "wall_ns": 71485081,
+            "worker_pid": 21
+          },
+          "worker_request_sha256": "c043b38c6665f7693317f1842c8ba08b918cdab4cdf0f5f1f9beb3d21d36f06f"
+        },
+        "request": "{\"arguments\":{\"a\":{\"type\":\"integer\",\"value\":\"-84\"},\"b\":{\"type\":\"integer\",\"value\":\"126\"}},\"assumptions\":[],\"capability_id\":\"math.integer.gcd\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "7da65ec2ebf50b113d1a034ba209b80c3a1626dc112542803922b488d6324903"
+        },
+        "expected": {
+          "coefficients": [
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "3",
+              "type": "rational"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "id": "math.polynomial.add",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.polynomial.add",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "coefficients": [
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "3",
+                "type": "rational"
+              }
+            ],
+            "type": "polynomial"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "7da65ec2ebf50b113d1a034ba209b80c3a1626dc112542803922b488d6324903",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2420,
+            "system_cpu_s": 0.008331,
+            "user_cpu_s": 0.058074,
+            "wall_ns": 66619272,
+            "worker_pid": 22
+          },
+          "worker_request_sha256": "7da65ec2ebf50b113d1a034ba209b80c3a1626dc112542803922b488d6324903"
+        },
+        "request": "{\"arguments\":{\"a\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],\"type\":\"polynomial\"},\"b\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"-1\"},{\"type\":\"integer\",\"value\":\"1\"}],\"type\":\"polynomial\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.add\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "b891745e88a6f8c672dbb6afb9aa83b3748ef17ea25f62d00fa3e9ed748af294"
+        },
+        "expected": {
+          "coefficients": [
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "id": "math.polynomial.subtract",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.polynomial.subtract",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "coefficients": [
+              {
+                "denominator": "1",
+                "numerator": "2",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              }
+            ],
+            "type": "polynomial"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "b891745e88a6f8c672dbb6afb9aa83b3748ef17ea25f62d00fa3e9ed748af294",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2420,
+            "system_cpu_s": 0.00842,
+            "user_cpu_s": 0.07314999999999999,
+            "wall_ns": 81894704,
+            "worker_pid": 23
+          },
+          "worker_request_sha256": "b891745e88a6f8c672dbb6afb9aa83b3748ef17ea25f62d00fa3e9ed748af294"
+        },
+        "request": "{\"arguments\":{\"a\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],\"type\":\"polynomial\"},\"b\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"-1\"},{\"type\":\"integer\",\"value\":\"1\"}],\"type\":\"polynomial\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.subtract\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "b733243e6d61099406d0b81a620f6052794c87199a301fa5a81894860e0192fd"
+        },
+        "expected": {
+          "coefficients": [
+            {
+              "denominator": "1",
+              "numerator": "-1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "id": "math.polynomial.multiply",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.polynomial.multiply",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "coefficients": [
+              {
+                "denominator": "1",
+                "numerator": "-1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "-1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "2",
+                "type": "rational"
+              }
+            ],
+            "type": "polynomial"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "b733243e6d61099406d0b81a620f6052794c87199a301fa5a81894860e0192fd",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2476,
+            "system_cpu_s": 0.008262,
+            "user_cpu_s": 0.06983099999999999,
+            "wall_ns": 78314823,
+            "worker_pid": 24
+          },
+          "worker_request_sha256": "b733243e6d61099406d0b81a620f6052794c87199a301fa5a81894860e0192fd"
+        },
+        "request": "{\"arguments\":{\"a\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],\"type\":\"polynomial\"},\"b\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"-1\"},{\"type\":\"integer\",\"value\":\"1\"}],\"type\":\"polynomial\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.multiply\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "fc081213d1d12dae5711dde36a77d331a20d6b364be4a3718c305ba96dea2d4b"
+        },
+        "expected": {
+          "denominator": "1",
+          "numerator": "2",
+          "type": "rational"
+        },
+        "id": "math.polynomial.evaluate",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.polynomial.evaluate",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "denominator": "1",
+            "numerator": "2",
+            "type": "rational"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "fc081213d1d12dae5711dde36a77d331a20d6b364be4a3718c305ba96dea2d4b",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2327,
+            "system_cpu_s": 0.007987,
+            "user_cpu_s": 0.062554,
+            "wall_ns": 70855522,
+            "worker_pid": 25
+          },
+          "worker_request_sha256": "fc081213d1d12dae5711dde36a77d331a20d6b364be4a3718c305ba96dea2d4b"
+        },
+        "request": "{\"arguments\":{\"a\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],\"type\":\"polynomial\"},\"b\":{\"denominator\":\"2\",\"numerator\":\"1\",\"type\":\"rational\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.evaluate\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "f5fe557933f3c4d92e7ad2de05f15328f14c3eef5e007b91cfe74b8d6bba2188"
+        },
+        "expected": {
+          "coefficients": [
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-4",
+              "type": "rational"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "id": "math.polynomial.differentiate",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.polynomial.differentiate",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "coefficients": [
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "-4",
+                "type": "rational"
+              }
+            ],
+            "type": "polynomial"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "f5fe557933f3c4d92e7ad2de05f15328f14c3eef5e007b91cfe74b8d6bba2188",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2421,
+            "system_cpu_s": 0.015127999999999999,
+            "user_cpu_s": 0.054645,
+            "wall_ns": 70107010,
+            "worker_pid": 26
+          },
+          "worker_request_sha256": "f5fe557933f3c4d92e7ad2de05f15328f14c3eef5e007b91cfe74b8d6bba2188"
+        },
+        "request": "{\"arguments\":{\"a\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"3\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"-2\"}],\"type\":\"polynomial\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.differentiate\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "8a8e3de17398ffa10b897e3d8e06f0fdc194bbac655031be66787a7921e8f2a8"
+        },
+        "expected": {
+          "denominator": "33",
+          "numerator": "1",
+          "type": "rational"
+        },
+        "id": "math.polynomial.integrate_definite",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.polynomial.integrate_definite",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "denominator": "33",
+            "numerator": "1",
+            "type": "rational"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "8a8e3de17398ffa10b897e3d8e06f0fdc194bbac655031be66787a7921e8f2a8",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2328,
+            "system_cpu_s": 0.008506,
+            "user_cpu_s": 0.064228,
+            "wall_ns": 73014667,
+            "worker_pid": 27
+          },
+          "worker_request_sha256": "8a8e3de17398ffa10b897e3d8e06f0fdc194bbac655031be66787a7921e8f2a8"
+        },
+        "request": "{\"arguments\":{\"a\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}],\"type\":\"polynomial\"},\"lower\":{\"type\":\"integer\",\"value\":\"0\"},\"upper\":{\"type\":\"integer\",\"value\":\"1\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.integrate_definite\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "0bd051750fb8c4e2ef7f445bdba85fe9dbefca8fefbf0c5d307655414e7c5000"
+        },
+        "expected": {
+          "coefficients": [
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-2",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "3",
+              "numerator": "1",
+              "type": "rational"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "id": "math.polynomial.integrate",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.polynomial.integrate",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "coefficients": [
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "-2",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "rational"
+              },
+              {
+                "denominator": "3",
+                "numerator": "1",
+                "type": "rational"
+              }
+            ],
+            "type": "polynomial"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "0bd051750fb8c4e2ef7f445bdba85fe9dbefca8fefbf0c5d307655414e7c5000",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2529,
+            "system_cpu_s": 0.011635,
+            "user_cpu_s": 0.059941999999999995,
+            "wall_ns": 71794241,
+            "worker_pid": 28
+          },
+          "worker_request_sha256": "0bd051750fb8c4e2ef7f445bdba85fe9dbefca8fefbf0c5d307655414e7c5000"
+        },
+        "request": "{\"arguments\":{\"a\":{\"coefficients\":[{\"type\":\"integer\",\"value\":\"-2\"},{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}],\"type\":\"polynomial\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.integrate\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "a7ded336e02d5001cdb6c5be95341e5d59eecd0517cf73b6972253dd1659b327"
+        },
+        "expected": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "3",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "2",
+                "type": "rational"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "4",
+                "type": "rational"
+              }
+            ]
+          ]
+        },
+        "id": "math.matrix.add",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.add",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "columns": 2,
+            "rows": 2,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "3",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "2",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "4",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "a7ded336e02d5001cdb6c5be95341e5d59eecd0517cf73b6972253dd1659b327",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2543,
+            "system_cpu_s": 0.016783,
+            "user_cpu_s": 0.060636999999999996,
+            "wall_ns": 77996602,
+            "worker_pid": 29
+          },
+          "worker_request_sha256": "a7ded336e02d5001cdb6c5be95341e5d59eecd0517cf73b6972253dd1659b327"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}]]},\"b\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"2\"},{\"type\":\"integer\",\"value\":\"0\"}],[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"3\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.add\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "4252a056e25fa0ff90e4c76e52b01be7f58d2cc404eeb7f1b2c60868bce624cd"
+        },
+        "expected": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "-1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "2",
+                "type": "rational"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "-1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "-2",
+                "type": "rational"
+              }
+            ]
+          ]
+        },
+        "id": "math.matrix.subtract",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.subtract",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "columns": 2,
+            "rows": 2,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "-1",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "2",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "-1",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "-2",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "4252a056e25fa0ff90e4c76e52b01be7f58d2cc404eeb7f1b2c60868bce624cd",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2546,
+            "system_cpu_s": 0.016028999999999998,
+            "user_cpu_s": 0.05606,
+            "wall_ns": 72448771,
+            "worker_pid": 30
+          },
+          "worker_request_sha256": "4252a056e25fa0ff90e4c76e52b01be7f58d2cc404eeb7f1b2c60868bce624cd"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}]]},\"b\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"2\"},{\"type\":\"integer\",\"value\":\"0\"}],[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"3\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.subtract\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "9fcd655254b979edfb8b09fe406dbacfcea305f9bfd701682546b74a9e54e4cf"
+        },
+        "expected": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "4",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "6",
+                "type": "rational"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "3",
+                "type": "rational"
+              }
+            ]
+          ]
+        },
+        "id": "math.matrix.multiply",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.multiply",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "columns": 2,
+            "rows": 2,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "4",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "6",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "3",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "9fcd655254b979edfb8b09fe406dbacfcea305f9bfd701682546b74a9e54e4cf",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2543,
+            "system_cpu_s": 0.024024,
+            "user_cpu_s": 0.06350399999999999,
+            "wall_ns": 87785217,
+            "worker_pid": 31
+          },
+          "worker_request_sha256": "9fcd655254b979edfb8b09fe406dbacfcea305f9bfd701682546b74a9e54e4cf"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}]]},\"b\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"2\"},{\"type\":\"integer\",\"value\":\"0\"}],[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"3\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.multiply\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "588de17c0add8dfa0937081ef69535921ab2a31e91c05dcf800861ad85846b5d"
+        },
+        "expected": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "rational"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "2",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              }
+            ]
+          ]
+        },
+        "id": "math.matrix.transpose",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.transpose",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "columns": 2,
+            "rows": 2,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "2",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "588de17c0add8dfa0937081ef69535921ab2a31e91c05dcf800861ad85846b5d",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2543,
+            "system_cpu_s": 0.004037,
+            "user_cpu_s": 0.073088,
+            "wall_ns": 78839441,
+            "worker_pid": 32
+          },
+          "worker_request_sha256": "588de17c0add8dfa0937081ef69535921ab2a31e91c05dcf800861ad85846b5d"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.transpose\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "2dbbcbf8ac94423eb57ad4b0b19d0bdbc0cd7f15516ff0904dcbcc4dd9fdb4a0"
+        },
+        "expected": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "-2",
+                "type": "rational"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              }
+            ]
+          ]
+        },
+        "id": "math.matrix.inverse",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.inverse",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "columns": 2,
+            "rows": 2,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "-2",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "2dbbcbf8ac94423eb57ad4b0b19d0bdbc0cd7f15516ff0904dcbcc4dd9fdb4a0",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2544,
+            "system_cpu_s": 0.011259,
+            "user_cpu_s": 0.060917,
+            "wall_ns": 72466153,
+            "worker_pid": 33
+          },
+          "worker_request_sha256": "2dbbcbf8ac94423eb57ad4b0b19d0bdbc0cd7f15516ff0904dcbcc4dd9fdb4a0"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.inverse\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "7eb8843eef4e2f62c11bc84af6d7f812bf64f2b25a305d2b62c2ded479667218"
+        },
+        "expected": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "-6",
+                "type": "rational"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "1",
+                "type": "rational"
+              },
+              {
+                "denominator": "1",
+                "numerator": "3",
+                "type": "rational"
+              }
+            ]
+          ]
+        },
+        "id": "math.matrix.solve",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.solve",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "columns": 2,
+            "rows": 2,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "-6",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "3",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "7eb8843eef4e2f62c11bc84af6d7f812bf64f2b25a305d2b62c2ded479667218",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2544,
+            "system_cpu_s": 0.027330999999999998,
+            "user_cpu_s": 0.043723,
+            "wall_ns": 71296268,
+            "worker_pid": 34
+          },
+          "worker_request_sha256": "7eb8843eef4e2f62c11bc84af6d7f812bf64f2b25a305d2b62c2ded479667218"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"}]]},\"b\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"2\"},{\"type\":\"integer\",\"value\":\"0\"}],[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"3\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.solve\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "7eed11ba4eebb8c9ec6ddf86cc115eb110d6916935a0d97d329fbdf107062a7c"
+        },
+        "expected": {
+          "augmented_rank": 2,
+          "classification": "AFFINE",
+          "free_columns": [
+            2
+          ],
+          "nullspace_basis": [
+            {
+              "columns": 1,
+              "rows": 3,
+              "type": "matrix",
+              "values": [
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "2",
+                    "type": "rational"
+                  }
+                ],
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "-1",
+                    "type": "rational"
+                  }
+                ],
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "1",
+                    "type": "rational"
+                  }
+                ]
+              ]
+            }
+          ],
+          "particular": {
+            "columns": 1,
+            "rows": 3,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "rank": 2,
+          "type": "linear_solution"
+        },
+        "id": "math.matrix.solve_general",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.solve_general",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "augmented_rank": 2,
+            "classification": "AFFINE",
+            "free_columns": [
+              2
+            ],
+            "nullspace_basis": [
+              {
+                "columns": 1,
+                "rows": 3,
+                "type": "matrix",
+                "values": [
+                  [
+                    {
+                      "denominator": "1",
+                      "numerator": "2",
+                      "type": "rational"
+                    }
+                  ],
+                  [
+                    {
+                      "denominator": "1",
+                      "numerator": "-1",
+                      "type": "rational"
+                    }
+                  ],
+                  [
+                    {
+                      "denominator": "1",
+                      "numerator": "1",
+                      "type": "rational"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "particular": {
+              "columns": 1,
+              "rows": 3,
+              "type": "matrix",
+              "values": [
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "1",
+                    "type": "rational"
+                  }
+                ],
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "1",
+                    "type": "rational"
+                  }
+                ],
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "0",
+                    "type": "rational"
+                  }
+                ]
+              ]
+            },
+            "rank": 2,
+            "type": "linear_solution"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "7eed11ba4eebb8c9ec6ddf86cc115eb110d6916935a0d97d329fbdf107062a7c",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2843,
+            "system_cpu_s": 0.01098,
+            "user_cpu_s": 0.062512,
+            "wall_ns": 73882149,
+            "worker_pid": 35
+          },
+          "worker_request_sha256": "7eed11ba4eebb8c9ec6ddf86cc115eb110d6916935a0d97d329fbdf107062a7c"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":3,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"},{\"type\":\"integer\",\"value\":\"0\"}],[{\"type\":\"integer\",\"value\":\"0\"},{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"1\"}]]},\"b\":{\"columns\":1,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"3\"}],[{\"type\":\"integer\",\"value\":\"1\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.solve_general\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "02c2f6d982bfa5d0c17ac6e3dd10e2d6835c2d9e7bc65d376fe446e80074570a"
+        },
+        "expected": {
+          "denominator": "1",
+          "numerator": "6",
+          "type": "rational"
+        },
+        "id": "math.matrix.determinant",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.determinant",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "denominator": "1",
+            "numerator": "6",
+            "type": "rational"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "02c2f6d982bfa5d0c17ac6e3dd10e2d6835c2d9e7bc65d376fe446e80074570a",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2327,
+            "system_cpu_s": 0.012844999999999999,
+            "user_cpu_s": 0.061209,
+            "wall_ns": 74256916,
+            "worker_pid": 36
+          },
+          "worker_request_sha256": "02c2f6d982bfa5d0c17ac6e3dd10e2d6835c2d9e7bc65d376fe446e80074570a"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"2\"},{\"type\":\"integer\",\"value\":\"0\"}],[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"3\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.determinant\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "1ec30d93d961f01e6d40797b3efcbff8262f00bf8b5eaf7b654fc39329f1f2ab"
+        },
+        "expected": {
+          "type": "integer",
+          "value": "1"
+        },
+        "id": "math.matrix.rank",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.rank",
+          "capability_revision": "1",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "type": "integer",
+            "value": "1"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "1ec30d93d961f01e6d40797b3efcbff8262f00bf8b5eaf7b654fc39329f1f2ab",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2304,
+            "system_cpu_s": 0.016767999999999998,
+            "user_cpu_s": 0.055764999999999995,
+            "wall_ns": 72808846,
+            "worker_pid": 37
+          },
+          "worker_request_sha256": "1ec30d93d961f01e6d40797b3efcbff8262f00bf8b5eaf7b654fc39329f1f2ab"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":2,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"},{\"type\":\"integer\",\"value\":\"2\"}],[{\"type\":\"integer\",\"value\":\"-2\"},{\"type\":\"integer\",\"value\":\"-4\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.rank\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "1"
+      },
+      {
+        "audit": {
+          "byte_binding": "MATCH",
+          "execution_authenticity": "UNKNOWN",
+          "mathematical": "PASS",
+          "request_sha256": "2bc106b41a9a1efcd9dbe6ce21d24d594cf2b2b35273ac284cfba4efacf0f260"
+        },
+        "expected": {
+          "augmented_rank": 2,
+          "classification": "INCONSISTENT",
+          "free_columns": [],
+          "inconsistency_witness": {
+            "columns": 1,
+            "rows": 2,
+            "type": "matrix",
+            "values": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "-2",
+                  "type": "rational"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "1",
+                  "type": "rational"
+                }
+              ]
+            ]
+          },
+          "nullspace_basis": [],
+          "particular": null,
+          "rank": 1,
+          "type": "linear_solution"
+        },
+        "id": "math.matrix.solve_general",
+        "malformed": "REJECTED",
+        "passed": true,
+        "receipt": {
+          "capability_id": "math.matrix.solve_general",
+          "capability_revision": "2",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "controls": {
+            "environment_keys": [],
+            "filesystem": "DENIED",
+            "memory_bytes": 134217728,
+            "network": "DENIED",
+            "no_new_privs": true,
+            "parent_death_signal": "SIGKILL",
+            "process_creation": "DENIED",
+            "seccomp": "x86_64-allowlist-v1"
+          },
+          "identity": {
+            "dependencies": [
+              "Python standard library"
+            ],
+            "kernel_release": "6.18.64",
+            "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+            "libpython": {},
+            "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+            "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+            "python_version": "3.14.10",
+            "sources": {
+              ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+              "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+              "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+              "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+              "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+              "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+              "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+              "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+              "asc/dev_worker.py": "95a939379d3a814bd14656db2c196b18a0c08ad7f8aeb7dc7ea76070b00d8769",
+              "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+              "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+              "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+              "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+              "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+              "state/local_capabilities.json": "15d5d712eb095759141b550fd19627838dd76d6a0b2d24379b969bf0ab8670a2",
+              "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+            },
+            "stdlib": {
+              "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+              "math": "BUILT_IN"
+            }
+          },
+          "interface_profile": "supervised",
+          "kind": "LOCAL_MATH",
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 5000
+          },
+          "observations": {},
+          "output": {
+            "augmented_rank": 2,
+            "classification": "INCONSISTENT",
+            "free_columns": [],
+            "inconsistency_witness": {
+              "columns": 1,
+              "rows": 2,
+              "type": "matrix",
+              "values": [
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "-2",
+                    "type": "rational"
+                  }
+                ],
+                [
+                  {
+                    "denominator": "1",
+                    "numerator": "1",
+                    "type": "rational"
+                  }
+                ]
+              ]
+            },
+            "nullspace_basis": [],
+            "particular": null,
+            "rank": 1,
+            "type": "linear_solution"
+          },
+          "probe": null,
+          "request_id": "local",
+          "request_sha256": "2bc106b41a9a1efcd9dbe6ce21d24d594cf2b2b35273ac284cfba4efacf0f260",
+          "schema_version": "ASC-DEV-WORKER-1",
+          "scope": "TRUSTED_DEVELOPMENT",
+          "status": "SUCCESS",
+          "usage": {
+            "exit_code": 0,
+            "peak_rss_bytes": 22331392,
+            "stderr_bytes": 0,
+            "stdout_bytes": 2604,
+            "system_cpu_s": 0.0,
+            "user_cpu_s": 0.07205199999999999,
+            "wall_ns": 72283281,
+            "worker_pid": 38
+          },
+          "worker_request_sha256": "2bc106b41a9a1efcd9dbe6ce21d24d594cf2b2b35273ac284cfba4efacf0f260"
+        },
+        "request": "{\"arguments\":{\"a\":{\"columns\":1,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"}],[{\"type\":\"integer\",\"value\":\"2\"}]]},\"b\":{\"columns\":1,\"rows\":2,\"type\":\"matrix\",\"values\":[[{\"type\":\"integer\",\"value\":\"1\"}],[{\"type\":\"integer\",\"value\":\"3\"}]]}},\"assumptions\":[],\"capability_id\":\"math.matrix.solve_general\",\"capability_revision\":\"2\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"local\",\"schema_version\":\"ASC-LOCAL-1\"}",
+        "revision": "2"
+      }
+    ],
+    "catalog": 20,
+    "cli": {
+      "held_profile": true,
+      "malformed": true,
+      "replay": true,
+      "success": true,
+      "zero_divisor": true
+    },
+    "import_inside_venv": true,
+    "passed": true
+  },
+  "status": "PASS",
+  "uninstall_checked": true,
+  "wheel": {
+    "bytes": 189799,
+    "filename": "atticus_scientific_devkit-0.0.0.dev0+g0cd416a66d24-cp314-none-linux_x86_64.whl",
+    "sha256": "f0f9097bddbbf74124b30870063e740502e94bf1b0f8694a7759316774998b76"
+  }
+}

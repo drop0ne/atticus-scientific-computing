@@ -1,0 +1,119 @@
+{
+  "architecture": "x86_64",
+  "captures": {
+    "asymmetric.json": {
+      "bytes": 30396,
+      "sha256": "124722bc139062f8d6c98401ef53b4e13239b6c12ae63364d91ffb3c6c7c156b"
+    },
+    "controls.json": {
+      "bytes": 20208,
+      "sha256": "5a3a26a2216ff45a855efabef17a3841bb7ce4866455230bcbc836a2084eb3da"
+    },
+    "dense.json": {
+      "bytes": 33121,
+      "sha256": "0a5326b396506fdc368fc111f1185158c8c8e952f85d1972f3f87130dfa704e0"
+    },
+    "evolution.json": {
+      "bytes": 54016,
+      "sha256": "ae176bb9b78b87bcea71f95617d3a59980cdab6fd378692f7367af17f88984fe"
+    },
+    "heat.json": {
+      "bytes": 26142,
+      "sha256": "f5437933d8dcad5dcbfc2ae39189551475e1418ff62680b0363d9541657d754d"
+    },
+    "interface_controls.json": {
+      "bytes": 6907,
+      "sha256": "01e19432c618edb0cfb0547e6a89ae9f0a79cb4471ce049888e435f464291051"
+    },
+    "interface_homogeneous.json": {
+      "bytes": 19117,
+      "sha256": "5f29768921f25aac46be9e1893f495a6ae0233d8cc37f5072d93b5ed0cf9344c"
+    },
+    "interface_space_1.json": {
+      "bytes": 13399,
+      "sha256": "b9142d30841cccee007ec2164c868d73c34241993dc4f581f057a9bb27977425"
+    },
+    "interface_space_2.json": {
+      "bytes": 18992,
+      "sha256": "b547b81e4c5cac8bb05a71975e1556c3382ee3f937abca50d94807ba605f0bc1"
+    },
+    "interface_space_3.json": {
+      "bytes": 39868,
+      "sha256": "2e4279f3136a4e77d805510ed033383511d37cb6b97abb5af184ba72746a7dab"
+    },
+    "interface_time_1.json": {
+      "bytes": 39829,
+      "sha256": "33a47faf3430b1a529d62282fb6b424f7c141bf57793251224b1e06c95cac6f6"
+    },
+    "interface_time_2.json": {
+      "bytes": 39888,
+      "sha256": "eace2f9a54c4f36158584af0a51521ac99a4bf137cf4bf27315a4f4876e9dade"
+    },
+    "interface_time_3.json": {
+      "bytes": 39796,
+      "sha256": "bf9c694af805d58e3fe7f16dc4b22bbea44fbc2fa2e2a5b784d6cbf3f28240ce"
+    },
+    "plate_space_1.json": {
+      "bytes": 11068,
+      "sha256": "c029a0354e89074d32fac50fedbd28542db744b6ad1a05fa9249f3a06d2d279b"
+    },
+    "plate_space_2.json": {
+      "bytes": 15043,
+      "sha256": "62651de743b202c58253cc56a7ce2d021b84764872ea2569b25a6c408dd53345"
+    },
+    "plate_space_3.json": {
+      "bytes": 31080,
+      "sha256": "22fc620bb10d6e2d65063a209d74288c3be1ef81db3417e5ea9dfd6edca83953"
+    },
+    "plate_time_1.json": {
+      "bytes": 31094,
+      "sha256": "7d6300973dd19cc3ef58d447b2d838aaf636044c6cab03e8d5e74b88965bbfe1"
+    },
+    "plate_time_2.json": {
+      "bytes": 31097,
+      "sha256": "41199199cd81807c3e37353ddda702a63ffeaa5d3c14c147e4abfd85194035dc"
+    },
+    "plate_time_3.json": {
+      "bytes": 31088,
+      "sha256": "8c7e9b9895f82852517da2d793e4b06c0660f856cdbd64a20008dbdad635c179"
+    },
+    "preparation.json": {
+      "bytes": 3462,
+      "sha256": "bc2397c80632b7f301ce1d4b764821436ac0335951f19e152fc85c38480cddbb"
+    },
+    "readiness.json": {
+      "bytes": 20406,
+      "sha256": "3a98e524d996badf3da88eb46b9c4c03bec0f524f7bd82c5e513192e7ea22134"
+    },
+    "sparse.json": {
+      "bytes": 14947,
+      "sha256": "768e38706a4958f42ad6ef025d552cd8a0ec931430b4503721b3822c70efb572"
+    },
+    "spatial_controls.json": {
+      "bytes": 6797,
+      "sha256": "ebaa5309eef060f969663664e0f63a6d6a3021137d0493d53dedb55407ee0486"
+    },
+    "startup.json": {
+      "bytes": 24668,
+      "sha256": "fdeba2c76382d8c4308c8adefd05591e11d0bb3486a00fd9d1fae5b0735e8870"
+    },
+    "statistics.json": {
+      "bytes": 34838,
+      "sha256": "ecf54662e69ae7e9920b7fdd539b9031bb5e0d21ed89b9ceed1f239b56b1ce6e"
+    },
+    "synthetic_measurement.json": {
+      "bytes": 4443,
+      "sha256": "be664ecd6716f7d4e800eb6c3f53548781ded1f0c67a6fce455c483216fe5e7a"
+    },
+    "thermal_poisson.json": {
+      "bytes": 18394,
+      "sha256": "64e5fab0a17a62e40e65ddd3e06c27d48ba4689be09371ef67fbf59863c4dc3e"
+    }
+  },
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "ordinary_dispatch": false,
+  "revision": "c6696e9557c73f6ffd62be5555071aa9c8731cbb",
+  "schema": "ASC-NUMERICAL-CYCLE-4",
+  "system": "Linux",
+  "tree": "1db6173545efa488372223c8c5129689896729e7"
+}

@@ -1,0 +1,98 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "operation": "thermal_poisson",
+      "outcome": "PASS"
+    }
+  ],
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "files": {
+    "execution.log": {
+      "bytes": 102,
+      "sha256": "7fcc70c9bd6a7688b46eac0fad4fc6d6abc67827a85e6a7c4b6bf94e65c0086c"
+    },
+    "replay.log": {
+      "bytes": 1531,
+      "sha256": "b3c3e2bc9cd95c433b2c24d0af1568256513a46a491eb61a5bbbe3cd4d03d8ca"
+    },
+    "thermal_poisson.json": {
+      "bytes": 18383,
+      "sha256": "30800f8e280c15c4bc08263a3d9f07296f0fcd95a3098e04cc852287bfea8d92"
+    }
+  },
+  "independently_booted_debian": "NOT_RUN",
+  "native_receipt_replay": "PASS",
+  "observed_worker_usage": {
+    "cleanup_ns": 87102,
+    "cpu_system_s": 0.10643899999999999,
+    "cpu_user_s": 0.727297,
+    "exchange_ns": 53935911,
+    "exit": 0,
+    "launch_to_checked_ready_ns": 884059670,
+    "peak_rss_bytes": 66174976,
+    "pipes_closed": true,
+    "process_group_absent": true,
+    "sampled_after_bind_peak_threads": 1,
+    "sampled_peak_threads": 1,
+    "stderr_bytes": 0,
+    "stdout_bytes": 13416,
+    "wall_ns": 938082683
+  },
+  "preregistered_fixture_sha256": "ef779008c307aaa77b62f3a91c64cfa3b45f71888ea5b705410b17c370236efd",
+  "producer": "0b1b1acb46ffedbcf93433753915c829b56c486f",
+  "schema": "ASC-R37-POISSON-GATE-1",
+  "source_and_request_binding": "PASS",
+  "tests_run": 2,
+  "tree": "dd83e037ad0ed7b10813428a2f9b4145cfb9d22a",
+  "verification": {
+    "cases": [
+      {
+        "cells_xy": [
+          8,
+          4
+        ],
+        "contact_left_to_right_W": -8.030245746691834,
+        "continuum_error_K": 0.18903591682425258,
+        "discrete_error_K": 5.684341886080802e-14,
+        "left_out_W": 9.391304347826372,
+        "max_cell_residual_W": 6.766809335090329e-14,
+        "right_out_W": 1.0434782608696422,
+        "total_source_W": 10.434782608695654
+      },
+      {
+        "cells_xy": [
+          16,
+          4
+        ],
+        "contact_left_to_right_W": -8.030245746691945,
+        "continuum_error_K": 0.04725897920616262,
+        "discrete_error_K": 5.684341886080802e-14,
+        "left_out_W": 9.391304347826372,
+        "max_cell_residual_W": 1.366962099069724e-13,
+        "right_out_W": 1.043478260869506,
+        "total_source_W": 10.434782608695654
+      },
+      {
+        "cells_xy": [
+          32,
+          4
+        ],
+        "contact_left_to_right_W": -8.030245746691508,
+        "continuum_error_K": 0.011814744801483812,
+        "discrete_error_K": 1.7053025658242404e-13,
+        "left_out_W": 9.391304347826372,
+        "max_cell_residual_W": 2.3141211169530607e-13,
+        "right_out_W": 1.043478260869233,
+        "total_source_W": 10.434782608695654
+      }
+    ],
+    "empirical_validation": "NOT_RUN",
+    "orders": [
+      1.9999999999969633,
+      2.000000000006941
+    ],
+    "result_bytes": 12475,
+    "status": "PASS"
+  }
+}

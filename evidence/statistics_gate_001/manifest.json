@@ -1,0 +1,18 @@
+{
+  "schema": "ASC-STATISTICS-ENTRY-GATE-1",
+  "fixture": "ASC-STAT-FOUNDATIONS-1",
+  "preregistration_commit": "249039f3e8c40395ae37df0ff17fc4b9f963cf67",
+  "fixture_sha256": "dc46ad60d686ff65140ca27ee14d8a3d57329c370928464bd8c23e519e529b8f",
+  "producer": "3a8470ddcd075fcfcaab765726355658a585b4f8",
+  "tree": "8f80d0f52be64b81581bf5a531c9bcbb48b36858",
+  "scope": "Original bounded statistics trial prior to synthetic measurement/adapter work",
+  "operation": "statistics",
+  "file": "statistics.json",
+  "bytes": 34838,
+  "sha256": "3793b864b38ed139d346f705adb59930188df193cff75f9b9921c1e191eb4e54",
+  "result_bytes": 29010,
+  "result_sha256": "fe8234a5e13dcae4b67b5697baaee37adf4374256823576060cc3eb6c233c5c6",
+  "native_status": "PASS",
+  "offline_replay": "VERIFIED",
+  "execution_authenticity": "UNKNOWN"
+}

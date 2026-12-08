@@ -11,12 +11,12 @@
     "pr": 38,
     "archive_sha256": "7fc447f4667596f1d8f6ed6885e28982672ff04433ef04c92e47fc98bee924ec"
   },
-  "status": "AUTHORIZED_OBJECTIVE_PLANNED",
+  "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
   "authority": "NOT_INFERRED_FROM_RECORD",
   "scheduling": {
     "policy": "SUPPLEMENTARY_DEPENDENCY_ORDERED",
     "primary": "ASC-WP-005A",
-    "physical_next": "ASC-SCI-S2 two-material interface",
+    "physical_next": "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion.",
     "parallel_entry": "ASC-WP-011A",
     "rule": "Do not replace or duplicate physical, FEM, Windows or Debian assignments. Admit bounded slices only against applicable prerequisites. Empirical admission is not required for a labeled synthetic demo."
   },
@@ -29,46 +29,50 @@
     {
       "id": "STAT-01",
       "packet": "ASC-WP-011A",
-      "status": "PARTIAL_REUSE",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Vectors, matrices, tensors, linear transformations",
       "reuse": "asc/dev_matrix.py; asc/numerical_arrays.py; trials/dense_scaled.py",
       "gap": "Named statistical axes, contractions, decompositions and transformations; version expanded contracts",
       "verification": "Analytic/exact fixtures; rank, eigen and SVD reconstruction",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "Versioned named statistical axes in fixed covariance/sample arrays."
     },
     {
       "id": "STAT-02",
       "packet": "ASC-WP-011A",
-      "status": "PARTIAL_REUSE",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Covariance/correlation, estimation, validation, regularization and decomposition",
       "reuse": "asc/uncertainty.py; tests/test_uncertainty.py",
       "gap": "Sample/population/weighted estimates, explicit missingness, zero variance, PSD tolerance and explicit repair",
       "verification": "Exact rational checks, singular PSD, indefinite rejection, repair perturbation",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "Five fixed estimators with explicit missingness/weights, singular and indefinite PSD controls."
     },
     {
       "id": "STAT-03",
       "packet": "ASC-WP-011A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Univariate/multivariate distributions, conditional probability, Bayes, empirical marginals, inverse transforms",
       "reuse": "Existing NumPy/SciPy fixed trial environment",
       "gap": "Typed supports, likelihood, log-space, CDF/quantile, conditional distributions, conjugate Bayes",
       "verification": "Analytic normalization, quantiles, impossible evidence, exact discrete Bayes",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "Uniform and triangular marginals with independently checked CDF and quantiles."
     },
     {
       "id": "STAT-04",
       "packet": "ASC-WP-011A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Monte Carlo, reproducible sampling, uncertainty propagation and sensitivity",
       "reuse": "Array and receipt contracts",
       "gap": "Explicit generator, seed, stream and state-restoration semantics; estimators and error budgets",
       "verification": "Analytic moments and integrals; preregistered sample sizes/error rates; restart",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "512 fixed pairs, Philox4x64-10, exact interior restart and seven simultaneous error checks."
     },
     {
       "id": "STAT-05",
@@ -84,46 +88,50 @@
     {
       "id": "STAT-06",
       "packet": "ASC-WP-011A",
-      "status": "PARTIAL_REUSE",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Markov processes, SDEs, Ornstein-Uhlenbeck and longitudinal dynamics",
       "reuse": "trials/time_evolution.py; asc/dev_time_evolution.py",
       "gap": "Finite transition kernels, exact scalar OU transition, then bounded SDE integration",
       "verification": "Exact transition powers; OU conditional mean/variance; strong/weak convergence where applicable",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "Absorbing finite Markov powers and fixed exact scalar OU transition moments."
     },
     {
       "id": "STAT-07",
       "packet": "ASC-WP-011A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Circular statistics, circumplex and weighted directed multidimensional graphs",
       "reuse": "asc-python-probability-graphs candidate; sparse trial",
       "gap": "Circular means/resultants; typed ordered graph edges, separate channels/time/unknown semantics",
       "verification": "Wraparound, zero resultant, nonreciprocal edges, isolated nodes, stable serialization",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "The downstream ASC-WP-013A fixed fixture exercises one nonreciprocal two-entity edge and synchronous events. Circular statistics and general graph operations remain open."
     },
     {
       "id": "STAT-08",
       "packet": "ASC-WP-012A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "PCA, latent/hierarchical models, EFA/CFA, SEM and multilevel regression",
       "reuse": "Dense numerical trials; PyMC candidate",
       "gap": "Identification, rotation, score uncertainty, fit, invariance, parameter estimation",
       "verification": "Synthetic recovery, held-out fit, rank/sign/rotation and nonidentifiability",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "Identifiable rank-one two-column direction on four fictional calibration rows."
     },
     {
       "id": "STAT-09",
       "packet": "ASC-WP-012A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Classical psychometrics, IRT, missing data and planned missingness",
       "reuse": "Exact/statistical primitives; reference acceptance",
       "gap": "Versioned instruments, scoring, reliability, ordinal models, missingness masks, uncertainty",
       "verification": "Synthetic scores, reverse keys, planned missingness, calibration and invariance",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "The fixed synthetic two-scale measurement recovers a registered rank-one direction and held-out scores; observed denominators and missing reasons are preserved."
     },
     {
       "id": "STAT-10",
@@ -139,24 +147,26 @@
     {
       "id": "STAT-11",
       "packet": "ASC-WP-013A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Utility, competing objectives, agent-based and discrete-event simulation",
       "reuse": "Evolution and bounded execution architecture",
       "gap": "Declared synthetic utility, event ordering, state kernels and bounded workload",
       "verification": "Normalization, deterministic tie-breaks, restart, sensitivity; no targeted manipulation",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "The fixed two-entity directed adapter consumes eight verified draws, conditions on held-out scores and exactly restarts the four-tick trace. The broad model contract remains open."
     },
     {
       "id": "STAT-12",
       "packet": "ASC-WP-013A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Synthetic personality and relationship evolution",
       "reuse": "Applicable STAT-01 through STAT-11 slices",
       "gap": "T/F/V/H/S/C/G/B interfaces; authored constraints, context and nonreciprocal relationships",
       "verification": "Fixed values preserved, missing parameters, asymmetry, longitudinal replay",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "One four-tick fictional T/F/V/H/S/C/G/B adapter preserves its authored inputs, distinguishes a directed edge from its reverse and reproduces the original suffix after restart. General personality modeling and empirical interpretation remain open."
     }
   ],
   "evidence_classes": [
@@ -324,11 +334,11 @@
   "library_candidates": [
     {
       "name": "NumPy",
-      "status": "EVALUATION_REQUIRED",
+      "status": "FIXED_TRIAL_ONLY",
       "existing_candidate": true,
-      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
-      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
-      "execution": "NOT_RUN",
+      "runtime_compatibility": "VERIFIED_FIXED_LINUX_TRIAL",
+      "license_closure": "EXISTING_LOCK_AND_NOTICES",
+      "execution": "FIXED_TRIAL_PASS",
       "approved": false
     },
     {
@@ -459,17 +469,20 @@
     }
   ],
   "first_trial": {
-    "status": "PROPOSED_NOT_RUN",
+    "status": "VERIFIED_FIXED_SYNTHETIC_SLICE",
     "sequence": [
       "Exact/sample covariance, correlation and PSD diagnostic fixtures",
       "Seeded multivariate samples and independent analytic/statistical reference checks",
       "Finite Markov and scalar OU controls"
     ],
-    "rule": "Preregister fixtures, seeds, sample counts, tolerance/confidence/multiplicity policy and expected failure outcomes. Preserve actual bounded samples and exact source identity."
+    "rule": "Preregister fixtures, seeds, sample counts, tolerance/confidence/multiplicity policy and expected failure outcomes. Preserve actual bounded samples and exact source identity.",
+    "registration": "249039f3e8c40395ae37df0ff17fc4b9f963cf67",
+    "evidence": "evidence/interface_statistics_001/statistics.json",
+    "next_proposal": "Preregister a fixed bivariate Gaussian copula with interior correlations, known independence/rank references, bound uniform draws, invertible margins and restart rejection tests."
   },
   "gates": {
-    "new_implementation": "NOT_RUN",
-    "scientific_verification": "NOT_RUN",
+    "new_implementation": "FIXED_SYNTHETIC_TRIALS_ONLY",
+    "scientific_verification": "PASS_FIXED_SLICES",
     "empirical_validation": "NOT_RUN",
     "empirical_data": "HOLD",
     "dependency_release": "HOLD",

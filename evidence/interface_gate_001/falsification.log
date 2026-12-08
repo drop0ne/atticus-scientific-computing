@@ -1,0 +1,10 @@
+test_cancel_sample_must_bind_the_advanced_cell (tests.test_thermal_interface.InterfaceReplayTests.test_cancel_sample_must_bind_the_advanced_cell) ... ok
+test_compensating_source_or_face_errors (tests.test_thermal_interface.InterfaceReplayTests.test_compensating_source_or_face_errors) ... ok
+test_contact_discontinuity_and_balanced_field_changes (tests.test_thermal_interface.InterfaceReplayTests.test_contact_discontinuity_and_balanced_field_changes) ... ok
+test_materials_axis_identity_and_face_law (tests.test_thermal_interface.InterfaceReplayTests.test_materials_axis_identity_and_face_law) ... ok
+test_refinement_and_homogeneous_limit (tests.test_thermal_interface.InterfaceReplayTests.test_refinement_and_homogeneous_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+OK

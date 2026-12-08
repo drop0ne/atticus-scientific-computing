@@ -1,0 +1,15 @@
+{
+  "schema": "ASC-THERMAL-PROBLEM-1",
+  "id": "ASC-S2-RESISTANCE-POISSON-1",
+  "geometry": {"length_x_m": 1.5, "length_y_m": 0.25, "thickness_m": 0.03, "interface_x_m": 0.5625},
+  "materials": [{"conductivity_W_m_K": 120.0, "volumetric_capacity_J_m3_K": 1800000.0},
+                {"conductivity_W_m_K": 30.0, "volumetric_capacity_J_m3_K": 750000.0}],
+  "model": {"name": "STEADY_RESISTANCE_QUADRATIC", "left_K": 283.15, "right_K": 303.15, "excess_K": 25.0},
+  "boundaries": {"x": "DIRICHLET", "y": "INSULATED", "thickness": "INSULATED", "interface": "PERFECT_CONTACT"},
+  "coordinates": {"location": "CELL_CENTERS", "ordering": ["y", "x"]},
+  "meshes": [[8, 4], [16, 4], [32, 4]],
+  "time": {"mode": "STEADY", "observations_s": [], "step_counts": []},
+  "outputs": {"max_result_bytes": 32768, "field_unit": "K", "heat_flow_unit": "W"},
+  "limits": {"max_continuum_K": [1.5, 0.38, 0.095], "order": [1.85, 2.15], "max_discrete_K": 2e-9,
+             "cell_residual_W": 1e-8, "per_face_W": 1e-8, "source_error_W": 1e-10}
+}

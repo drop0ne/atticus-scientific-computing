@@ -121,12 +121,12 @@ def make_request(capability_id, arguments, *, request_id="local", policy="standa
 
 def make_reviewed_request(name):
     """Build one original v0.1 fixture for the reviewed-scalar execution profile."""
-    from .dev_windows_transport import transport_request
+    from .reviewed_requests import transport_request
     return transport_request(name)
 
 
 def _reviewed(payload):
-    from .dev_windows_transport import CASES
+    from .reviewed_requests import CASES
     request = decode_request(payload)
     require(any(request == decode_request(make_reviewed_request(name)) for name in CASES),
             "Request outside reviewed scalar fixtures")

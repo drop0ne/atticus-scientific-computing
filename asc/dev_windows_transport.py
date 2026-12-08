@@ -19,37 +19,17 @@ from . import dev_windows_combined as combined
 from . import dev_windows_job as jobs
 from .contracts import ContractError, decode_request, fields, require, unique_object
 from .dev_windows_loopback_audit import observe_loopback_block
-from .dev_windows_python_child import fixed_request
+from .reviewed_requests import CASES, transport_request
 from .dev_windows_staging import stage_python
 from .dev_worker import _check_math
 from .resources import plan_resources
 
-CASES = ("add", "multiply", "divide", "gcd", "wide", "division_zero", "overflow")
 _MODES = {"arithmetic": "structured", "wait": "structured-wait",
           "cancel-after-ready": "structured-wait", "flood": "structured-flood", "network": "structured-network"}
 _READY = b"ASC1"
 _BOUNDARY_GATE = b"ASC:OUTPUT-BUDGET\n"
 _BOUNDARY_MODES = ("output-at-limit", "output-over-limit")
 _read_stdout = jobs._read_output
-
-
-def transport_request(case):
-    """Return the public synthetic request bytes for a named reviewed fixture."""
-    require(type(case) is str and case in CASES, "Unknown transport fixture")
-    if case in CASES[:4]:
-        return fixed_request(case)
-    request = decode_request(fixed_request("divide" if case == "division_zero" else "multiply"))
-    request["request_id"] = "transport-" + case.replace("_", "-")
-    if case == "division_zero":
-        request["arguments"]["b"] = {"type": "integer", "value": "0"}
-    elif case == "wide":
-        request["arguments"] = {
-            "a": {"type": "rational", "numerator": "-" + "9" * 60, "denominator": "2"},
-            "b": {"type": "integer", "value": "1" + "0" * 60 + "1"},
-        }
-    else:
-        request["arguments"] = {k: {"type": "integer", "value": "9" * 128} for k in ("a", "b")}
-    return json.dumps(request, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
 class _Pipes:

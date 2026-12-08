@@ -1,15 +1,20 @@
 # ASC statistical sciences and synthetic behavioral simulation roadmap
 
-**ASC-SCI-STAT-ROADMAP-001 — operator-directed additional objective, 2026-12-08.** Registration ASC-REG-20261208-STAT-001; baseline R36, c112cca94febf7439472dac9f30e4cdeadbd1b1c. Planning only. See [machine-readable roadmap](../state/statistical_roadmap.json) and [project maturity](PROJECT_STATUS.md).
+**ASC-SCI-STAT-ROADMAP-001.** The operator registered this additional objective at R36 on 2026-12-08. R37 supplied the first bounded results. Primary physical development remains ASC-WP-005A / ASC-SCI-S2. [Machine-readable roadmap](../state/statistical_roadmap.json) · [Project maturity](PROJECT_STATUS.md)
 
-## Independent development track
+## Measured R37 slices
 
-Keep ASC-WP-005A / ASC-SCI-S2 (two-material interface conduction) primary. FEM staging, independent Debian-kernel qualification and the Windows peer lab retain their separate holds. Add:
-- ASC-DEV-011 / ASC-WP-011A: Probability, statistical and stochastic mathematical foundations — READY.
-- ASC-DEV-012 / ASC-WP-012A: Psychometrics, measurement and empirical parameter governance — BLOCKED.
-- ASC-DEV-013 / ASC-WP-013A: Synthetic personality and behavioral simulation adapter — BLOCKED.
+| Packet | Fixed evidence | Remaining scope |
+| --- | --- | --- |
+| 011A, statistical foundations | A known covariance/PSD fixture, weighted and missing observations, zero-variance correlation, 512 retained Philox sample pairs and restart, finite Markov matrix powers and scalar Ornstein–Uhlenbeck conditional moments. The two empirical CDF errors were 0.03309 or less for X and 0.04415 or less for Y against the 0.08411 bound. | Multivariate dependence models, additional distributions, inference, circular data, graph processes and wider stochastic trajectories. |
+| 012A, synthetic measurement | Two fictional keyed scales, reason-coded missingness, four training rows and four held-out rows. The independent reference recovers the constructed covariance's leading direction and checks the score or unavailable result for each held-out row. | Broader measurement models, reliability, construct validity, measurement invariance, instrument rights and population-dependent parameters. |
+| 013A, synthetic adapter | Two authored entities use eight bound draws over four synchronous ticks, a directed edge and a mid-run restart. Replay checks each probability, event and resumed state. | General framework for agents or interactions, empirically parameterized behavior and inference about real people. |
 
-011A first delivers a bounded statistical slice; 012A then uses the applicable accepted slice for synthetic measurement; 013A uses accepted statistical and measurement slices. Advance remaining domains incrementally, not as an all-or-nothing prerequisite. When transitioning packets, explicitly record which bounded acceptance scope is complete and preserve all unfinished work in the roadmap. Data-source discovery and rights review may proceed independently. General native dispatch and production approval are not prerequisites for fixed reviewed synthetic fixtures; no execution permission follows from a roadmap entry.
+The downstream fixtures consume only the explicitly accepted predecessor slices. The complete producer records the parent statistics revision and receipt, selected sample chunk and derivation revision. All public inputs to 012A and 013A are synthetic. Wider 011A, 012A and 013A objectives stay open. [Native statistical trial](STATISTICAL_FOUNDATIONS.md) · [Measurement and directed simulation](SYNTHETIC_MEASUREMENT_TRIAL.md) · [Complete cycle manifest](../evidence/interface_statistics_001/manifest.json)
+
+## Proposed next statistical gate
+
+Preregister one fixed bivariate Gaussian copula trial with the independence case and interior positive and negative correlations. Specify the transformation, marginal laws, stream allocation, original draws, restoration point, sample size, multiplicity budget and numerical error bounds before execution. At zero correlation the joint CDF factors. For a standard bivariate normal pair the quadrant probability at the median thresholds is `1/4 + asin(ρ)/(2π)`, which provides a scalar dependence reference independent of the sampling path. Require a deliberate sign, axis, marginal or sample-order corruption to fail the appropriate check. Keep the original synthetic coefficients and empirical-data holds. This packet can advance independently of the proposed heat-interface trial.
 
 ## R36 overlap and gaps
 
@@ -30,7 +35,7 @@ Keep ASC-WP-005A / ASC-SCI-S2 (two-material interface conduction) primary. FEM s
 
 [Exact affine covariance](UNCERTAINTY_CONTRACT.md) validates a supplied rational matrix (at most eight quantities), symmetry, diagonal consistency and PSD including singular matrices; missing covariance stays UNKNOWN. It does not estimate distributions or covariance, assume independence or repair matrices. [Binary64 arrays](../asc/numerical_arrays.py) support named row-major axes (up to three, each at most 64, at most 4,096 elements), a limited axis vocabulary and canonical binding. Extend only via versioned contracts or bounded chunks. [Dense, sparse and ODE trials](NUMERICAL_CYCLE.md) provide reusable numerical patterns, not admitted general statistical execution. PyMC and NetworkX are existing candidates; no production capability is registered.
 
-## First mathematical trial
+## Original first mathematical trial specification
 
 Preregister inputs, exact seeds, sample counts, statistical confidence/error budgets, multiplicity policy and acceptance thresholds before solving. Reuse the current pinned NumPy/SciPy preparation and fixed native supervisor where applicable. Do not accept arbitrary input through its fixed fixture interface.
 
@@ -58,4 +63,4 @@ Candidate libraries: NumPy; SciPy; SymPy; pandas; statsmodels; scikit-learn; Net
 
 Use unit, integration, regression, property-based and deliberate falsification tests; covariance/PSD, normalized distributions, seeded execution, stability and edge cases, independent references, missing/unsupported parameters, directed asymmetry, checkpoint/restart, licensing and evidence review. Separate empirical model validity from numerical correctness. Preserve tests, failures, source hashes, resource metrics and applicable PASS/FAIL/UNKNOWN/NOT_RUN/NOT_APPLICABLE statuses. Expose only explicitly accepted operations through versioned ASC discovery/execution; do not populate the production registry from proposals. Maintain existing docs, changelog, task records, developer log and public checkpoints. General native, production, dependency, reference-data and untrusted-execution holds remain in force.
 
-**Current verification:** repository-level audit at R36; no new statistical solver, dependency, dataset or behavioral model executed or validated.
+The [R37 first statistical gate](../evidence/statistics_gate_001/manifest.json) and [complete Linux cycle](../evidence/interface_statistics_001/manifest.json) record the measured scope, exact inputs, hashes and verifiers. Use the published milestone checkpoint and GitHub for submitted and merged CI outcomes. Empirical calibration and external datasets require separate rights, provenance, applicability and verification.

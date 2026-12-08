@@ -11,7 +11,7 @@ def diagnostic(row):
     return {field: row[field] for field in fields}
 
 
-def cancel_wait_probe(payload):
+def cancel_wait_probe(payload, *, on_acknowledged=None, on_launch=None):
     """Return (receipt, acknowledged, cancellation_requested) for one real timeout probe.
 
     Start the independent cancellation controller only when the supervisor has
@@ -22,12 +22,14 @@ def cancel_wait_probe(payload):
 
     class Acknowledgement(threading.Event):
         def set(self):
+            if on_acknowledged is not None:
+                on_acknowledged()
             super().set()
             controller.start()
 
     started = Acknowledgement()
     try:
-        row = run_probe("timeout", payload, cancel=cancel, started=started)
+        row = run_probe("timeout", payload, cancel=cancel, started=started, on_launch=on_launch)
     finally:
         if controller.ident is not None:
             controller.join()

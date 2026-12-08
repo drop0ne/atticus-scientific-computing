@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R36",
-  "next_action": "Continue ASC-SCI-S2. For a fixed heterogeneous plate, preregister a two-material manufactured interface benchmark, conservative face conductances and checks of temperature and heat-flux continuity. The DOLFINx candidate can proceed separately after its dependency and execution gates.",
+  "checkpoint": "ASC-CP-20261208-R37",
+  "next_action": "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -943,5 +943,59 @@
     "untrusted_execution": false,
     "production_enabled": false,
     "execution_authenticity_on_replay": "UNKNOWN"
+  },
+  "interface_statistics": {
+    "checkpoint": "ASC-CP-20261208-R37",
+    "scientific_packet": "ASC-WP-005A",
+    "statistics_packet": "ASC-WP-011A",
+    "scope": "FIXED_TRUSTED_SYNTHETIC_FIXTURES",
+    "registrations": {
+      "thermal_interface": {
+        "revision": "ecaa81135e90aa33d08031df1e42568b2e172673",
+        "fixture": "trials/thermal_interface_v1.json",
+        "sha256": "4070b98b1de108a5b85b8bded664b4d3da60a846366f8451c0d405d8c932063b"
+      },
+      "thermal_poisson": {
+        "revision": "5fe07069d4710ee19d9467467d01867fd6f01b65",
+        "fixture": "trials/thermal_poisson_v1.json",
+        "sha256": "ef779008c307aaa77b62f3a91c64cfa3b45f71888ea5b705410b17c370236efd"
+      },
+      "statistical_foundations": {
+        "revision": "249039f3e8c40395ae37df0ff17fc4b9f963cf67",
+        "fixture": "trials/statistical_foundations_v1.json",
+        "sha256": "dc46ad60d686ff65140ca27ee14d8a3d57329c370928464bd8c23e519e529b8f"
+      },
+      "synthetic_measurement": {
+        "revision": "8bf00838b822a778e41a2feffff5658f8807704f",
+        "fixture": "trials/synthetic_measurement_v1.json",
+        "sha256": "ce905dc3922d07e1e1d943122784cdd695f96b93b7bb4e7d2e6f7e43bc1c3cc0"
+      }
+    },
+    "evidence": {
+      "path": "evidence/interface_statistics_001/manifest.json",
+      "producer_revision": "c6696e9557c73f6ffd62be5555071aa9c8731cbb",
+      "tree": "1db6173545efa488372223c8c5129689896729e7",
+      "bytes": 4069,
+      "sha256": "c0bc27d851a37dd74cb53fbf5cbd2acfe4b9c99b8df66ad77796fd09b710a036"
+    },
+    "receipt_count_including_manifest": 28,
+    "entry_gate_manifests": [
+      "evidence/interface_gate_001/manifest.json",
+      "evidence/statistics_gate_001/manifest.json",
+      "evidence/thermal_poisson_001_gate/manifest.json"
+    ],
+    "linux_installation": "evidence/linux_exact_devkit_001/published_debian_userland.json",
+    "failed_readiness_measurement": "evidence/exact_readiness_001_attempts/manifest.json",
+    "readiness_deadline_ms": 3000,
+    "readiness_root_cause": "UNKNOWN",
+    "empirical_validation": "NOT_RUN",
+    "separately_booted_debian": "NOT_RUN",
+    "fem_execution": "NOT_RUN",
+    "offline_windows_peer": "NOT_RUN",
+    "execution_authenticity_on_replay": "UNKNOWN",
+    "formal_alpha_release": false,
+    "production_enabled": false,
+    "ordinary_native_dispatch": false,
+    "untrusted_execution": false
   }
 }

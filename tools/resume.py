@@ -1,7 +1,11 @@
 """Report current Git and ASC task state without executing tasks."""
 import json
 import subprocess
-from validate_state import ROOT, load, validate
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.validate_state import ROOT, load, validate
 
 def git(args):
     """Return Git output or an explicit unknown status; bounded, read-only."""
@@ -43,6 +47,11 @@ def report():
             "numerical_cycle": construction["numerical_cycle"],
             "heat_benchmark": construction["heat_benchmark"],
             "spatial_heat": construction["spatial_heat"],
+            "interface_statistics": construction["interface_statistics"],
+            "accepted_synthetic_slices": resumption["accepted_slices"],
+            "statistical_direction": resumption["supplementary_roadmap"],
+            "next_statistical_proposal": load("statistical_roadmap.json")["first_trial"]["next_proposal"],
+            "linux_developer_package": state["linux_developer_package"],
             "local_interface": construction["local_interface"],
             "local_capability_registry": state["local_capability_registry"],
             "developer_arithmetic_status": state["developer_arithmetic_status"],

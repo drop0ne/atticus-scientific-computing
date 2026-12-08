@@ -87,13 +87,15 @@
   "scientific_platform_priority": "LINUX_FIRST",
   "preferred_linux_distribution": "Debian",
   "debian_compatibility": "SCOPED_DEBIAN_13_7_CONTAINER",
-  "simulation_status": "FIXED_1D_AND_2D_HEAT_BENCHMARKS_ONLY",
+  "simulation_status": "FIXED_SPATIAL_HEAT_AND_LAYERED_POISSON",
   "numerical_cycle": "state/workspace_construction.json#numerical_cycle",
   "heat_benchmark": "state/workspace_construction.json#heat_benchmark",
   "spatial_heat": "state/workspace_construction.json#spatial_heat",
   "statistical_roadmap_registry": "state/statistical_roadmap.json",
-  "statistical_extension_status": "AUTHORIZED_OBJECTIVE_PLANNED",
+  "statistical_extension_status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
   "statistical_registration": "ASC-REG-20261208-STAT-001",
   "documentation_registry": "state/documentation.json",
-  "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md"
+  "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",
+  "interface_statistics": "state/workspace_construction.json#interface_statistics",
+  "linux_developer_package": "QUALIFIED_FIXED_EXACT_SDK_UNRELEASED"
 }

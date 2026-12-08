@@ -15,12 +15,15 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from trials.interface_operations import INTERFACE_OPERATIONS
 from trials.spatial_operations import PLATE_OPERATIONS
 
 R35_OPERATIONS = ("controls", "dense", "evolution", "sparse", "heat")
 R35_FILES = ("preparation.json", *(op + ".json" for op in R35_OPERATIONS), "startup.json")
-OPERATIONS = (*R35_OPERATIONS, "asymmetric", "spatial_controls", *PLATE_OPERATIONS)
-FILES = ("preparation.json", *(op + ".json" for op in OPERATIONS), "startup.json")
+R36_OPERATIONS = (*R35_OPERATIONS, "asymmetric", "spatial_controls", *PLATE_OPERATIONS)
+R36_FILES = ("preparation.json", *(op + ".json" for op in R36_OPERATIONS), "startup.json")
+OPERATIONS = (*R36_OPERATIONS, *INTERFACE_OPERATIONS, "interface_controls", "thermal_poisson", "statistics")
+FILES = ("preparation.json", *(op + ".json" for op in OPERATIONS), "synthetic_measurement.json", "readiness.json", "startup.json")
 MAX_CAPTURE_BYTES = 2 * 1024 * 1024
 
 
@@ -61,7 +64,19 @@ def verify_operation(directory, op, revision):
             receipt.get("source", {}).get("revision") != revision):
         raise ValueError(f"wrong disposition, operation or producer: {op}")
     run_tool("run_native_science.py", "--verify", path, "--revision", revision)
-    if op in ("controls", "spatial_controls"):
+    if op in ("controls", "spatial_controls", "interface_controls"):
+        return
+    if op in INTERFACE_OPERATIONS:
+        from tools.verify_thermal_interface import verify as verify_interface
+        verify_interface(receipt["result"], op)
+        return
+    if op == "thermal_poisson":
+        from tools.verify_thermal_poisson import verify as verify_poisson
+        verify_poisson(receipt["result"])
+        return
+    if op == "statistics":
+        from tools.verify_statistical_foundations import verify as verify_statistics
+        verify_statistics(receipt["result"])
         return
     if op in PLATE_OPERATIONS:
         from tools.verify_heat_plate import verify as verify_plate
@@ -79,12 +94,13 @@ def verify_operation(directory, op, revision):
         run_tool(verifier, raw)
 
 
-def verify_plate_study(directory):
+def verify_spatial_studies(directory):
     """Read the six independent worker outputs and require both measured refinement sequences."""
-    from tools.verify_heat_plate import verify_study
-    results = {op: read(directory / (op + ".json"))["result"] for op in PLATE_OPERATIONS}
-    summary = verify_study(results)
-    print(json.dumps({"plate_study": summary}, sort_keys=True, allow_nan=False))
+    from tools.verify_heat_plate import verify_study as plate
+    from tools.verify_thermal_interface import verify_study as interface
+    for name, operations, verifier in (("plate", PLATE_OPERATIONS, plate), ("interface", INTERFACE_OPERATIONS, interface)):
+        results = {op: read(directory / (op + ".json"))["result"] for op in operations}
+        print(json.dumps({name + "_study": verifier(results)}, sort_keys=True, allow_nan=False))
 
 
 def verify(directory, revision):
@@ -99,7 +115,7 @@ def verify(directory, revision):
             set(manifest) != {"schema", "revision", "tree", "system", "architecture", "captures",
                               "ordinary_dispatch", "execution_authenticity_on_replay"} or
             (manifest["system"], manifest["architecture"]) != ("Linux", "x86_64") or
-            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-3" or manifest.get("revision") != revision or
+            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-4" or manifest.get("revision") != revision or
             manifest.get("tree") != tree or manifest.get("ordinary_dispatch") is not False or
             manifest.get("execution_authenticity_on_replay") != "UNKNOWN" or
             manifest.get("captures") != {name: identity(directory / name) for name in FILES}):
@@ -107,7 +123,10 @@ def verify(directory, revision):
     run_tool("prepare_numerical_evolution.py", "--verify", directory / FILES[0], "--revision", revision)
     for op in OPERATIONS:
         verify_operation(directory, op, revision)
-    verify_plate_study(directory)
+    verify_spatial_studies(directory)
+    run_tool("synthetic_measurement_trial.py", "verify", "--statistics", directory / "statistics.json",
+             "--revision", revision, "--input", directory / "synthetic_measurement.json")
+    run_tool("measure_exact_readiness.py", "--verify", directory / "readiness.json", "--revision", revision)
     startup = read(directory / "startup.json")
     if startup.get("checkout_revision") != revision or startup.get("source_paths_clean") is not True:
         raise ValueError("startup observation producer mismatch")
@@ -125,13 +144,17 @@ def run(directory, python, prep):
     run_tool("prepare_numerical_evolution.py", "--verify", directory / "preparation.json", "--revision", revision,
              "--check-environment", python)
     for op in OPERATIONS:
+        if op == "thermal_poisson":
+            verify_spatial_studies(directory)
         path = directory / (op + ".json")
         run_tool("run_native_science.py", "--python", python, "--operation", op, "--output", path)
         verify_operation(directory, op, revision)
-    verify_plate_study(directory)
+    run_tool("synthetic_measurement_trial.py", "run", "--statistics", directory / "statistics.json",
+             "--revision", revision, "--output", directory / "synthetic_measurement.json")
+    run_tool("measure_exact_readiness.py", "--output", directory / "readiness.json")
     run_tool("measure_runtime_startup.py", "--output", directory / "startup.json", python=python)
     manifest = {
-        "schema": "ASC-NUMERICAL-CYCLE-3", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
+        "schema": "ASC-NUMERICAL-CYCLE-4", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
         "system": platform.system(), "architecture": platform.machine(),
         "captures": {name: identity(directory / name) for name in FILES},
         "ordinary_dispatch": False, "execution_authenticity_on_replay": "UNKNOWN",
@@ -142,24 +165,26 @@ def run(directory, python, prep):
     return manifest
 
 
-def emit(directory):
+def emit(directory, *, devkit=False):
     """Publish lossless bounded fragments for independent recovery from CI job logs."""
-    for name in (*FILES, "manifest.json"):
+    names = ("qualification.json",) if devkit else (*FILES, "manifest.json")
+    label = "ASC_R37_DEVKIT" if devkit else "ASC_R37"
+    for name in names:
         path = directory / name
         if not path.exists():
             continue
         info = identity(path)
         packed = gzip.compress(path.read_bytes(), mtime=0)
-        print("ASC_R36_FILE", name, info["bytes"], info["sha256"], len(packed))
+        print(label + "_FILE", name, info["bytes"], info["sha256"], len(packed))
         for offset in range(0, len(packed), 3072):
-            print("ASC_R36_PART", name, offset // 3072,
+            print(label + "_PART", name, offset // 3072,
                   base64.b64encode(packed[offset:offset + 3072]).decode("ascii"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
-    for command in ("run", "verify", "emit"):
+    for command in ("run", "verify", "emit", "emit-devkit"):
         sub = commands.add_parser(command, allow_abbrev=False)
         sub.add_argument("--directory", type=Path, required=True)
         if command == "run":
@@ -169,8 +194,8 @@ def main():
             sub.add_argument("--revision", required=True)
     args = parser.parse_args()
     directory = args.directory.resolve()
-    if args.command == "emit":
-        emit(directory)
+    if args.command in ("emit", "emit-devkit"):
+        emit(directory, devkit=args.command == "emit-devkit")
         return
     start = time.perf_counter_ns()
     if args.command == "run":

@@ -1,4 +1,5 @@
 """Validate ASC foundation metadata, not mathematical correctness."""
+import hashlib
 import json
 import re
 import sys
@@ -6,6 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from asc.numerical_arrays import binding
+from asc.contracts import unique_object
 from asc.developer_acceptance import validate_developer_acceptance
 from asc.registry import validate_catalog
 from asc.resources import validate_policy
@@ -112,6 +115,141 @@ def validate_symbolic_trial(root):
         raise ValueError("Trial lock and registry disagree")
     return len(packages)
 
+# These two recorded synthetic slices authorize only their named downstream development scopes.
+FOUNDATION_SLICE = "ASC-011A-STAT-FOUNDATIONS-1"
+MEASUREMENT_SLICE = "ASC-012A-SYNTHETIC-MEASUREMENT-1"
+SLICE_SOURCES = {
+    FOUNDATION_SLICE: ("ASC-WP-011A", "FIXED_DIMENSIONLESS_SYNTHETIC", "statistics.json"),
+    MEASUREMENT_SLICE: ("ASC-WP-012A", "FIXED_SYNTHETIC_ONLY", "synthetic_measurement.json"),
+}
+SLICE_CONSUMERS = {
+    "ASC-WP-012A": ("FIXED_SYNTHETIC_MEASUREMENT", {"ASC-WP-011A": FOUNDATION_SLICE}),
+    "ASC-WP-013A": ("FIXED_SYNTHETIC_DIRECTED_ADAPTER",
+                    {"ASC-WP-011A": FOUNDATION_SLICE, "ASC-WP-012A": MEASUREMENT_SLICE}),
+}
+
+
+def _slice_file(path, max_bytes):
+    """Read bounded, duplicate-key-free archived evidence and compute its actual byte identity."""
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(max_bytes + 1)
+    except OSError as exc:
+        raise ValueError(f"Missing slice evidence: {path.name}") from exc
+    if not 0 < len(raw) <= max_bytes:
+        raise ValueError("Invalid slice evidence size")
+    record = json.loads(raw, object_pairs_hook=unique_object)
+    if type(record) is not dict:
+        raise ValueError("Invalid slice evidence object")
+    return record, {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def _replay_accepted_statistics(root, result, scored):
+    """Replay the registered raw draws, observed scale scores, fitted spectrum and directed events."""
+    from tools.synthetic_measurement_trial import score, verify_adapter, verify_measurement
+    from tools.verify_statistical_foundations import verify as verify_statistics
+
+    _, stats_identity = _slice_file(root/"trials/statistical_foundations_v1.json", 65536)
+    spec, score_identity = _slice_file(root/"trials/synthetic_measurement_v1.json", 65536)
+    if (stats_identity["sha256"] != result["fixture_sha256"]
+            or score_identity["sha256"] != scored["fixture_sha256"]):
+        raise ValueError("Statistical slice replay fixture does not match its registered identity")
+    try:
+        verify_statistics(result)
+        measured = scored["measurement"]
+        for split in ("train", "holdout"):
+            recomputed = [score(row, spec["scales"]) for row in spec[split]]
+            if binding(measured[split]) != binding(recomputed):
+                raise ValueError("Measured scores differ from registered item responses")
+        verify_measurement(measured, spec)
+        # The verifier above regenerated every Philox sample. Feed its actual first
+        # X values to the independent event and checkpoint replay.
+        uniforms = result["sampling"]["chunks"][0]["samples"]["values"][:16:2]
+        verify_adapter(scored["adapter"], uniforms, spec)
+    except (KeyError, TypeError, IndexError, ArithmeticError) as exc:
+        raise ValueError("Malformed evidence for statistical slice replay") from exc
+
+
+def validate_accepted_slices(root, record, tasks):
+    """Bind bounded statistical transitions to the original two receipts and their shared producer."""
+    construction = load("workspace_construction.json", root)
+    accepted = record.get("accepted_slices")
+    if accepted is None and "interface_statistics" not in construction:
+        return set()
+    if type(accepted) is not dict or set(accepted) != set(SLICE_SOURCES):
+        raise ValueError("Incomplete or unknown accepted statistical slice")
+
+    archive = Path("evidence/interface_statistics_001")
+    manifest, identity = _slice_file(root/archive/"manifest.json", 2*1024*1024)
+    revision, tree = manifest.get("revision"), manifest.get("tree")
+    if (not all(isinstance(x, str) and re.fullmatch(r"[0-9a-f]{40}", x) for x in (revision, tree))
+            or manifest.get("schema") != "ASC-NUMERICAL-CYCLE-4" or manifest.get("ordinary_dispatch") is not False
+            or manifest.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or construction.get("interface_statistics", {}).get("evidence") != {
+                "path": (archive/"manifest.json").as_posix(), "producer_revision": revision, "tree": tree, **identity}):
+        raise ValueError("Statistical slice archive or producer mismatch")
+
+    receipts = {}
+    for name, (packet, scope, filename) in SLICE_SOURCES.items():
+        receipt, captured = _slice_file(root/archive/filename, 192*1024)
+        if (manifest.get("captures", {}).get(filename) != captured
+                or accepted[name] != {"packet": packet, "scope": scope, "producer_revision": revision,
+                                      "manifest_sha256": identity["sha256"], "receipt_sha256": captured["sha256"]}):
+            raise ValueError("Accepted slice has mismatched packet, scope, source or receipt")
+        receipts[name] = receipt
+
+    stats, score = receipts[FOUNDATION_SLICE], receipts[MEASUREMENT_SLICE]
+    source, result = stats.get("source", {}), stats.get("result", {})
+    fixture = "dc46ad60d686ff65140ca27ee14d8a3d57329c370928464bd8c23e519e529b8f"
+    if (stats.get("schema") != "ASC-NATIVE-TRIAL-3" or stats.get("operation") != "statistics"
+            or stats.get("status") != "PASS" or stats.get("admission") != "HOLD"
+            or stats.get("execution_authenticity") != "UNKNOWN" or source.get("revision") != revision
+            or source.get("tree") != tree or source.get("clean") is not True
+            or source.get("sha256", {}).get("trials/statistical_foundations_v1.json") != fixture
+            or result.get("fixture_sha256") != fixture or result.get("schema") != "ASC-STAT-FOUNDATIONS-RESULT-1"
+            or result.get("status") != "PASS" or result.get("scope") != SLICE_SOURCES[FOUNDATION_SLICE][1]
+            or result.get("empirical_validation") != "NOT_APPLICABLE" or stats.get("result_sha256") != binding(result)):
+        raise ValueError("Invalid synthetic foundations evidence or admission")
+    process = stats.get("process", {})
+    request_hash = binding({"schema": "ASC-NATIVE-FIXTURE-1", "operation": "statistics"})
+    if (process.get("operation") != "statistics" or process.get("code") != "OK"
+            or process.get("request_sha256") != request_hash or process.get("bound_sha256") != request_hash
+            or process.get("terminal", {}).get("result_sha256") != stats["result_sha256"]):
+        raise ValueError("Statistics worker request or result binding mismatch")
+    sampling = result.get("sampling", {})
+    chunks = sampling.get("chunks")
+    if type(chunks) is not list or not chunks or type(chunks[0]) is not dict:
+        raise ValueError("Missing statistics sample chunk")
+    first = chunks[0]
+    if (type(first.get("samples")) is not dict or sampling.get("variables") != ["X", "Y"]
+            or first.get("sha256") != binding(first.get("samples"))
+            or score.get("chunk_sha256") != first.get("sha256")
+            or score.get("uniforms") != first.get("samples", {}).get("values", [])[:16:2]):
+        raise ValueError("Measurement uses a different statistics sample")
+    if (type(score.get("measurement")) is not dict or set(score["measurement"]) != {
+            "train", "holdout", "center", "covariance", "eigenvalue", "loading", "heldout_projection"}
+            or score.get("schema") != "ASC-SYNTHETIC-SLICES-1" or score.get("scope") != SLICE_SOURCES[MEASUREMENT_SLICE][1]
+            or score.get("source_revision") != revision or score.get("statistics_revision") != revision
+            or score.get("source_tree") != tree or score.get("production_enabled") is not False
+            or score.get("empirical_validation") != "NOT_RUN"
+            or score.get("fixture_sha256") != "ce905dc3922d07e1e1d943122784cdd695f96b93b7bb4e7d2e6f7e43bc1c3cc0"
+            or score.get("derivation_sha256") != "c1f3d08e2ed8368faa25c0eff2094bc4930f9b200caf231dc663c402a8d7dde6"
+            or score.get("statistics_receipt_sha256") != accepted[FOUNDATION_SLICE]["receipt_sha256"]):
+        raise ValueError("Invalid measurement slice source, scope or admission")
+    _replay_accepted_statistics(root, result, score)
+
+    roadmap = load("statistical_roadmap.json", root)
+    gates = roadmap.get("gates", {})
+    if (roadmap.get("production_enabled") is not False or roadmap.get("execution_enabled") is not False
+            or gates.get("empirical_validation") != "NOT_RUN" or any(gates.get(k) != "HOLD" for k in
+                ("empirical_data", "production", "dependency_release", "general_native_dispatch", "untrusted_execution"))):
+        raise ValueError("Synthetic slice evidence cannot release admission or empirical holds")
+    broad_tasks = {t["id"]:t["status"] for t in tasks if t["id"] in {"ASC-DEV-011", "ASC-DEV-012", "ASC-DEV-013"}}
+    if broad_tasks != {name:"PARTIAL" for name in ("ASC-DEV-011", "ASC-DEV-012", "ASC-DEV-013")}:
+        raise ValueError("Synthetic slices require unfinished broader statistical tasks")
+    return set(accepted)
+
+
 def validate_resumption(root, development, tasks):
     """Validate work-packet references and explicit historical-evidence scope."""
     record = load("resumption.json", root)
@@ -127,12 +265,30 @@ def validate_resumption(root, development, tasks):
     unfinished = {t["id"] for t in tasks if t["status"] != "DONE"}
     if {p["task"] for p in packets} != unfinished:
         raise ValueError("Unfinished task coverage mismatch")
+    accepted = validate_accepted_slices(root, record, tasks)
+    release_dependencies = {"ASC-WP-008A": ["ASC-WP-003A", "ASC-WP-006A", "ASC-WP-005A"],
+                            "ASC-WP-009A": ["ASC-WP-008A", "ASC-WP-005A"]}
     for p in packets:
         if p["status"] not in {"READY", "BLOCKED", "HOLD_PRIVATE_SCOPE", "DONE"} or not p["read"] or not p["deliverables"] or not p["acceptance"]:
             raise ValueError("Incomplete work packet")
         if p["id"] in p["depends_on"] or not set(p["depends_on"]) <= set(ids):
             raise ValueError("Unknown or self prerequisite")
-        if p["status"] == "READY" and any(by_id[x]["status"] != "DONE" for x in p["depends_on"]):
+        if accepted and p["id"] == "ASC-WP-011A" and p["status"] == "DONE":
+            raise ValueError("Foundation slice does not complete its broad packet")
+        approved = {}
+        target = SLICE_CONSUMERS.get(p["id"])
+        if accepted and p["id"] in release_dependencies and p["depends_on"] != release_dependencies[p["id"]]:
+            raise ValueError("Statistical transition changed release prerequisites")
+        if target and p["depends_on"] != list(target[1]):
+            raise ValueError("Statistical packet dependency graph changed")
+        if target and accepted:
+            scope, approved = target
+            if (p.get("ready_scope") != scope or p.get("prerequisite_slices") != approved
+                    or not set(approved.values()) <= accepted or p["status"] == "DONE"):
+                raise ValueError("Statistical readiness exceeds its accepted slice")
+        elif "ready_scope" in p or "prerequisite_slices" in p:
+            raise ValueError("Unregistered packet readiness scope")
+        if p["status"] == "READY" and any(by_id[x]["status"] != "DONE" and x not in approved for x in p["depends_on"]):
             raise ValueError("Ready packet has unfinished prerequisite")
     def walk(packet_id, ancestors):
         if packet_id in ancestors:
@@ -167,6 +323,80 @@ def validate_release_decision(root, development):
     if holds != {"PUBLISH_PROVENANCE", "UPSTREAM_RUNTIME_SUPPORT", "EXECUTION_BOUNDARY"}:
         raise ValueError("Missing production hold or next verification")
     return len(record["gates"])
+
+def validate_interface_checkpoint(root, development, construction, stage):
+    """Check the R37 inventory, preregistrations, producer identity and limits of the recorded results."""
+    from tools.numerical_cycle import FILES, identity
+    from trials.interface_operations import INTERFACE_OPERATIONS
+
+    run = construction.get("interface_statistics", {})
+    archive = root / "evidence/interface_statistics_001"
+    checkpoint = "ASC-CP-20261208-R37"
+    link = "state/workspace_construction.json#interface_statistics"
+    if (run.get("checkpoint") != checkpoint or construction.get("checkpoint") != checkpoint
+            or development.get("interface_statistics") != link or stage.get("latest_evidence") != link
+            or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
+            or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES"
+            or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
+            or run.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or any(run.get(k) != "NOT_RUN" for k in
+                   ("empirical_validation", "separately_booted_debian", "fem_execution", "offline_windows_peer"))
+            or any(run.get(k) is not False for k in
+                   ("formal_alpha_release", "production_enabled", "ordinary_native_dispatch", "untrusted_execution"))):
+        raise ValueError("Interface checkpoint or qualification boundary mismatch")
+
+    wanted = {"thermal_interface": ("ecaa81135e90aa33d08031df1e42568b2e172673", "ASC-S2-THERMAL-INTERFACE-1"),
+              "thermal_poisson": ("5fe07069d4710ee19d9467467d01867fd6f01b65", "ASC-S2-RESISTANCE-POISSON-1"),
+              "statistical_foundations": ("249039f3e8c40395ae37df0ff17fc4b9f963cf67", "ASC-STAT-FOUNDATIONS-1"),
+              "synthetic_measurement": ("8bf00838b822a778e41a2feffff5658f8807704f", "ASC-SYNTHETIC-MEASUREMENT-1")}
+    registrations = run.get("registrations", {})
+    if set(registrations) != set(wanted) or stage.get("additional_fixtures") != [
+            wanted[name][1] for name in ("thermal_interface", "thermal_poisson")]:
+        raise ValueError("R37 preregistered fixture inventory mismatch")
+    for name, (revision, fixture_id) in wanted.items():
+        path = f"trials/{name}_v1.json"
+        spec, actual = _slice_file(root/path, 65536)
+        if (spec.get("id") != fixture_id or registrations[name] != {
+                "revision": revision, "fixture": path, "sha256": actual["sha256"]}):
+            raise ValueError(f"Wrong fixture or preregistration: {name}")
+
+    manifest, _ = _slice_file(archive/"manifest.json", 2*1024*1024)
+    if (set(manifest.get("captures", {})) != set(FILES) or run.get("receipt_count_including_manifest") != 1+len(FILES)
+            or (manifest.get("system"), manifest.get("architecture")) != ("Linux", "x86_64")):
+        raise ValueError("R37 capture inventory or platform mismatch")
+    for filename in FILES:
+        try:
+            observed = identity(archive / filename)
+        except OSError as exc:
+            raise ValueError(f"Missing R37 capture: {filename}") from exc
+        if manifest["captures"][filename] != observed:
+            raise ValueError(f"R37 captured bytes differ: {filename}")
+    for op in (*INTERFACE_OPERATIONS, "thermal_poisson"):
+        receipt, _ = _slice_file(archive/(op+".json"), 192*1024)
+        fixture = registrations["thermal_poisson" if op == "thermal_poisson" else "thermal_interface"]
+        source = receipt.get("source", {})
+        if (receipt.get("operation") != op or receipt.get("status") != "PASS" or receipt.get("admission") != "HOLD"
+                or source.get("revision") != manifest["revision"] or source.get("tree") != manifest["tree"]
+                or source.get("clean") is not True or source.get("sha256", {}).get(fixture["fixture"]) != fixture["sha256"]
+                or receipt.get("result", {}).get("fixture_sha256") != fixture["sha256"]):
+            raise ValueError(f"R37 physics evidence disagrees with the registration or source: {op}")
+
+    packages = "evidence/linux_exact_devkit_001/published_debian_userland.json"
+    failed = "evidence/exact_readiness_001_attempts/manifest.json"
+    gates = [f"evidence/{name}/manifest.json" for name in
+             ("interface_gate_001", "statistics_gate_001", "thermal_poisson_001_gate")]
+    if (run.get("linux_installation") != packages or run.get("failed_readiness_measurement") != failed
+            or run.get("entry_gate_manifests") != gates or not all((root/path).is_file() for path in gates)
+            or development.get("linux_developer_package") != "QUALIFIED_FIXED_EXACT_SDK_UNRELEASED"):
+        raise ValueError("R37 independent evidence records missing or mislabelled")
+    package, _ = _slice_file(root/packages, 2*1024*1024)
+    failure, _ = _slice_file(root/failed, 65536)
+    if (package.get("status") != "PASS" or package.get("release") != "UNRELEASED"
+            or package.get("uninstall_checked") is not True or package.get("identical_builds") != 2
+            or package.get("platform", {}).get("separate_debian_boot") != "NOT_QUALIFIED"
+            or failure.get("disposition") != "FAIL" or failure.get("historical_timeout_cause") != "UNKNOWN"):
+        raise ValueError("R37 package or historical readiness outcome mismatch")
+
 
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
@@ -241,7 +471,7 @@ def validate(root=ROOT):
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
             or roadmap.get("simulation_implemented") is not True
-            or d.get("simulation_status") != "FIXED_1D_AND_2D_HEAT_BENCHMARKS_ONLY"
+            or d.get("simulation_status") != "FIXED_SPATIAL_HEAT_AND_LAYERED_POISSON"
             or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
             or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
             or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
@@ -258,7 +488,7 @@ def validate(root=ROOT):
             or roadmap["stages"][2].get("production_enabled") is not False
             or roadmap["stages"][2].get("ordinary_dispatch") is not False
             or roadmap["stages"][3]["status"] != "VERIFIED_FIXED_ROD_BENCHMARK"
-            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_ROD_AND_RECTANGULAR_PLATE"
+            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_LAYERED_TRANSIENT_AND_POISSON"
             or roadmap["stages"][5]["status"] != "PLANNED"):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
@@ -293,7 +523,7 @@ def validate(root=ROOT):
     spatial = construction.get("spatial_heat", {})
     stage = roadmap["stages"][4]
     fem = load("dolfinx_review.json", root)
-    if (spatial.get("checkpoint") != construction["checkpoint"]
+    if (spatial.get("checkpoint") != "ASC-CP-20261208-R36"
             or spatial.get("stage") != stage["id"]
             or spatial.get("profile_scope") != "FIXED_TRUSTED_LINUX_FIXTURE"
             or stage.get("fixtures") != ["ASC-S2-ASYMMETRIC-ROD-1", "ASC-S2-PLATE-1"]
@@ -309,6 +539,7 @@ def validate(root=ROOT):
             or any(spatial.get(k) is not False for k in ("ordinary_dispatch", "production_enabled", "untrusted_execution"))
             or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
         raise ValueError("Spatial heat benchmark scope mismatch")
+    validate_interface_checkpoint(root, d, construction, stage)
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:
