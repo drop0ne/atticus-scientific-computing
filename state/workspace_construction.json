@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R21",
-  "next_action": "Keep general Windows dispatch held until direct per-worker I/O evidence supports its scope. Continue verified mathematical work on the supported Linux worker.",
+  "checkpoint": "ASC-CP-20261207-R22",
+  "next_action": "Expose the bounded kernels through a trusted, local versioned interface on the verified supervised platform. Keep unresolved Windows and symbolic production gates explicit.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -259,5 +259,41 @@
       "evidence/construction_001/windows_structured_initial_runs.json",
       "evidence/construction_001/windows_structured_transport.json"
     ]
+  },
+  "exact_kernel_expansion": {
+    "scope": "TRUSTED_LOCAL_DEVELOPMENT",
+    "polynomial_operations": [
+      "add",
+      "subtract",
+      "multiply",
+      "differentiate",
+      "evaluate"
+    ],
+    "matrix_operations": [
+      "add",
+      "subtract",
+      "multiply",
+      "transpose",
+      "determinant",
+      "rank",
+      "inverse",
+      "solve"
+    ],
+    "max_polynomial_degree": 32,
+    "max_matrix_dimension": 4,
+    "max_component_digits": 128,
+    "references": [
+      "docs/POLYNOMIALS.md",
+      "docs/MATRICES.md",
+      "docs/SYMBOLIC_CALCULUS_TRIAL.md"
+    ],
+    "calculus": "FOUR_FIXED_TRIAL_CASES_ONLY",
+    "production_enabled": false,
+    "direct_example_receipt": {
+      "path": "evidence/construction_001/exact_polynomial_matrix_examples.json",
+      "head": "1a4379481240bbedcb3a6d65718bce822dca5fae",
+      "sha256_lf": "be0d86b6e0a4aa7007b0a7fe96a267446035309532b8934b36d4ab4abedafc59",
+      "platform": "Linux x86-64"
+    }
   }
 }

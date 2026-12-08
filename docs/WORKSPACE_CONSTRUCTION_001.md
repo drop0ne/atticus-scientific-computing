@@ -78,3 +78,5 @@ The [Windows AppContainer trial](WINDOWS_APPCONTAINER_TRIAL.md) extends the cont
 R20 moves the fixed Windows calculation to the pinned CPython interpreter and the same ASC arithmetic module used by the direct examples. Reproduce and interpret the per-run measurements using the [Windows CPython trial guide](WINDOWS_PYTHON_ARITHMETIC.md).
 
 The [structured Windows transport](WINDOWS_STRUCTURED_WORKER.md) extends Phase C001-C with measured I/O and a typed result protocol.
+
+Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies. Expose the bounded kernels through a trusted, local versioned interface on the verified supervised platform. Keep unresolved Windows and symbolic production gates explicit.

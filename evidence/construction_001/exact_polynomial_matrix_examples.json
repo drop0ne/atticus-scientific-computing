@@ -1,0 +1,1061 @@
+{
+  "cases": [
+    {
+      "arguments": {
+        "a": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "b": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "-1"
+            },
+            {
+              "type": "integer",
+              "value": "1"
+            }
+          ],
+          "type": "polynomial"
+        }
+      },
+      "expected": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "0",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "3",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "id": "math.polynomial.add",
+      "output": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "0",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "3",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "b": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "-1"
+            },
+            {
+              "type": "integer",
+              "value": "1"
+            }
+          ],
+          "type": "polynomial"
+        }
+      },
+      "expected": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "2",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "1",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "id": "math.polynomial.subtract",
+      "output": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "2",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "1",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "b": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "-1"
+            },
+            {
+              "type": "integer",
+              "value": "1"
+            }
+          ],
+          "type": "polynomial"
+        }
+      },
+      "expected": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "-1",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "-1",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "2",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "id": "math.polynomial.multiply",
+      "output": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "-1",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "-1",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "2",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            }
+          ],
+          "type": "polynomial"
+        },
+        "b": {
+          "denominator": "2",
+          "numerator": "1",
+          "type": "rational"
+        }
+      },
+      "expected": {
+        "denominator": "1",
+        "numerator": "2",
+        "type": "rational"
+      },
+      "id": "math.polynomial.evaluate",
+      "output": {
+        "denominator": "1",
+        "numerator": "2",
+        "type": "rational"
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "coefficients": [
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "integer",
+              "value": "-2"
+            }
+          ],
+          "type": "polynomial"
+        }
+      },
+      "expected": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "0",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "-4",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "id": "math.polynomial.differentiate",
+      "output": {
+        "coefficients": [
+          {
+            "denominator": "1",
+            "numerator": "0",
+            "type": "rational"
+          },
+          {
+            "denominator": "1",
+            "numerator": "-4",
+            "type": "rational"
+          }
+        ],
+        "type": "polynomial"
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        },
+        "b": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "3",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "4",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "id": "math.matrix.add",
+      "output": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "3",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "4",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        },
+        "b": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "-1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "-1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-2",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "id": "math.matrix.subtract",
+      "output": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "-1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "-1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-2",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        },
+        "b": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "4",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "6",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "3",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "id": "math.matrix.multiply",
+      "output": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "4",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "6",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "3",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "id": "math.matrix.transpose",
+      "output": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "2",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-2",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "id": "math.matrix.inverse",
+      "output": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-2",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        },
+        "b": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-6",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "3",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "id": "math.matrix.solve",
+      "output": {
+        "columns": 2,
+        "rows": 2,
+        "type": "matrix",
+        "values": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "0",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-6",
+              "type": "rational"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "1",
+              "type": "rational"
+            },
+            {
+              "denominator": "1",
+              "numerator": "3",
+              "type": "rational"
+            }
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "denominator": "1",
+        "numerator": "6",
+        "type": "rational"
+      },
+      "id": "math.matrix.determinant",
+      "output": {
+        "denominator": "1",
+        "numerator": "6",
+        "type": "rational"
+      },
+      "passed": true
+    },
+    {
+      "arguments": {
+        "a": {
+          "columns": 2,
+          "rows": 2,
+          "type": "matrix",
+          "values": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "-2"
+              },
+              {
+                "type": "integer",
+                "value": "-4"
+              }
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "type": "integer",
+        "value": "1"
+      },
+      "id": "math.matrix.rank",
+      "output": {
+        "type": "integer",
+        "value": "1"
+      },
+      "passed": true
+    }
+  ],
+  "checkout_revision": "1a4379481240bbedcb3a6d65718bce822dca5fae",
+  "passed": true,
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "scope": "DIRECT_TRUSTED_DEVELOPMENT"
+}
