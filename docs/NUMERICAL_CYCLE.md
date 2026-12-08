@@ -10,6 +10,8 @@ ASC-WP-005A links the fixed numerical and physical workloads to a separately mea
 
 The R35 cycle also runs the fixed heat-conduction benchmark and preserves a separate heat receipt. Its eight files include the manifest. Older R34 archives retain the original seven-file format and replay at their own producer. [Heat benchmark](HEAT_ROD_BENCHMARK.md)
 
+The R36 cycle adds the asymmetric rod, its cancellation/recovery suite and six individually bound plate runs. Replay checks the separate spatial and temporal orders from all six returned fields. A complete R36 archive contains 16 files, including the manifest. Each partial failed run retains the receipts that exist at its point of failure. An R35 checkpoint still recovers its original eight files and replays with the R35 verifier at its recorded producer.
+
 ## Reproduce
 
 Use a clean Git checkout on the pinned CPython 3.14.10 standard-GIL Linux x86-64 runtime with procfs and util-linux prlimit. The profile links its NumPy 2.5.5 and SciPy 1.18.1 wheel identities, license inventories and publisher proofs to the installation receipt. Space for a fresh venv, wheels and logs is required outside the checkout. Sources, fixtures and captures are public synthetic data. [Environment preparation](NUMERICAL_EVOLUTION_DEPENDENCIES.md) · [Native control checks](NATIVE_NUMERICAL_PROFILE.md) · [Debian scope and startup diagnostics](R34_RUNTIME_QUALIFICATION.md)

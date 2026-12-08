@@ -1,6 +1,6 @@
 # Fixed native numerical profile
 
-The Linux x86-64 profile runs the repository's reviewed dense, sparse, time-evolution and dimensional rod fixtures on standard CPython 3.14.10. Candidate admission for ordinary numerical dispatch is **HOLD**. The exact ASC-LOCAL-1 worker uses its own policy. Only a trusted developer can select the pinned, independently prepared trial environment.
+The Linux x86-64 profile runs the repository's reviewed dense, sparse, time-evolution and dimensional rod and plate fixtures on standard CPython 3.14.10. Candidate admission for ordinary numerical dispatch is **HOLD**. The exact ASC-LOCAL-1 worker uses its own policy. Only a trusted developer can select the pinned, independently prepared trial environment.
 
 ## Running and checking a fixture
 
@@ -37,3 +37,15 @@ Each launched child is killed as needed and reaped with wait4. Cleanup records t
 
 
 The fixed `heat` selector loads the reviewed SciPy sparse linear algebra module and verifies one preregistered physical model. Its request and result use the same supervised limits as the preceding scientific workloads. Numerical acceptance checks all six histories. Ordinary solver dispatch remains held. [Rod model and evidence](HEAT_ROD_BENCHMARK.md)
+
+## R36 spatial requests and cancellation
+
+`asymmetric` returns the six unequal-boundary rod histories in a single request. The rectangular plate uses six separate worker processes. Their only accepted selectors are `plate_space_1` through `plate_space_3` and `plate_time_1` through `plate_time_3`. Each request returns its complete field with its mesh and observation times. The input cannot select dimensions, equations or step counts. Each child checks its fixed fixture and each supervisor receipt binds the canonical request and exact result bytes. For every successful numerical operation, replay reconstructs the complete ready, bound and result frames and compares their byte count, including newlines, to observed stdout. [Asymmetric rod](ASYMMETRIC_ROD_BENCHMARK.md) · [Rectangular plate](HEAT_PLATE_BENCHMARK.md)
+
+`spatial_controls` starts the seven-interior-node, 512-step rod and waits for the first completed linear solve. The child reports the first interior temperature in kelvin. The supervisor independently checks the step index and sample against the registered discrete reference before cancelling. It requires terminal signal 9, closed pipes, absence of the process group and a successful request in a fresh process. The full-cycle gate requires these observations before any plate partition. The original control suite still measures its 13 invocations.
+
+| Interface | Input, result and verification |
+| --- | --- |
+| `input_paths(operation, schema)` | Maps a fixed operation and envelope revision to the exact code, fixture and dependency files to hash. Field values and numerical tolerances come from the separately hashed fixture. Strict replay rehashes the original Git files. |
+| `check_rod_step(observation)` | Takes a completed integer step and one binary64 interior temperature in kelvin. The independent modal verifier checks both before the supervisor accepts the cancellation milestone. |
+| `verify_plate_study(directory)` | Reads the six bound captures in a cycle directory and passes their complete computed results to the independent verifier. It prints measured refinement and error statistics or raises on any missing or inconsistent partition. |
