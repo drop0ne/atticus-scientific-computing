@@ -31,6 +31,11 @@ class FoundationTests(unittest.TestCase):
             shutil.copytree(ROOT / "state", root / "state")
             shutil.copy2(ROOT / ".python-version", root / ".python-version")
             shutil.copytree(ROOT / "requirements", root / "requirements")
+            if "accepted_slices" in json.loads((root / "state/resumption.json").read_bytes()):
+                evidence = Path("evidence/interface_statistics_001")
+                (root / evidence).mkdir(parents=True)
+                for filename in ("manifest.json", "statistics.json", "synthetic_measurement.json"):
+                    shutil.copyfile(ROOT / evidence / filename, root / evidence / filename)
             path = root / "state" / name
             record = json.loads(path.read_text(encoding="utf-8"))
             function(record)
