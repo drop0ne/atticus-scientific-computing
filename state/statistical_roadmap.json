@@ -107,7 +107,7 @@
       "verification": "Wraparound, zero resultant, nonreciprocal edges, isolated nodes, stable serialization",
       "execution_enabled": false,
       "production_enabled": false,
-      "accepted_slice": "One fixed nonreciprocal two-entity edge with synchronous events."
+      "accepted_slice": "The downstream ASC-WP-013A fixed fixture exercises one nonreciprocal two-entity edge and synchronous events. Circular statistics and general graph operations remain open."
     },
     {
       "id": "STAT-08",
@@ -159,13 +159,14 @@
     {
       "id": "STAT-12",
       "packet": "ASC-WP-013A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Synthetic personality and relationship evolution",
       "reuse": "Applicable STAT-01 through STAT-11 slices",
       "gap": "T/F/V/H/S/C/G/B interfaces; authored constraints, context and nonreciprocal relationships",
       "verification": "Fixed values preserved, missing parameters, asymmetry, longitudinal replay",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "One four-tick fictional T/F/V/H/S/C/G/B adapter preserves its authored inputs, distinguishes a directed edge from its reverse and reproduces the original suffix after restart. General personality modeling and empirical interpretation remain open."
     }
   ],
   "evidence_classes": [
