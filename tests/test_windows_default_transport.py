@@ -1,6 +1,7 @@
 """Exercise the fixed developer envelope and output edges without simulating OS policy."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -8,12 +9,54 @@ import unittest
 from unittest.mock import Mock, patch
 
 from asc import dev_windows_default_worker as worker
+from asc import dev_windows_default_fs_child as filesystem_child
 from asc import dev_windows_transport as transport
 from asc.contracts import ContractError, MAX_REQUEST_BYTES, decode_request
 from asc.dev_arithmetic import compute_trusted
 
 
 class DefaultTransportTests(unittest.TestCase):
+    def test_noninherited_numeric_slot_and_native_exceptions_remain_distinct(self):
+        env = {"ASC_FS_CANARY_HANDLE": "32", "ASC_FS_CANARY_ID": "1,2,3"}
+        with patch.dict(os.environ, env):
+            with (patch.object(filesystem_child, "_handle_validity", return_value=(False, 6)),
+                  patch.object(filesystem_child, "file_id_for_handle", side_effect=AssertionError)):
+                self.assertEqual(filesystem_child._handle_probe(), ("INVALID_HANDLE", 6))
+            with patch.object(filesystem_child, "_handle_validity", return_value=(True, 0)):
+                for result, expected in ((((1, 2, 3), 0), ("INHERITED", 0)),
+                                         (((1, 3, 2), 0), ("DIFFERENT_OBJECT", 0)),
+                                         ((None, 0), ("DIFFERENT_OBJECT", 0)),
+                                         ((None, 6), ("UNKNOWN", 6)),
+                                         ((None, None), ("UNKNOWN", None))):
+                    with self.subTest(result=result), patch.object(filesystem_child, "file_id_for_handle", return_value=result):
+                        self.assertEqual(filesystem_child._handle_probe(), expected)
+                error = OSError()
+                error.winerror = 6
+                with patch.object(filesystem_child, "file_id_for_handle", side_effect=error):
+                    self.assertEqual(filesystem_child._handle_probe(), ("UNKNOWN", 6))
+
+    @unittest.skipUnless(sys.platform == "win32", "native Windows handles required")
+    def test_real_canary_closed_slot_and_unrelated_pipe(self):
+        import msvcrt
+        reader, writer = os.pipe()
+        try:
+            with tempfile.TemporaryFile() as file:
+                handle = msvcrt.get_osfhandle(file.fileno())
+                identity, error = filesystem_child.file_id_for_handle(handle)
+                self.assertEqual(error, 0)
+                with patch.dict(os.environ, {"ASC_FS_CANARY_ID": ",".join(map(str, identity)),
+                                             "ASC_FS_CANARY_HANDLE": str(handle)}):
+                    self.assertEqual(filesystem_child._handle_probe(), ("INHERITED", 0))
+                    os.environ["ASC_FS_CANARY_HANDLE"] = str(msvcrt.get_osfhandle(reader))
+                    self.assertEqual(filesystem_child._handle_probe(), ("DIFFERENT_OBJECT", 0))
+                    os.close(reader)
+                    reader = None
+                    self.assertEqual(filesystem_child._handle_probe(), ("INVALID_HANDLE", 6))
+        finally:
+            if reader is not None:
+                os.close(reader)
+            os.close(writer)
+
     def test_failed_guardian_setup_is_timed_without_worker_activity(self):
         from asc.dev_windows_default_lifecycle import Guardian
         wire = transport.transport_request("add")

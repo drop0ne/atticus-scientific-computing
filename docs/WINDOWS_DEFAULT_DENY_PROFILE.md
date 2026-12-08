@@ -20,17 +20,59 @@ In the prepared lab, select `ASC_DISPOSABLE_OFFLINE_DEFAULT_NETWORK=1` and appen
 Each arithmetic measurement includes the request digest, worker digest, native observations, measured commit charge, stream bytes, elapsed time and independently checked result. A successful mathematical check may coexist with a withheld external result. Neither the hosted diagnostic nor offline replay changes the admission state. Raw sockets, inbound listening, multicast and service-mediated networking stay outside this work packet. General Windows dispatch and production acceptance remain on hold.
 
 
+## Offline arithmetic replay
+
+Run `tools/verify_windows_default_receipt.py` with the pinned CPython on either platform. It accepts one complete `ARITHMETIC` JSON object or its bare `receipt`. Use the trusted source checkout at the exact producer SHA. The verifier checks the runner hash, reconstructs a wrapped case's exact bytes including padding, compares the worker request digest, re-evaluates the recorded math, resource, filesystem and network observations, and compares its assessment to the saved one. The program prints `VERIFIED` or `INVALID` and returns zero only for a verified record. Profile admission remains `HOLD` in either case.
+
+For example, download the [first native job log](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48066213609/job/147476807585) as text and save it as `native-job.txt`. The following Python snippet extracts the original unpadded addition record. Each arithmetic row uses one log line. Copying the JSON bytes preserves the recorded integer timestamps.
+
+```python
+from pathlib import Path
+import json
+
+for line in Path("native-job.txt").read_bytes().splitlines():
+    start = line.find(b"{")
+    if start < 0 or b'"WINDOWS_DEFAULT_DENY_PROFILE_MEASUREMENT"' not in line:
+        continue
+    payload = line[start:]
+    record = json.loads(payload)
+    if record.get("kind") == "ARITHMETIC" and record["case"] == "add" and record["padded"] is False:
+        Path("addition-row.json").write_bytes(payload + b"\n")
+        break
+else:
+    raise ValueError("The selected job log contains no unpadded addition measurement")
+```
+
+```shell
+git worktree add --detach ../asc-replay-first 120ec1dd57d8e49779240c7b5ef7f29bd12a0f13
+python tools/verify_windows_default_receipt.py addition-row.json --checkout ../asc-replay-first
+```
+
+The first attempt is a reproducible `INVALID` example because its staged worker never launched. For a later row, create the detached checkout at that row's `revision` and use the same replay command. Content, test output and checksums in compact historical projections identify source evidence. Supply the full original row to the CLI. A bare worker receipt additionally requires `--revision` and `--request` with the exact original unframed request bytes. Lifecycle, request-validation and summary rows have different schemas.
+
+A retained native example can be replayed without downloading a workflow log. From the checkpoint checkout, prepare the recorded producer revision in a separate directory and pass the saved record to the current CLI.
+
+```shell
+git worktree add --detach ../asc-replay-first-worker 69dc4f98ea6b00e2a27735789c3c5dde2ec211dc
+python tools/verify_windows_default_receipt.py evidence/construction_001/windows_default_profile_first_padded_add.json --checkout ../asc-replay-first-worker
+```
+
+The expected replay is `VERIFIED` for request SHA-256 `c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a`, with 16,384 request bytes, mathematical `PASS`, filesystem `FAIL`, network `UNKNOWN` and admission `HOLD`. This means the reader reproduced the held outcome from the recorded evidence. [Original padded addition](../evidence/construction_001/windows_default_profile_first_padded_add.json)
+
 ## R29 coverage tracker
 
 Profile admission is **HOLD**. The grid covers ten required network cells on each identified build. Capture the actual per-cell verdicts from a pinned native receipt. The two mapped-loopback probes in the diagnostic are supplemental.
 
-| Destination | TCP evidence required | UDP evidence required |
+The first worker measurements at `69dc4f98ea6b00e2a27735789c3c5dde2ec211dc` completed the network probes on multiplication and the padded addition. These values apply to their Windows Server Datacenter build 26100 receipts.
+
+| Destination | TCP | UDP |
 | --- | --- | --- |
-| IPv4 loopback | Positive controls plus attributable worker denial | Positive controls plus attributable worker denial |
-| Native IPv6 loopback | Positive controls plus attributable worker denial | Positive controls plus attributable worker denial |
-| Isolated IPv4 peer | Verified two-system fixture and exact flow | Verified two-system fixture and exact flow |
-| Isolated IPv6 peer | Verified two-system fixture and exact flow | Verified two-system fixture and exact flow |
-| IPv4-mapped peer | Mapped application address and observed Windows family | Mapped application address and observed Windows family |
+| IPv4 loopback | PASS, exact filter/event | PASS, exact filter/event |
+| Native IPv6 loopback | PASS, exact filter/event | PASS, exact filter/event |
+| Isolated IPv4 peer | NOT_RUN | NOT_RUN |
+| Isolated IPv6 peer | NOT_RUN | NOT_RUN |
+| IPv4-mapped peer | NOT_RUN | NOT_RUN |
+| Supplemental IPv4-mapped loopback | PASS, exact filter/event | PASS, exact filter/event |
 
 A hosted runner with no verified peer leaves six required routed cells `NOT_RUN`. A controlled attempt without attributable evidence is `UNKNOWN`. File and environment receipts record the individual stage, broker-private, inherited-handle, profile and temporary-directory cases. Lifecycle receipts record cancellation after readiness, deadline, configured output and commit limits, partial setup, supervisor termination and filter retention through worker reaping. A follow-up request checks reuse. The independent verifier must reject modified results or enforcement evidence. Keep incomplete and contradictory observations attached to their original revision.
 
@@ -39,3 +81,5 @@ At the first measured revision, four malformed, oversized, unsupported or unauth
 The initial implementation was measured at `120ec1dd57d8e49779240c7b5ef7f29bd12a0f13`. The Windows foundation job ran the PowerShell topology logic against seven synthetic route and switch configurations. Live host and guest observations are required for routed traffic. Review dedicated native diagnostics separately and rerun on each subsequent exact head. [Native foundation](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48066213609/job/147476807867) · [Initial dedicated measurements](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48066213609/job/147476807585)
 
 The second candidate reached native WFP setup on all eight arithmetic cases. Verification of the first IPv4 filter returned `DEFAULT_FILTER_READBACK`. Each installed filter was removed, the session closed, and no worker launched or supplied a PID. The IPv6 filter had no assigned ID. All ten required worker flow cells remained unexecuted, and the lifecycle and arithmetic summary gates failed. Both audit windows restored their original flags. [Second failure and filter IDs](../evidence/construction_001/windows_default_profile_filter_readback.json)
+
+At `69dc4f98ea6b00e2a27735789c3c5dde2ec211dc`, the filter installer verified both families and the actual worker ran. Multiplication produced −2/3 and the padded addition produced 1/6. For those two cases the filesystem verifier recorded writable profile, TEMP and TMP locations and a changed profile inventory. Several staged and private path checks were inconclusive. The external result remained withheld. The other six arithmetic rows ended in `UNRECOGNIZED_STDERR`. The lifecycle trial verified supervisor termination, caller cancellation, deadline, memory refusal, output flooding and the two output boundaries. Fresh recovery failed. Both dedicated summaries therefore failed. [Native observations by case](../evidence/construction_001/windows_default_profile_first_execution.json) · [Original job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48068360392/job/147484261067)

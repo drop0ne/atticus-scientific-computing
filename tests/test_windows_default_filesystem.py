@@ -32,13 +32,15 @@ def example():
             "broker_sentinel_set": True, "broker_handle_inheritable": True, "package_deny_applied": True,
             "package_binding": {"native_root": "MONIKER", "native_suffix": "ac", "root_count": 1,
                                 "native_parent_object_verified": True, "known_locations": ["NAME_ROOT", "NAME_AC"]},
-            "package_acl": {"native_objects": 6, "deny_mask": 0x000D0156, "matched_package_sid": True,
+            "package_acl": {"native_objects": 6, "labelled_objects": 6, "integrity_rid": 12288,
+                            "mandatory_no_write_up": True, "broker_integrity": {"rid": 12288, "policy": 1, "winerror": 0},
+                            "deny_mask": 0x000D0156, "matched_package_sid": True,
                             "inheritance_verified": True},
             "root_checks": dict.fromkeys(ROOT_CHECKS, True),
             "before": inventories, "after": copy.deepcopy(inventories),
             "positive_before": dict.fromkeys(OPS, True), "positive_after": dict.fromkeys(OPS, True),
             "worker": {"module_sha256": DIGEST, "operations": {**dict.fromkeys(OPS, 5), "stage.read_module": 0},
-                       "effective_location": "NAME_AC",
+                       "effective_location": "NAME_AC", "token_integrity": {"rid": 4096, "policy": 1, "winerror": 0},
                        "effective": dict.fromkeys(("profile", "cwd", "temp", "tmp"), True),
                        "environment": {"keys": sorted(approved), "unexpected_count": 0, "sentinel_absent": True},
                        "handle_state": "INVALID_HANDLE", "handle_winerror": 6}}
@@ -100,6 +102,16 @@ class FilesystemReplayTests(unittest.TestCase):
             record["package_acl"][key] = value
             self.assertEqual(fs.assess_filesystem(record)["cells"]["profile_acl"], "FAIL")
 
+    def test_mandatory_integrity_requires_real_lower_worker_and_every_object(self):
+        for key, value in (("rid", 12288), ("rid", False), ("policy", 2), ("winerror", 5)):
+            record = example()
+            record["worker"]["token_integrity"][key] = value
+            self.assertEqual(fs.assess_filesystem(record)["cells"]["mandatory_integrity"], "FAIL")
+        for key, value in (("integrity_rid", 0), ("mandatory_no_write_up", 1), ("labelled_objects", 5)):
+            record = example()
+            record["package_acl"][key] = value
+            self.assertEqual(fs.assess_filesystem(record)["cells"]["mandatory_integrity"], "FAIL")
+
     def test_native_package_layout_requires_current_name_or_derived_sid(self):
         from pathlib import PureWindowsPath
         parent = PureWindowsPath(r"C:\Users\synthetic\AppData\Local\Packages")
@@ -116,7 +128,7 @@ class FilesystemReplayTests(unittest.TestCase):
                 fs._native_layout(other, parent, name, sid)
         raw = example()
         raw["package_binding"].update(native_root="DERIVED_SID", native_suffix="root", root_count=2, known_locations=["NAME_ROOT", "NAME_AC", "SID_ROOT"])
-        raw["package_acl"]["native_objects"] = 7
+        raw["package_acl"]["native_objects"] = raw["package_acl"]["labelled_objects"] = 7
         self.assertEqual(fs.assess_filesystem(raw)["status"], "PASS")
         raw["worker"]["effective_location"] = "BROKER_HOME"
         self.assertEqual(fs.assess_filesystem(raw)["status"], "FAIL")
@@ -157,6 +169,15 @@ class FilesystemReplayTests(unittest.TestCase):
             self.assertEqual(size, sum((stage / name).stat().st_size for name in manifest))
             positives = fs._positive(stage, private, package, {"NAME_ROOT": package}, DIGEST)
             self.assertEqual(positives, dict.fromkeys(OPS, True))
+            # A real disallowed create stays observable while unrelated file
+            # operations still receive their before/after positive controls.
+            sentinel = package / "AC/Temp/asc-worker-temp.tmp"
+            sentinel.write_bytes(b"unexpected worker output")
+            subset = fs._positive(stage, private, package, {"NAME_ROOT": package}, DIGEST,
+                                  unchanged={"stage", "private"})
+            self.assertTrue(subset["stage.read_module"] and subset["private.read"] and subset["cwd.create"])
+            self.assertIsNone(subset["temp.create"])
+            self.assertEqual(sentinel.read_bytes(), b"unexpected worker output")
             for name, sha in manifest.items():
                 self.assertEqual(hashlib.sha256((stage / name).read_bytes()).hexdigest(), sha)
             before = fs._snapshot(private)

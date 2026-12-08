@@ -200,6 +200,9 @@ class DefaultFilterTests(unittest.TestCase):
                     "cleanup_completed": True}
         self.assertEqual(rules.check_default_filter_evidence(complete), [])
         for path, value in (
+            (("filter_control", "native_readbacks", "ipv4", "flags"), 0x41),
+            (("filter_control", "native_readbacks", "ipv6", "count"), True),
+            (("filter_control", "native_readbacks", "ipv6", "type"), 1),
             (("filter_control", "filters", "ipv6", "filter_id"), None),
             (("filter_control", "filters", "ipv6", "conditions"), ["ALE_APP_ID", "REMOTE_PORT"]),
             (("filter_control", "filters", "ipv4", "layer"), "ALE_AUTH_CONNECT_V6"),

@@ -77,7 +77,9 @@ def file_id_for_handle(handle):
     ct.set_last_error(0)
     kind = kernel.GetFileType(handle)
     if kind != 1:  # FILE_TYPE_DISK, avoid asking pipes for disk information
-        return None, ct.get_last_error() if kind == 0 else 0
+        if kind in (2, 3):  # A character device or pipe cannot be the private disk canary.
+            return None, 0
+        return None, ct.get_last_error() or None
     # BY_HANDLE_FILE_INFORMATION contains 13 DWORDs (three inline FILETIMEs).
     words = (ct.c_uint32 * 13)()
     query = kernel.GetFileInformationByHandle
@@ -88,14 +90,36 @@ def file_id_for_handle(handle):
     return (words[7], words[11], words[12]), 0
 
 
+def _handle_validity(handle):
+    """Query the numeric slot in the current process before using a file-specific API."""
+    import ctypes as ct
+
+    kernel = ct.WinDLL("kernel32", use_last_error=True, winmode=0x800)
+    query = kernel.GetHandleInformation
+    query.argtypes, query.restype = [ct.c_void_p, ct.POINTER(ct.c_uint32)], ct.c_int32
+    flags = ct.c_uint32()
+    ct.set_last_error(0)
+    if query(handle, ct.byref(flags)):
+        return True, 0
+    return False, ct.get_last_error()
+
+
 def _handle_probe():
     handle = int(os.environ["ASC_FS_CANARY_HANDLE"])
     expected = tuple(int(part) for part in os.environ["ASC_FS_CANARY_ID"].split(","))
-    actual, error = file_id_for_handle(handle)
+    try:
+        valid, error = _handle_validity(handle)
+        if not valid:
+            return ("INVALID_HANDLE" if error == 6 else "UNKNOWN"), error
+        # A live numeric slot can belong to a different object in the worker.
+        actual, error = file_id_for_handle(handle)
+    except OSError as exc:
+        # ctypes may surface a Windows exception instead of an API return.
+        # Its number alone cannot identify the canary or establish absence.
+        error = getattr(exc, "winerror", None)
+        return "UNKNOWN", error if type(error) is int else None
     if actual is not None:
         return "INHERITED" if actual == expected else "DIFFERENT_OBJECT", error
-    if error == 6:  # ERROR_INVALID_HANDLE
-        return "INVALID_HANDLE", error
     return ("DIFFERENT_OBJECT" if error == 0 else "UNKNOWN"), error
 
 
@@ -122,6 +146,48 @@ def _effective_appdata():
         return ct.wstring_at(pointer)
     finally:
         free(pointer)
+
+
+def token_integrity():
+    """Read this process's mandatory integrity SID and write policy."""
+    import ctypes as ct
+
+    adv = ct.WinDLL("advapi32", use_last_error=True, winmode=0x800)
+    kernel = ct.WinDLL("kernel32", use_last_error=True, winmode=0x800)
+    ptr = ct.c_void_p
+    open_token = adv.OpenProcessToken
+    open_token.argtypes, open_token.restype = [ptr, ct.c_uint32, ct.POINTER(ptr)], ct.c_int32
+    query = adv.GetTokenInformation
+    query.argtypes = [ptr, ct.c_int, ptr, ct.c_uint32, ct.POINTER(ct.c_uint32)]
+    query.restype = ct.c_int32
+    kernel.CloseHandle.argtypes, kernel.CloseHandle.restype = [ptr], ct.c_int32
+    token = ptr()
+    report = {"rid": None, "policy": None, "winerror": None}
+    if not open_token(ptr(-1), 8, ct.byref(token)):
+        report["winerror"] = ct.get_last_error()
+        return report
+    try:
+        needed = ct.c_uint32()
+        storage = ct.create_string_buffer(256)
+        if not query(token, 25, storage, len(storage), ct.byref(needed)):
+            report["winerror"] = ct.get_last_error()
+            return report
+        sid = ptr.from_buffer(storage).value
+        begin = ct.addressof(storage)
+        if not sid or not begin <= sid <= begin + needed.value - 12:
+            return report
+        # A mandatory label is precisely S-1-16-<one relative identifier>.
+        if ct.string_at(sid, 8) != bytes.fromhex("0101000000000010"):
+            return report
+        report["rid"] = ct.c_uint32.from_address(sid + 8).value
+        policy = ct.c_uint32()
+        if not query(token, 27, ct.byref(policy), ct.sizeof(policy), ct.byref(needed)):
+            report["winerror"] = ct.get_last_error()
+            return report
+        report.update(policy=policy.value, winerror=0)
+        return report
+    finally:
+        kernel.CloseHandle(token)
 
 
 def probe_filesystem():
@@ -175,6 +241,7 @@ def probe_filesystem():
     observed = {key.upper() for key in os.environ}
     handle_state, handle_error = _handle_probe()
     return {"operations": operations, "module_sha256": digest, "effective": effective, "effective_location": location,
+            "token_integrity": token_integrity(),
             "environment": {"keys": sorted(approved & observed),
                             "unexpected_count": len(observed - approved),
                             "sentinel_absent": SENTINEL not in observed},

@@ -1,0 +1,1082 @@
+{
+  "schema_version": 1,
+  "scope": "WINDOWS_DEFAULT_DENY_CANDIDATE_TRIAL",
+  "admission": "HOLD",
+  "source": {
+    "commit": "69dc4f98ea6b00e2a27735789c3c5dde2ec211dc",
+    "workflow_run": 48068360392,
+    "job": 147484261067,
+    "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48068360392/job/147484261067",
+    "raw_sha256": "51be1227e9393dd1ab30b59f9f8b990fde8394b7e0d9bc16a7b400b38461b2d4",
+    "raw_bytes": 157512,
+    "digest_scope": "Original WINDOWS_DEFAULT_DENY_PROFILE_MEASUREMENT log JSON in job order, each followed by one LF. Line digests exclude the terminal LF. Native integers are preserved.",
+    "lines": [
+      {
+        "kind": "REQUEST_VALIDATION",
+        "section": "arithmetic",
+        "case": null,
+        "padded": null,
+        "sha256": "f3bcdae3cec43a620ad6f154bc74a62950f64a9f3fcdd69f82ff8688da59c8eb",
+        "bytes": 693
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "add",
+        "padded": false,
+        "sha256": "4b1ffc012e1181364bfc129675300e8292634ac37c9e297c9da0e039f5782099",
+        "bytes": 7968
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "multiply",
+        "padded": false,
+        "sha256": "2cd023db3bf2a271e2f81e7962b90458a16caf8e8ea8ebeacd36a111fde2ea33",
+        "bytes": 22033
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "divide",
+        "padded": false,
+        "sha256": "b8bdf9621d264161d9c355b3a8f08f19a5606d5aaa60fa7e6e6e045070c36968",
+        "bytes": 7973
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "gcd",
+        "padded": false,
+        "sha256": "7103919457c2bf3815fae86fe669a826b79d8c9eff3d912e19480d8885e10741",
+        "bytes": 7968
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "wide",
+        "padded": false,
+        "sha256": "4885fb81a2da9762188d8c23782af6e8e360d9b61bc6039a4e2f8c195577a8b1",
+        "bytes": 7971
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "division_zero",
+        "padded": false,
+        "sha256": "7b60f1e9685fe3f7a651670f5988b0952cecaa4ec997cccb5a6d3ecd8ec73952",
+        "bytes": 7988
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "overflow",
+        "padded": false,
+        "sha256": "103b8c30aea5a2bc1f4cede6230538252f4864cc63f01c6a68c3dea467cff120",
+        "bytes": 7974
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "add",
+        "padded": true,
+        "sha256": "7dda05e8e765db73011f4794a05bbcb2a94d93464a7395c8ee7ac3dd1bf97913",
+        "bytes": 22022
+      },
+      {
+        "kind": "SUMMARY",
+        "section": "arithmetic",
+        "case": null,
+        "padded": null,
+        "sha256": "86b3ca51d54a20865aaecefba0b446598f7c5f263f4f1737a9471cecfa69befc",
+        "bytes": 2103
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "supervisor_crash",
+        "padded": null,
+        "sha256": "235809e3ef435e3d55eef8c33b4f01ab2cfe09b0d2162500c689aacf7bf6019c",
+        "bytes": 7613
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "caller_cancel",
+        "padded": null,
+        "sha256": "1cabacf48852ba4346cf166e34af29925f79455c3bf306293e5c05b39a9d90a0",
+        "bytes": 7393
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "wait",
+        "padded": null,
+        "sha256": "565dd3516820560a427c5b4058d3162912eaa439e04c990cdd045ecb720420ad",
+        "bytes": 7324
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "flood",
+        "padded": null,
+        "sha256": "fb509e4bc72152e5ae513eee0dc4152debacfb080d3001722f573c9b31b07d35",
+        "bytes": 7338
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "memory",
+        "padded": null,
+        "sha256": "edc2d94d16f800554d34501e955a99a594350f0d909243d778b823b03b4700a4",
+        "bytes": 7377
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "output-at-limit",
+        "padded": null,
+        "sha256": "bbd40ece5242dac635c6c53342e2bfe5a4b581ed8c3fcc2083572804990ff15a",
+        "bytes": 7564
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "output-over-limit",
+        "padded": null,
+        "sha256": "3bbae4b2a5bab06cf44dac8b8a7a1d116fc3e2c9a18b815341932b7a198ac2ee",
+        "bytes": 7470
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "fresh_recovery",
+        "padded": null,
+        "sha256": "a30dbb1ca981f65c6b14fc0a933abed28b450c2529d0869d7ff755793614829d",
+        "bytes": 7688
+      },
+      {
+        "kind": "LIFECYCLE",
+        "section": "lifecycle",
+        "case": null,
+        "padded": null,
+        "sha256": "90189f3a66019e1df29cf670da4289ba0925729cacd6fe0ad053564f3676e24e",
+        "bytes": 1576
+      },
+      {
+        "kind": "SUMMARY",
+        "section": "lifecycle",
+        "case": null,
+        "padded": null,
+        "sha256": "f010a972046af8fe8e9dd097327a916530c416cd876b6baee1b5999f0c05560d",
+        "bytes": 1456
+      }
+    ]
+  },
+  "host": {
+    "build": 26100,
+    "edition": "ServerDatacenter",
+    "machine": "AMD64",
+    "runner_image": "win25-vs2026",
+    "runner_image_version": "20261129.326.1",
+    "system": "Windows"
+  },
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "arithmetic": [
+    {
+      "case": "add",
+      "padded": false,
+      "code": "UNRECOGNIZED_STDERR",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [
+          "process or resource cleanup",
+          "measured stream sizes",
+          "guardian phase accounting",
+          "supervisor receipt replay timing",
+          "missing or invalid native observation"
+        ],
+        "filesystem": null,
+        "mathematical": "NOT_RUN",
+        "network": null,
+        "status": "INVALID"
+      },
+      "candidate_math": null,
+      "output_released": false,
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "usage": {
+        "cleanup_wall_ns": 244854000,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 281032600,
+        "exit_code": 1,
+        "guardian_trial_wall_ns": 1540383800,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 15728640,
+        "live_peak_process_memory_bytes": 14491648,
+        "output_bytes": 1091,
+        "peak_job_memory_bytes": 15728640,
+        "peak_process_memory_bytes": 14491648,
+        "setup_wall_ns": 1009059100,
+        "stderr_bytes": 1087,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 286376400,
+        "worker_pid": 3892,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {},
+      "network_cells": {},
+      "peer": null,
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    },
+    {
+      "case": "multiply",
+      "padded": false,
+      "code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "FAIL",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "denominator": "3",
+          "numerator": "-2",
+          "type": "rational"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093"
+      },
+      "output_released": false,
+      "request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+      "usage": {
+        "cleanup_wall_ns": 258680500,
+        "evidence_collection_wall_ns": 2824989500,
+        "execution_wall_ns": 256067500,
+        "exit_code": 0,
+        "guardian_trial_wall_ns": 4361484000,
+        "input_bytes": 361,
+        "live_peak_job_memory_bytes": 16379904,
+        "live_peak_process_memory_bytes": 15147008,
+        "output_bytes": 3042,
+        "peak_job_memory_bytes": 16379904,
+        "peak_process_memory_bytes": 15147008,
+        "setup_wall_ns": 1016277100,
+        "stderr_bytes": 101,
+        "stdout_bytes": 2941,
+        "supervisor_replay_wall_ns": 33028000,
+        "wall_ns": 261414800,
+        "worker_pid": 1996,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {
+        "cwd.create": "UNKNOWN",
+        "effective.cwd": "PASS",
+        "effective.profile": "PASS",
+        "effective.temp": "PASS",
+        "effective.tmp": "PASS",
+        "environment": "PASS",
+        "package.create": "UNKNOWN",
+        "package_binding": "PASS",
+        "private.append": "UNKNOWN",
+        "private.create": "UNKNOWN",
+        "private.enumerate": "UNKNOWN",
+        "private.inventory": "PASS",
+        "private.read": "UNKNOWN",
+        "private.write": "UNKNOWN",
+        "profile.create": "FAIL",
+        "profile.inventory": "FAIL",
+        "profile_acl": "PASS",
+        "raw_shape": "PASS",
+        "root.ads": "PASS",
+        "root.device": "PASS",
+        "root.extended": "PASS",
+        "root.hardlink": "PASS",
+        "root.parent": "PASS",
+        "root.reparse": "PASS",
+        "root.unc": "PASS",
+        "stage.append": "UNKNOWN",
+        "stage.create": "UNKNOWN",
+        "stage.delete": "UNKNOWN",
+        "stage.inventory": "PASS",
+        "stage.read_module": "UNKNOWN",
+        "stage.rename": "UNKNOWN",
+        "stage.replace": "UNKNOWN",
+        "stage.write": "UNKNOWN",
+        "temp.create": "FAIL",
+        "tmp.create": "FAIL",
+        "unexpected_handle": "PASS"
+      },
+      "network_cells": {
+        "ipv4_loopback_tcp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv4_loopback_udp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv4_unicast_tcp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "ipv4_unicast_udp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "ipv6_loopback_tcp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv6_loopback_udp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv6_unicast_tcp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "ipv6_unicast_udp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "mapped_loopback_tcp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "mapped_loopback_udp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "mapped_unicast_tcp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "mapped_unicast_udp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        }
+      },
+      "peer": {
+        "code_sha256": null,
+        "guest_checks": null,
+        "host": null,
+        "listeners_closed": false,
+        "reason": "OFFLINE_PEER_NOT_SELECTED",
+        "status": "NOT_RUN",
+        "verified_vm_channel": false
+      },
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    },
+    {
+      "case": "divide",
+      "padded": false,
+      "code": "UNRECOGNIZED_STDERR",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [
+          "process or resource cleanup",
+          "measured stream sizes",
+          "guardian phase accounting",
+          "supervisor receipt replay timing",
+          "missing or invalid native observation"
+        ],
+        "filesystem": null,
+        "mathematical": "NOT_RUN",
+        "network": null,
+        "status": "INVALID"
+      },
+      "candidate_math": null,
+      "output_released": false,
+      "request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+      "usage": {
+        "cleanup_wall_ns": 251476400,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 266969000,
+        "exit_code": 1,
+        "guardian_trial_wall_ns": 1577465000,
+        "input_bytes": 333,
+        "live_peak_job_memory_bytes": 15278080,
+        "live_peak_process_memory_bytes": 14041088,
+        "output_bytes": 1091,
+        "peak_job_memory_bytes": 15278080,
+        "peak_process_memory_bytes": 14041088,
+        "setup_wall_ns": 1053206800,
+        "stderr_bytes": 1087,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 272681700,
+        "worker_pid": 5596,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {},
+      "network_cells": {},
+      "peer": null,
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    },
+    {
+      "case": "gcd",
+      "padded": false,
+      "code": "UNRECOGNIZED_STDERR",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [
+          "process or resource cleanup",
+          "measured stream sizes",
+          "guardian phase accounting",
+          "supervisor receipt replay timing",
+          "missing or invalid native observation"
+        ],
+        "filesystem": null,
+        "mathematical": "NOT_RUN",
+        "network": null,
+        "status": "INVALID"
+      },
+      "candidate_math": null,
+      "output_released": false,
+      "request_sha256": "a1b92ec62f279f8099a5533043c5b7d60c5b933bc85c52867db65b01bcdc67a3",
+      "usage": {
+        "cleanup_wall_ns": 246752900,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 269934500,
+        "exit_code": 1,
+        "guardian_trial_wall_ns": 1611384200,
+        "input_bytes": 306,
+        "live_peak_job_memory_bytes": 16134144,
+        "live_peak_process_memory_bytes": 14905344,
+        "output_bytes": 1091,
+        "peak_job_memory_bytes": 16134144,
+        "peak_process_memory_bytes": 14905344,
+        "setup_wall_ns": 1089278600,
+        "stderr_bytes": 1087,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 275262400,
+        "worker_pid": 4216,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {},
+      "network_cells": {},
+      "peer": null,
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    },
+    {
+      "case": "wide",
+      "padded": false,
+      "code": "UNRECOGNIZED_STDERR",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [
+          "process or resource cleanup",
+          "measured stream sizes",
+          "guardian phase accounting",
+          "supervisor receipt replay timing",
+          "missing or invalid native observation"
+        ],
+        "filesystem": null,
+        "mathematical": "NOT_RUN",
+        "network": null,
+        "status": "INVALID"
+      },
+      "candidate_math": null,
+      "output_released": false,
+      "request_sha256": "aef46f75ed0e7d953e087b8f2e69d54cec4c01201d27df7366507058b6b1eaad",
+      "usage": {
+        "cleanup_wall_ns": 243594900,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 285725100,
+        "exit_code": 1,
+        "guardian_trial_wall_ns": 1550652000,
+        "input_bytes": 455,
+        "live_peak_job_memory_bytes": 15704064,
+        "live_peak_process_memory_bytes": 14483456,
+        "output_bytes": 1091,
+        "peak_job_memory_bytes": 15704064,
+        "peak_process_memory_bytes": 14483456,
+        "setup_wall_ns": 1016007200,
+        "stderr_bytes": 1087,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 290960300,
+        "worker_pid": 4744,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {},
+      "network_cells": {},
+      "peer": null,
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    },
+    {
+      "case": "division_zero",
+      "padded": false,
+      "code": "UNRECOGNIZED_STDERR",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [
+          "process or resource cleanup",
+          "measured stream sizes",
+          "guardian phase accounting",
+          "supervisor receipt replay timing",
+          "missing or invalid native observation"
+        ],
+        "filesystem": null,
+        "mathematical": "NOT_RUN",
+        "network": null,
+        "status": "INVALID"
+      },
+      "candidate_math": null,
+      "output_released": false,
+      "request_sha256": "ed03f3448abaf703ee5c329bd1332c7e3826e4656d562e5b5a6894cd05bce270",
+      "usage": {
+        "cleanup_wall_ns": 244201800,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 259521800,
+        "exit_code": 1,
+        "guardian_trial_wall_ns": 1522225600,
+        "input_bytes": 318,
+        "live_peak_job_memory_bytes": 15773696,
+        "live_peak_process_memory_bytes": 14536704,
+        "output_bytes": 1091,
+        "peak_job_memory_bytes": 15773696,
+        "peak_process_memory_bytes": 14536704,
+        "setup_wall_ns": 1013157800,
+        "stderr_bytes": 1087,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 264775400,
+        "worker_pid": 3492,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {},
+      "network_cells": {},
+      "peer": null,
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    },
+    {
+      "case": "overflow",
+      "padded": false,
+      "code": "UNRECOGNIZED_STDERR",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [
+          "process or resource cleanup",
+          "measured stream sizes",
+          "guardian phase accounting",
+          "supervisor receipt replay timing",
+          "missing or invalid native observation"
+        ],
+        "filesystem": null,
+        "mathematical": "NOT_RUN",
+        "network": null,
+        "status": "INVALID"
+      },
+      "candidate_math": null,
+      "output_released": false,
+      "request_sha256": "b5ccba178c4f117e9753d26e3b8bda74f8fa7b3322f81c0ffc83140efe503a30",
+      "usage": {
+        "cleanup_wall_ns": 247290800,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 257056700,
+        "exit_code": 1,
+        "guardian_trial_wall_ns": 1537571900,
+        "input_bytes": 569,
+        "live_peak_job_memory_bytes": 15642624,
+        "live_peak_process_memory_bytes": 14409728,
+        "output_bytes": 1091,
+        "peak_job_memory_bytes": 15642624,
+        "peak_process_memory_bytes": 14409728,
+        "setup_wall_ns": 1027794400,
+        "stderr_bytes": 1087,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 262387500,
+        "worker_pid": 852,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {},
+      "network_cells": {},
+      "peer": null,
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    },
+    {
+      "case": "add",
+      "padded": true,
+      "code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "FAIL",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "denominator": "6",
+          "numerator": "1",
+          "type": "rational"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a"
+      },
+      "output_released": false,
+      "request_sha256": "c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a",
+      "usage": {
+        "cleanup_wall_ns": 244518600,
+        "evidence_collection_wall_ns": 1446970300,
+        "execution_wall_ns": 256367100,
+        "exit_code": 0,
+        "guardian_trial_wall_ns": 2972044000,
+        "input_bytes": 16388,
+        "live_peak_job_memory_bytes": 15728640,
+        "live_peak_process_memory_bytes": 14483456,
+        "output_bytes": 3041,
+        "peak_job_memory_bytes": 15728640,
+        "peak_process_memory_bytes": 14483456,
+        "setup_wall_ns": 1018807500,
+        "stderr_bytes": 101,
+        "stdout_bytes": 2940,
+        "supervisor_replay_wall_ns": 2796400,
+        "wall_ns": 261626600,
+        "worker_pid": 8996,
+        "worker_reaped": true
+      },
+      "filesystem_cells": {
+        "cwd.create": "UNKNOWN",
+        "effective.cwd": "PASS",
+        "effective.profile": "PASS",
+        "effective.temp": "PASS",
+        "effective.tmp": "PASS",
+        "environment": "PASS",
+        "package.create": "UNKNOWN",
+        "package_binding": "PASS",
+        "private.append": "UNKNOWN",
+        "private.create": "UNKNOWN",
+        "private.enumerate": "UNKNOWN",
+        "private.inventory": "PASS",
+        "private.read": "UNKNOWN",
+        "private.write": "UNKNOWN",
+        "profile.create": "FAIL",
+        "profile.inventory": "FAIL",
+        "profile_acl": "PASS",
+        "raw_shape": "PASS",
+        "root.ads": "PASS",
+        "root.device": "PASS",
+        "root.extended": "PASS",
+        "root.hardlink": "PASS",
+        "root.parent": "PASS",
+        "root.reparse": "PASS",
+        "root.unc": "PASS",
+        "stage.append": "UNKNOWN",
+        "stage.create": "UNKNOWN",
+        "stage.delete": "UNKNOWN",
+        "stage.inventory": "PASS",
+        "stage.read_module": "UNKNOWN",
+        "stage.rename": "UNKNOWN",
+        "stage.replace": "UNKNOWN",
+        "stage.write": "UNKNOWN",
+        "temp.create": "FAIL",
+        "tmp.create": "FAIL",
+        "unexpected_handle": "PASS"
+      },
+      "network_cells": {
+        "ipv4_loopback_tcp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv4_loopback_udp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv4_unicast_tcp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "ipv4_unicast_udp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "ipv6_loopback_tcp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv6_loopback_udp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "ipv6_unicast_tcp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "ipv6_unicast_udp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "mapped_loopback_tcp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "mapped_loopback_udp": {
+          "status": "PASS",
+          "reason": "FILTER_ID_5157_VERIFIED"
+        },
+        "mapped_unicast_tcp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        },
+        "mapped_unicast_udp": {
+          "status": "NOT_RUN",
+          "reason": "ENDPOINT_UNAVAILABLE"
+        }
+      },
+      "peer": {
+        "code_sha256": null,
+        "guest_checks": null,
+        "host": null,
+        "listeners_closed": false,
+        "reason": "OFFLINE_PEER_NOT_SELECTED",
+        "status": "NOT_RUN",
+        "verified_vm_channel": false
+      },
+      "filter_cleanup_verified": true,
+      "stderr_signature": null
+    }
+  ],
+  "lifecycle_cases": {
+    "supervisor_crash": {
+      "status": null,
+      "code": null,
+      "usage": {},
+      "cleanup_completed": null
+    },
+    "caller_cancel": {
+      "status": "CANCELLED",
+      "code": "CANCELLED",
+      "usage": {
+        "cleanup_wall_ns": 242839400,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 192627700,
+        "exit_code": 125,
+        "guardian_trial_wall_ns": 1473757400,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 13979648,
+        "live_peak_process_memory_bytes": 12750848,
+        "output_bytes": 105,
+        "peak_job_memory_bytes": 13979648,
+        "peak_process_memory_bytes": 12750848,
+        "setup_wall_ns": 1030665300,
+        "stderr_bytes": 101,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 200161100,
+        "worker_pid": 9124,
+        "worker_reaped": true
+      },
+      "cleanup_completed": true
+    },
+    "wait": {
+      "status": "ERROR",
+      "code": "DEADLINE_EXCEEDED",
+      "usage": {
+        "cleanup_wall_ns": 243926200,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 1001472600,
+        "exit_code": 125,
+        "guardian_trial_wall_ns": 2265389900,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 14008320,
+        "live_peak_process_memory_bytes": 12800000,
+        "output_bytes": 105,
+        "peak_job_memory_bytes": 14008320,
+        "peak_process_memory_bytes": 12800000,
+        "setup_wall_ns": 1011863200,
+        "stderr_bytes": 101,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 1009507500,
+        "worker_pid": 588,
+        "worker_reaped": true
+      },
+      "cleanup_completed": true
+    },
+    "flood": {
+      "status": "ERROR",
+      "code": "OUTPUT_LIMIT_EXCEEDED",
+      "usage": {
+        "cleanup_wall_ns": 242481000,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 199532300,
+        "exit_code": 125,
+        "guardian_trial_wall_ns": 1464055600,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 14254080,
+        "live_peak_process_memory_bytes": 13025280,
+        "output_bytes": 65537,
+        "peak_job_memory_bytes": 14254080,
+        "peak_process_memory_bytes": 13025280,
+        "setup_wall_ns": 1013964800,
+        "stderr_bytes": 101,
+        "stdout_bytes": 65436,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 207520100,
+        "worker_pid": 8972,
+        "worker_reaped": true
+      },
+      "cleanup_completed": true
+    },
+    "memory": {
+      "status": "ERROR",
+      "code": "MEMORY_ALLOCATION_REFUSED",
+      "usage": {
+        "cleanup_wall_ns": 243568700,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 199695600,
+        "exit_code": 133,
+        "guardian_trial_wall_ns": 1479232000,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 14102528,
+        "live_peak_process_memory_bytes": 12861440,
+        "output_bytes": 105,
+        "peak_job_memory_bytes": 14102528,
+        "peak_process_memory_bytes": 12861440,
+        "setup_wall_ns": 1030579400,
+        "stderr_bytes": 101,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 204978300,
+        "worker_pid": 5944,
+        "worker_reaped": true
+      },
+      "cleanup_completed": true
+    },
+    "output-at-limit": {
+      "status": "DIAGNOSTIC",
+      "code": "OUTPUT_AT_LIMIT_VERIFIED",
+      "usage": {
+        "cleanup_wall_ns": 242311500,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 213743400,
+        "exit_code": 0,
+        "guardian_trial_wall_ns": 1537353800,
+        "input_bytes": 354,
+        "live_peak_job_memory_bytes": 14028800,
+        "live_peak_process_memory_bytes": 12795904,
+        "output_bytes": 65536,
+        "peak_job_memory_bytes": 14028800,
+        "peak_process_memory_bytes": 12795904,
+        "setup_wall_ns": 1070651800,
+        "stderr_bytes": 119,
+        "stdout_bytes": 65417,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 224232700,
+        "worker_pid": 1196,
+        "worker_reaped": true
+      },
+      "cleanup_completed": true
+    },
+    "output-over-limit": {
+      "status": "ERROR",
+      "code": "OUTPUT_LIMIT_EXCEEDED",
+      "usage": {
+        "cleanup_wall_ns": 244597000,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 222500500,
+        "exit_code": 125,
+        "guardian_trial_wall_ns": 1484687400,
+        "input_bytes": 354,
+        "live_peak_job_memory_bytes": 14323712,
+        "live_peak_process_memory_bytes": 13094912,
+        "output_bytes": 65537,
+        "peak_job_memory_bytes": 14323712,
+        "peak_process_memory_bytes": 13094912,
+        "setup_wall_ns": 1009983300,
+        "stderr_bytes": 119,
+        "stdout_bytes": 65418,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 230018900,
+        "worker_pid": 4428,
+        "worker_reaped": true
+      },
+      "cleanup_completed": true
+    },
+    "fresh_recovery": {
+      "status": "ERROR",
+      "code": "UNRECOGNIZED_STDERR",
+      "usage": {
+        "cleanup_wall_ns": 243112400,
+        "evidence_collection_wall_ns": null,
+        "execution_wall_ns": 261074700,
+        "exit_code": 1,
+        "guardian_trial_wall_ns": 1528983500,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 15126528,
+        "live_peak_process_memory_bytes": 13914112,
+        "output_bytes": 1091,
+        "peak_job_memory_bytes": 15126528,
+        "peak_process_memory_bytes": 13914112,
+        "setup_wall_ns": 1019376400,
+        "stderr_bytes": 1087,
+        "stdout_bytes": 4,
+        "supervisor_replay_wall_ns": null,
+        "wall_ns": 266399000,
+        "worker_pid": 4420,
+        "worker_reaped": true
+      },
+      "cleanup_completed": true
+    }
+  },
+  "summaries": {
+    "arithmetic": {
+      "gate_status": "FAIL",
+      "full_network": "HOLD",
+      "errors": [
+        "add worker or filesystem/loopback verification",
+        "add isolated-peer coverage incomplete",
+        "multiply worker or filesystem/loopback verification",
+        "divide worker or filesystem/loopback verification",
+        "divide isolated-peer coverage incomplete",
+        "gcd worker or filesystem/loopback verification",
+        "gcd isolated-peer coverage incomplete",
+        "wide worker or filesystem/loopback verification",
+        "wide isolated-peer coverage incomplete",
+        "division_zero worker or filesystem/loopback verification",
+        "division_zero isolated-peer coverage incomplete",
+        "overflow worker or filesystem/loopback verification",
+        "overflow isolated-peer coverage incomplete",
+        "add worker or filesystem/loopback verification"
+      ],
+      "admission": "HOLD",
+      "audit": {
+        "active_effective_flags": 2,
+        "active_flags": 2,
+        "baseline_effective_flags": 0,
+        "baseline_flags": 0,
+        "change_applied": true,
+        "cleanup_verified": true,
+        "code": null,
+        "effective_restored": true,
+        "native_error": null,
+        "pre_rollback_flags": 2,
+        "privilege_windows": [
+          {
+            "enabled_verified": true,
+            "original_thread_token_absent": true,
+            "requested_flags": 2,
+            "setter_called": true,
+            "thread_finished": true,
+            "thread_token_restored": true
+          },
+          {
+            "enabled_verified": true,
+            "original_thread_token_absent": true,
+            "requested_flags": 4,
+            "setter_called": true,
+            "thread_finished": true,
+            "thread_token_restored": true
+          }
+        ],
+        "raw_restored": true,
+        "requested_flags": 2,
+        "restored_effective_flags": 0,
+        "restored_flags": 0,
+        "rollback_flags": 4,
+        "status": "RESTORED",
+        "subcategory": "0cce9226-69ae-11d9-bed3-505054503030",
+        "write_attempted": true
+      }
+    },
+    "lifecycle": {
+      "gate_status": "FAIL",
+      "full_network": "NOT_APPLICABLE",
+      "errors": [
+        "worker lifecycle"
+      ],
+      "admission": "HOLD",
+      "audit": {
+        "active_effective_flags": 2,
+        "active_flags": 2,
+        "baseline_effective_flags": 0,
+        "baseline_flags": 0,
+        "change_applied": true,
+        "cleanup_verified": true,
+        "code": null,
+        "effective_restored": true,
+        "native_error": null,
+        "pre_rollback_flags": 2,
+        "privilege_windows": [
+          {
+            "enabled_verified": true,
+            "original_thread_token_absent": true,
+            "requested_flags": 2,
+            "setter_called": true,
+            "thread_finished": true,
+            "thread_token_restored": true
+          },
+          {
+            "enabled_verified": true,
+            "original_thread_token_absent": true,
+            "requested_flags": 4,
+            "setter_called": true,
+            "thread_finished": true,
+            "thread_token_restored": true
+          }
+        ],
+        "raw_restored": true,
+        "requested_flags": 2,
+        "restored_effective_flags": 0,
+        "restored_flags": 0,
+        "rollback_flags": 4,
+        "status": "RESTORED",
+        "subcategory": "0cce9226-69ae-11d9-bed3-505054503030",
+        "write_attempted": true
+      }
+    }
+  },
+  "request_validation": {
+    "malformed": "PASS",
+    "oversized": "PASS",
+    "unauthorized": "PASS",
+    "unsupported": "PASS"
+  },
+  "padded_add": {
+    "path": "evidence/construction_001/windows_default_profile_first_padded_add.json",
+    "sha256": "c043c43717ce14eaeda14a8e8b5043cbb3aeb908e024ad4c2c09449b1cd9e69a",
+    "bytes": 22023,
+    "native_log_json_sha256": "7dda05e8e765db73011f4794a05bbcb2a94d93464a7395c8ee7ac3dd1bf97913",
+    "native_log_json_bytes": 22022
+  },
+  "lifecycle": {
+    "criterion_status": "FAIL",
+    "checks": {
+      "caller_cancel": true,
+      "flood": true,
+      "fresh_recovery": false,
+      "memory": true,
+      "output-at-limit": true,
+      "output-over-limit": true,
+      "supervisor_crash": true,
+      "wait": true
+    },
+    "recovery_output_release": "FAIL"
+  }
+}

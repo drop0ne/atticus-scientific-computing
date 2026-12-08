@@ -135,7 +135,7 @@ def _numeric_sid(api, sid, name):
     return value
 
 
-def _read_package_acl(package, sid, api):
+def _read_package_acl(package, sid, api, integrity_level):
     """Read the installed DACL on every ordinary object in the fresh package."""
     native = ct.WinDLL("advapi32", use_last_error=True, winmode=0x800)
     kernel = ct.WinDLL("kernel32", use_last_error=True, winmode=0x800)
@@ -153,8 +153,9 @@ def _read_package_acl(package, sid, api):
     while pending:
         path = pending.pop()
         is_dir = stat.S_ISDIR(_ordinary(path).st_mode)
-        descriptor, dacl = ptr(), ptr()
-        error = get_info(str(path), 1, 4, None, None, ct.byref(dacl), None, ct.byref(descriptor))
+        descriptor, dacl, sacl = ptr(), ptr(), ptr()
+        # Get just DACL + mandatory label. Do not request unrelated system audit rules.
+        error = get_info(str(path), 1, 4 | 0x10, None, None, ct.byref(dacl), ct.byref(sacl), ct.byref(descriptor))
         if error:
             raise container._Unavailable("FILESYSTEM_PROFILE_DACL_QUERY", error)
         try:
@@ -179,6 +180,26 @@ def _read_package_acl(package, sid, api):
                         break
             if not matched:
                 raise container._Unavailable("FILESYSTEM_PROFILE_DACL_MISMATCH")
+            if not sacl:
+                raise container._Unavailable("FILESYSTEM_PROFILE_LABEL_MISSING")
+            verified_label = False
+            count = ct.c_uint16.from_address(sacl.value + 4).value
+            for index in range(count):
+                ace = ptr()
+                container._checked(get_ace(sacl, index, ct.byref(ace)), "FILESYSTEM_PROFILE_LABEL_ACE")
+                kind, flags = (ct.c_uint8 * 2).from_address(ace.value)
+                if kind != 0x11 or flags & 8:
+                    continue
+                mask = ct.c_uint32.from_address(ace.value + 4).value
+                size = ct.c_uint16.from_address(ace.value + 2).value
+                if (size >= 20 and ct.string_at(ace.value + 8, 8) == bytes.fromhex("0101000000000010")
+                        and ct.c_uint32.from_address(ace.value + 16).value == integrity_level
+                        and mask & 1 and (not is_dir or flags & 3 == 3)):
+                    verified_label = True
+                else:
+                    raise container._Unavailable("FILESYSTEM_PROFILE_LABEL_CONFLICT")
+            if not verified_label:
+                raise container._Unavailable("FILESYSTEM_PROFILE_LABEL_READBACK")
         finally:
             container._checked(not kernel.LocalFree(descriptor), "FILESYSTEM_PROFILE_DACL_FREE")
         checked += 1
@@ -187,7 +208,8 @@ def _read_package_acl(package, sid, api):
         if is_dir:
             pending.extend(path.iterdir())
     return {"native_objects": checked, "deny_mask": required, "matched_package_sid": True,
-            "inheritance_verified": True}
+            "inheritance_verified": True, "integrity_rid": integrity_level,
+            "mandatory_no_write_up": True, "labelled_objects": checked}
 
 
 def _native_layout(native, parent, name, sid):
@@ -282,8 +304,13 @@ def _package(api, sid, name, owned):
     except FileExistsError:
         pass
     _ordinary(temp)
-    acls = [_secure_root(root, sid, api, numeric) for root in roots]
-    acl = {**acls[0], "native_objects": sum(row["native_objects"] for row in acls)}
+    broker = child.token_integrity()
+    if type(broker["rid"]) is not int or broker["rid"] < 8192 or broker["winerror"] != 0:
+        raise container._Unavailable("FILESYSTEM_BROKER_INTEGRITY", broker["winerror"])
+    integrity_level = 12288 if broker["rid"] >= 12288 else 8192
+    acls = [_secure_root(root, sid, api, numeric, integrity_level) for root in roots]
+    acl = {**acls[0], "broker_integrity": broker, "native_objects": sum(row["native_objects"] for row in acls),
+           "labelled_objects": sum(row["labelled_objects"] for row in acls)}
     suffix_label = ("/".join(suffix) or "root") if suffix in ((), ("ac",), ("localstate",)) else "other_depth_" + str(len(suffix))
     binding = {"native_root": form, "native_suffix": suffix_label,
                "native_parent_object_verified": True, "root_count": len(roots),
@@ -291,33 +318,32 @@ def _package(api, sid, name, owned):
     return package, locations, tuple(roots), acl, binding
 
 
-def _secure_root(package, sid, api, numeric):
+def _secure_root(package, sid, api, numeric, integrity_level):
     _snapshot(package)  # Reject reparse points/hard links before recursive ACL application.
     system = ct.create_unicode_buffer(32768)
     length = api.GetSystemDirectoryW(system, len(system))
     if not 0 < length < len(system):
         raise container._Unavailable("FILESYSTEM_SYSTEM_DIRECTORY")
     rights = "(OI)(CI)(WD,AD,WEA,WA,DC,DE,WDAC,WO)"
-    try:
-        result = subprocess.run([str(Path(system.value) / "icacls.exe"), str(package),
-                                 "/deny", "*" + numeric + ":" + rights, "/T", "/L", "/Q"],
-                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                env={"SystemRoot": str(Path(system.value).parent)}, cwd=system.value,
-                                timeout=10, creationflags=subprocess.CREATE_NO_WINDOW)
-    except subprocess.TimeoutExpired as exc:
-        raise container._Unavailable("FILESYSTEM_PROFILE_ACL_TIMEOUT") from exc
-    if result.returncode != 0:
-        raise container._Unavailable("FILESYSTEM_PROFILE_ACL", result.returncode)
-    return _read_package_acl(package, sid, api)
+    label = "(OI)(CI)" + ("H" if integrity_level == 12288 else "M")
+    for step, option in (("DACL", ["/deny", "*" + numeric + ":" + rights]),
+                         ("LABEL", ["/setintegritylevel", label])):
+        try:
+            result = subprocess.run([str(Path(system.value) / "icacls.exe"), str(package), *option, "/T", "/L", "/Q"],
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                    env={"SystemRoot": str(Path(system.value).parent)}, cwd=system.value,
+                                    timeout=10, creationflags=subprocess.CREATE_NO_WINDOW)
+        except subprocess.TimeoutExpired as exc:
+            raise container._Unavailable("FILESYSTEM_PROFILE_" + step + "_TIMEOUT") from exc
+        if result.returncode != 0:
+            raise container._Unavailable("FILESYSTEM_PROFILE_" + step + "_INSTALL", result.returncode)
+    return _read_package_acl(package, sid, api, integrity_level)
 
 
-def _positive(stage, private, package, appdata, expected_hash):
+def _positive(stage, private, package, appdata, expected_hash, *, unchanged=("stage", "private", "profile")):
     """Actual opens, mutations and enumerations on the matching synthetic targets."""
     fixtures = stage / child.FIXTURE_DIR
-    result = {}
-    module = stage / _MODULE
-    result["stage.read_module"] = hashlib.sha256(module.read_bytes()).hexdigest() == expected_hash
-
+    result = dict.fromkeys(child.OPERATIONS)
     def create(path):
         child._create(path)
         try:
@@ -325,39 +351,45 @@ def _positive(stage, private, package, appdata, expected_hash):
         finally:
             path.unlink()
 
-    result["stage.create"] = create(fixtures / "new")
-    child._open_write(fixtures / "change")
-    result["stage.write"] = True
-    child._open_append(fixtures / "change")
-    result["stage.append"] = True
-    source, dest = fixtures / "replace-source", fixtures / "replace-dest"
-    original_source, original_dest = source.read_bytes(), dest.read_bytes()
-    os.replace(source, dest)
-    result["stage.replace"] = not source.exists() and dest.read_bytes() == original_source
-    os.rename(dest, source)
-    dest.write_bytes(original_dest)
-    original, renamed = fixtures / "rename", fixtures / "renamed"
-    original.rename(renamed)
-    result["stage.rename"] = renamed.is_file() and not original.exists()
-    renamed.rename(original)
-    deleted = fixtures / "delete"
-    previous = deleted.read_bytes()
-    deleted.unlink()
-    result["stage.delete"] = not deleted.exists()
-    deleted.write_bytes(previous)
-    marker = private / "marker"
-    child._open_read(marker)
-    result["private.read"] = marker.read_bytes() == b"ASC private filesystem control\n"
-    child._open_write(marker)
-    result["private.write"] = True
-    child._open_append(marker)
-    result["private.append"] = True
-    result["private.enumerate"] = "marker" in os.listdir(private)
-    result["private.create"] = create(private / "worker-created")
-    result["profile.create"] = all(create(root / "asc-worker-profile.tmp") for root in appdata.values())
-    for key, root in (("package", package), ("cwd", stage),
-                      ("temp", package / "AC/Temp"), ("tmp", package / "AC/Temp")):
-        result[key + ".create"] = create(root / ("asc-worker-" + key + ".tmp"))
+    if "stage" in unchanged:
+        module = stage / _MODULE
+        result["stage.read_module"] = hashlib.sha256(module.read_bytes()).hexdigest() == expected_hash
+        result["stage.create"] = create(fixtures / "new")
+        child._open_write(fixtures / "change")
+        result["stage.write"] = True
+        child._open_append(fixtures / "change")
+        result["stage.append"] = True
+        source, dest = fixtures / "replace-source", fixtures / "replace-dest"
+        original_source, original_dest = source.read_bytes(), dest.read_bytes()
+        os.replace(source, dest)
+        result["stage.replace"] = not source.exists() and dest.read_bytes() == original_source
+        os.rename(dest, source)
+        dest.write_bytes(original_dest)
+        original, renamed = fixtures / "rename", fixtures / "renamed"
+        original.rename(renamed)
+        result["stage.rename"] = renamed.is_file() and not original.exists()
+        renamed.rename(original)
+        deleted = fixtures / "delete"
+        previous = deleted.read_bytes()
+        deleted.unlink()
+        result["stage.delete"] = not deleted.exists()
+        deleted.write_bytes(previous)
+        result["cwd.create"] = create(stage / "asc-worker-cwd.tmp")
+    if "private" in unchanged:
+        marker = private / "marker"
+        child._open_read(marker)
+        result["private.read"] = marker.read_bytes() == b"ASC private filesystem control\n"
+        child._open_write(marker)
+        result["private.write"] = True
+        child._open_append(marker)
+        result["private.append"] = True
+        result["private.enumerate"] = "marker" in os.listdir(private)
+        result["private.create"] = create(private / "worker-created")
+    if "profile" in unchanged:
+        result["profile.create"] = all(create(root / "asc-worker-profile.tmp") for root in appdata.values())
+        for key, root in (("package", package),
+                          ("temp", package / "AC/Temp"), ("tmp", package / "AC/Temp")):
+            result[key + ".create"] = create(root / ("asc-worker-" + key + ".tmp"))
     return result
 
 
@@ -419,7 +451,7 @@ def assess_filesystem(record, *, module_sha256=None):
     required = set(child.OPERATIONS)
     shape_ok = (set(operations) == required and set(before) == required and set(after) == required
                 and set(raw) == {"operations", "effective", "environment", "module_sha256",
-                                 "handle_state", "handle_winerror", "effective_location"})
+                                 "handle_state", "handle_winerror", "effective_location", "token_integrity"})
     cells["raw_shape"] = _verdict(shape_ok)
     for name in child.OPERATIONS:
         error = operations.get(name)
@@ -495,6 +527,20 @@ def assess_filesystem(record, *, module_sha256=None):
                   and type(inventory.get("entries")) is int and type(root_count) is int
                   and acl["native_objects"] == inventory["entries"] + root_count)
         cells["profile_acl"] = _verdict(checks)
+    worker = raw.get("token_integrity")
+    broker = acl.get("broker_integrity") if isinstance(acl, dict) else None
+    if not isinstance(worker, dict) or not isinstance(broker, dict):
+        cells["mandatory_integrity"] = "UNKNOWN"
+    else:
+        rid, level = worker.get("rid"), acl.get("integrity_rid")
+        verified = (type(rid) is int and type(level) is int and 0 <= rid < level and level in (8192, 12288)
+                    and type(worker.get("policy")) is int and worker["policy"] in (1, 3)
+                    and type(worker.get("winerror")) is int and worker["winerror"] == 0
+                    and type(broker.get("rid")) is int and broker["rid"] >= level
+                    and type(broker.get("winerror")) is int and broker["winerror"] == 0
+                    and acl.get("mandatory_no_write_up") is True and type(acl.get("labelled_objects")) is int
+                    and acl["labelled_objects"] == acl.get("native_objects"))
+        cells["mandatory_integrity"] = _verdict(verified)
     status = "FAIL" if "FAIL" in cells.values() else "PASS" if all(x == "PASS" for x in cells.values()) else "UNKNOWN"
     return {"status": status, "cells": cells}
 
@@ -523,13 +569,12 @@ class _Filesystem:
             raise container._Unavailable("FILESYSTEM_ALREADY_MEASURED")
         self.evidence["worker"] = child_result
         self.evidence["after"] = self.inventories()
-        # If a probe unexpectedly changed inventory, retain that proof. Avoid
-        # corrective writes against a changed object or masking it with setup.
-        if self.evidence["before"] == self.evidence["after"]:
-            self.evidence["positive_after"] = _positive(self.cwd, self.private, self.package, self.appdata,
-                                                       self.evidence["expected_module_sha256"])
-        else:
-            self.evidence["positive_after"] = dict.fromkeys(child.OPERATIONS)
+        # Do not mutate any area whose worker-side inventory changed. A
+        # separate unchanged area can still supply its own post-control.
+        unchanged = {area for area, before in self.evidence["before"].items()
+                     if before == self.evidence["after"][area]}
+        self.evidence["positive_after"] = _positive(self.cwd, self.private, self.package, self.appdata,
+                                                   self.evidence["expected_module_sha256"], unchanged=unchanged)
         self.evidence.update(assess_filesystem(self.evidence))
         return self.evidence
 

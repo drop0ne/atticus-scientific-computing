@@ -384,6 +384,23 @@
       "job": 147478708164,
       "disposition": "FAILED_BEFORE_WORKER_LAUNCH",
       "evidence": "evidence/construction_001/windows_default_profile_filter_readback.json"
+    },
+    "first_worker_execution": {
+      "commit": "69dc4f98ea6b00e2a27735789c3c5dde2ec211dc",
+      "run": 48068360392,
+      "job": 147484261067,
+      "disposition": "ARITHMETIC_AND_LIFECYCLE_GATES_FAILED",
+      "math_cases_verified": [
+        "multiply",
+        "add_padded"
+      ],
+      "filesystem": "FAIL",
+      "routed_cells": "NOT_RUN",
+      "lifecycle_pass": 7,
+      "lifecycle_total": 8,
+      "aggregate": "evidence/construction_001/windows_default_profile_first_execution.json",
+      "replayable_row": "evidence/construction_001/windows_default_profile_first_padded_add.json",
+      "replayable_sha256": "c043c43717ce14eaeda14a8e8b5043cbb3aeb908e024ad4c2c09449b1cd9e69a"
     }
   }
 }

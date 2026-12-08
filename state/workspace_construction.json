@@ -517,6 +517,10 @@
       "initial_sha256_lf": "db3976123c90194c2756f674822edf31c10521b2cdf96217d19fe4c09e05bfc0",
       "filter_readback_evidence": "evidence/construction_001/windows_default_profile_filter_readback.json",
       "filter_readback_sha256_lf": "cd6d31eea43f835f72fb6315b2c5621d2d086cf15a6d4891cf3da7e9c946be7c",
+      "first_execution_evidence": "evidence/construction_001/windows_default_profile_first_execution.json",
+      "first_execution_sha256_lf": "96775edec67234a4be1d27f6d84d8d88a4d1d9b753c0b61cc1016bbb16f0339b",
+      "first_padded_add_receipt": "evidence/construction_001/windows_default_profile_first_padded_add.json",
+      "first_padded_add_sha256_lf": "c043c43717ce14eaeda14a8e8b5043cbb3aeb908e024ad4c2c09449b1cd9e69a",
       "routed_measurements": "NOT_RUN"
     }
   }
