@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R13",
+  "checkpoint_id": "ASC-CP-20261207-R14",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R12.json",
-    "sha256": "5fe40e02fb6624fc82fde9d2c10f6ce20fb606b6d3379a7424ab9f57aa530270"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R13.json",
+    "sha256": "f09aa44c87df9fe628a7a1bc44897d69178407c6ee46675c8adbbab3b7f9aba1"
   },
   "bootstrap": [
     "README.md",
@@ -77,7 +77,8 @@
     "state/resource_policy.json",
     "state/verification_prototypes.json",
     "state/reference_sources.json",
-    "state/reference_acceptance.json"
+    "state/reference_acceptance.json",
+    "state/reference_artifact_trial.json"
   ],
   "next_packet": "ASC-WP-005A",
   "parallel_ready": [
@@ -176,7 +177,9 @@
         "docs/REFERENCE_DATA.md",
         "state/reference_sources.json",
         "docs/UNCERTAINTY_CONTRACT.md",
-        "state/reference_acceptance.json"
+        "state/reference_acceptance.json",
+        "docs/REFERENCE_ARTIFACT_TRIAL.md",
+        "state/reference_artifact_trial.json"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -187,11 +190,11 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "R12 reviewed reference catalog verified. Added bounded affine covariance consistency, exact PSD and uncertainty representation, explicit missing-covariance UNKNOWN state, and machine-readable reference acceptance holds; pending exact-head CI.",
+      "progress": "R13 covariance fixtures and source acceptance holds verified. Direct official raw retrieval blocked by local DNS; added bounded offline artifact inspection and a separate fixed-URL HTTPS trial. Verify actual CI receipt; no dataset promoted.",
       "remaining": [
-        "Acquire exact upstream reference artifacts and satisfy source-specific usage rights, transformation, uncertainty/covariance, applicability and production approval gates; no real dataset approved.",
-        "Define external Lean/Z3 proof receipts and verify actual checker/provenance and manuscript correspondence.",
-        "Extend model-specific numerical verification, including conditioning, nonlinear uncertainty and actual solver evidence."
+        "Verify acquisition-trial receipts, preserve observed hashes and exact edition evidence, and resolve source-specific rights, source authenticity and full transformation/uncertainty/model review before approval.",
+        "Define and verify external checker receipts and actual source/formalization correspondence.",
+        "Complete model-specific checks and actual runtime integration. Consider moving coordinated implementation to a workspace rather than extending metadata-only prototypes."
       ]
     },
     {
@@ -303,11 +306,11 @@
     }
   ],
   "verified_continuation": {
-    "main": "d649b4504ae05fca0141f6ec326a4dcb8ab36495",
-    "pr": 13,
+    "main": "eb754757b2a3b6227f5722ba697b80032015698b",
+    "pr": 14,
     "ci_runs": [
-      47947996620,
-      47947996540
+      47949418281,
+      47949418346
     ],
     "status": "MERGED_VERIFIED"
   }

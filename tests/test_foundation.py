@@ -169,6 +169,13 @@ class FoundationTests(unittest.TestCase):
     def test_reference_acceptance_gate_cannot_pass_without_evidence(self):
         self.mutate("reference_acceptance.json", lambda d: d["source_gates"][0]["gates"][0].update(status="PASS"))
 
+    def test_artifact_trial_cannot_approve_or_publish(self):
+        self.mutate("reference_artifact_trial.json", lambda d: d.update(production_enabled=True))
+        self.mutate("reference_artifact_trial.json", lambda d: d.update(raw_artifacts_published=True))
+
+    def test_artifact_trial_source_scope(self):
+        self.mutate("reference_artifact_trial.json", lambda d: d["sources"].append({"source_id":"other","scope":"unknown"}))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")

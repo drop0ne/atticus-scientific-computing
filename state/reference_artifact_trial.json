@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "ASC-TRIAL-REFERENCE-001",
+  "status": "ACQUISITION_TRIAL_ONLY",
+  "sources": [
+    {
+      "source_id": "NIST-CODATA-2022",
+      "scope": "THREE_REVIEWED_ROWS_ONLY"
+    },
+    {
+      "source_id": "PDG-RPP-2026",
+      "scope": "HEADER_AND_DATA_PRESENCE_ONLY"
+    }
+  ],
+  "production_enabled": false,
+  "raw_artifacts_published": false,
+  "max_artifact_bytes": 1048576,
+  "receipt_source": "Exact GitHub Actions trial logs and durable public checkpoint; verify externally.",
+  "limitations": [
+    "First observed SHA-256 does not authenticate an upstream artifact or establish a pre-existing trusted pin.",
+    "No source bytes are committed or uploaded as artifacts. Full redistribution and acceptance holds remain.",
+    "BIPM HTML is excluded from this text-table trial; versioned source artifact still needed."
+  ]
+}

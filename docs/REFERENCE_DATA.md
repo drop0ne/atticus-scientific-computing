@@ -30,3 +30,6 @@ Run the standard foundation tests, metadata validator and both platform CI workf
 
 ## Source acceptance extension
 [UNCERTAINTY_CONTRACT.md](UNCERTAINTY_CONTRACT.md) describes the new synthetic affine covariance checker and the [machine-readable acceptance holds](../state/reference_acceptance.json). This is separate from actual reference-data use. No CODATA covariance has been acquired, no upstream artifact is verified, and no source is approved. All six gates for each source remain HOLD.
+
+## Artifact intake trial
+See [REFERENCE_ARTIFACT_TRIAL.md](REFERENCE_ARTIFACT_TRIAL.md) for bounded offline inspection and explicit fixed-source acquisition evidence. The initial catalog remains reviewed-transcription-only; observed hashes do not automatically satisfy artifact authentication or source acceptance. No upstream table is included.

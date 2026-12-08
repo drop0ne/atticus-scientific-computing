@@ -40,5 +40,7 @@
   "verification_prototype_registry": "state/verification_prototypes.json",
   "reference_source_registry": "state/reference_sources.json",
   "reference_data_status": "REVIEWED_TRANSCRIPTIONS_ONLY",
-  "reference_acceptance_registry": "state/reference_acceptance.json"
+  "reference_acceptance_registry": "state/reference_acceptance.json",
+  "reference_artifact_trial_registry": "state/reference_artifact_trial.json",
+  "reference_artifact_trial_status": "ACQUISITION_TRIAL_ONLY"
 }

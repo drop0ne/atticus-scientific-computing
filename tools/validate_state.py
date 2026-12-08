@@ -214,6 +214,13 @@ def validate(root=ROOT):
     if d.get("reference_acceptance_registry") != "state/reference_acceptance.json":
         raise ValueError("Missing reference acceptance registry")
     reference_gates = validate_reference_acceptance(load("reference_acceptance.json", root), reference_catalog)
+    if d.get("reference_artifact_trial_registry") != "state/reference_artifact_trial.json" or d.get("reference_artifact_trial_status") != "ACQUISITION_TRIAL_ONLY":
+        raise ValueError("Reference artifact trial state mismatch")
+    artifact_trial = load("reference_artifact_trial.json", root)
+    if artifact_trial.get("status") != "ACQUISITION_TRIAL_ONLY" or artifact_trial.get("production_enabled") is not False or artifact_trial.get("raw_artifacts_published") is not False or artifact_trial.get("max_artifact_bytes") != 1048576:
+        raise ValueError("Reference artifact trial boundary mismatch")
+    if artifact_trial.get("sources") != [{"source_id":"NIST-CODATA-2022","scope":"THREE_REVIEWED_ROWS_ONLY"},{"source_id":"PDG-RPP-2026","scope":"HEADER_AND_DATA_PRESENCE_ONLY"}]:
+        raise ValueError("Unreviewed artifact trial sources")
     if d.get("verification_prototype_registry") != "state/verification_prototypes.json":
         raise ValueError("Missing verification prototype registry")
     verification = load("verification_prototypes.json", root)
