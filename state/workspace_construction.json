@@ -170,6 +170,13 @@
     "remaining": [
       "Separate file and network access tests under AppContainer.",
       "Measure combined limits and access controls on the actual fixed arithmetic worker."
-    ]
+    ],
+    "prior_verified_receipt": {
+      "path": "evidence/construction_001/windows_job_object_trial.json",
+      "head": "bac4f7cc0aa72cc0633c1b95ed4e5deea8decdbb",
+      "run": 47970256627,
+      "job": 147154251153,
+      "workloads_passed": 6
+    }
   }
 }

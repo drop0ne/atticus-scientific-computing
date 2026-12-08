@@ -1,0 +1,246 @@
+{
+  "arithmetic_enabled": false,
+  "checkout_revision": "bac4f7cc0aa72cc0633c1b95ed4e5deea8decdbb",
+  "criterion": "MEASURE_WINDOWS_JOB_CONTROLS",
+  "expected_controls": {
+    "active_process_limit": 1,
+    "assignment_verified": true,
+    "breakaway_allowed": false,
+    "job_memory_limit_bytes": 134217728,
+    "kill_on_job_close": true,
+    "process_memory_limit_bytes": 134217728
+  },
+  "expected_native_errors": {
+    "descendant": [
+      5,
+      1816
+    ],
+    "memory": [
+      8,
+      1455,
+      1816
+    ]
+  },
+  "expected_observations": {
+    "cleanup": {
+      "kill_on_close_observed": true
+    },
+    "descendant": {
+      "creation_denied": true
+    },
+    "flood": {
+      "output_ceiling_exceeded": true
+    },
+    "membership": {
+      "active_processes": 1,
+      "is_in_job": true
+    },
+    "memory": {
+      "allocation_denied": true,
+      "requested_bytes": 268435456
+    },
+    "timeout": {
+      "deadline_reached": true
+    }
+  },
+  "filesystem": "UNVERIFIED",
+  "network": "UNVERIFIED",
+  "output_limit_bytes": 65536,
+  "production_enabled": false,
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "schema_version": 1,
+  "scope": "WINDOWS_JOB_OBJECT_TRIAL",
+  "source_sha256": {
+    "asc/dev_windows_child.py": "44c95177913989b2aee0a2e88e5a1f9d9e7718fd16d2b74f0f1bf40862e203fc",
+    "asc/dev_windows_job.py": "1eafc9758d7a4905a03a1888c916a46d4329384e2420d97982d6bfa7dc84d2fd",
+    "tools/run_windows_job_trial.py": "5d2323cf84d1a4c1cfab6885139bad1e3db2c923f4ce69c694339166560b1cf3"
+  },
+  "supervisor_python_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+  "system": "Windows",
+  "timeout_ms": 1000,
+  "trials": [
+    {
+      "code": null,
+      "controls": {
+        "active_process_limit": 1,
+        "assignment_verified": true,
+        "breakaway_allowed": false,
+        "job_memory_limit_bytes": 134217728,
+        "kill_on_job_close": true,
+        "process_memory_limit_bytes": 134217728
+      },
+      "criterion_status": "PASS",
+      "observations": {
+        "active_processes": 1,
+        "is_in_job": true,
+        "native_error": null,
+        "worker_reaped": true
+      },
+      "post_return_process_state": null,
+      "status": "PASS",
+      "usage": {
+        "exit_code": 0,
+        "output_bytes": 25,
+        "peak_job_memory_bytes": 10854400,
+        "peak_process_memory_bytes": 9641984,
+        "wall_ns": 54188700,
+        "worker_pid": 1060
+      },
+      "workload": "membership"
+    },
+    {
+      "code": null,
+      "controls": {
+        "active_process_limit": 1,
+        "assignment_verified": true,
+        "breakaway_allowed": false,
+        "job_memory_limit_bytes": 134217728,
+        "kill_on_job_close": true,
+        "process_memory_limit_bytes": 134217728
+      },
+      "criterion_status": "PASS",
+      "observations": {
+        "allocation_denied": true,
+        "native_error": 1455,
+        "requested_bytes": 268435456,
+        "worker_reaped": true
+      },
+      "post_return_process_state": null,
+      "status": "PASS",
+      "usage": {
+        "exit_code": 0,
+        "output_bytes": 81,
+        "peak_job_memory_bytes": 10829824,
+        "peak_process_memory_bytes": 9601024,
+        "wall_ns": 55286400,
+        "worker_pid": 3692
+      },
+      "workload": "memory"
+    },
+    {
+      "code": null,
+      "controls": {
+        "active_process_limit": 1,
+        "assignment_verified": true,
+        "breakaway_allowed": false,
+        "job_memory_limit_bytes": 134217728,
+        "kill_on_job_close": true,
+        "process_memory_limit_bytes": 134217728
+      },
+      "criterion_status": "PASS",
+      "observations": {
+        "creation_denied": true,
+        "native_error": 1816,
+        "worker_reaped": true
+      },
+      "post_return_process_state": null,
+      "status": "PASS",
+      "usage": {
+        "exit_code": 0,
+        "output_bytes": 51,
+        "peak_job_memory_bytes": 11227136,
+        "peak_process_memory_bytes": 10014720,
+        "wall_ns": 55934600,
+        "worker_pid": 5656
+      },
+      "workload": "descendant"
+    },
+    {
+      "code": null,
+      "controls": {
+        "active_process_limit": 1,
+        "assignment_verified": true,
+        "breakaway_allowed": false,
+        "job_memory_limit_bytes": 134217728,
+        "kill_on_job_close": true,
+        "process_memory_limit_bytes": 134217728
+      },
+      "criterion_status": "PASS",
+      "observations": {
+        "kill_on_close_observed": true,
+        "native_error": null,
+        "worker_reaped": true
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "status": "PASS",
+      "usage": {
+        "exit_code": 0,
+        "output_bytes": 6,
+        "peak_job_memory_bytes": 10825728,
+        "peak_process_memory_bytes": 9601024,
+        "wall_ns": 48247600,
+        "worker_pid": 4436
+      },
+      "workload": "cleanup"
+    },
+    {
+      "code": null,
+      "controls": {
+        "active_process_limit": 1,
+        "assignment_verified": true,
+        "breakaway_allowed": false,
+        "job_memory_limit_bytes": 134217728,
+        "kill_on_job_close": true,
+        "process_memory_limit_bytes": 134217728
+      },
+      "criterion_status": "PASS",
+      "observations": {
+        "native_error": null,
+        "output_ceiling_exceeded": true,
+        "worker_reaped": true
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "status": "PASS",
+      "usage": {
+        "exit_code": 0,
+        "output_bytes": 65537,
+        "peak_job_memory_bytes": 10792960,
+        "peak_process_memory_bytes": 9568256,
+        "wall_ns": 69662900,
+        "worker_pid": 5788
+      },
+      "workload": "flood"
+    },
+    {
+      "code": null,
+      "controls": {
+        "active_process_limit": 1,
+        "assignment_verified": true,
+        "breakaway_allowed": false,
+        "job_memory_limit_bytes": 134217728,
+        "kill_on_job_close": true,
+        "process_memory_limit_bytes": 134217728
+      },
+      "criterion_status": "PASS",
+      "observations": {
+        "deadline_reached": true,
+        "native_error": null,
+        "worker_reaped": true
+      },
+      "post_return_process_state": "PID_ABSENT",
+      "status": "PASS",
+      "usage": {
+        "exit_code": 0,
+        "output_bytes": 6,
+        "peak_job_memory_bytes": 10829824,
+        "peak_process_memory_bytes": 9609216,
+        "wall_ns": 1057762100,
+        "worker_pid": 7988
+      },
+      "workload": "timeout"
+    }
+  ],
+  "windows_version": [
+    10,
+    0,
+    26100
+  ]
+}

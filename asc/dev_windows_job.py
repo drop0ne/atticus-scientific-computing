@@ -140,22 +140,16 @@ def _observe(process, native, workload, usage):
             if ready_at is not None and workload == "flood":
                 return "output", {"output_ceiling_exceeded": True}
             raise ValueError("unexpected worker output overflow")
+        if ready_at is not None and workload in ("membership", "memory", "descendant"):
+            lines = data.splitlines()
+            if len(lines) == 2 and data.endswith(b"\n"):
+                # The fixed worker now blocks on its finish byte, keeping native
+                # peak commit values observable while it is still in this job.
+                return "reply", json.loads(lines[1])
+        if process.poll() is not None:
+            raise ValueError("worker exited before a verified live observation")
         if chunk:
             continue
-        if process.poll() is not None:
-            # An exit can race with PeekNamedPipe. Drain data published between
-            # the empty peek and the poll before interpreting any terminal JSON.
-            tail = _read_output(process.stdout, handle, native, OUTPUT_LIMIT_BYTES + 1 - len(data))
-            if tail:
-                data.extend(tail)
-                usage["output_bytes"] = len(data)
-                if len(data) > OUTPUT_LIMIT_BYTES:
-                    raise ValueError("unexpected terminal output overflow")
-                continue
-            lines = data.splitlines()
-            if len(lines) != 2 or lines[0] != b"READY" or process.returncode != 0:
-                raise ValueError("worker failed before a verified terminal reply")
-            return "reply", json.loads(lines[1])
         time.sleep(0.005)
     if workload == "timeout" and ready_at is not None:
         return "deadline", {"deadline_reached": True}
@@ -225,17 +219,25 @@ def run_job_trial(kind):
         active = _query(native, job, 1, _Accounting).ActiveProcesses
         if active != 1:
             raise OSError("expected exactly one gated worker")
-        process.stdin.write(b"G")
-        process.stdin.close()
+        if process.poll() is not None or process.stdin.write(b"G") != 1:
+            raise OSError("gated worker unavailable before start")
         trigger, observed = _observe(process, native, kind, usage)
         _verify(kind, trigger, observed, active)
+        if process.poll() is not None:
+            raise ValueError("worker exited before live Job measurement")
         info = _query(native, job, 9, _ExtendedLimits)
         usage.update(peak_job_memory_bytes=info.PeakJobMemoryUsed,
                      peak_process_memory_bytes=info.PeakProcessMemoryUsed)
         if not (0 < info.PeakJobMemoryUsed <= MEMORY_LIMIT_BYTES
                 and 0 < info.PeakProcessMemoryUsed <= MEMORY_LIMIT_BYTES):
             raise ValueError("missing or inconsistent Job commit-charge high-water values")
-        if trigger != "reply" and process.poll() is not None:
+        if trigger == "reply":
+            if process.stdin.write(b"F") != 1:
+                raise OSError("worker finish gate unavailable")
+            process.stdin.close()
+            if process.wait(timeout=5) != 0:
+                raise ValueError("fixed worker failed after live measurement")
+        elif process.poll() is not None:
             raise ValueError("fixed worker exited before last-handle cleanup")
         _checked(native.CloseHandle(job))
         job = None

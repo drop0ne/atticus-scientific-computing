@@ -57,7 +57,8 @@ def main():
     else:
         return 2
     os.write(1, json.dumps(observation, separators=(",", ":")).encode("ascii") + b"\n")
-    return 0
+    # Remain a live job member until the parent samples native peak commit.
+    return 0 if sys.stdin.buffer.read(1) == b"F" else 6
 
 
 if __name__ == "__main__":

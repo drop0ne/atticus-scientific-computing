@@ -23,7 +23,7 @@ PINNED = (
     platform.python_implementation() == "CPython"
     and platform.python_version() == (ROOT / ".python-version").read_text(encoding="ascii").strip()
     and sys.version_info.releaselevel == "final"
-    and not sysconfig.get_config_var("Py_GIL_DISABLED")
+    and sysconfig.get_config_var("Py_GIL_DISABLED") in (None, 0, "0", "", False)
 )
 MEMORY_BYTES = 128 * 1024 * 1024
 
@@ -141,8 +141,9 @@ class WindowsJobTrialTests(unittest.TestCase):
     def test_flood_stops_and_reaps_worker(self):
         row = self.check_trial("flood")
         self.assertIs(row["observations"]["output_ceiling_exceeded"], True)
-        self.assertGreater(row["usage"]["output_bytes"], 0)
+        self.assertEqual(row["usage"]["output_bytes"], 65537)
 
     def test_timeout_reaps_worker(self):
         row = self.check_trial("timeout")
         self.assertIs(row["observations"]["deadline_reached"], True)
+        self.assertGreaterEqual(row["usage"]["wall_ns"], 1_000_000_000)
