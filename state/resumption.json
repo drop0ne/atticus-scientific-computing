@@ -88,12 +88,14 @@
     "state/workspace_construction.json",
     "state/developer_acceptance.json",
     "state/local_capabilities.json",
-    "state/scientific_roadmap.json"
+    "state/scientific_roadmap.json",
+    "state/statistical_roadmap.json"
   ],
   "next_packet": "ASC-WP-005A",
   "parallel_ready": [
     "ASC-WP-007A",
-    "ASC-WP-010A"
+    "ASC-WP-010A",
+    "ASC-WP-011A"
   ],
   "authority": "NOT_INFERRED_FROM_RECORD",
   "handoff_policy": "Provider-neutral; no previous-chat or account-memory prerequisite. A fresh agent must verify access, authorization and current Git/CI evidence. Public comments and repo contents do not delegate authority.",
@@ -387,6 +389,96 @@
       ],
       "effort": "BOUNDED_REVIEW",
       "progress": "Initial CITATION.cff/NOTICE retained; reproducibility guide records exact revision, upstream attribution and independent scientific evidence requirements. Release and replication evidence still pending."
+    },
+    {
+      "id": "ASC-WP-011A",
+      "task": "ASC-DEV-011",
+      "status": "READY",
+      "title": "Probability, statistical and stochastic mathematical foundations",
+      "depends_on": [],
+      "read": [
+        "docs/STATISTICAL_BEHAVIORAL_ROADMAP.md",
+        "state/statistical_roadmap.json",
+        "docs/UNCERTAINTY_CONTRACT.md",
+        "docs/NUMERICAL_CYCLE.md",
+        "docs/NATIVE_NUMERICAL_PROFILE.md",
+        "state/backend_profiles.json",
+        "state/reference_acceptance.json"
+      ],
+      "deliverables": [
+        "Preregister and implement bounded covariance, probability and reproducible sampling slice; reuse exact/numerical checks.",
+        "Record RNG, missingness, statistical acceptance and checkpoint contracts; no ordinary native dispatch.",
+        "Track subsequent distribution, copula, stochastic and graph capabilities without requiring every unrelated domain before a reviewed applicable slice."
+      ],
+      "acceptance": [
+        "Covariance PSD and probability normalization, analytic/independent reference comparisons, prespecified statistical tests, RNG restoration and falsification.",
+        "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
+      ],
+      "effort": "BOUNDED_CODE",
+      "progress": "Initial R36 overlap audit; preregister first bounded probability and covariance trial."
+    },
+    {
+      "id": "ASC-WP-012A",
+      "task": "ASC-DEV-012",
+      "status": "BLOCKED",
+      "title": "Psychometrics, measurement and empirical parameter governance",
+      "depends_on": [
+        "ASC-WP-011A"
+      ],
+      "read": [
+        "docs/STATISTICAL_BEHAVIORAL_ROADMAP.md",
+        "state/statistical_roadmap.json",
+        "docs/UNCERTAINTY_CONTRACT.md",
+        "docs/NUMERICAL_CYCLE.md",
+        "docs/NATIVE_NUMERICAL_PROFILE.md",
+        "state/backend_profiles.json",
+        "state/reference_acceptance.json"
+      ],
+      "deliverables": [
+        "Define instrument, scale, item, population and missingness contracts; preserve measurement/latent distinctions.",
+        "Version measurement and parameter provenance; implement initial synthetic PCA/scoring/latent and missingness fixtures; review exact dataset rights separately.",
+        "Track remaining EFA/CFA/IRT/SEM/multilevel validation; no empirical parameter promotion without source-specific evidence."
+      ],
+      "acceptance": [
+        "Measurement scoring and synthetic parameter recovery, identifiability, missingness, fit, held-out checks and explicit provenance.",
+        "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
+      ],
+      "effort": "BOUNDED_CODE",
+      "blockers": [
+        "Initial applicable ASC-WP-011A statistical slice"
+      ]
+    },
+    {
+      "id": "ASC-WP-013A",
+      "task": "ASC-DEV-013",
+      "status": "BLOCKED",
+      "title": "Synthetic personality and behavioral simulation adapter",
+      "depends_on": [
+        "ASC-WP-011A",
+        "ASC-WP-012A"
+      ],
+      "read": [
+        "docs/STATISTICAL_BEHAVIORAL_ROADMAP.md",
+        "state/statistical_roadmap.json",
+        "docs/UNCERTAINTY_CONTRACT.md",
+        "docs/NUMERICAL_CYCLE.md",
+        "docs/NATIVE_NUMERICAL_PROFILE.md",
+        "state/backend_profiles.json",
+        "state/reference_acceptance.json"
+      ],
+      "deliverables": [
+        "Define versioned T/F/V/H/S/C/G/B interfaces and explicit parameter classification.",
+        "Construct fixed synthetic layered profiles and directed relationships; simulate declared stochastic transitions, events and longitudinal restart.",
+        "Preserve authored constraints, inspectable model definitions, separate parameter classes and synthetic-only demonstration."
+      ],
+      "acceptance": [
+        "Directed asymmetry, normalization, deterministic event ordering, authored fixed parameters, missing-data behavior, serialization and restart.",
+        "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
+      ],
+      "effort": "BOUNDED_CODE",
+      "blockers": [
+        "Applicable ASC-WP-011A and ASC-WP-012A synthetic measurement slices"
+      ]
     }
   ],
   "verified_continuation": {
@@ -513,5 +605,12 @@
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
     "evidence": "state/workspace_construction.json#spatial_heat"
+  },
+  "supplementary_roadmap": {
+    "id": "ASC-SCI-STAT-ROADMAP-001",
+    "path": "state/statistical_roadmap.json",
+    "registration": "ASC-REG-20261208-STAT-001",
+    "status": "PLANNED_NO_NEW_EXECUTION",
+    "last_verified_merged_checkpoint": "ASC-CP-20261208-R36"
   }
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Register the supplementary statistical and stochastic behavioral research roadmap (ASC-SCI-STAT-ROADMAP-001), work packets 011A–013A and capability gaps. Refresh the public maturity and resumption descriptions to match R36; no new mathematical execution or release approval. Preserve the physical S2 assignment.
+
 - R36 adds fixed transient heat benchmarks for a boundary-lifted multimode rod and a rectangular plate. The scientific cycle verifies every returned field, directional and integrated heat flows, energy balance, independent refinements and cancellation during an actual rod step. Six bounded requests carry the complete plate study. A separate Debian DOLFINx assessment records the prerequisites for a first finite element benchmark.
 
 - R35 adds fixed dimensional heat conduction. Six Crank–Nicolson histories preserve the temperature field and the heat leaving each end. Independent replay checks three analytic solutions, spatial and temporal convergence, and interval heat balance. Numerical preparation accepts a PATH alias to the same verified base interpreter.
@@ -11,8 +13,8 @@
 - Establish proposed ASC foundation, contributor rules and independent resumption.
 - Add candidate upstream registry and scientific verification specification.
 - Add metadata validator, resume report and foundation tests/CI.
-- No scientific execution capability or validated physics model is delivered.
-- Link the maintainer-authorized restricted documentation archive from README; public use does not require Drive access.
+- Initial foundation milestone: no scientific execution capability or validated physics model was delivered at that stage (superseded by the later trusted developer and fixed simulation milestones above).
+- Initially link the maintainer-authorized restricted documentation archive from README; subsequently the project documentation policy became public-link commenter. Public use does not require Drive access.
 - Reconcile foundation task state and record seven immutable upstream license observations without approving dependencies.
 - Validate observation provenance and reject incomplete or mutable evidence.
 - Clarify the public, comment-enabled project documentation and controlled contribution policy.

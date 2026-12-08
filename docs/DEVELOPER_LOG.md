@@ -1,5 +1,9 @@
 # Developer log
 
+## December 8, 2026 — Statistical extension registration and documentation reconciliation
+
+At verified R36, the operator added a supplementary general-purpose probability, statistics, psychometrics and synthetic behavioral simulation objective. The [new roadmap](STATISTICAL_BEHAVIORAL_ROADMAP.md) registers ASC-WP-011A, 012A and 013A and reuses existing covariance, array and native numerical foundations. It preserves the S2 material-interface assignment and all admission holds. [Project maturity](PROJECT_STATUS.md) distinguishes the working verified prototype from the unreleased alpha target. Registration is planning only; no new dependency, scientific execution, empirical dataset or release approval.
+
 ## December 8, 2026 — R36 spatial heat conduction
 
 Construction resumed from PR #37 at `5b71f118ad7df27e08b06f89445424f15ff9dab0`. The first gate checked an asymmetric two-mode rod with a 15 K end-to-end temperature difference. The second gate used a rectangular plate with unequal side lengths, four named edges and six separately bounded requests. Reversal of the rod's right-boundary heat flow and redistribution of heat between individual faces are observable in the retained fields. The plate includes an asymmetric stencil/face probe to distinguish opposite edges that share identical physical power in its manufactured mode. Both gates have original measurements and producer recovery instructions. [Rod](ASYMMETRIC_ROD_BENCHMARK.md) · [Plate](HEAT_PLATE_BENCHMARK.md)

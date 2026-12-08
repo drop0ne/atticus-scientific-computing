@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "id": "ASC-SCI-STAT-ROADMAP-001",
+  "parent": "ASC-SCI-ROADMAP-001",
+  "assignment": "ASC-CONSTRUCT-001",
+  "registration": "ASC-REG-20261208-STAT-001",
+  "operator_objective_date": "2026-12-08",
+  "baseline": {
+    "checkpoint": "ASC-CP-20261208-R36",
+    "main": "c112cca94febf7439472dac9f30e4cdeadbd1b1c",
+    "pr": 38,
+    "archive_sha256": "7fc447f4667596f1d8f6ed6885e28982672ff04433ef04c92e47fc98bee924ec"
+  },
+  "status": "AUTHORIZED_OBJECTIVE_PLANNED",
+  "authority": "NOT_INFERRED_FROM_RECORD",
+  "scheduling": {
+    "policy": "SUPPLEMENTARY_DEPENDENCY_ORDERED",
+    "primary": "ASC-WP-005A",
+    "physical_next": "ASC-SCI-S2 two-material interface",
+    "parallel_entry": "ASC-WP-011A",
+    "rule": "Do not replace or duplicate physical, FEM, Windows or Debian assignments. Admit bounded slices only against applicable prerequisites. Empirical admission is not required for a labeled synthetic demo."
+  },
+  "packets": [
+    "ASC-WP-011A",
+    "ASC-WP-012A",
+    "ASC-WP-013A"
+  ],
+  "capability_gaps": [
+    {
+      "id": "STAT-01",
+      "packet": "ASC-WP-011A",
+      "status": "PARTIAL_REUSE",
+      "scope": "Vectors, matrices, tensors, linear transformations",
+      "reuse": "asc/dev_matrix.py; asc/numerical_arrays.py; trials/dense_scaled.py",
+      "gap": "Named statistical axes, contractions, decompositions and transformations; version expanded contracts",
+      "verification": "Analytic/exact fixtures; rank, eigen and SVD reconstruction",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-02",
+      "packet": "ASC-WP-011A",
+      "status": "PARTIAL_REUSE",
+      "scope": "Covariance/correlation, estimation, validation, regularization and decomposition",
+      "reuse": "asc/uncertainty.py; tests/test_uncertainty.py",
+      "gap": "Sample/population/weighted estimates, explicit missingness, zero variance, PSD tolerance and explicit repair",
+      "verification": "Exact rational checks, singular PSD, indefinite rejection, repair perturbation",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-03",
+      "packet": "ASC-WP-011A",
+      "status": "PLANNED",
+      "scope": "Univariate/multivariate distributions, conditional probability, Bayes, empirical marginals, inverse transforms",
+      "reuse": "Existing NumPy/SciPy fixed trial environment",
+      "gap": "Typed supports, likelihood, log-space, CDF/quantile, conditional distributions, conjugate Bayes",
+      "verification": "Analytic normalization, quantiles, impossible evidence, exact discrete Bayes",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-04",
+      "packet": "ASC-WP-011A",
+      "status": "PLANNED",
+      "scope": "Monte Carlo, reproducible sampling, uncertainty propagation and sensitivity",
+      "reuse": "Array and receipt contracts",
+      "gap": "Explicit generator, seed, stream and state-restoration semantics; estimators and error budgets",
+      "verification": "Analytic moments and integrals; preregistered sample sizes/error rates; restart",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-05",
+      "packet": "ASC-WP-011A",
+      "status": "PLANNED",
+      "scope": "Gaussian, Student-t and vine copulas; joint distributions and tail dependence",
+      "reuse": "STAT-02/03/04 prerequisites",
+      "gap": "Bivariate then multivariate/pair-copula methods; distinguish latent and observed dependence",
+      "verification": "Known limiting dependence, tail checks, discrete margins, invalid matrices",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-06",
+      "packet": "ASC-WP-011A",
+      "status": "PARTIAL_REUSE",
+      "scope": "Markov processes, SDEs, Ornstein-Uhlenbeck and longitudinal dynamics",
+      "reuse": "trials/time_evolution.py; asc/dev_time_evolution.py",
+      "gap": "Finite transition kernels, exact scalar OU transition, then bounded SDE integration",
+      "verification": "Exact transition powers; OU conditional mean/variance; strong/weak convergence where applicable",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-07",
+      "packet": "ASC-WP-011A",
+      "status": "PLANNED",
+      "scope": "Circular statistics, circumplex and weighted directed multidimensional graphs",
+      "reuse": "asc-python-probability-graphs candidate; sparse trial",
+      "gap": "Circular means/resultants; typed ordered graph edges, separate channels/time/unknown semantics",
+      "verification": "Wraparound, zero resultant, nonreciprocal edges, isolated nodes, stable serialization",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-08",
+      "packet": "ASC-WP-012A",
+      "status": "PLANNED",
+      "scope": "PCA, latent/hierarchical models, EFA/CFA, SEM and multilevel regression",
+      "reuse": "Dense numerical trials; PyMC candidate",
+      "gap": "Identification, rotation, score uncertainty, fit, invariance, parameter estimation",
+      "verification": "Synthetic recovery, held-out fit, rank/sign/rotation and nonidentifiability",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-09",
+      "packet": "ASC-WP-012A",
+      "status": "PLANNED",
+      "scope": "Classical psychometrics, IRT, missing data and planned missingness",
+      "reuse": "Exact/statistical primitives; reference acceptance",
+      "gap": "Versioned instruments, scoring, reliability, ordinal models, missingness masks, uncertainty",
+      "verification": "Synthetic scores, reverse keys, planned missingness, calibration and invariance",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-10",
+      "packet": "ASC-WP-012A",
+      "status": "PLANNED",
+      "scope": "Empirical parameters, validation, uncertainty and estimation",
+      "reuse": "state/reference_acceptance.json",
+      "gap": "Version/hash/rights, construct, population, weights, uncertainty, lineage and applicability",
+      "verification": "License/rights, independent transformation and held-out validation; unknown remains unknown",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-11",
+      "packet": "ASC-WP-013A",
+      "status": "PLANNED",
+      "scope": "Utility, competing objectives, agent-based and discrete-event simulation",
+      "reuse": "Evolution and bounded execution architecture",
+      "gap": "Declared synthetic utility, event ordering, state kernels and bounded workload",
+      "verification": "Normalization, deterministic tie-breaks, restart, sensitivity; no targeted manipulation",
+      "execution_enabled": false,
+      "production_enabled": false
+    },
+    {
+      "id": "STAT-12",
+      "packet": "ASC-WP-013A",
+      "status": "PLANNED",
+      "scope": "Synthetic personality and relationship evolution",
+      "reuse": "Applicable STAT-01 through STAT-11 slices",
+      "gap": "T/F/V/H/S/C/G/B interfaces; authored constraints, context and nonreciprocal relationships",
+      "verification": "Fixed values preserved, missing parameters, asymmetry, longitudinal replay",
+      "execution_enabled": false,
+      "production_enabled": false
+    }
+  ],
+  "evidence_classes": [
+    "EMPIRICALLY_VALIDATED_PARAMETER",
+    "PUBLISHED_THEORETICAL_RELATIONSHIP",
+    "ENGINEERING_ASSUMPTION",
+    "SYNTHETIC_EXPERIMENTAL_PARAMETER",
+    "AUTHOR_DEFINED_CONSTRAINT",
+    "UNRESOLVED_OR_UNAVAILABLE"
+  ],
+  "layers": {
+    "T": "persistent traits",
+    "F": "subordinate facets",
+    "V": "motivations and values",
+    "H": "developmental history",
+    "S(t)": "dynamic affective/cognitive state",
+    "C(t)": "situational context",
+    "G(t)": "directed relationship graph",
+    "B(t)": "probabilistic behavior"
+  },
+  "parameter_contract": {
+    "required": [
+      "stable_id",
+      "version",
+      "construct_and_measurement",
+      "unit_or_scale",
+      "axis_identity",
+      "value_or_unknown",
+      "evidence_class",
+      "source_and_artifact",
+      "population_and_applicability",
+      "transformation_lineage",
+      "uncertainty",
+      "rights",
+      "validation_status"
+    ],
+    "rules": [
+      "No inferred covariance, independence, causation or diagnosis.",
+      "Separate instrument scores, latent constructs, authored constraints and synthetic assumptions.",
+      "Unknown is not zero; missing by design is distinct from unavailable. No private or identifiable records in public infrastructure."
+    ]
+  },
+  "rng_contract": {
+    "candidate": "numpy.random.Generator and explicit BitGenerator/SeedSequence",
+    "required": [
+      "algorithm_and_version",
+      "root_seed",
+      "stream_id_and_spawn_path",
+      "checkpoint_state",
+      "draw_or_event_order",
+      "fixture_and_parameter_digest",
+      "runtime_and_backend_revision"
+    ],
+    "rules": [
+      "No implicit global RNG. Verify same-environment restart and stream allocation. Do not promise cross-version bitwise equality or infer independence from labels alone."
+    ]
+  },
+  "source_candidates": [
+    {
+      "name": "International Personality Item Pool (IPIP)",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "IPIP-NEO",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "SAPA Project",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "HEXACO",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "European Social Survey",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Whole Trait Theory",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Cognitive-Affective Personality System",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Interpersonal Circumplex",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Relationship-specific attachment",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Schwartz Theory of Basic Human Values",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "DIAMONDS",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "CAPTION",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Contemporary dimensional personality research",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Big Five",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    },
+    {
+      "name": "Myers-Briggs preferences and Jungian narrative interpretation",
+      "status": "DISCOVERY_AND_EXACT_ARTIFACT_RIGHTS_REVIEW_REQUIRED",
+      "dataset_version": null,
+      "sha256": null,
+      "empirical_parameters_admitted": false
+    }
+  ],
+  "library_candidates": [
+    {
+      "name": "NumPy",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": true,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "SciPy",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": true,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "SymPy",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": true,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "pandas",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "statsmodels",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "scikit-learn",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "NetworkX",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": true,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "PyMC",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": true,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "Mesa",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "pyvinecopulib and other copula candidates",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "psychometric and SEM candidates",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "SimPy",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "R psych",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "R lavaan",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    },
+    {
+      "name": "R mirt",
+      "status": "EVALUATION_REQUIRED",
+      "existing_candidate": false,
+      "runtime_compatibility": "NOT_VERIFIED_FOR_EXTENSION",
+      "license_closure": "NOT_VERIFIED_FOR_EXTENSION",
+      "execution": "NOT_RUN",
+      "approved": false
+    }
+  ],
+  "first_trial": {
+    "status": "PROPOSED_NOT_RUN",
+    "sequence": [
+      "Exact/sample covariance, correlation and PSD diagnostic fixtures",
+      "Seeded multivariate samples and independent analytic/statistical reference checks",
+      "Finite Markov and scalar OU controls"
+    ],
+    "rule": "Preregister fixtures, seeds, sample counts, tolerance/confidence/multiplicity policy and expected failure outcomes. Preserve actual bounded samples and exact source identity."
+  },
+  "gates": {
+    "new_implementation": "NOT_RUN",
+    "scientific_verification": "NOT_RUN",
+    "empirical_validation": "NOT_RUN",
+    "empirical_data": "HOLD",
+    "dependency_release": "HOLD",
+    "general_native_dispatch": "HOLD",
+    "production": "HOLD",
+    "untrusted_execution": "HOLD",
+    "real_person_profiling": "OUT_OF_SCOPE"
+  },
+  "production_enabled": false,
+  "execution_enabled": false
+}
