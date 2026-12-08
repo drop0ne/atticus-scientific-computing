@@ -4,7 +4,7 @@ import json
 import math
 
 SCHEMA = "ASC-F64-ARRAY-1"
-AXES = {"equation", "unknown", "rhs", "component", "time", "space"}
+AXES = {"equation", "unknown", "rhs", "component", "time", "space", "x", "y"}
 
 
 def binding(obj):
