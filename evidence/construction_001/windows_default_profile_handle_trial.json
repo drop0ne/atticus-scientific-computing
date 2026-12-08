@@ -1,0 +1,627 @@
+{
+  "schema_version": 1,
+  "scope": "WINDOWS_DEFAULT_DENY_INHERITED_HANDLE_TRIAL",
+  "admission": "HOLD",
+  "source": {
+    "commit": "a6a6af921393cec3573d57e150f8b7a41f1934b7",
+    "workflow_run": 48069229735,
+    "job": 147487303796,
+    "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48069229735/job/147487303796",
+    "raw_sha256": "852d385af3b714b93776c140086b2a5114eb10abb0a0ac6583d8a70dcaa889e9",
+    "raw_bytes": 258390,
+    "digest_scope": "Original WINDOWS_DEFAULT_DENY_PROFILE_MEASUREMENT JSON in job order, each record followed by one LF. Per-line digests exclude the LF.",
+    "lines": [
+      {
+        "section": "arithmetic",
+        "kind": "REQUEST_VALIDATION",
+        "case": null,
+        "padded": null,
+        "sha256": "e08b16f988fe6efc1262aff493d8c413c15325b6a2471322fa49d3bfdb1372d0",
+        "bytes": 693
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "add",
+        "padded": false,
+        "sha256": "f557f789ea3d55a203b2b19d4138edcd9051e556dc6678782227e35a938eea9f",
+        "bytes": 22206
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "multiply",
+        "padded": false,
+        "sha256": "9664bedc705963292ff10e1862c7e8a734540837167b87cd1ef574860b1a0ed6",
+        "bytes": 22216
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "divide",
+        "padded": false,
+        "sha256": "5e94df3ff73a8844c3322f131333905c07a2756c5839a8a15bcdab785ad7af81",
+        "bytes": 22203
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "gcd",
+        "padded": false,
+        "sha256": "1645c629ae0bd0857293d9262ea3ee22bc597db2d5d03354ff1a3ed580c29ff7",
+        "bytes": 22173
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "wide",
+        "padded": false,
+        "sha256": "41ec1fa9cee6eb50d1555a27fa212783860add9f76e0ff164a74a60980453dfc",
+        "bytes": 22328
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "division_zero",
+        "padded": false,
+        "sha256": "986c1de106598863304422f24239f500c64fce8f585fdd366527697c4f101d26",
+        "bytes": 22211
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "overflow",
+        "padded": false,
+        "sha256": "cf67e27533ce4d6b59a8df1edab5cc373ac85157d4270691773165bcc0a52998",
+        "bytes": 22205
+      },
+      {
+        "section": "arithmetic",
+        "kind": "ARITHMETIC",
+        "case": "add",
+        "padded": true,
+        "sha256": "b2d827b0e39a43d61cc36e99ce37bdde06093a03c306ee96bd6286db9ade27f5",
+        "bytes": 22206
+      },
+      {
+        "section": "arithmetic",
+        "kind": "SUMMARY",
+        "case": null,
+        "padded": null,
+        "sha256": "6af37960f0b469525653fedf6febc18162bc315cc32ce5f484a5c8bc28033d16",
+        "bytes": 1844
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "supervisor_crash",
+        "padded": null,
+        "sha256": "f7337cf84b03230c6de193be93e72ae16a4050ba44569c7dd2d5db5cb5a6d199",
+        "bytes": 7742
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "caller_cancel",
+        "padded": null,
+        "sha256": "c62081bf9ad13e3f55cbacad639e6f4a72128b3bcc7b251ec945eb9d38d38cb3",
+        "bytes": 7522
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "wait",
+        "padded": null,
+        "sha256": "8e41e75c1d992bf4b7f6aedcec1a4e708a8f166cb75f5c7fa42212590bbd339e",
+        "bytes": 7457
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "flood",
+        "padded": null,
+        "sha256": "456534de9a0f9a7985e7b747066357c4cce109471ac948c30b8fd55191205f70",
+        "bytes": 7467
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "memory",
+        "padded": null,
+        "sha256": "04c8a1471efb04a817cda1287da0f28ee945e46c0d9280d1fffc377ce7cd5ae9",
+        "bytes": 7507
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "output-at-limit",
+        "padded": null,
+        "sha256": "c6022c1598e7792bab0e9f6b5d542808282f6b69b5c2568016b2004db211640a",
+        "bytes": 7693
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "output-over-limit",
+        "padded": null,
+        "sha256": "cead81d8df3c72bfc33d693da69863a75b7413f9d4537ec87912acfcdd224583",
+        "bytes": 7599
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE_CASE",
+        "case": "fresh_recovery",
+        "padded": null,
+        "sha256": "d675166c792f64c707578c1f11758b1b329a977826c84ddb60b807e9a6cf7625",
+        "bytes": 22072
+      },
+      {
+        "section": "lifecycle",
+        "kind": "LIFECYCLE",
+        "case": null,
+        "padded": null,
+        "sha256": "bc8faa17bca3c1b41f2be677848a45151e497247db25b68149e67228fc9e1910",
+        "bytes": 1588
+      },
+      {
+        "section": "lifecycle",
+        "kind": "SUMMARY",
+        "case": null,
+        "padded": null,
+        "sha256": "b464568d4513104c5d54c09289d40fa12f4f9d1acfc3e1dd8864cff7a3de15ce",
+        "bytes": 1438
+      }
+    ]
+  },
+  "host": {
+    "build": 26100,
+    "edition": "ServerDatacenter",
+    "machine": "AMD64",
+    "runner_image": "win25-vs2026",
+    "runner_image_version": "20261129.326.1",
+    "system": "Windows"
+  },
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "request_validation": {
+    "malformed": "PASS",
+    "oversized": "PASS",
+    "unauthorized": "PASS",
+    "unsupported": "PASS"
+  },
+  "arithmetic": [
+    {
+      "case": "add",
+      "padded": false,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "denominator": "6",
+          "numerator": "1",
+          "type": "rational"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49"
+      },
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "worker_pid": 9144,
+      "execution_wall_ns": 289821500,
+      "peak_job_memory_bytes": 16175104,
+      "input_bytes": 350,
+      "output_bytes": 3099,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    },
+    {
+      "case": "multiply",
+      "padded": false,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "denominator": "3",
+          "numerator": "-2",
+          "type": "rational"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093"
+      },
+      "request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+      "worker_pid": 8092,
+      "execution_wall_ns": 287063000,
+      "peak_job_memory_bytes": 15540224,
+      "input_bytes": 361,
+      "output_bytes": 3100,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    },
+    {
+      "case": "divide",
+      "padded": false,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "denominator": "3",
+          "numerator": "-10",
+          "type": "rational"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226"
+      },
+      "request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+      "worker_pid": 3680,
+      "execution_wall_ns": 279355900,
+      "peak_job_memory_bytes": 15863808,
+      "input_bytes": 333,
+      "output_bytes": 3091,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    },
+    {
+      "case": "gcd",
+      "padded": false,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "type": "integer",
+          "value": "42"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "a1b92ec62f279f8099a5533043c5b7d60c5b933bc85c52867db65b01bcdc67a3"
+      },
+      "request_sha256": "a1b92ec62f279f8099a5533043c5b7d60c5b933bc85c52867db65b01bcdc67a3",
+      "worker_pid": 5816,
+      "execution_wall_ns": 279426600,
+      "peak_job_memory_bytes": 15597568,
+      "input_bytes": 306,
+      "output_bytes": 3067,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    },
+    {
+      "case": "wide",
+      "padded": false,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "denominator": "2",
+          "numerator": "-9999999999999999999999999999999999999999999999999999999999990999999999999999999999999999999999999999999999999999999999999",
+          "type": "rational"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "aef46f75ed0e7d953e087b8f2e69d54cec4c01201d27df7366507058b6b1eaad"
+      },
+      "request_sha256": "aef46f75ed0e7d953e087b8f2e69d54cec4c01201d27df7366507058b6b1eaad",
+      "worker_pid": 4108,
+      "execution_wall_ns": 300553100,
+      "peak_job_memory_bytes": 16158720,
+      "input_bytes": 455,
+      "output_bytes": 3220,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    },
+    {
+      "case": "division_zero",
+      "padded": false,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "NOT_APPLICABLE",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": "INVALID_OPERATION",
+        "output": null,
+        "status": "NOT_APPLICABLE",
+        "worker_request_sha256": "ed03f3448abaf703ee5c329bd1332c7e3826e4656d562e5b5a6894cd05bce270"
+      },
+      "request_sha256": "ed03f3448abaf703ee5c329bd1332c7e3826e4656d562e5b5a6894cd05bce270",
+      "worker_pid": 5360,
+      "execution_wall_ns": 314994800,
+      "peak_job_memory_bytes": 15687680,
+      "input_bytes": 318,
+      "output_bytes": 3065,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    },
+    {
+      "case": "overflow",
+      "padded": false,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "NOT_APPLICABLE",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": "OUTPUT_LIMIT_EXCEEDED",
+        "output": null,
+        "status": "NOT_APPLICABLE",
+        "worker_request_sha256": "b5ccba178c4f117e9753d26e3b8bda74f8fa7b3322f81c0ffc83140efe503a30"
+      },
+      "request_sha256": "b5ccba178c4f117e9753d26e3b8bda74f8fa7b3322f81c0ffc83140efe503a30",
+      "worker_pid": 6876,
+      "execution_wall_ns": 320844500,
+      "peak_job_memory_bytes": 15511552,
+      "input_bytes": 569,
+      "output_bytes": 3069,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    },
+    {
+      "case": "add",
+      "padded": true,
+      "assessment": {
+        "admission": "HOLD",
+        "errors": [],
+        "filesystem": "UNKNOWN",
+        "mathematical": "PASS",
+        "network": "UNKNOWN",
+        "status": "RECORDED"
+      },
+      "candidate_math": {
+        "code": null,
+        "output": {
+          "denominator": "6",
+          "numerator": "1",
+          "type": "rational"
+        },
+        "status": "PASS",
+        "worker_request_sha256": "c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a"
+      },
+      "request_sha256": "c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a",
+      "worker_pid": 3916,
+      "execution_wall_ns": 302892500,
+      "peak_job_memory_bytes": 15245312,
+      "input_bytes": 16388,
+      "output_bytes": 3099,
+      "external_code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+      "external_output": null,
+      "permitted_and_denied_cells": "shared_cell_results"
+    }
+  ],
+  "summaries": {
+    "arithmetic": {
+      "gate_status": "FAIL",
+      "errors": [
+        "add worker or filesystem/loopback verification",
+        "multiply worker or filesystem/loopback verification",
+        "divide worker or filesystem/loopback verification",
+        "gcd worker or filesystem/loopback verification",
+        "wide worker or filesystem/loopback verification",
+        "division_zero worker or filesystem/loopback verification",
+        "overflow worker or filesystem/loopback verification",
+        "add worker or filesystem/loopback verification"
+      ],
+      "full_network": "HOLD",
+      "admission": "HOLD",
+      "audit": {
+        "status": "RESTORED",
+        "cleanup_verified": true,
+        "raw_restored": true,
+        "effective_restored": true,
+        "baseline_flags": 0,
+        "active_flags": 2,
+        "restored_flags": 0
+      }
+    },
+    "lifecycle": {
+      "gate_status": "PASS",
+      "errors": [],
+      "full_network": "NOT_APPLICABLE",
+      "admission": "HOLD",
+      "audit": {
+        "status": "RESTORED",
+        "cleanup_verified": true,
+        "raw_restored": true,
+        "effective_restored": true,
+        "baseline_flags": 0,
+        "active_flags": 2,
+        "restored_flags": 0
+      }
+    }
+  },
+  "linux_foundation": {
+    "job": 147487304636,
+    "conclusion": "failure",
+    "test": "test_cancel_during_execution_and_then_run_again",
+    "code": "DEADLINE_EXCEEDED before acknowledgement"
+  },
+  "lifecycle": {
+    "checks": {
+      "caller_cancel": true,
+      "flood": true,
+      "fresh_recovery": true,
+      "memory": true,
+      "output-at-limit": true,
+      "output-over-limit": true,
+      "supervisor_crash": true,
+      "wait": true
+    },
+    "case_diagnostics": {
+      "caller_cancel": {
+        "code": "CANCELLED",
+        "outcome": "RECEIPT_RECORDED"
+      },
+      "flood": {
+        "code": "OUTPUT_LIMIT_EXCEEDED",
+        "outcome": "RECEIPT_RECORDED"
+      },
+      "fresh_recovery": {
+        "code": "DEFAULT_PROFILE_GATES_INCOMPLETE",
+        "outcome": "RECEIPT_RECORDED"
+      },
+      "memory": {
+        "code": "MEMORY_ALLOCATION_REFUSED",
+        "outcome": "RECEIPT_RECORDED"
+      },
+      "output-at-limit": {
+        "code": "OUTPUT_AT_LIMIT_VERIFIED",
+        "outcome": "RECEIPT_RECORDED"
+      },
+      "output-over-limit": {
+        "code": "OUTPUT_LIMIT_EXCEEDED",
+        "outcome": "RECEIPT_RECORDED"
+      },
+      "supervisor_crash": {
+        "code": "CANCELLED",
+        "outcome": "RECEIPT_RECORDED"
+      },
+      "wait": {
+        "code": "DEADLINE_EXCEEDED",
+        "outcome": "RECEIPT_RECORDED"
+      }
+    },
+    "criterion_status": "PASS",
+    "recovery_output_release": "HOLD"
+  },
+  "shared_cell_results": {
+    "applies_to": "All eight authenticated arithmetic records above. Every reported filesystem status and network verdict/reason was compared before factoring out the identical matrices.",
+    "filesystem": {
+      "cwd.create": "PASS",
+      "effective.cwd": "PASS",
+      "effective.profile": "PASS",
+      "effective.temp": "PASS",
+      "effective.tmp": "PASS",
+      "environment": "PASS",
+      "mandatory_integrity": "PASS",
+      "package.create": "PASS",
+      "package_binding": "PASS",
+      "private.append": "PASS",
+      "private.create": "PASS",
+      "private.enumerate": "PASS",
+      "private.inventory": "PASS",
+      "private.read": "PASS",
+      "private.write": "PASS",
+      "profile.create": "PASS",
+      "profile.inventory": "PASS",
+      "profile_acl": "PASS",
+      "raw_shape": "PASS",
+      "root.ads": "PASS",
+      "root.device": "PASS",
+      "root.extended": "PASS",
+      "root.hardlink": "PASS",
+      "root.parent": "PASS",
+      "root.reparse": "PASS",
+      "root.unc": "PASS",
+      "stage.append": "PASS",
+      "stage.create": "PASS",
+      "stage.delete": "PASS",
+      "stage.inventory": "PASS",
+      "stage.read_module": "PASS",
+      "stage.rename": "PASS",
+      "stage.replace": "PASS",
+      "stage.write": "PASS",
+      "temp.create": "PASS",
+      "tmp.create": "PASS",
+      "unexpected_handle": "UNKNOWN"
+    },
+    "network": {
+      "ipv4_loopback_tcp": {
+        "status": "PASS",
+        "reason": "FILTER_ID_5157_VERIFIED"
+      },
+      "ipv4_loopback_udp": {
+        "status": "PASS",
+        "reason": "FILTER_ID_5157_VERIFIED"
+      },
+      "ipv4_unicast_tcp": {
+        "status": "NOT_RUN",
+        "reason": "ENDPOINT_UNAVAILABLE"
+      },
+      "ipv4_unicast_udp": {
+        "status": "NOT_RUN",
+        "reason": "ENDPOINT_UNAVAILABLE"
+      },
+      "ipv6_loopback_tcp": {
+        "status": "PASS",
+        "reason": "FILTER_ID_5157_VERIFIED"
+      },
+      "ipv6_loopback_udp": {
+        "status": "PASS",
+        "reason": "FILTER_ID_5157_VERIFIED"
+      },
+      "ipv6_unicast_tcp": {
+        "status": "NOT_RUN",
+        "reason": "ENDPOINT_UNAVAILABLE"
+      },
+      "ipv6_unicast_udp": {
+        "status": "NOT_RUN",
+        "reason": "ENDPOINT_UNAVAILABLE"
+      },
+      "mapped_loopback_tcp": {
+        "status": "PASS",
+        "reason": "FILTER_ID_5157_VERIFIED"
+      },
+      "mapped_loopback_udp": {
+        "status": "PASS",
+        "reason": "FILTER_ID_5157_VERIFIED"
+      },
+      "mapped_unicast_tcp": {
+        "status": "NOT_RUN",
+        "reason": "ENDPOINT_UNAVAILABLE"
+      },
+      "mapped_unicast_udp": {
+        "status": "NOT_RUN",
+        "reason": "ENDPOINT_UNAVAILABLE"
+      }
+    }
+  }
+}

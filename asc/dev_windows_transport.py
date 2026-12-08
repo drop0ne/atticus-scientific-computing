@@ -28,6 +28,8 @@ CASES = ("add", "multiply", "divide", "gcd", "wide", "division_zero", "overflow"
 _MODES = {"arithmetic": "structured", "wait": "structured-wait",
           "cancel-after-ready": "structured-wait", "flood": "structured-flood", "network": "structured-network"}
 _READY = b"ASC1"
+_BOUNDARY_GATE = b"ASC:OUTPUT-BUDGET\n"
+_BOUNDARY_MODES = ("output-at-limit", "output-over-limit")
 _read_stdout = jobs._read_output
 
 
@@ -76,10 +78,10 @@ class _Pipes:
             self.child_out.close()
             self.child_err.close()
 
-    def send(self, payload):
+    def send(self, payload, *, prefix=b""):
         # An input frame can exceed the pipe capacity. The supervisor stays
         # responsive while this bounded writer blocks. Job exit closes its peer.
-        frame = len(payload).to_bytes(4, "little") + payload
+        frame = prefix + len(payload).to_bytes(4, "little") + payload
 
         def write():
             try:
@@ -143,6 +145,19 @@ def _startup_summary(data, executable):
     return summary
 
 
+def _boundary_offer(mode, diagnostic, executable, ceiling):
+    """Allocate exact aggregate space after all runtime startup stderr has arrived."""
+    require(mode in _BOUNDARY_MODES and diagnostic.endswith(_BOUNDARY_GATE), "Invalid boundary handshake")
+    startup = diagnostic[:-len(_BOUNDARY_GATE)]
+    if startup:
+        require(_startup_summary(startup, executable)["classification"] == "CPYTHON_STAGED_EXECUTABLE_REALPATH_WARNING",
+                "Unexpected startup diagnostic before boundary handshake")
+    goal = ceiling + int(mode == "output-over-limit")
+    budget = goal - len(diagnostic)
+    require(36 <= budget <= ceiling + 1, "Invalid diagnostic byte allocation")
+    return {"target_bytes": goal, "stderr_at_gate": len(diagnostic), "stdout_budget": budget, "input_control_bytes": 4}
+
+
 def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, deadline, row):
     """Drain separate result and diagnostic streams under one bounded output allowance."""
     import msvcrt
@@ -153,7 +168,9 @@ def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, 
     data, diagnostic = bytearray(), bytearray()
     failure = None
     peak_job = peak_process = 0
-    pipes.send(payload)
+    boundary = row["mode"] in _BOUNDARY_MODES
+    if not boundary:
+        pipes.send(payload)
 
     def drain():
         remaining = ceiling + 1 - len(data) - len(diagnostic)
@@ -163,6 +180,11 @@ def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, 
         diagnostic.extend(stderr)
         usage["stdout_bytes"], usage["stderr_bytes"] = len(data), len(diagnostic)
         usage["output_bytes"] = len(data) + len(diagnostic)
+        if boundary and pipes.thread is None and diagnostic.endswith(_BOUNDARY_GATE):
+            require(not data, "Unexpected bytes before boundary gate")
+            offer = _boundary_offer(row["mode"], diagnostic, executable, ceiling)
+            obs["output_boundary"] = offer
+            pipes.send(payload, prefix=offer["stdout_budget"].to_bytes(4, "little"))
         if data.startswith(_READY):
             obs["ready"] = True
         return bool(stdout or stderr)
@@ -197,8 +219,9 @@ def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, 
         peak_process = max(peak_process, sample.PeakProcessMemoryUsed)
         if not progress:
             time.sleep(0.002)
-    if diagnostic:
-        obs["startup_diagnostic"] = _startup_summary(diagnostic, executable)
+    startup = diagnostic.removesuffix(_BOUNDARY_GATE) if boundary else diagnostic
+    if startup:
+        obs["startup_diagnostic"] = _startup_summary(startup, executable)
         if not failure and obs["startup_diagnostic"]["classification"] == "UNRECOGNIZED_STDERR":
             failure = "UNRECOGNIZED_STDERR"
     if not obs["ready"] and not failure:
@@ -316,7 +339,7 @@ def _corroborate_loopback(row, port, executable):
         row["network"] = "IPV4_LOOPBACK_WFP_BLOCK_OBSERVED"
 
 
-def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
+def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row, *, guardian=None, inspect_suspended=None):
     limits, obs, usage = row["limits"], row["observations"], row["usage"]
     start = time.monotonic_ns()
     deadline = start + limits["wall_time_ms"] * 1_000_000
@@ -335,6 +358,14 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
                 raise container._Unavailable("STAGED_PROGRAM_IDENTITY_MISMATCH")
             row["identity"] = {"program_sha256": digest, "stage_manifest_sha256": staged.identity["manifest_sha256"],
                                "python_version": platform.python_version()}
+            if guardian is not None:
+                manifest = staged.identity["files_sha256"]
+                row["identity"].update(child_sha256=manifest["asc/dev_windows_default_child.py"],
+                                       backend_sha256=manifest["asc/dev_arithmetic.py"])
+                if inspect_suspended is None:
+                    raise container._Unavailable("DEFAULT_SUSPENDED_CANARY_UNVERIFIED")
+                inspect_suspended(proc)
+                guardian.before_resume(staged, row["filter_control"], row)
             obs["resume_utc_ns"] = time.time_ns()
 
         def wait_for_exit(context, proc):
@@ -342,15 +373,46 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
             data, failure = _observe(context, proc, native, job, pipes, staged.executable, payload, cancel, start, deadline, row)
             obs["reaped_utc_ns"] = time.time_ns()
 
+        def after_stop(context, proc):
+            # Executed by the native process owner's ExitStack after _stop_process,
+            # before either process handle or the outer policy context is closed.
+            guardian.ensure_stopped(context, native, proc, job)
+            obs["active_processes_after"] = 0
+            usage["worker_reaped"] = True
+            guardian.after_reap(staged, row["filter_control"], context, native, proc, job)
+
+        command = _MODES.get(row["mode"])
+        callbacks = {}
+        if guardian is not None:
+            command = {"arithmetic": "structured-default", "wait": "structured-default-wait",
+                       "cancel-after-ready": "structured-default-wait", "flood": "structured-default-flood",
+                       "memory": "structured-default-memory", "output-at-limit": "structured-default-at-limit",
+                       "output-over-limit": "structured-default-over-limit"}[row["mode"]]
+            callbacks["after_stop"] = after_stop
         try:
             exit_code = container._launch_confined(api, env, cwd, obs, sid, name, workload="transport",
-                                                  case=_MODES[row["mode"]], pipes=pipes, staged=staged,
-                                                  before_resume=before_resume, wait_for_exit=wait_for_exit)
+                                                  case=command, pipes=pipes, staged=staged,
+                                                  before_resume=before_resume, wait_for_exit=wait_for_exit, **callbacks)
         finally:
             pipes.finish()  # launcher has stopped and waited for any child on failure
             usage["wall_ns"] = time.monotonic_ns() - start
         if usage["exit_code"] != exit_code or not usage["worker_reaped"]:
             raise container._Unavailable("TRANSPORT_EXIT_UNVERIFIED")
+        if guardian is not None and not failure and row["mode"] == "output-at-limit":
+            combined._verify_process_evidence(obs, usage)
+            received = hashlib.sha256(payload).digest()
+            if (exit_code != 0 or usage["input_bytes"] != 8 + len(payload)
+                    or usage["output_bytes"] != limits["result_bytes"] or not data.startswith(_READY + received)
+                    or data[36:] != b"X" * (len(data) - 36)):
+                raise container._Unavailable("DEFAULT_OUTPUT_BOUNDARY_UNVERIFIED")
+            obs["output_boundary"]["worker_request_sha256"] = received.hex()
+            return b"", "OUTPUT_AT_LIMIT_VERIFIED"
+        if guardian is not None and not failure and row["mode"] == "memory":
+            combined._verify_process_evidence(obs, usage)
+            if exit_code == 133 and data == _READY and usage["input_bytes"] == 4 + len(payload):
+                obs["requested_allocation_bytes"] = limits["memory_bytes"]
+                return b"", "MEMORY_ALLOCATION_REFUSED"
+            raise container._Unavailable("DEFAULT_MEMORY_LIMIT_UNVERIFIED")
         if not failure:
             combined._verify_process_evidence(obs, usage)
             if (not row["identity"] or not obs["ready"] or usage["input_bytes"] != 4 + len(payload)

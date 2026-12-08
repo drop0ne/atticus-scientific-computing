@@ -31,7 +31,8 @@ def _stamp(ns):
     return f"{stamp}.{remainder // 100:07d}Z"
 
 
-def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, filter_id=None, origin="APPCONTAINER_LOOPBACK"):
+def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, filter_id=None,
+           origin="APPCONTAINER_LOOPBACK", address_pair=("127.0.0.1", "127.0.0.1")):
     """Build only a bounded provider/flow/image/time/origin query."""
     if (type(pid) is not int or not 0 < pid <= 0xffffffff
             or type(port) is not int or not 0 < port <= 65535
@@ -48,6 +49,14 @@ def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, 
             or not image.lower().endswith("\\python.exe") or len(image) > 32767
             or any(ch in image for ch in ("'", '"')) or any(ord(ch) < 32 for ch in image)):
         raise ValueError("Incomplete scope for loopback audit")
+    # Only fixed fixture literals are permitted. Preserve exact VM addresses,
+    # protocol and both ports in each query, including IPv4-mapped event forms.
+    pairs = (("127.0.0.1", "127.0.0.1"), ("::1", "::1"),
+             ("192.168.251.1", "192.168.251.2"), ("fded:4153:4300:29::1", "fded:4153:4300:29::2"),
+             ("::ffff:127.0.0.1", "::ffff:127.0.0.1"), ("::ffff:7f00:1", "::ffff:7f00:1"),
+             ("::ffff:192.168.251.1", "::ffff:192.168.251.2"), ("::ffff:c0a8:fb01", "::ffff:c0a8:fb02"))
+    if address_pair not in pairs or address_pair != pairs[0] and (filter_id is None or source_port is None):
+        raise ValueError("Invalid fixed audit address pair")
     # The XML example gives decimal ProcessID, while the event description
     # describes a hexadecimal Pointer. Keep each supported spelling bound to
     # the identical PID; no fallback drops that predicate or broadens time.
@@ -73,7 +82,7 @@ def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, 
         f"TimeCreated[@SystemTime >= '{_stamp(start_ns + 99)}' and @SystemTime <= '{_stamp(end_ns)}']] and "
         f"EventData[({process}) and Data[@Name='Protocol']={protocol} and "
         f"({images}) and Data[@Name='Direction']='%%14593' and "
-        "Data[@Name='SourceAddress']='127.0.0.1' and Data[@Name='DestAddress']='127.0.0.1' and "
+        f"Data[@Name='SourceAddress']='{address_pair[0]}' and Data[@Name='DestAddress']='{address_pair[1]}' and "
         f"Data[@Name='DestPort']={port}{source}{guard}]]"
     )
     ElementTree.SubElement(query, "Select", Path="Security").text = selector

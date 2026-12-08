@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R28",
-  "next_action": "Independently review a bounded Windows developer worker profile with default-deny outbound network policy. Verify the intended host and OS coverage, IPv4 and IPv6, protocol scope, scoped filesystem access, resource limits, cancellation, cleanup and repeatability before considering a separate admission decision.",
+  "checkpoint": "ASC-CP-20261208-R29",
+  "next_action": "Reproduce the held Windows profile from its exact revision. Complete its native coverage matrix on a verified offline Hyper-V host and peer before a separate profile admission decision.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -496,6 +496,46 @@
       "general_windows_dispatch": false,
       "production_enabled": false,
       "untrusted_execution": false
+    }
+  },
+  "windows_default_deny_profile": {
+    "profile": "windows-default-deny",
+    "packet": "ASC-WP-006A",
+    "admission": "HOLD",
+    "ordinary_execution": false,
+    "production_enabled": false,
+    "untrusted_execution": false,
+    "implementation": "asc/dev_windows_default_worker.py",
+    "verifier": "asc/dev_windows_default_check.py",
+    "guide": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
+    "measurement": "tools/run_windows_default_profile.py",
+    "isolated_peer_guide": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+    "native_evidence": {
+      "initial_attempt": "FAIL_BEFORE_WORKER_LAUNCH",
+      "initial_revision": "120ec1dd57d8e49779240c7b5ef7f29bd12a0f13",
+      "initial_evidence": "evidence/construction_001/windows_default_profile_initial.json",
+      "initial_sha256_lf": "db3976123c90194c2756f674822edf31c10521b2cdf96217d19fe4c09e05bfc0",
+      "filter_readback_evidence": "evidence/construction_001/windows_default_profile_filter_readback.json",
+      "filter_readback_sha256_lf": "cd6d31eea43f835f72fb6315b2c5621d2d086cf15a6d4891cf3da7e9c946be7c",
+      "first_execution_evidence": "evidence/construction_001/windows_default_profile_first_execution.json",
+      "first_execution_sha256_lf": "96775edec67234a4be1d27f6d84d8d88a4d1d9b753c0b61cc1016bbb16f0339b",
+      "first_padded_add_receipt": "evidence/construction_001/windows_default_profile_first_padded_add.json",
+      "first_padded_add_sha256_lf": "c043c43717ce14eaeda14a8e8b5043cbb3aeb908e024ad4c2c09449b1cd9e69a",
+      "mandatory_integrity_evidence": "evidence/construction_001/windows_default_profile_handle_trial.json",
+      "mandatory_integrity_sha256_lf": "4bc81784b34f1d5dfebab8471d8dea8a468a1812e388d6a272ab11cb6c5e777e",
+      "hosted_revision": "1d328bb4c4cbfcf12c173c19f9246c66b3278d4f",
+      "hosted_build": 26100,
+      "hosted_job": 147490484521,
+      "hosted_evidence": "evidence/construction_001/windows_default_profile_hosted.json",
+      "hosted_sha256_lf": "6346e07dde7eec32de95036082bf72e2f95576d1ffa1063e8feb0d1996e40f08",
+      "hosted_padded_add_receipt": "evidence/construction_001/windows_default_profile_hosted_padded_add.json",
+      "hosted_padded_add_sha256_lf": "88b4796d797e897cb3caf2d1a94006100d6354ea1ecd1a0969cee518831dc101",
+      "hosted_arithmetic_trials": 8,
+      "filesystem_checks_passed_per_trial": 37,
+      "loopback_tcp_udp_checks_passed_per_trial": 6,
+      "lifecycle_checks_passed": 8,
+      "required_isolated_peer_cells_unexecuted": 6,
+      "routed_measurements": "NOT_RUN"
     }
   }
 }

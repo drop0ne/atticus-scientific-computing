@@ -92,7 +92,7 @@ def _grant_profile_read_execute(stage, sid, name):
         raise container._Unavailable("STAGE_GRANT_READ_EXECUTE", acl.returncode)
 
 
-def _sources(structured, network_probe, calibration=False):
+def _sources(structured, network_probe, calibration=False, *, default_profile=False):
     base = Path(sys.base_prefix).resolve()
     if sys.prefix != sys.base_prefix or Path(sys.executable).resolve() != base / "python.exe":
         raise container._Unavailable("STAGE_INTERPRETER_LAYOUT")
@@ -118,6 +118,9 @@ def _sources(structured, network_probe, calibration=False):
     project = Path(__file__).resolve().parents[1]
     if calibration:
         yield project, "asc/dev_windows_block_child.py"
+    if default_profile:
+        for module in ("dev_windows_default_child.py", "dev_windows_default_net_child.py", "dev_windows_default_fs_child.py"):
+            yield project, "asc/" + module
     for name in _APP:
         yield project, "asc/" + name
 
@@ -148,14 +151,15 @@ def _verify(stage, hashes):
 
 
 @contextmanager
-def stage_python(sid, profile_name, *, structured=False, network_probe=False, calibration=False):
+def stage_python(sid, profile_name, *, structured=False, network_probe=False, calibration=False, default_profile=False):
     """Stage one pinned runtime for a single profile and remove it on exit.
 
     The only authority extension is RX for the matching package SID on
     disposable copies. Absolute source paths and package SIDs stay local.
     The manifest contains relative names and SHA-256 values.
     """
-    if (any(type(value) is not bool for value in (structured, network_probe, calibration))
+    if (any(type(value) is not bool for value in (structured, network_probe, calibration, default_profile))
+            or default_profile and (not network_probe or calibration)
             or (network_probe or calibration) and not structured or network_probe and calibration):
         raise container._Unavailable("STAGE_MODE")
     if sys.platform != "win32" or not container._pinned_runtime():
@@ -165,7 +169,7 @@ def stage_python(sid, profile_name, *, structured=False, network_probe=False, ca
         _grant_profile_read_execute(stage, sid, profile_name)
         hashes = {}
         total = 0
-        for base, name in _sources(structured, network_probe, calibration):
+        for base, name in _sources(structured, network_probe, calibration, default_profile=default_profile):
             source = base / name
             if source.resolve() != source or not source.is_file():
                 raise container._Unavailable("STAGE_SOURCE_UNAVAILABLE:" + name)
@@ -181,6 +185,13 @@ def stage_python(sid, profile_name, *, structured=False, network_probe=False, ca
         search_path = b"Lib\r\n.\r\n"
         (stage / "python314._pth").write_bytes(search_path)
         hashes["python314._pth"] = hashlib.sha256(search_path).hexdigest()
+        if default_profile:
+            from .dev_windows_default_fs import seed_stage
+            prior_files = set(hashes)
+            seed_stage(stage, hashes)
+            total += sum((stage / entry).stat().st_size for entry in set(hashes) - prior_files)
+            if total + len(search_path) > _MAX_TOTAL_BYTES:
+                raise container._Unavailable("STAGE_TOTAL_TOO_LARGE")
         _verify(stage, hashes)
         identity = {
             "files_sha256": hashes,
@@ -191,7 +202,8 @@ def stage_python(sid, profile_name, *, structured=False, network_probe=False, ca
             "pre_launch_readback": True, "post_run_readback": False,
         }
         try:
-            yield StagedPython(stage / "python.exe", stage / "asc/dev_windows_python_child.py", identity)
+            entry = "dev_windows_default_child.py" if default_profile else "dev_windows_python_child.py"
+            yield StagedPython(stage / "python.exe", stage / "asc" / entry, identity)
         finally:
             _verify(stage, hashes)
             identity["post_run_readback"] = True

@@ -191,6 +191,11 @@ class FoundationTests(unittest.TestCase):
     def test_workspace_packet_cannot_infer_authority(self):
         self.mutate("workspace_construction.json", lambda d: d.update(authority="GRANTED"))
 
+    def test_windows_candidate_cannot_self_admit(self):
+        for change in ({"admission": "PASS"}, {"ordinary_execution": True},
+                       {"production_enabled": True}, {"untrusted_execution": True}):
+            self.mutate("workspace_construction.json", lambda d: d["windows_default_deny_profile"].update(change))
+
     def test_developer_computation_cannot_claim_production(self):
         self.mutate("workspace_construction.json",
                     lambda d: d["phases"][1].update(status="PRODUCTION"))
@@ -228,6 +233,7 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(result["authority"], "NOT_INFERRED")
         self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
         self.assertTrue(result["outstanding_tasks"])
+        self.assertEqual(result["windows_default_deny_profile"]["admission"], "HOLD")
         self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-006A")
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)

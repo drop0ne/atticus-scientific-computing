@@ -68,7 +68,7 @@ jobs:
     name: Windows failure-audit calibration
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -98,3 +98,17 @@ jobs:
           ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
           ASC_DISPOSABLE_HOSTED_WORKER_FILTER: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
         run: python tools/run_windows_filtered_arithmetic.py --disposable-filtered-worker
+      - name: Measure Windows default-deny arithmetic, filesystem and network coverage
+        if: ${{ !cancelled() && steps.audit_runtime.outcome == 'success' }}
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+          ASC_DISPOSABLE_HOSTED_DEFAULT_NETWORK: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+        run: python tools/run_windows_default_profile.py --disposable-runner --section arithmetic
+      - name: Verify Windows default-deny cancellation and policy lifetime
+        if: ${{ !cancelled() && steps.audit_runtime.outcome == 'success' }}
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+          ASC_DISPOSABLE_HOSTED_DEFAULT_NETWORK: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+        run: python tools/run_windows_default_profile.py --disposable-runner --section lifecycle
