@@ -1,4 +1,4 @@
-"""Read-only validation for two versioned fixed thermal problem families in SI units."""
+"""Read-only validation of versioned fixed thermal problem families in SI units."""
 import math
 
 from asc.numerical_arrays import binding
@@ -16,11 +16,31 @@ def _number(value, positive=False):
         raise ValueError("finite thermal parameter")
 
 
+def _contact_modes(model, materials, cut):
+    """Validate the three-mode half-domain basis and its constant-diffusivity reference."""
+    _keys(model, "name reference_K modes")
+    _number(model["reference_K"], True)
+    modes = model["modes"]
+    signatures = [(2, 0, "CONTINUOUS"), (1, 0, "INVERSE_CONDUCTIVITY"), (1, 1, "INVERSE_CONDUCTIVITY")]
+    if type(modes) is not list or len(modes) != len(signatures) or cut != 0.5:
+        raise ValueError("three registered contact modes at the geometric midpoint required")
+    rates = [m["conductivity_W_m_K"]/m["volumetric_capacity_J_m3_K"] for m in materials]
+    if not 0 < rates[0] == rates[1] or not math.isfinite(rates[0]):
+        raise ValueError("contact cosine basis requires equal finite positive diffusivities")
+    for mode, signature in zip(modes, signatures, strict=True):
+        _keys(mode, "x_harmonic y_harmonic contact_scaling left_amplitude_K decay_rate_per_s")
+        if (type(mode["x_harmonic"]) is not int or type(mode["y_harmonic"]) is not int or
+                (mode["x_harmonic"], mode["y_harmonic"], mode["contact_scaling"]) != signature):
+            raise ValueError("unsupported spatial eigenfunction")
+        _number(mode["left_amplitude_K"])
+        _number(mode["decay_rate_per_s"], True)
+
+
 def validate(descriptor):
     """Validate the SI model, face-aligned grids and declared output bounds and return its SHA-256."""
     d = descriptor
     _keys(d,"schema id geometry materials model boundaries coordinates meshes time outputs limits")
-    if d["schema"] != "ASC-THERMAL-PROBLEM-1" or type(d["id"]) is not str or not 0 < len(d["id"]) <= 80:
+    if d["schema"] not in ("ASC-THERMAL-PROBLEM-1", "ASC-THERMAL-PROBLEM-2") or type(d["id"]) is not str or not 0 < len(d["id"]) <= 80:
         raise ValueError("thermal descriptor identity")
     geometry = d["geometry"]
     _keys(geometry,"length_x_m length_y_m thickness_m interface_x_m")
@@ -36,16 +56,22 @@ def validate(descriptor):
         for v in m.values():
             _number(v,True)
     model = d["model"]
-    if type(model) is not dict or model.get("name") not in ("STEADY_RESISTANCE_QUADRATIC","TRANSIENT_RESISTANCE_COSINE"):
+    v2 = d["schema"] == "ASC-THERMAL-PROBLEM-2"
+    families = ("TRANSIENT_CONTACT_COSINE_SUM",) if v2 else ("STEADY_RESISTANCE_QUADRATIC", "TRANSIENT_RESISTANCE_COSINE")
+    if type(model) is not dict or model.get("name") not in families:
         raise ValueError("thermal model identity")
     steady = model["name"] == "STEADY_RESISTANCE_QUADRATIC"
-    _keys(model, "name left_K right_K excess_K" if steady else
-          "name reference_K steady_difference_K ramp_time_s cosine_amplitude_K decay_rate_per_s")
-    for key,v in model.items():
-        if key != "name":
-            _number(v,key in ("left_K","right_K","reference_K","ramp_time_s","decay_rate_per_s"))
-    expected = {"x":"DIRICHLET" if steady else "MANUFACTURED_NEUMANN","y":"INSULATED",
-                "thickness":"INSULATED","interface":"PERFECT_CONTACT"}
+    if v2:
+        _contact_modes(model, d["materials"], cut)
+        x_boundary = "INSULATED"
+    else:
+        _keys(model, "name left_K right_K excess_K" if steady else
+              "name reference_K steady_difference_K ramp_time_s cosine_amplitude_K decay_rate_per_s")
+        for key, value in model.items():
+            if key != "name":
+                _number(value, key in ("left_K", "right_K", "reference_K", "ramp_time_s", "decay_rate_per_s"))
+        x_boundary = "DIRICHLET" if steady else "MANUFACTURED_NEUMANN"
+    expected = {"x": x_boundary, "y": "INSULATED", "thickness": "INSULATED", "interface": "PERFECT_CONTACT"}
     if d["boundaries"] != expected or d["coordinates"] != {
             "location":"CELL_CENTERS","ordering":["y","x"] if steady else ["time","y","x"]}:
         raise ValueError("thermal boundary or coordinate convention")
@@ -103,6 +129,20 @@ def validate(descriptor):
             _number(value, True)
         order_keys = {"order"}
         scalar_keys = limits.keys() - order_keys - {"max_continuum_K"}
+    elif v2:
+        _keys(limits, "space_order time_order space_time_error_fraction space_max_continuum_K "
+              "time_max_semidiscrete_K space_strip_continuum_fraction initial_K fully_discrete_K "
+              "trace_K power_W heat_J cell_balance_J material_balance_J total_balance_J")
+        if len(meshes) != 6:
+            raise ValueError("three space and three time partitions required")
+        vectors = {"space_max_continuum_K", "time_max_semidiscrete_K", "space_strip_continuum_fraction"}
+        for key in vectors:
+            if type(limits[key]) is not list or len(limits[key]) != 3:
+                raise ValueError("one threshold per refinement level required")
+            for value in limits[key]:
+                _number(value, True)
+        order_keys = {"space_order", "time_order"}
+        scalar_keys = limits.keys() - order_keys - vectors
     else:
         _keys(limits, "space_order time_order space_time_error_fraction initial_K discrete_temperature_K "
               "steady_K trace_K power_W heat_J cell_balance_J material_balance_J total_balance_J "
