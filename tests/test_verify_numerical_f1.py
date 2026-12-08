@@ -86,6 +86,7 @@ class F1ReplayTests(unittest.TestCase):
 
     def test_rejection_code_phase_absent_vector_and_exact_tolerance(self):
         for name, field, value in (("singular", "status", "OK"), ("singular", "execution", "PASS"),
+                                   ("singular", "solve_and_condition_wall_ns", self.sample["trial"]["trial_wall_ns"]),
                                    ("conditioning", "result", {"dtype": "float64", "shape": [2], "values": [1.0, 1.0]}),
                                    ("negative_tolerance", "residual_check", "PASS"),
                                    ("nan", "solve_and_condition_wall_ns", 1)):

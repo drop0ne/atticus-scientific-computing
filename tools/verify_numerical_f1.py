@@ -226,11 +226,14 @@ def verify_report(report, *, expected_revision, source_root=ROOT):
              "native library observations")
         fixtures = list(f1.fixtures())
         need(type(trial["cases"]) is list and len(trial["cases"]) == len(fixtures) == 21, "closed fixture coverage")
+        measured_ns = 0
         for case, (name, req, status, analytic) in zip(trial["cases"], fixtures):
             try:
                 check_case(case, name, req, status, analytic)
+                measured_ns += sum(value for key, value in case.items() if key.endswith("_wall_ns"))
             except (ValueError, KeyError, TypeError, OverflowError, ZeroDivisionError) as exc:
                 raise ValueError(name + ": " + str(exc)) from exc
+        need(measured_ns <= trial["trial_wall_ns"], "sequential fixture timings exceed measured trial wall time")
         req, analytic = fixtures[0][1], fixtures[0][3]
         ref = f1.check_reference(req, f1.array([2], [0.0, 0.0]), analytic)
         need(trial["wrong_vector_rejected_by_residual_and_forward_checks"] is True and ref["forward_check"] == "FAIL"
