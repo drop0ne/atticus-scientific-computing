@@ -25,11 +25,17 @@
     "math.matrix.rank": "1",
     "math.matrix.inverse": "1",
     "math.matrix.solve": "1",
-    "math.matrix.solve_general": "1"
+    "math.matrix.solve_general": "1",
+    "math.polynomial.integrate_definite": "1"
   },
   "examples": "tools/run_local_math_examples.py",
   "function_reference": "docs/LOCAL_INTERFACE.md",
   "public_dispatch": false,
   "untrusted_execution": false,
-  "production_enabled": false
+  "production_enabled": false,
+  "additional_capability_revisions": {
+    "math.matrix.solve_general": [
+      "2"
+    ]
+  }
 }

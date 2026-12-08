@@ -44,8 +44,23 @@ def _check_solution(left, right, result):
         return False
     free, particular, basis = result["free_columns"], result["particular"], result["nullspace_basis"]
     if augmented_rank > rank:
-        return result["classification"] == "INCONSISTENT" and particular is None and not free and not basis
+        if result["classification"] != "INCONSISTENT" or particular is not None or free or basis:
+            return False
+        if "inconsistency_witness" in result:
+            y = result["inconsistency_witness"]
+            if y is None:
+                return False
+            weights = [row[0] for row in y]
+            # Check the original equations by direct dot products, independently
+            # of the producer's pivots, row operations and choice of certificate.
+            for col in zip(*left):
+                if sum(w * a for w, a in zip(weights, col)):
+                    return False
+            return sum(w * row[0] for w, row in zip(weights, right)) == 1
+        return True
 
+    if result.get("inconsistency_witness") is not None:
+        return False
     n = len(left[0])
     if result["classification"] != ("UNIQUE" if rank == n else "AFFINE") or particular is None:
         return False

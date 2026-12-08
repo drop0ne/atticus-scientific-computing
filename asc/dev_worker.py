@@ -38,7 +38,7 @@ def measure_identity(*, local_math=False):
                "asc/registry.py", "asc/resources.py", "state/resource_policy.json", ".python-version")
     if local_math:
         sources += ("asc/local_kernel.py", "asc/dev_matrix.py", "asc/dev_matrix_check.py",
-                    "asc/dev_polynomial.py", "state/local_capabilities.json")
+                    "asc/dev_polynomial.py", "asc/dev_definite_integral.py", "state/local_capabilities.json")
     stdlib = {}
     for module in (math, fractions):
         path = getattr(module, "__file__", None)

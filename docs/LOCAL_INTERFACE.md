@@ -1,6 +1,6 @@
 # Local mathematical interface, revision 1
 
-Authorized developers can discover 19 exact operations, send a UTF-8 request, retain the returned JSON receipt and independently check its answer. This interface runs from a trusted checkout with the pinned CPython 3.14.10 x64 standard-GIL interpreter. Its supervised backend currently requires Linux x86-64, procfs, prlimit and the worker's complete per-run controls. Windows developers can use the separate direct kernel functions and reproduce the scoped Windows transport tests. The local CLI opens no network listener.
+Authorized developers can discover 20 exact operations, send a UTF-8 request, retain the returned JSON receipt and independently check its answer. This interface runs from a trusted checkout with the pinned CPython 3.14.10 x64 standard-GIL interpreter. Its supervised backend currently requires Linux x86-64, procfs, prlimit and the worker's complete per-run controls. Windows developers can use the separate direct kernel functions and reproduce the scoped Windows transport tests. The local CLI opens no network listener.
 
 ## Example
 
@@ -42,11 +42,11 @@ Use `python -m asc.local run -` for standard input. Redirected output is one JSO
 | Function | Behavior |
 | --- | --- |
 | `discover()` | Return the interface version, capability IDs and revisions, typed signatures, domain, verification method, supported host status, resource profiles and acceptance scope. The worker checks OS controls again before every computation. |
-| `make_request(id, arguments, *, request_id="local", policy="standard")` | Return validated request bytes. IDs and policy names are case-sensitive. For a unary operation supply only `a`. For a binary operation supply both `a` and `b`. |
+| `make_request(id, arguments, *, request_id="local", policy="standard", capability_revision="1")` | Return validated request bytes. IDs and policy names are case-sensitive. For a unary operation supply only `a`. For a binary operation supply both `a` and `b`. |
 | `execute(payload, *, cancel=None)` | Run one request under the Linux worker. An optional local threading.Event requests cancellation. No caller supplies a program, expression, import, environment or service address. |
 | `verify_result(payload, receipt)` | Verify the returned typed value against the original request and an independent mathematical method. Report byte binding and mathematical agreement separately from the unknown authenticity of an externally supplied receipt. |
 
-The request schema is `ASC-LOCAL-1`, with capability revision `1`, exact precision, dimensionless inputs and empty assumptions. Supply the original UTF-8 bytes to verification, including whitespace. The public v0.1 preview retains its own schema. Read the [scalar](DEVELOPER_ARITHMETIC.md), [polynomial](POLYNOMIALS.md) and [matrix](MATRICES.md) specifications for canonical representations, domains, error cases and algorithms. Local capabilities have no production registration. The locked [symbolic calculus trial](SYMBOLIC_CALCULUS_TRIAL.md) has a separate fixed input scope.
+The request schema is `ASC-LOCAL-1`, with a default capability revision of `1`, exact precision, dimensionless inputs and empty assumptions. Supply the original UTF-8 bytes to verification, including whitespace. The public v0.1 preview retains its own schema. Read the [scalar](DEVELOPER_ARITHMETIC.md), [polynomial](POLYNOMIALS.md) and [matrix](MATRICES.md) specifications for canonical representations, domains, error cases and algorithms. Local capabilities have no production registration. The locked [symbolic calculus trial](SYMBOLIC_CALCULUS_TRIAL.md) has a separate fixed input scope.
 
 Requests are bounded to 16 KiB. Exact scalar components have at most 128 decimal digits. The interactive profile requests 1 second and standard requests 5 seconds. Both request 128 MiB. Handwritten requests may lower the budgets. The worker intersects limits with local policy, enforces an address-space ceiling and bounds output to 64 KiB. File and network access are denied inside the Linux computation. Receipt fields include the request and worker digests, runtime/source identity, observed controls, worker PID, elapsed time, peak resident memory, CPU use and byte counts. Resource limits describe the child. The supervisor also parses input and independently checks the bounded answer. [Worker semantics](DEVELOPER_WORKER.md)
 
@@ -82,6 +82,12 @@ sample = json.loads(Path("evidence/construction_001/normalized_polynomial_integr
 request = sample["request_utf8"].encode("utf-8")
 print(verify_result(request, sample["receipt"]))
 ```
+
+## Exact definite integral and versioned solution certificates
+
+Use `make_request("math.polynomial.integrate_definite", {"a": p, "lower": integer(0), "upper": integer(1)})` for a dimensionless scalar integral. The input may have degree 32. The result is a reduced rational even for reversed or equal endpoints. The reduced numerator and denominator each have at most 128 digits. For the polynomial x³², integration from zero to one returns 1/33. [Integral specification](POLYNOMIALS.md)
+
+Use `make_request("math.matrix.solve_general", {"a": A, "b": b}, capability_revision="2")` for an independently checkable certificate. An inconsistent system returns an m × 1 column `inconsistency_witness`. Each column of A has zero dot product with this witness, while b has dot product one. Consistent systems return a null witness. The default revision 1 retains its original fields. Discovery exposes `supported_revisions` and the general solver’s `revision_contracts`. Both revisions use the same CLI run and verify commands above. [Matrix specification](MATRICES.md)
 
 ## General linear systems
 

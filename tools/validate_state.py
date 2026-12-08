@@ -331,7 +331,7 @@ def validate(root=ROOT):
             or expanded.get("production_enabled") is not False
             or expanded.get("max_polynomial_degree") != 32 or expanded.get("max_matrix_dimension") != 4
             or expanded.get("max_component_digits") != 128
-            or expanded.get("polynomial_operations") != ["add", "subtract", "multiply", "differentiate", "evaluate", "integrate"]
+            or expanded.get("polynomial_operations") != ["add", "subtract", "multiply", "differentiate", "evaluate", "integrate", "integrate_definite"]
             or expanded.get("matrix_operations") != ["add", "subtract", "multiply", "transpose",
                                                      "determinant", "rank", "inverse", "solve", "solve_general"]
             or expanded.get("calculus") != "FOUR_FIXED_TRIAL_CASES_ONLY"):
