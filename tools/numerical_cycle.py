@@ -23,7 +23,7 @@ R35_FILES = ("preparation.json", *(op + ".json" for op in R35_OPERATIONS), "star
 R36_OPERATIONS = (*R35_OPERATIONS, "asymmetric", "spatial_controls", *PLATE_OPERATIONS)
 R36_FILES = ("preparation.json", *(op + ".json" for op in R36_OPERATIONS), "startup.json")
 OPERATIONS = (*R36_OPERATIONS, *INTERFACE_OPERATIONS, "interface_controls", "statistics")
-FILES = ("preparation.json", *(op + ".json" for op in OPERATIONS), "readiness.json", "startup.json")
+FILES = ("preparation.json", *(op + ".json" for op in OPERATIONS), "synthetic_measurement.json", "readiness.json", "startup.json")
 MAX_CAPTURE_BYTES = 2 * 1024 * 1024
 
 
@@ -120,6 +120,8 @@ def verify(directory, revision):
     for op in OPERATIONS:
         verify_operation(directory, op, revision)
     verify_spatial_studies(directory)
+    run_tool("synthetic_measurement_trial.py", "verify", "--statistics", directory / "statistics.json",
+             "--revision", revision, "--input", directory / "synthetic_measurement.json")
     run_tool("measure_exact_readiness.py", "--verify", directory / "readiness.json", "--revision", revision)
     startup = read(directory / "startup.json")
     if startup.get("checkout_revision") != revision or startup.get("source_paths_clean") is not True:
@@ -142,6 +144,8 @@ def run(directory, python, prep):
         run_tool("run_native_science.py", "--python", python, "--operation", op, "--output", path)
         verify_operation(directory, op, revision)
     verify_spatial_studies(directory)
+    run_tool("synthetic_measurement_trial.py", "run", "--statistics", directory / "statistics.json",
+             "--revision", revision, "--output", directory / "synthetic_measurement.json")
     run_tool("measure_exact_readiness.py", "--output", directory / "readiness.json")
     run_tool("measure_runtime_startup.py", "--output", directory / "startup.json", python=python)
     manifest = {
@@ -156,24 +160,26 @@ def run(directory, python, prep):
     return manifest
 
 
-def emit(directory):
+def emit(directory, *, devkit=False):
     """Publish lossless bounded fragments for independent recovery from CI job logs."""
-    for name in (*FILES, "manifest.json"):
+    names = ("qualification.json",) if devkit else (*FILES, "manifest.json")
+    label = "ASC_R37_DEVKIT" if devkit else "ASC_R37"
+    for name in names:
         path = directory / name
         if not path.exists():
             continue
         info = identity(path)
         packed = gzip.compress(path.read_bytes(), mtime=0)
-        print("ASC_R37_FILE", name, info["bytes"], info["sha256"], len(packed))
+        print(label + "_FILE", name, info["bytes"], info["sha256"], len(packed))
         for offset in range(0, len(packed), 3072):
-            print("ASC_R37_PART", name, offset // 3072,
+            print(label + "_PART", name, offset // 3072,
                   base64.b64encode(packed[offset:offset + 3072]).decode("ascii"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
-    for command in ("run", "verify", "emit"):
+    for command in ("run", "verify", "emit", "emit-devkit"):
         sub = commands.add_parser(command, allow_abbrev=False)
         sub.add_argument("--directory", type=Path, required=True)
         if command == "run":
@@ -183,8 +189,8 @@ def main():
             sub.add_argument("--revision", required=True)
     args = parser.parse_args()
     directory = args.directory.resolve()
-    if args.command == "emit":
-        emit(directory)
+    if args.command in ("emit", "emit-devkit"):
+        emit(directory, devkit=args.command == "emit-devkit")
         return
     start = time.perf_counter_ns()
     if args.command == "run":

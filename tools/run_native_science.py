@@ -95,7 +95,8 @@ def input_paths(operation, schema):
                   "tools/verify_thermal_interface.py")
     if operation == "statistics":
         paths += ("trials/statistical_foundations.py", "trials/statistical_foundations_v1.json",
-                  "tools/verify_statistical_foundations.py", "asc/statistical_arrays.py", "asc/uncertainty.py")
+                  "tools/verify_statistical_foundations.py", "asc/statistical_arrays.py", "asc/uncertainty.py",
+                  "asc/verification.py")
     return paths
 
 

@@ -35,6 +35,12 @@ jobs:
         run: python tools/validate_state.py
       - name: Foundation tests
         run: python -m unittest discover -s tests -v
+      - name: Qualify the offline exact Linux development wheel
+        if: runner.os == 'Linux'
+        run: python -I -B tools/qualify_linux_devkit.py --revision "$(git rev-parse HEAD)" --directory "$RUNNER_TEMP/asc-exact-qualification"
+      - name: Preserve the measured Linux package receipt
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: python -I -B tools/numerical_cycle.py emit-devkit --directory "$RUNNER_TEMP/asc-exact-qualification"
       - name: Reproduce developer arithmetic examples
         run: python tools/run_arithmetic_examples.py
       - name: Verify worker outcomes and emit measured receipt
