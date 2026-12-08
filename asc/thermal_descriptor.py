@@ -10,7 +10,9 @@ def _keys(obj, names):
 
 
 def _number(value, positive=False):
-    if type(value) not in (float,int) or not math.isfinite(value) or (positive and value <= 0):
+    if type(value) not in (float, int) or (type(value) is int and value.bit_length() > 1023):
+        raise ValueError("thermal parameter outside binary64 range")
+    if not math.isfinite(value) or (positive and value <= 0):
         raise ValueError("finite thermal parameter")
 
 
@@ -87,8 +89,26 @@ def validate(descriptor):
             or outputs["field_unit"] != "K" or outputs["heat_flow_unit"] != "W"):
         raise ValueError("thermal output units or byte ceiling")
     limits = d["limits"]
-    if type(limits) is not dict or not limits:
-        raise ValueError("thermal acceptance thresholds")
+    if steady:
+        _keys(limits, "max_continuum_K order max_discrete_K cell_residual_W per_face_W source_error_W")
+        if type(limits["max_continuum_K"]) is not list or len(limits["max_continuum_K"]) != len(meshes):
+            raise ValueError("one spatial error threshold per mesh")
+        orders = [limits["order"]]
+    else:
+        _keys(limits, "space_order time_order space_time_error_fraction initial_K discrete_temperature_K "
+              "steady_K trace_K power_W heat_J cell_balance_J material_balance_J total_balance_J "
+              "max_encoded_result_bytes")
+        if (type(limits["max_encoded_result_bytes"]) is not int or
+                limits["max_encoded_result_bytes"] != outputs["max_result_bytes"]):
+            raise ValueError("inconsistent output byte ceilings")
+        orders = [limits["space_order"], limits["time_order"]]
+    for pair in orders:
+        if type(pair) is not list or len(pair) != 2:
+            raise ValueError("two limits required for convergence order")
+        for value in pair:
+            _number(value, True)
+        if pair[0] > pair[1]:
+            raise ValueError("inverted convergence order interval")
     for v in limits.values():
         values = v if type(v) is list else [v]
         if not 1 <= len(values) <= 16:
@@ -102,7 +122,10 @@ def from_interface_fixture(fixture):
     """Describe the fixed heterogeneous transient and its observation/refinement settings without dispatch."""
     if fixture["field_location"] != "CELL_CENTERS" or fixture["axis_order"] != ["time","y","x"]:
         raise ValueError("registered interface axis semantics")
-    cases = [case for case in fixture["operations"].values() if not case.get("homogeneous")]
+    if (fixture["interface_law"] != "PERFECT_CONTACT_HALF_CELL_RESISTANCES_IN_SERIES" or
+            fixture["boundary_law"] != "MANUFACTURED_NEUMANN_LEFT_RIGHT_INSULATED_TOP_BOTTOM_AND_THICKNESS"):
+        raise ValueError("registered interface boundary semantics")
+    cases = [case for _, case in sorted(fixture["operations"].items()) if not case.get("homogeneous")]
     descriptor = {"schema":"ASC-THERMAL-PROBLEM-1", "id":fixture["id"], "geometry":fixture["geometry"],
                   "materials":[fixture["materials"]["left"],fixture["materials"]["right"]],
                   "model":{"name":"TRANSIENT_RESISTANCE_COSINE",**fixture["manufactured"]},

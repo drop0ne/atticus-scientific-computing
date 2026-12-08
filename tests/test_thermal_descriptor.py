@@ -20,7 +20,8 @@ class ThermalDescriptorTests(unittest.TestCase):
             self.assertEqual(validate(d),binding(d))
         changes = (("geometry","interface_x_m",0.8),("outputs","max_result_bytes",65537),
                    ("coordinates","location","NODES"),("model","name","OTHER"),
-                   ("time","step_counts",[1]),("boundaries","y","PERIODIC"))
+                   ("time","step_counts",[1]),("boundaries","y","PERIODIC"),("limits","order",[2.1,1.8]),
+                   ("limits","max_continuum_K",[2.0]),("model","excess_K",10**400))
         for key,inner,value in changes:
             bad = copy.deepcopy(steady)
             bad[key][inner] = value
