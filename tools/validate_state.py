@@ -237,6 +237,9 @@ def validate_accepted_slices(root, record, tasks):
             or score.get("statistics_receipt_sha256") != accepted[FOUNDATION_SLICE]["receipt_sha256"]):
         raise ValueError("Invalid measurement slice source, scope or admission")
     _replay_accepted_statistics(root, result, score)
+    if (revision != "c6696e9557c73f6ffd62be5555071aa9c8731cbb"
+            or identity["sha256"] != "c0bc27d851a37dd74cb53fbf5cbd2acfe4b9c99b8df66ad77796fd09b710a036"):
+        raise ValueError("Scoped downstream transitions require the original accepted R37 archive")
 
     roadmap = load("statistical_roadmap.json", root)
     gates = roadmap.get("gates", {})
