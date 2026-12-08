@@ -27,3 +27,4 @@
 - Add bounded official reference artifact acquisition trial, exact selected-row checking and first-observed versus pin-match receipt semantics.
 - Preserve observed reference artifact identities and compare subsequent acquisition trials to those pins.
 - Add academic reproducibility guide and first executable-kernel workspace construction packet; preserve production holds.
+- Implement four trusted developer-only exact arithmetic operations, independent arithmetic oracles and reproducible analytic examples. Bind foundation and symbolic PR checks to the submitted revision.

@@ -30,6 +30,7 @@ def report():
             "request_validation_status": state["request_validation_status"],
             "capability_discovery_status": state["capability_discovery_status"],
             "scientific_evidence_contract_status": state["scientific_evidence_contract_status"],
+            "developer_arithmetic_status": state["developer_arithmetic_status"],
             "result_contract_status": state["result_contract_status"],
             "resource_enforcement_status": state["resource_enforcement_status"],
             "reference_data_status": state["reference_data_status"],

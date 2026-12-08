@@ -191,6 +191,12 @@ class FoundationTests(unittest.TestCase):
     def test_workspace_packet_cannot_infer_authority(self):
         self.mutate("workspace_construction.json", lambda d: d.update(authority="GRANTED"))
 
+    def test_developer_computation_cannot_claim_production(self):
+        self.mutate("workspace_construction.json",
+                    lambda d: d["phases"][1].update(status="PRODUCTION"))
+        self.mutate("development.json",
+                    lambda d: d.update(developer_arithmetic_status="PUBLIC_DISPATCH"))
+
     def test_workspace_packet_requires_all_phases(self):
         self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
 

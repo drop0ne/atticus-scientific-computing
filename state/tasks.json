@@ -29,17 +29,20 @@
     {
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "progress": "Four developer-only arithmetic operations implemented. Worker controls are next."
     },
     {
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "progress": "R16 construction checkpoint; reconcile exact revision and CI with the append-only public archive."
     },
     {
       "id": "ASC-DEV-008",
       "title": "Computational kernel implementation",
-      "status": "BLOCKED"
+      "status": "BLOCKED",
+      "progress": "Local arithmetic precursor implemented. Production kernel remains blocked on packet prerequisites."
     },
     {
       "id": "ASC-DEV-009",

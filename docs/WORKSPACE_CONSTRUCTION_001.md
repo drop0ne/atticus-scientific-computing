@@ -1,6 +1,6 @@
 # ASC-CONSTRUCT-001 — First workspace construction packet
 
-**Target:** `0.1.0-alpha.1` (unreleased). **Status:** ready for operator-authorized workspace. **Primary assignment:** ASC-WP-006A. Related kernel and benchmark packets ASC-WP-008A/009A remain blocked for production until applicable gates pass. The machine-readable controlling packet is [state/workspace_construction.json](../state/workspace_construction.json).
+**Target:** `0.1.0-alpha.1` (unreleased). **Status:** in construction. See the phase records for observed outcomes. **Primary assignment:** ASC-WP-006A. Related kernel and benchmark packets ASC-WP-008A/009A remain blocked for production until applicable gates pass. The machine-readable controlling packet is [state/workspace_construction.json](../state/workspace_construction.json).
 
 ## Objective
 

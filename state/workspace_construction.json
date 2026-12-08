@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "ASC-CONSTRUCT-001",
   "title": "First executable mathematical kernel and worker-boundary construction",
-  "status": "READY_FOR_AUTHORIZED_WORKSPACE",
+  "status": "IN_CONSTRUCTION",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "starting_evidence": {
@@ -37,7 +37,22 @@
       "exit": [
         "Grounded exact starting revision and clean/understood worktree.",
         "All existing mandatory gates pass or blockers recorded; no guessed execution or permission."
-      ]
+      ],
+      "status": "VERIFIED",
+      "evidence": {
+        "main": "9c22eb97ac311cfce50844a9f42dc8a1f7c9e659",
+        "pr": 16,
+        "push_ci": [
+          47954866885,
+          47954866829
+        ],
+        "starting_open_prs": [],
+        "worktree": "clean at checkout",
+        "local_runtime": "CPython 3.14.10 Linux x86_64, standard GIL",
+        "foundation_tests": 188,
+        "symbolic_trial_tests": 11,
+        "previous_checkpoint_sha256": "c7ecd00aeb75146f8de4bbd66aac8dce92d2465b0ea1cd4d9fb05faa9e003ddf"
+      }
     },
     {
       "id": "C001-B",
@@ -51,7 +66,15 @@
       "exit": [
         "Real local mathematical computation reproduced on supported test environments; no fixture-only claim of a solver run.",
         "Independent exact expected values, explicit errors, docs and tests. Keep experimental interface separate from production registry."
-      ]
+      ],
+      "status": "IMPLEMENTED_DEVELOPER_ONLY",
+      "evidence": {
+        "implementation": "asc/dev_arithmetic.py",
+        "verification": "tests/test_dev_arithmetic.py",
+        "reproduce": "python tools/run_arithmetic_examples.py",
+        "reference": "docs/DEVELOPER_ARITHMETIC.md",
+        "output_digits_after_reduction": 128
+      }
     },
     {
       "id": "C001-C",
@@ -65,7 +88,8 @@
       "exit": [
         "Actual platform-specific control evidence, not only a resource planner or subprocess timeout. Any unavailable control denies the corresponding execution scope.",
         "Trusted development results and errors reproducible; no production approval inferred."
-      ]
+      ],
+      "status": "PENDING"
     },
     {
       "id": "C001-D",
@@ -79,7 +103,8 @@
       "exit": [
         "At least one independently verified local experimental computation path, with clearly stated supported platforms and limits, or precise HOLD with evidence. Production registration only if every applicable gate is actually resolved and authorized.",
         "No full-stack compatibility, physics certification or release claim from partial evidence."
-      ]
+      ],
+      "status": "HOLD_PRODUCTION"
     }
   ],
   "out_of_scope": [
@@ -96,5 +121,7 @@
   ],
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
-  "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace."
+  "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
+  "checkpoint": "ASC-CP-20261207-R16",
+  "next_action": "Verify arithmetic on the exact PR revision and complete C001-C developer worker controls."
 }

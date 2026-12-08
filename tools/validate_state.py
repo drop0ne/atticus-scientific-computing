@@ -229,7 +229,7 @@ def validate(root=ROOT):
         raise ValueError("Missing workspace construction registry")
     construction = load("workspace_construction.json", root)
     if (construction.get("id") != "ASC-CONSTRUCT-001"
-            or construction.get("status") != "READY_FOR_AUTHORIZED_WORKSPACE"
+            or construction.get("status") != "IN_CONSTRUCTION"
             or construction.get("authority") != "NOT_INFERRED_FROM_PACKET"
             or construction.get("production_enabled") is not False
             or construction.get("primary_packet") != d["next_work_packet"]
@@ -237,6 +237,15 @@ def validate(root=ROOT):
         raise ValueError("Workspace construction boundary mismatch")
     if [p["id"] for p in construction["phases"]] != ["C001-A", "C001-B", "C001-C", "C001-D"] or any(not p["deliverables"] or not p["exit"] for p in construction["phases"]):
         raise ValueError("Incomplete workspace construction phases")
+    phase_states = [phase.get("status") for phase in construction["phases"]]
+    if (phase_states != ["VERIFIED", "IMPLEMENTED_DEVELOPER_ONLY", "PENDING", "HOLD_PRODUCTION"]
+            or d.get("developer_arithmetic_status") != "IN_PROCESS_FIXED_OPERATIONS"
+            or construction["phases"][1].get("evidence", {}).get("output_digits_after_reduction") != 128):
+        raise ValueError("Unexpected development computation scope")
+    resumption = load("resumption.json", root)
+    if (construction.get("checkpoint") != resumption.get("checkpoint_id")
+            or resumption["workspace_construction"].get("status") != construction["status"]):
+        raise ValueError("Construction and resumption checkpoints disagree")
     if set(construction["required_merge_gates"]) != set(d["required_merge_gates"]):
         raise ValueError("Workspace construction gate mismatch")
     if d.get("verification_prototype_registry") != "state/verification_prototypes.json":
