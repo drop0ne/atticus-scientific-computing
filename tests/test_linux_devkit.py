@@ -1,5 +1,6 @@
 """Offline wheel format, scope, reproducibility and shared fixture regressions."""
 import base64
+import copy
 import csv
 import hashlib
 import io
@@ -13,6 +14,7 @@ import zipfile
 from asc import local, reviewed_requests
 from asc import dev_windows_transport as transport
 from tools import build_linux_devkit as builder
+from tools.verify_linux_devkit import verify
 
 
 class LinuxDevkitTests(unittest.TestCase):
@@ -53,3 +55,21 @@ class LinuxDevkitTests(unittest.TestCase):
         for revision in ["HEAD", "--all", "abc", "0" * 41]:
             with self.subTest(revision=revision), self.assertRaises(ValueError):
                 builder.from_commit(revision)
+
+    def test_original_installed_receipt_and_falsifications(self):
+        original = json.loads((builder.ROOT / "evidence/linux_exact_devkit_001/debian_userland.json").read_bytes())
+        revision = "0cd416a66d24f1830eb6ec5f007b22058e17233f"
+        self.assertEqual(verify(original, revision)["contracts"], 21)
+        for attr, target, wrong in [
+            (("wheel",), "sha256", "0" * 64),
+            (("smoke", "cases", 1, "receipt", "identity", "sources"), "asc/dev_worker.py", "0" * 64),
+            (("smoke", "cases", 2, "receipt"), "worker_request_sha256", "0" * 64),
+            (("smoke", "cases", 3, "receipt", "controls"), "network", "ALLOWED"),
+        ]:
+            record = copy.deepcopy(original)
+            node = record
+            for key in attr:
+                node = node[key]
+            node[target] = wrong
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                verify(record, revision)
