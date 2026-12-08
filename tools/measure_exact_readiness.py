@@ -55,20 +55,22 @@ def observe(pid):
 
 def measure_pair():
     """Observe one real cancellation and fresh recovery under the original 3000 ms request."""
-    children = Path(f"/proc/self/task/{threading.get_native_id()}/children")
+    observed_pid = None
     stopped = threading.Event()
     snapshots = []
     ack_offset = None
 
     def sample():
         while not stopped.is_set() and len(snapshots) < MAX_SAMPLES:
-            ids = children.read_text().split()
-            if len(ids) == 1:
-                pid = int(ids[0])
-                metrics = observe(pid)
+            if observed_pid is not None:
+                metrics = observe(observed_pid)
                 if metrics:
-                    snapshots.append((pid, time.monotonic_ns() - start, metrics))
+                    snapshots.append((time.monotonic_ns() - start, metrics))
             stopped.wait(0.025)
+
+    def launched(pid):
+        nonlocal observed_pid
+        observed_pid = pid
 
     def acknowledged():
         nonlocal ack_offset
@@ -79,14 +81,14 @@ def measure_pair():
     sampler = threading.Thread(target=sample, name="asc-readiness-sampler")
     sampler.start()
     try:
-        cancelled, ack, requested = cancel_wait_probe(PAYLOAD, on_acknowledged=acknowledged)
+        cancelled, ack, requested = cancel_wait_probe(PAYLOAD, on_acknowledged=acknowledged, on_launch=launched)
     finally:
         stopped.set()
         sampler.join()
     elapsed = time.monotonic_ns() - start
     pid = cancelled["usage"]["worker_pid"]
-    snapshots = [{"elapsed_ns": offset, "metrics": values} for observed, offset, values in snapshots
-                 if observed == pid and (ack_offset is None or offset <= ack_offset)]
+    snapshots = [{"elapsed_ns": offset, "metrics": values} for offset, values in snapshots
+                 if observed_pid == pid and (ack_offset is None or offset <= ack_offset)]
     cleanup = cleanup_observations(pid)
     start = time.monotonic_ns()
     fresh = dev_worker.run_trusted(PAYLOAD)

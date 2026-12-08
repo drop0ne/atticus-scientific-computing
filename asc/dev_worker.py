@@ -305,7 +305,7 @@ def _bootstrap_readback(pid):
     return values
 
 
-def _run(kind, payload, cancel, started=None):
+def _run(kind, payload, cancel, started=None, on_launch=None):
     local_math = kind == "local_math"
     if local_math:
         from .local_kernel import decode_local, verify
@@ -365,6 +365,8 @@ def _run(kind, payload, cancel, started=None):
     usage["worker_pid"] = proc.pid
     chain_clock = {} if kind == "scalar_chain" else None
     try:
+        if on_launch is not None:
+            on_launch(proc.pid)
         kwargs = {"chain_clock": chain_clock} if chain_clock is not None else {}
         stdout, failure = _exchange(proc, payload, deadline, limits["result_bytes"], cancel, usage,
                                     started, limits["memory_bytes"], **kwargs)
@@ -430,11 +432,13 @@ def run_trusted(payload, *, cancel=None):
     return _run("arithmetic", payload, cancel)
 
 
-def run_probe(kind, payload, *, cancel=None, started=None):
+def run_probe(kind, payload, *, cancel=None, started=None, on_launch=None):
     """Exercise one fixed local workload. An optional fresh timeout-probe Event
     is set after the confined child acknowledges the exact input and enters the wait.
     """
     require(type(kind) is str and kind in PROBES, "Unknown developer control probe")
     require(started is None or (kind == "timeout" and isinstance(started, threading.Event)
                                 and not started.is_set()), "A timeout start signal must be a new Event")
-    return _run(kind, payload, cancel, started)
+    require(on_launch is None or (kind == "timeout" and callable(on_launch)),
+            "Only the fixed timeout probe accepts a parent launch observer")
+    return _run(kind, payload, cancel, started, on_launch)
