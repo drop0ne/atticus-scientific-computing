@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R29",
+  "checkpoint_id": "ASC-CP-20261208-R30",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,13 +57,13 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R28.json",
-    "drive_id": "17jjhLFQuQpdURhfcrelkmulRbjTNy2ce",
-    "sha256": "46b9bdf6d549dbb8f60dfbaaf2c6049a08da852eb90a36018e14b0595132d205",
-    "bytes": 86775,
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R29.json",
+    "drive_id": "1zdjDfUNe2t9kYUl2AOsi9g5vlPSqYA-t",
+    "sha256": "e9e7eaf4aa9463b720587e7a154117a569504780bf5b9977ac8a36bab6983891",
+    "bytes": 88998,
     "digest_scope": "Exact downloaded file bytes",
-    "main": "ef31df07178c3f8dd10a3414a7db7460428f7bd1",
-    "disposition": "MERGED_VERIFIED"
+    "main": "b05df3206a3c4a2523721015a898aab3b1d0a419",
+    "disposition": "MERGED_VERIFIED_DEVELOPER_DIAGNOSTIC_ONLY_ADMISSION_HOLD"
   },
   "bootstrap": [
     "README.md",
@@ -174,7 +174,8 @@
         "docs/WINDOWS_DEFAULT_DENY_WORK_PACKET.md",
         "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
         "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
-        "evidence/construction_001/windows_default_profile_hosted.json"
+        "evidence/construction_001/windows_default_profile_hosted.json",
+        "docs/NEXT_MILESTONE_R30.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -185,13 +186,24 @@
         "Round-trip and negative fixtures, deterministic schema semantics, no public execution or claim of hard sandboxing.",
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
-      "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R28 attributed deliberately installed IPv4 loopback filters. R29 measures a separate held default-deny candidate. Eight Windows build 26100 arithmetic runs passed the filesystem and localhost criteria, including mapped loopback. All eight lifecycle controls passed. Every routed peer cell was NOT_RUN. A separate admission decision remains required.",
+      "effort": "EXTERNAL_NATIVE_LAB_EVIDENCE_REQUIRED",
+      "progress": "R30 verified the final submitted head and merged PR #31, downloaded R29 archive hashes and native log summaries. All hosted criteria pass; six required routed cells remain NOT_RUN. No admission change or new measurement.",
       "remaining": [
-        "Read the candidate tracker. Reproduce the two dedicated arithmetic/lifecycle sections and replay each returned result, filter identity, resource and cleanup measurement. Inspect the exact submitted-head and main CI records separately.",
-        "Run the six routed TCP/UDP cells, including mapped IPv4, on an independently verified disposable internal Hyper-V peer. Verify the peer identity and fixed route on both systems. Retain per-cell NOT_RUN or UNKNOWN until measured.",
-        "Require all intended build, network, filesystem, resource and lifecycle gates before a separate explicit admission decision. General Windows dispatch, untrusted execution, reference data and production dependency gates remain held."
-      ]
+        "Verify availability and authorization of the exact disposable offline two-system fixture. If available, run existing strict peer evidence packet and an independently prepared repeat; preserve original receipts and independently replay all required criteria.",
+        "Require all applicable build, network, filesystem, resource, lifecycle and cleanup evidence before a separate explicit admission decision. Missing or inconclusive cells retain HOLD.",
+        "If lab unavailable, preserve the external evidence gate without repeating equivalent hosted trials; independent authorized trusted Linux verification work may continue through ASC-WP-005A. Production dependencies remain blocked."
+      ],
+      "next_subtask": {
+        "id": "ASC-WP-006A-PEER-EVIDENCE",
+        "parent": "ASC-WP-006A",
+        "status": "WAITING_FOR_VERIFIED_ISOLATED_PEER",
+        "environment_availability": "NOT_ESTABLISHED_IN_R30_REVIEW",
+        "required_scope": "Six routed TCP/UDP cells on IPv4, IPv6 and IPv4-mapped isolated peer; repeat on independently prepared fixture, with existing required checks retained.",
+        "entry": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+        "required_outcome": "Native per-cell observations and independent replay, exact build/revision, no missing required evidence, explicit separate scoped admission review.",
+        "when_unavailable": "Keep HOLD/NOT_RUN. Do not regenerate worker code solely to replace missing native observations. Continue authorized independent trusted Linux scientific verification work without production promotion.",
+        "parallel_work": "ASC-WP-005A: bounded reproducible workflows using the existing 19-operation ASC-LOCAL-1 interface; compare independent exact expected values, measure reuse costs, preserve failed cases, and propose capability gaps. Do not mark production kernel or benchmark packets DONE or bypass their dependencies."
+      }
     },
     {
       "id": "ASC-WP-005A",
@@ -212,7 +224,8 @@
         "state/reference_acceptance.json",
         "docs/REFERENCE_ARTIFACT_TRIAL.md",
         "state/reference_artifact_trial.json",
-        "state/reference_artifact_receipts.json"
+        "state/reference_artifact_receipts.json",
+        "docs/NEXT_MILESTONE_R30.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -227,7 +240,8 @@
       "remaining": [
         "Independently authenticate sources and resolve rights, transformations, uncertainty and applicability.",
         "External Lean/Z3 receipts and actual model-specific verification remain open."
-      ]
+      ],
+      "parallel_developer_benchmark": "When the lab is unavailable, measure existing trusted Linux ASC-LOCAL-1 reuse with public/synthetic problems and independent expected values. Preserve scope and actual measurements; no new approval."
     },
     {
       "id": "ASC-WP-008A",
@@ -340,23 +354,23 @@
     }
   ],
   "verified_continuation": {
-    "main": "f63dacb40c1e3ebe8a43588977538dd4aa787d4e",
-    "tested_pr_head": "b8710c771e32a2f96a9cc22defac9d3d85be60e7",
-    "pr": 30,
-    "scope": "Default-deny design packet and resumption link",
+    "main": "b05df3206a3c4a2523721015a898aab3b1d0a419",
+    "tested_pr_head": "6aafc07e606d5ba2eb1db2c3a7e1218d56135824",
+    "pr": 31,
+    "tree": "ae3c97bf4d74785ff396aa764421e624bcfe55b5",
     "ci_runs": [
-      48064082174,
-      48064082384,
-      48064851341,
-      48064851392
+      48070889642,
+      48070889857,
+      48071616908,
+      48071616673
     ],
     "status": "MERGED_VERIFIED_AFTER_SAME_REVISION_RETRY",
-    "linux_push_history": {
-      "run": 48064851341,
-      "initial_failed_job": 147472069153,
-      "test": "test_cancel_during_execution_and_then_run_again",
-      "observed": "DEADLINE_EXCEEDED before readiness acknowledgement",
-      "successful_retry_job": 147473577260,
+    "scope": "Hosted Windows candidate diagnostic, not admission",
+    "final_pr_windows_retry": {
+      "run": 48070889642,
+      "initial_failed_job": 147493134066,
+      "successful_retry_job": 147494485774,
+      "observed": "Older structured GCD exceeded 1,000 ms; no accepted output, cleanup recorded.",
       "underlying_cause": "UNKNOWN"
     }
   },
@@ -433,6 +447,26 @@
       "aggregate_sha256": "6346e07dde7eec32de95036082bf72e2f95576d1ffa1063e8feb0d1996e40f08",
       "padded_add": "evidence/construction_001/windows_default_profile_hosted_padded_add.json",
       "padded_add_sha256": "88b4796d797e897cb3caf2d1a94006100d6354ea1ecd1a0969cee518831dc101"
+    },
+    "final_merged_readback": {
+      "revision": "b05df3206a3c4a2523721015a898aab3b1d0a419",
+      "run": 48071616908,
+      "job": 147495649377,
+      "edition": "Windows Server Datacenter",
+      "build": 26100,
+      "arithmetic_cases": 8,
+      "filesystem_pass_per_case": 37,
+      "required_loopback_pass_per_case": 4,
+      "supplemental_mapped_loopback_pass_per_case": 2,
+      "required_routed_not_run_per_case": 6,
+      "lifecycle_pass": 8,
+      "lifecycle_total": 8,
+      "arithmetic_gate": "PASS",
+      "lifecycle_gate": "PASS",
+      "network": "UNKNOWN",
+      "admission": "HOLD",
+      "ordinary_execution": "PROFILE_NOT_ADMITTED",
+      "archive_sha256": "e9e7eaf4aa9463b720587e7a154117a569504780bf5b9977ac8a36bab6983891"
     }
   }
 }

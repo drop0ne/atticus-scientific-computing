@@ -31,25 +31,29 @@
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
       "status": "PARTIAL",
-      "progress": "The 19-operation Linux developer catalog and existing reviewed-scalar fixtures retain their scopes. R29 measured the separate default-deny candidate on Windows build 26100. Eight requests passed 37 filesystem/handle cells and six localhost cells each. All eight lifecycle checks passed. Six required routed cells and explicit admission remain open. Normal execution returns PROFILE_NOT_ADMITTED."
+      "progress": "R30 reviewed final PR #31 and merged native evidence: eight cases, 37 filesystem/handle/environment passes, four required and two supplemental localhost passes per case, six required routed NOT_RUN, eight lifecycle passes. Candidate ordinary execution remains PROFILE_NOT_ADMITTED. External lab prerequisite is not established in this review."
     },
     {
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R29 binds the downloaded R28 checkpoint and the PR 30 design revision. Resolve the implementation head, exact native CI, coverage tracker and latest public Drive checkpoint independently from Git and Drive."
+      "progress": "R30 independently recomputed the R29 report and machine checkpoint hashes, reconciled R28 lineage, verified final PR #31 and post-merge CI, and updated live documentation. R30 archive checkpoint requires readback."
     },
     {
       "id": "ASC-DEV-008",
       "title": "Computational kernel implementation",
       "status": "BLOCKED",
-      "progress": "Six bounded polynomial operations and nine matrix operations support trusted developer execution. General solve classifies unique, affine and inconsistent systems. The four calculus cases and 128 general-system reference cases run separately in the locked symbolic trial. Production integration remains held."
+      "progress": "Six bounded polynomial operations and nine matrix operations support trusted developer execution. General solve classifies unique, affine and inconsistent systems. The four calculus cases and 128 general-system reference cases run separately in the locked symbolic trial. Production integration remains held.",
+      "developer_milestone_status": "IMPLEMENTED_TRUSTED_LOCAL_19_OPERATIONS",
+      "production_status": "BLOCKED"
     },
     {
       "id": "ASC-DEV-009",
       "title": "Scientific regression benchmarks",
       "status": "BLOCKED",
-      "progress": "The general solver has an exhaustive 729-system benchmark and a separate 128-system SymPy comparison across all supported shapes. Broader scientific and production gates remain open."
+      "progress": "The general solver has an exhaustive 729-system benchmark and a separate 128-system SymPy comparison across all supported shapes. Broader scientific and production gates remain open.",
+      "developer_milestone_status": "IMPLEMENTED_BOUNDED_EXACT_AND_SYMBOLIC_TRIAL_BENCHMARKS",
+      "production_status": "BLOCKED"
     },
     {
       "id": "ASC-DEV-010",

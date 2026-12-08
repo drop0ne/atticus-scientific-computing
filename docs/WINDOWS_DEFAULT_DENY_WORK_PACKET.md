@@ -1,6 +1,8 @@
 # ASC-WP-006A follow-up — Default-deny Windows developer worker
 
-**Draft for review · 2026-12-08 · ASC-CONSTRUCT-001 / ASC-DEV-006 · target 0.1.0-alpha.1 (unreleased)**
+**Historical design packet, implemented as a held candidate by PR #31 · 2026-12-08 · ASC-CONSTRUCT-001 / ASC-DEV-006 · target 0.1.0-alpha.1 (unreleased)**
+
+R29 native measurements and R30 documentation reconciliation are recorded in [the coverage tracker](WINDOWS_DEFAULT_DENY_PROFILE.md) and [the next-action review](NEXT_MILESTONE_R30.md). Preserve this original design baseline and its required ten network cells. The implemented diagnostic also exercises two supplemental IPv4-mapped loopback cells; they do not fill the six required isolated-peer cells. Admission remains HOLD.
 
 **Decision requested.** Review a candidate execution profile for the existing trusted, local, framed scalar worker. Its arithmetic needs a pinned runtime, a bounded request and a result pipe. It needs no network destinations and no writable data directory. The first implementation slice should make that contract enforceable on an identified Windows x64 build. Profile admission is a subsequent decision.
 
