@@ -234,7 +234,7 @@ try {
 def _fixed_command(system_directory, *, workload="isolation", staged=None, case=None):
     if workload in ("python", "transport"):
         cases = (("add", "multiply", "divide", "gcd") if workload == "python" else
-                 ("structured", "structured-wait", "structured-flood"))
+                 ("structured", "structured-wait", "structured-flood", "structured-network"))
         if staged is None or case not in cases:
             raise ValueError("unknown staged Python fixture")
         return [str(staged.executable), "-I", "-S", "-B", "-X", "utf8", str(staged.child), case]

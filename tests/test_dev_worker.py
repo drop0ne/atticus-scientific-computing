@@ -17,6 +17,7 @@ from asc.contracts import ContractError, MAX_REQUEST_BYTES
 from asc.dev_worker import run_probe, run_trusted
 from asc.registry import preview_candidate_request
 from asc.results import decode_success_fixture
+from tools.worker_cancellation import cancel_wait_probe, diagnostic
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +74,15 @@ class ProtocolTests(unittest.TestCase):
     def test_unknown_local_probe_is_rejected(self):
         with self.assertRaises(ContractError):
             run_probe("not-a-workload", encode(request()))
+
+    def test_only_a_fresh_timeout_probe_event_can_receive_start(self):
+        data = encode(request())
+        event = threading.Event()
+        with self.assertRaises(ContractError):
+            run_probe("io", data, started=event)
+        event.set()
+        with self.assertRaises(ContractError):
+            run_probe("timeout", data, started=event)
 
     def test_preview_never_dispatches_a_worker(self):
         data = encode(request())
@@ -274,14 +284,18 @@ class LinuxWorkerTests(unittest.TestCase):
 
     def test_cancel_during_execution_and_then_run_again(self):
         data = encode(request())
-        cancelled = threading.Event()
-        timer = threading.Timer(0.2, cancelled.set)
-        timer.start()
-        try:
-            row = run_probe("timeout", data, cancel=cancelled)
-        finally:
-            timer.cancel()
-            timer.join()
+        row, acknowledged, requested = cancel_wait_probe(data)
+        self.assertTrue(acknowledged, diagnostic(row))
+        self.assertTrue(requested, diagnostic(row))
         self.assert_failure(row, "CANCELLED", "CANCELLED")
+        self.assertTrue(row["controls"], row)
+        self.assertIsNone(row["worker_request_sha256"], row)
         self.assert_process_group_reaped(row)
-        self.assertEqual(run_trusted(data)["status"], "SUCCESS")
+
+        followup = run_trusted(data)
+        details = diagnostic(followup)
+        self.assertEqual(followup["status"], "SUCCESS", details)
+        self.assertEqual(followup["output"], {"type": "rational", "numerator": "-9", "denominator": "35"}, details)
+        self.assertEqual(followup["worker_request_sha256"], hashlib.sha256(data).hexdigest(), details)
+        self.assertEqual(followup["checks"]["mathematical"], "PASS", details)
+        self.assert_process_group_reaped(followup)

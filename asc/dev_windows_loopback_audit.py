@@ -25,10 +25,11 @@ def _stamp(ns):
     return f"{stamp}.{remainder // 100:07d}Z"
 
 
-def _query(pid, port, image, start_ns, end_ns):
+def _query(pid, port, image, start_ns, end_ns, source_port=None):
     """Build only a bounded provider/flow/image/time/origin query."""
     if (type(pid) is not int or not 0 < pid <= 0xffffffff
             or type(port) is not int or not 0 < port <= 65535
+            or (source_port is not None and (type(source_port) is not int or not 0 < source_port <= 65535))
             or type(start_ns) is not int or type(end_ns) is not int
             or not 0 < start_ns <= end_ns <= 2**63 - 1 or end_ns - start_ns > _MAX_WINDOW_NS
             or type(image) is not str or not image.lower().startswith("\\device\\")
@@ -37,13 +38,14 @@ def _query(pid, port, image, start_ns, end_ns):
         raise ValueError("Incomplete scope for loopback audit")
     # The native Security provider normally emits the lower-case NT image path.
     # Match only this staged image. No basename or suffix search is permitted.
+    source_clause = "" if source_port is None else f"Data[@Name='SourcePort']={source_port} and "
     selector = (
         "*[System[Provider[@Name='Microsoft-Windows-Security-Auditing'] and EventID=5157 and "
         f"TimeCreated[@SystemTime >= '{_stamp(start_ns + 99)}' and @SystemTime <= '{_stamp(end_ns)}']] and "
         f"EventData[Data[@Name='ProcessID']={pid} and Data[@Name='Protocol']=6 and "
         f"Data[@Name='Application']='{image.lower()}' and Data[@Name='Direction']='%%14593' and "
         "Data[@Name='SourceAddress']='127.0.0.1' and Data[@Name='DestAddress']='127.0.0.1' and "
-        f"Data[@Name='DestPort']={port} and Data[@Name='FilterOrigin']='{_ORIGIN}']]"
+        f"{source_clause}Data[@Name='DestPort']={port} and Data[@Name='FilterOrigin']='{_ORIGIN}']]"
     )
     document = ElementTree.Element("QueryList")
     query = ElementTree.SubElement(document, "Query", Id="0", Path="Security")
@@ -99,7 +101,7 @@ def _has_match(query):
                 raise ctypes.WinError(ctypes.get_last_error())
 
 
-def observe_loopback_block(pid, port, executable, start_ns, end_ns):
+def observe_loopback_block(pid, port, executable, start_ns, end_ns, *, source_port=None):
     """Check an already generated 5157 for this confined worker, TCP peer and time window.
 
     Times are UTC Unix nanoseconds around the single child launch and exit.
@@ -111,7 +113,7 @@ def observe_loopback_block(pid, port, executable, start_ns, end_ns):
     if sys.platform != "win32":
         return result
     try:
-        matched = _has_match(_query(pid, port, _device_image(executable), start_ns, end_ns))
+        matched = _has_match(_query(pid, port, _device_image(executable), start_ns, end_ns, source_port))
     except (OSError, ValueError, TypeError, OverflowError, AttributeError) as error:
         result["native_error"] = getattr(error, "winerror", None)
         return result

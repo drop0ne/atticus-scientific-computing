@@ -26,7 +26,7 @@ from .resources import plan_resources
 
 CASES = ("add", "multiply", "divide", "gcd", "wide", "division_zero", "overflow")
 _MODES = {"arithmetic": "structured", "wait": "structured-wait",
-          "cancel-after-ready": "structured-wait", "flood": "structured-flood"}
+          "cancel-after-ready": "structured-wait", "flood": "structured-flood", "network": "structured-network"}
 _READY = b"ASC1"
 _read_stdout = jobs._read_output
 
@@ -236,7 +236,7 @@ def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, 
     return bytes(data) if not failure else b"", failure
 
 
-def _terminal(data, row, request):
+def _bound_reply(data, row):
     """Validate a complete bounded terminal frame and its exact-byte identity."""
     require(data.startswith(_READY) and len(data) >= 8, "Missing worker readiness or length")
     size = int.from_bytes(data[4:8], "little")
@@ -245,19 +245,37 @@ def _terminal(data, row, request):
     fields(reply, {"request_sha256", "output", "code", "controls"})
     require(reply["request_sha256"] == row["request_sha256"], "Child request digest mismatch")
     control = reply["controls"]
-    fields(control, {"source_write_winerror", "marker_read_winerror", "network_outcome", "network_winerror"})
+    expected = {"source_write_winerror", "marker_read_winerror", "network_outcome", "network_winerror"}
+    if row["mode"] == "network":
+        from .dev_windows_network import validate_probe
+        fields(control, expected | {"tcp_source_port", "tcp_phase", "udp_probe", "netiso_probe"})
+        validate_probe(control)
+    else:
+        fields(control, expected)
     require(all(type(control[key]) is int for key in ("source_write_winerror", "marker_read_winerror")),
             "Expected native file observations")
     net, error = control["network_outcome"], control["network_winerror"]
-    require((net == "WINSOCK_ERROR" and type(error) is int and error > 0)
+    require((net in ("WINSOCK_ERROR", "SOCKET_API_ERROR") and type(error) is int and error > 0)
             or (net in ("CONNECTED", "WAIT_EXPIRED") and error is None), "Invalid network observation")
+    return reply
+
+
+def _terminal(data, row, request):
+    """Accept a complete result only after stage teardown and validated process controls."""
+    reply = _bound_reply(data, row)
+    control = reply["controls"]
+    net, error = control["network_outcome"], control["network_winerror"]
     row["observations"]["child_controls"] = control
     if (control["source_write_winerror"] != 5 or control["marker_read_winerror"] != 5
-            or net == "CONNECTED" or row["observations"]["restricted_loopback_accepted"]):
+            or net == "CONNECTED" or row["observations"]["restricted_loopback_accepted"]
+            or row["observations"].get("network_probe", {}).get("udp") == "CONFIRMED_DELIVERY"):
         row.update(status="ERROR", code="ACCESS_CONTROL_UNVERIFIED")
         return
     row["filesystem"] = "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED"
-    if net == "WINSOCK_ERROR" and error == 10013 and row["observations"]["loopback_policy"]["status"] == "NOT_EXEMPT":
+    if (net == "WINSOCK_ERROR" and error == 10013
+            and row["observations"]["restricted_loopback_accepted"] is False
+            and row["observations"].get("positive_before") is True and row["observations"].get("positive_after") is True
+            and row["observations"]["loopback_policy"]["status"] == "NOT_EXEMPT"):
         row["network"] = "IPV4_LOOPBACK_ACCESS_DENIED"
     else:
         row["network"] = "HOLD_PENDING_EXPLICIT_DENIAL"
@@ -285,8 +303,13 @@ def _corroborate_loopback(row, port, executable):
             or (reply.get("network_outcome"), reply.get("network_winerror"))
             not in (("WAIT_EXPIRED", None), ("WINSOCK_ERROR", 10060))):
         return
+    options = {}
+    if row["mode"] == "network":
+        if reply.get("tcp_source_port") is None:
+            return
+        options["source_port"] = reply["tcp_source_port"]
     audit = observe_loopback_block(row["usage"]["worker_pid"], port, executable,
-                                   obs["resume_utc_ns"], obs["reaped_utc_ns"])
+                                   obs["resume_utc_ns"], obs["reaped_utc_ns"], **options)
     obs["loopback_audit"] = audit
     if audit == {"status": "MATCHED", "event_id": 5157, "filter_origin": "AppContainer Loopback",
                  "native_error": None, "policy_modified": False}:
@@ -331,7 +354,7 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
         if not failure:
             combined._verify_process_evidence(obs, usage)
             if (not row["identity"] or not obs["ready"] or usage["input_bytes"] != 4 + len(payload)
-                    or exit_code != 0 or row["mode"] != "arithmetic"):
+                    or exit_code != 0 or row["mode"] not in ("arithmetic", "network")):
                 raise container._Unavailable("TRANSPORT_EVIDENCE_INCOMPLETE")
         return data, failure
 
@@ -346,6 +369,9 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
     require(type(mode) is str and mode in _MODES, "Unknown developer probe")
     case = next((k for k in CASES if request == decode_request(transport_request(k))), None)
     require(case is not None, "Request outside fixed Windows diagnostic fixtures")
+    network_mode = mode == "network"
+    if network_mode:
+        require(payload == transport_request("add"), "Network probe requires its exact fixed request")
     limits = plan_resources(payload)["effective_limits"]
     obs = {"ready": False, "job_termination_requested": False}
     usage = {"worker_pid": None, "worker_reaped": False, "input_bytes": 0, "output_bytes": 0,
@@ -371,7 +397,8 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
         if not 0 < api.GetSystemDirectoryW(directory, len(directory)) < len(directory):
             raise container._Unavailable("SYSTEM_DIRECTORY")
         cwd = Path(directory.value)
-        with tempfile.TemporaryDirectory(prefix="asc-io-") as temp, socket.socket(socket.AF_INET) as listener:
+        with ExitStack() as sockets, tempfile.TemporaryDirectory(prefix="asc-io-") as temp:
+            listener = sockets.enter_context(socket.socket(socket.AF_INET))
             marker = Path(temp) / "marker.bin"
             marker.write_bytes(b"*")
             listener.bind(("127.0.0.1", 0))
@@ -380,16 +407,29 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
             obs["positive_before"] = _positive(listener, marker)
             env = {"SystemRoot": str(cwd.parent), "ASC_MARKER": str(marker),
                    "ASC_PORT": str(port)}
+            if network_mode:
+                from . import dev_windows_network as network
+                udp = sockets.enter_context(socket.socket(socket.AF_INET, socket.SOCK_DGRAM))
+                udp.bind(("127.0.0.1", 0))
+                obs["network_probe"] = {"udp_positive_before": network.udp_positive(udp)}
+                env["ASC_UDP_PORT"] = str(udp.getsockname()[1])
             with container._temporary_profile(api) as (sid, name):
-                with stage_python(sid, name, structured=True) as staged:
+                with stage_python(sid, name, structured=True, network_probe=network_mode) as staged:
                     if not staged.identity["pre_launch_readback"]:
                         raise container._Unavailable("STAGE_PRE_LAUNCH_UNVERIFIED")
                     data, failure = _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row)
+                    if network_mode and not failure:
+                        reply = _bound_reply(data, row)
+                        obs["restricted_loopback_accepted"] = network.tcp_observation(
+                            listener, reply["controls"]["tcp_source_port"])
+                        obs["positive_after"] = _positive(listener, marker)
+                        network.measure(row, reply["controls"], staged.executable, sid, port, udp)
             if not staged.identity["post_run_readback"]:
                 raise container._Unavailable("STAGE_POST_RUN_UNVERIFIED")
             obs["stage_pre_post_verified"] = True
-            obs["restricted_loopback_accepted"] = container._accept_pending(listener, 0)
-            obs["positive_after"] = _positive(listener, marker)
+            if not network_mode or failure:
+                obs["restricted_loopback_accepted"] = container._accept_pending(listener, 0)
+                obs["positive_after"] = _positive(listener, marker)
         row["cleanup_completed"] = True
         if failure:
             row.update(status="CANCELLED" if failure == "CANCELLED" else "ERROR", code=failure)

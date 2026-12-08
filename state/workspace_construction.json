@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R23",
-  "next_action": "Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.",
+  "checkpoint": "ASC-CP-20261207-R24",
+  "next_action": "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -311,6 +311,25 @@
       "path": "evidence/construction_001/local_matrix_solve.json",
       "sha256_lf": "e83102b23bece364c2f60780fa84ead105039f97ebaf2595f470380a0e21edf5",
       "head": "d09c1b58ac123569ad9db4749a867193637816c2"
+    }
+  },
+  "windows_network_verification": {
+    "scope": "FIXED_ARITHMETIC_WORKER_IPV4_LOOPBACK",
+    "reference": "docs/WINDOWS_NETWORK_VERIFICATION.md",
+    "protocols": [
+      "TCP",
+      "UDP"
+    ],
+    "acceptance": "READ_PER_FLOW_VERDICT",
+    "general_windows_dispatch": false,
+    "production_enabled": false,
+    "verified_trial": {
+      "head": "728d8cf389a54c34c56fdb59d5599be6c174c748",
+      "job": 147202265463,
+      "path": "evidence/construction_001/windows_loopback_flows.json",
+      "sha256_lf": "5a30a84de37806a513ad22e91c55a66983d9ef0a084e63522969048b0e068b5e",
+      "tcp": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "udp": "HOLD_PENDING_EXPLICIT_DENIAL"
     }
   }
 }

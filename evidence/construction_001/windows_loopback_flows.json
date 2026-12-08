@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "drop0ne/atticus-scientific-computing",
+    "commit": "728d8cf389a54c34c56fdb59d5599be6c174c748",
+    "workflow_run": 47984724444,
+    "job": 147202265463
+  },
+  "report": {
+    "checkout_revision": "728d8cf389a54c34c56fdb59d5599be6c174c748",
+    "criterion": "VERIFY_RECORDED_NETWORK_OBSERVATIONS",
+    "criterion_status": "PASS",
+    "failed_checks": [],
+    "general_network_enforcement": "HOLD",
+    "platform": "Windows",
+    "receipt": {
+      "case": "add",
+      "checks": {
+        "empirical": "NOT_APPLICABLE",
+        "mathematical": "PASS",
+        "numerical": "NOT_APPLICABLE",
+        "physical": "NOT_APPLICABLE"
+      },
+      "cleanup_completed": true,
+      "code": null,
+      "filesystem": "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED",
+      "identity": {
+        "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+        "python_version": "3.14.10",
+        "stage_manifest_sha256": "2c69d65909fdcf936724edd58aeb0dd94924cfd1f164426c957a662348152d80"
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "result_bytes": 65536,
+        "wall_time_ms": 1000
+      },
+      "mode": "network",
+      "network": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "observations": {
+        "active_processes": 1,
+        "active_processes_after": 0,
+        "bootstrap_environment_keys": [
+          "ASC_MARKER",
+          "ASC_PORT",
+          "ASC_UDP_PORT",
+          "LOCALAPPDATA",
+          "SystemRoot",
+          "TEMP",
+          "TMP"
+        ],
+        "child_controls": {
+          "marker_read_winerror": 5,
+          "netiso_probe": {
+            "native_error": null,
+            "netiso_error": 0,
+            "return_code": 0,
+            "status": "NO_MISSING_CAPABILITY"
+          },
+          "network_outcome": "WAIT_EXPIRED",
+          "network_winerror": null,
+          "source_write_winerror": 5,
+          "tcp_phase": "WAIT",
+          "tcp_source_port": 61167,
+          "udp_probe": {
+            "outcome": "SENT",
+            "sent_bytes": 9,
+            "socket_phase": "SEND",
+            "source_port": 53771,
+            "winerror": null
+          }
+        },
+        "job_controls": {
+          "active_process_limit": 1,
+          "assignment_verified": true,
+          "breakaway_allowed": false,
+          "job_memory_limit_bytes": 134217728,
+          "kill_on_job_close": true,
+          "process_memory_limit_bytes": 134217728
+        },
+        "job_pid": 2344,
+        "job_termination_requested": false,
+        "loopback_audit": {
+          "event_id": 5157,
+          "filter_origin": null,
+          "native_error": null,
+          "policy_modified": false,
+          "status": "NOT_OBSERVED"
+        },
+        "loopback_policy": {
+          "error": null,
+          "status": "NOT_EXEMPT"
+        },
+        "network_probe": {
+          "tcp": "HOLD_PENDING_EXPLICIT_DENIAL",
+          "tcp_wfp": {
+            "app_id_matched": false,
+            "event_type": null,
+            "flow_time_matched": false,
+            "loopback": false,
+            "native_error": null,
+            "package_sid_matched": false,
+            "policy_modified": false,
+            "status": "NOT_OBSERVED"
+          },
+          "udp": "HOLD_PENDING_EXPLICIT_DENIAL",
+          "udp_positive_after": true,
+          "udp_positive_before": true,
+          "udp_received": false,
+          "udp_wfp": {
+            "app_id_matched": false,
+            "event_type": null,
+            "flow_time_matched": false,
+            "loopback": false,
+            "native_error": null,
+            "package_sid_matched": false,
+            "policy_modified": false,
+            "status": "NOT_OBSERVED"
+          }
+        },
+        "positive_after": true,
+        "positive_before": true,
+        "ready": true,
+        "reaped_utc_ns": 1796703192950655500,
+        "restricted_loopback_accepted": false,
+        "resume_utc_ns": 1796703192596928300,
+        "stage_pre_post_verified": true,
+        "startup_diagnostic": {
+          "bytes": 101,
+          "classification": "CPYTHON_STAGED_EXECUTABLE_REALPATH_WARNING",
+          "sha256": "4537cd9e015d1092301999910f35a9a3b8ebd49ef09367967168c39abae7485e"
+        },
+        "token": {
+          "capability_count": 0,
+          "is_appcontainer": true,
+          "package_sid_matches": true
+        },
+        "token_pid": 2344
+      },
+      "output": {
+        "denominator": "6",
+        "numerator": "1",
+        "type": "rational"
+      },
+      "production_enabled": false,
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "schema_version": 1,
+      "scope": "WINDOWS_STRUCTURED_TRANSPORT_TRIAL",
+      "status": "SUCCESS",
+      "untrusted_execution": false,
+      "usage": {
+        "execution_wall_ns": 369763000,
+        "exit_code": 0,
+        "input_bytes": 350,
+        "live_peak_job_memory_bytes": 16371712,
+        "live_peak_process_memory_bytes": 15151104,
+        "output_bytes": 640,
+        "peak_job_memory_bytes": 16371712,
+        "peak_process_memory_bytes": 15151104,
+        "stderr_bytes": 101,
+        "stdout_bytes": 539,
+        "wall_ns": 369862200,
+        "worker_pid": 2344,
+        "worker_reaped": true
+      },
+      "windows_dispatch_enabled": false,
+      "worker_request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49"
+    },
+    "runner_sha256": "7b1d041b6d6752589a99abd9f64c514ece786069429251b4b481bdaa3f5ac5c8",
+    "runtime": {
+      "architecture": "x64",
+      "dependency_compatibility": "NOT_VERIFIED",
+      "free_threaded": false,
+      "implementation": "CPython",
+      "release_level": "final",
+      "status": "PASS",
+      "version": "3.14.10"
+    },
+    "schema_version": 1,
+    "scope": "FIXED_IPV4_LOOPBACK_NETWORK_DIAGNOSTIC"
+  }
+}

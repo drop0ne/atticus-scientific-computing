@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R23",
+  "checkpoint_id": "ASC-CP-20261207-R24",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R22.json",
-    "sha256": "a984364a4bf3886f6b3663dc7f3f9037cb51eda91e744cae863aae536b4eda1a",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R23.json",
+    "sha256": "523680bf890ec0c11f6c138c35ea836caad48cbadc2197961a2a7a50994a0a1a",
     "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
@@ -163,7 +163,8 @@
         "docs/POLYNOMIALS.md",
         "docs/MATRICES.md",
         "docs/SYMBOLIC_CALCULUS_TRIAL.md",
-        "docs/LOCAL_INTERFACE.md"
+        "docs/LOCAL_INTERFACE.md",
+        "docs/WINDOWS_NETWORK_VERIFICATION.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -175,9 +176,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification.",
+      "progress": "A fixed Windows arithmetic worker and its broker measure separate IPv4 loopback TCP and UDP attempts. Linux tests synchronize cancellation with a child readiness signal and verify recovery.",
       "remaining": [
-        "Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.",
+        "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -328,15 +329,17 @@
     }
   ],
   "verified_continuation": {
-    "main": "7be05853cd576ae57f1b8990eeff2666b0d65956",
-    "pr": 23,
+    "main": "cb72c792b308b6ad3ef267f8ae8385c0c6c4bde6",
+    "pr": 24,
     "ci_runs": [
-      47981542507,
-      47981542434,
-      47981697665,
-      47981697842
+      47981970833,
+      47981970798,
+      47982197422,
+      47982197551
     ],
-    "status": "MERGED_VERIFIED"
+    "status": "MERGED_VERIFIED",
+    "failed_first_postmerge_job": 147193931497,
+    "successful_same_sha_retry_job": 147194503551
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",

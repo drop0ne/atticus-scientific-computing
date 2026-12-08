@@ -14,6 +14,7 @@ import subprocess
 import sys
 import sysconfig
 import time
+import threading
 
 from .contracts import decode_request, fields, require, unique_object, validate_exact
 from .registry import DIMENSIONS
@@ -125,7 +126,7 @@ def _check_math(request, output):
     return False
 
 
-def _exchange(proc, payload, deadline, ceiling, cancel, usage):
+def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None):
     """Bound both output pipes together. Kill before reaping on every failure."""
     stdout = bytearray()
     with selectors.DefaultSelector() as channels:
@@ -160,6 +161,17 @@ def _exchange(proc, payload, deadline, ceiling, cancel, usage):
                             stdout.extend(chunk[:ceiling - len(stdout)])
                         if total + len(chunk) > ceiling:
                             return stdout, "OUTPUT_LIMIT_EXCEEDED"
+                        if started is not None and stdout.count(b"\n") >= 2:
+                            # The normal ready frame precedes the fixed probe's acknowledgement.
+                            _, frame, _ = stdout.split(b"\n", 2)
+                            try:
+                                ack = json.loads(frame, object_pairs_hook=unique_object)
+                            except (ValueError, UnicodeError, RecursionError):
+                                return stdout, "INVALID_WORKER_RECORD"
+                            if ack != {"probe_started": "timeout", "request_sha256": hashlib.sha256(payload).hexdigest()}:
+                                return stdout, "INVALID_WORKER_RECORD"
+                            started.set()
+                            started = None
                         continue
                 channels.unregister(pipe)
                 pipe.close()
@@ -190,7 +202,7 @@ def _collect(proc, usage):
         pipe.close()
 
 
-def _run(kind, payload, cancel):
+def _run(kind, payload, cancel, started=None):
     local_math = kind == "local_math"
     if local_math:
         from .local_kernel import decode_local, verify
@@ -243,7 +255,7 @@ def _run(kind, payload, cancel):
         return record
     usage["worker_pid"] = proc.pid
     try:
-        stdout, failure = _exchange(proc, payload, deadline, limits["result_bytes"], cancel, usage)
+        stdout, failure = _exchange(proc, payload, deadline, limits["result_bytes"], cancel, usage, started)
     finally:
         _collect(proc, usage)
         usage["wall_ns"] = time.monotonic_ns() - start
@@ -291,7 +303,11 @@ def run_trusted(payload, *, cancel=None):
     return _run("arithmetic", payload, cancel)
 
 
-def run_probe(kind, payload, *, cancel=None):
-    """Exercise one fixed local test workload under the same controls as arithmetic."""
+def run_probe(kind, payload, *, cancel=None, started=None):
+    """Exercise one fixed local workload. An optional fresh timeout-probe Event
+    is set after the confined child acknowledges the exact input and enters the wait.
+    """
     require(type(kind) is str and kind in PROBES, "Unknown developer control probe")
-    return _run(kind, payload, cancel)
+    require(started is None or (kind == "timeout" and isinstance(started, threading.Event)
+                                and not started.is_set()), "A timeout start signal must be a new Event")
+    return _run(kind, payload, cancel, started)
