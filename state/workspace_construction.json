@@ -216,6 +216,12 @@
     "backend": "Windows PowerShell and .NET System.Numerics.BigInteger",
     "independent_reference": "Integer Euclidean algorithm in the CPython supervisor",
     "general_windows_dispatch": false,
-    "production_enabled": false
+    "production_enabled": false,
+    "reference": "docs/WINDOWS_COMBINED_GCD.md",
+    "verified_receipt": {
+      "path": "evidence/construction_001/windows_combined_gcd.json",
+      "head": "9e9c8b0fbcdfa90ff80660144d078ee18ad4249a",
+      "windows_ci_job": 147160872218
+    }
   }
 }

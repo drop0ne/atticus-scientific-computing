@@ -57,14 +57,19 @@ def _wait_measured(api, proc, native, job, deadline_ns, usage):
         time.sleep(0.005)
     else:
         raise container._Unavailable("COMBINED_DEADLINE")
-    if not (0 < peak_process <= jobs.MEMORY_LIMIT_BYTES and 0 < peak_job <= jobs.MEMORY_LIMIT_BYTES):
-        raise container._Unavailable("LIVE_JOB_MEMORY_UNVERIFIED")
-    # Include the terminal high waters, catching a maximum reached after our
-    # last live sample. Some kernels report a zero current-job value at exit.
+    # Preserve native measurements and the actual exit, including failed
+    # budget checks. An observed exit alone never establishes arithmetic PASS.
+    observed_exit = ct.c_uint32()
+    container._checked(api.GetExitCodeProcess(proc.handle, ct.byref(observed_exit)), "COMBINED_EXIT")
+    usage["exit_code"] = observed_exit.value
+    usage.update(live_peak_process_memory_bytes=peak_process, live_peak_job_memory_bytes=peak_job)
     terminal = jobs._query(native, job, 9, jobs._ExtendedLimits)
-    usage.update(live_peak_process_memory_bytes=peak_process, live_peak_job_memory_bytes=peak_job,
-                 peak_process_memory_bytes=max(peak_process, terminal.PeakProcessMemoryUsed),
+    usage.update(peak_process_memory_bytes=max(peak_process, terminal.PeakProcessMemoryUsed),
                  peak_job_memory_bytes=max(peak_job, terminal.PeakJobMemoryUsed))
+    if not all(0 < usage[key] <= jobs.MEMORY_LIMIT_BYTES for key in (
+            "live_peak_process_memory_bytes", "live_peak_job_memory_bytes",
+            "peak_process_memory_bytes", "peak_job_memory_bytes")):
+        raise container._Unavailable("LIVE_JOB_MEMORY_UNVERIFIED")
 
 
 def _verify_evidence(result):

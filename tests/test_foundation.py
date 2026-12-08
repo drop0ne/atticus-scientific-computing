@@ -209,6 +209,10 @@ class FoundationTests(unittest.TestCase):
             self.mutate("workspace_construction.json",
                         lambda d: d["windows_appcontainer_trial"].update(change))
 
+    def test_fixed_windows_gcd_cannot_enable_dispatch(self):
+        self.mutate("workspace_construction.json",
+                    lambda d: d["windows_combined_trial"].update(general_windows_dispatch=True))
+
     def test_workspace_packet_requires_all_phases(self):
         self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
 

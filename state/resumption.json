@@ -155,7 +155,8 @@
         "state/developer_acceptance.json",
         "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md",
         "docs/WINDOWS_WORKER_CONSTRUCTION.md",
-        "docs/WINDOWS_APPCONTAINER_TRIAL.md"
+        "docs/WINDOWS_APPCONTAINER_TRIAL.md",
+        "docs/WINDOWS_COMBINED_GCD.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
