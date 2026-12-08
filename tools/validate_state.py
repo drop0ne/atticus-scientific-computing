@@ -247,6 +247,13 @@ def validate(root=ROOT):
             or d.get("developer_arithmetic_status") != "IN_PROCESS_FIXED_OPERATIONS"
             or construction["phases"][1].get("evidence", {}).get("output_digits_after_reduction") != 128):
         raise ValueError("Unexpected development computation scope")
+    trial = construction.get("windows_job_trial", {})
+    if not (d.get("windows_control_trial") == "FIXED_JOB_OBJECT_PROBES_ONLY"
+            and trial.get("id") == "ASC-WIN-JOB-001"
+            and trial.get("scope") == "FIXED_CONTROL_TRIAL_ONLY"
+            and trial.get("arithmetic_worker") == "UNAVAILABLE"
+            and all(trial.get(key) is False for key in ("public_execution", "untrusted_execution", "production_enabled"))):
+        raise ValueError("Invalid Windows control trial scope")
     resumption = load("resumption.json", root)
     if (construction.get("checkpoint") != resumption.get("checkpoint_id")
             or resumption["workspace_construction"].get("status") != construction["status"]):

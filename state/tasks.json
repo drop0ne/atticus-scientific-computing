@@ -31,13 +31,13 @@
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
       "status": "PARTIAL",
-      "progress": "Trusted Linux worker implemented. Windows worker, untrusted inputs and production routing remain outside its acceptance."
+      "progress": "Windows Job Object construction and independent control evidence. The Windows arithmetic worker remains unavailable."
     },
     {
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R17 documents worker evidence, production holds and the exact-revision verification procedure."
+      "progress": "R18 links the control trial, current CI procedure and outstanding access-control work."
     },
     {
       "id": "ASC-DEV-008",

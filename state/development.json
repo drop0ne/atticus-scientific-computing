@@ -46,5 +46,6 @@
   "reference_receipt_registry": "state/reference_artifact_receipts.json",
   "workspace_construction_registry": "state/workspace_construction.json",
   "developer_arithmetic_status": "IN_PROCESS_FIXED_OPERATIONS",
-  "developer_acceptance_registry": "state/developer_acceptance.json"
+  "developer_acceptance_registry": "state/developer_acceptance.json",
+  "windows_control_trial": "FIXED_JOB_OBJECT_PROBES_ONLY"
 }

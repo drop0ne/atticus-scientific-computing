@@ -38,5 +38,7 @@ jobs:
         run: python tools/run_arithmetic_examples.py
       - name: Verify worker outcomes and emit measured receipt
         run: python tools/run_worker_examples.py
+      - name: Run fixed Windows Job Object control trial
+        run: python tools/run_windows_job_trial.py
       - name: Resume report
         run: python tools/resume.py
