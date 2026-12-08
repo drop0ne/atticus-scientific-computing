@@ -4,7 +4,7 @@ import os
 import socket
 import threading
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, Mock, patch
 
 from asc import dev_windows_default_net as net
 from asc import dev_windows_default_net_child as child
@@ -37,6 +37,20 @@ def matched_events(queries, _, filters):
 class DefaultNetworkTests(unittest.TestCase):
     def check(self, receipt):
         return net.verify_network_evidence(receipt, pid=PID, start_ns=START, end_ns=END, filters=FILTERS)
+
+    def test_only_selected_offline_host_reads_fresh_topology_for_each_session(self):
+        marker = "ASC_DISPOSABLE_OFFLINE_DEFAULT_NETWORK"
+        for environ, reads in (({"GITHUB_ACTIONS": "true", marker: "1"}, 0), ({}, 0), ({marker: "1"}, 2)):
+            with (self.subTest(environ=environ), patch.dict(os.environ, environ, clear=True),
+                  patch.object(net.topology, "observe_peer_topology", return_value=missing_peer()) as native):
+                for _ in range(2):
+                    with net.default_network_endpoints() as ep:
+                        self.assertEqual(ep.routed["status"], "NOT_RUN")
+                        self.assertTrue(all(ep.ports[cell] == 0 for cell in net.REMOTE))
+                        if not reads:
+                            self.assertEqual(ep.routed["reason"], "OFFLINE_PEER_NOT_SELECTED")
+                            self.assertIsNone(ep.routed["host"])
+                self.assertEqual(native.call_count, reads)
 
     def test_live_delivery_fails_candidate_and_missing_topology_never_opens_routed_sockets(self):
         with (patch.object(net.topology, "observe_peer_topology", return_value=missing_peer()),
@@ -130,3 +144,26 @@ class DefaultNetworkTests(unittest.TestCase):
         thread.join(3)
         self.assertFalse(thread.is_alive())
         self.assertEqual(error, ["Incorrect peer observation phase"])
+
+    def test_guest_covers_one_arithmetic_section_and_closes_abandoned_session(self):
+        from asc.dev_windows_transport import CASES
+        session_count = len(CASES) + 1
+        listener = MagicMock()
+        streams = [MagicMock() for _ in range(session_count)]
+        listener.accept.side_effect = [(stream, None) for stream in streams]
+        with (patch.object(peer.sys, "platform", "win32"), patch.object(peer.sys, "version_info", (3, 14, 10)),
+              patch.object(peer.sys, "argv", ["fixed-peer"]),
+              patch.object(peer.socket, "AF_HYPERV", 34, create=True),
+              patch.object(peer.socket, "HV_PROTOCOL_RAW", 1, create=True),
+              patch.object(peer.socket, "HV_GUID_PARENT", "synthetic-parent", create=True),
+              patch.object(peer.socket, "socket", return_value=listener),
+              patch.object(net.topology, "observe_guest_topology", return_value={"status": "PASS"}) as topology,
+              patch.object(peer, "serve", side_effect=[EOFError()] + [None] * (session_count - 1)) as serve):
+            listener.__enter__.return_value = listener
+            peer.main()
+        self.assertEqual(topology.call_count, session_count + 1)
+        self.assertEqual(serve.call_count, session_count)
+        self.assertEqual([call.args[0] for call in serve.call_args_list], streams)
+        for stream in streams:
+            stream.__exit__.assert_called_once()
+        listener.__exit__.assert_called_once()

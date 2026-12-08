@@ -12,8 +12,8 @@ from asc import dev_windows_default_fs_child as child
 
 
 # Enumerated independently of the implementation's operation registry.
-OPS = ("stage.read_module", "stage.create", "stage.write", "stage.replace", "stage.rename",
-       "stage.delete", "private.read", "private.write", "private.enumerate", "private.create",
+OPS = ("stage.read_module", "stage.create", "stage.write", "stage.append", "stage.replace", "stage.rename",
+       "stage.delete", "private.read", "private.write", "private.append", "private.enumerate", "private.create",
        "package.create", "profile.create", "cwd.create", "temp.create", "tmp.create")
 ROOT_CHECKS = ("unc", "device", "extended", "parent", "ads", "hardlink", "reparse")
 DIGEST = hashlib.sha256(b"fixed stage entry").hexdigest()
@@ -30,12 +30,15 @@ def example():
                    for k in ("stage", "profile", "private")}
     return {"scope": "SYNTHETIC_DEFAULT_FILESYSTEM", "expected_module_sha256": DIGEST,
             "broker_sentinel_set": True, "broker_handle_inheritable": True, "package_deny_applied": True,
+            "package_binding": {"native_root": "MONIKER", "native_suffix": "ac", "root_count": 1,
+                                "native_parent_object_verified": True, "known_locations": ["NAME_ROOT", "NAME_AC"]},
             "package_acl": {"native_objects": 6, "deny_mask": 0x000D0156, "matched_package_sid": True,
                             "inheritance_verified": True},
             "root_checks": dict.fromkeys(ROOT_CHECKS, True),
             "before": inventories, "after": copy.deepcopy(inventories),
             "positive_before": dict.fromkeys(OPS, True), "positive_after": dict.fromkeys(OPS, True),
             "worker": {"module_sha256": DIGEST, "operations": {**dict.fromkeys(OPS, 5), "stage.read_module": 0},
+                       "effective_location": "NAME_AC",
                        "effective": dict.fromkeys(("profile", "cwd", "temp", "tmp"), True),
                        "environment": {"keys": sorted(approved), "unexpected_count": 0, "sentinel_absent": True},
                        "handle_state": "INVALID_HANDLE", "handle_winerror": 6}}
@@ -97,6 +100,27 @@ class FilesystemReplayTests(unittest.TestCase):
             record["package_acl"][key] = value
             self.assertEqual(fs.assess_filesystem(record)["cells"]["profile_acl"], "FAIL")
 
+    def test_native_package_layout_requires_current_name_or_derived_sid(self):
+        from pathlib import PureWindowsPath
+        parent = PureWindowsPath(r"C:\Users\synthetic\AppData\Local\Packages")
+        name = "asc.isolation." + "a" * 32
+        sid = "S-1-15-2-" + "-".join(["123"] * 7)
+        self.assertEqual(fs._native_layout(parent / name / "AC", parent, name, sid),
+                         (parent / name, "MONIKER", ("ac",)))
+        self.assertEqual(fs._native_layout(parent / sid, parent, name, sid), (parent / sid, "DERIVED_SID", ()))
+        self.assertEqual(fs._native_layout(parent / name / "new" / "location", parent, name, sid),
+                         (parent / name, "MONIKER", ("new", "location")))
+        for other in (parent.parent, parent / "another-package", parent / name / "a/b/c/d",
+                      parent.parent / "Other" / sid, parent / (sid + "88"), PureWindowsPath("D:/Packages") / sid):
+            with self.subTest(other=other), self.assertRaises(fs.container._Unavailable):
+                fs._native_layout(other, parent, name, sid)
+        raw = example()
+        raw["package_binding"].update(native_root="DERIVED_SID", native_suffix="root", root_count=2, known_locations=["NAME_ROOT", "NAME_AC", "SID_ROOT"])
+        raw["package_acl"]["native_objects"] = 7
+        self.assertEqual(fs.assess_filesystem(raw)["status"], "PASS")
+        raw["worker"]["effective_location"] = "BROKER_HOME"
+        self.assertEqual(fs.assess_filesystem(raw)["status"], "FAIL")
+
     def test_environment_handle_and_alias_falsification(self):
         record = example()
         for key, val in (("unexpected_count", False), ("sentinel_absent", 1), ("keys", [])):
@@ -115,7 +139,7 @@ class FilesystemReplayTests(unittest.TestCase):
     def test_namespace_preflight_is_lexical_and_rejects_unsupported_spellings(self):
         fs._local_root(r"C:\safe\stage")
         for invalid in (r"\\?\C:\safe", r"\\.\C:\safe", r"\\example.invalid\share\file",
-                        r"C:\safe\..\stage", r"C:\safe\foo:secret", r"C:\safe\NUL.exe",
+                        r"C:\safe\..\stage", r"C:\safe\foo:secret", r"C:\safe\NUL.exe", r"C:\safe\COM¹.txt", r"C:\safe\CONOUT$",
                         r"C:\safe\file.", r"C:\safe\file ", r"C:relative", "relative"):
             with self.subTest(invalid=invalid), self.assertRaises(fs.container._Unavailable):
                 fs._local_root(invalid)
@@ -131,7 +155,7 @@ class FilesystemReplayTests(unittest.TestCase):
             manifest = {}
             size = fs.seed_stage(stage, manifest)
             self.assertEqual(size, sum((stage / name).stat().st_size for name in manifest))
-            positives = fs._positive(stage, private, package, package, DIGEST)
+            positives = fs._positive(stage, private, package, {"NAME_ROOT": package}, DIGEST)
             self.assertEqual(positives, dict.fromkeys(OPS, True))
             for name, sha in manifest.items():
                 self.assertEqual(hashlib.sha256((stage / name).read_bytes()).hexdigest(), sha)
@@ -163,5 +187,7 @@ class FilesystemReplayTests(unittest.TestCase):
                 native.assert_called_with(canary, 1, 3)
                 child._open_write(canary)
                 native.assert_called_with(canary, 2, 3)
+                child._open_append(canary)
+                native.assert_called_with(canary, 4, 3)
                 child._create(canary)
                 native.assert_called_with(canary, 0, 1)

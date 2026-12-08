@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "scope": "HELD_WINDOWS_DEFAULT_DENY_INITIAL_TRIAL",
+  "source": {
+    "commit": "120ec1dd57d8e49779240c7b5ef7f29bd12a0f13",
+    "workflow_run": 48066213609,
+    "job": 147476807585,
+    "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48066213609/job/147476807585",
+    "raw_sha256": "3340c59bd05719bcf7133b3e1e5fc6dacac3aaa4f99f1def38b5b74d7703426b",
+    "raw_bytes": 33191,
+    "digest_scope": "Twelve original WINDOWS_DEFAULT_DENY_PROFILE_MEASUREMENT JSON log substrings in job order, each followed by one LF. Per-line digests exclude the LF.",
+    "lines": [
+      {
+        "kind": "REQUEST_VALIDATION",
+        "section": "arithmetic",
+        "case": null,
+        "padded": null,
+        "sha256": "b8b07f0c30e9961fd4b4b9451e2e6216d19d0543f45dd39127d76f2e43f585e7",
+        "bytes": 693
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "add",
+        "padded": false,
+        "sha256": "f167cea43d516cbfb77e8eb6842c04f840f60dbc6f00b3606b5843d0af94630e",
+        "bytes": 2229
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "multiply",
+        "padded": false,
+        "sha256": "55493e181298091c312d1fed8fb8bb6d8800b006c93134f5104c1d93c519c179",
+        "bytes": 2239
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "divide",
+        "padded": false,
+        "sha256": "9b870f6798c9bc8a9c79be289e16755dc72f939f67feb43ad6c4884dcc3b62f8",
+        "bytes": 2235
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "gcd",
+        "padded": false,
+        "sha256": "f2103bdd301022d540aeef184909b50b72d52fc9d40821fb849231658e4cbaa0",
+        "bytes": 2229
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "wide",
+        "padded": false,
+        "sha256": "e724e379d10d833e65c630d2265a85ba2338ccd9f3c9216f6c0dc1c9f59259d8",
+        "bytes": 2231
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "division_zero",
+        "padded": false,
+        "sha256": "c5eecccd77ce42ec17e673cfbe6e13276a3aa99d45d3f7a019a865a98846d991",
+        "bytes": 2249
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "overflow",
+        "padded": false,
+        "sha256": "baa39ec7433576a09387b4cd1e4fb7cbd78ab8592a76f551e9ed702de9a550a9",
+        "bytes": 2239
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "add",
+        "padded": true,
+        "sha256": "08f9cd272588ef4144b5f1759ce0cd1e45259ff5fc6488291a56f208e453a391",
+        "bytes": 2228
+      },
+      {
+        "kind": "SUMMARY",
+        "section": "arithmetic",
+        "case": null,
+        "padded": null,
+        "sha256": "06f7b08d288ccc9d213acc55c4fac0f3fa2a955831688798431c09a12efc5189",
+        "bytes": 1844
+      },
+      {
+        "kind": "LIFECYCLE",
+        "section": "lifecycle",
+        "case": null,
+        "padded": null,
+        "sha256": "8d2543881404746993190c92bf4c4e56834254cd16ec2124140ac247067a07fc",
+        "bytes": 11307
+      },
+      {
+        "kind": "SUMMARY",
+        "section": "lifecycle",
+        "case": null,
+        "padded": null,
+        "sha256": "9b85c8dae9fc7ae644fba46cbbfa259986e2e0eb76cd47ccab19fdae62a3f254",
+        "bytes": 1456
+      }
+    ]
+  },
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "host": {
+    "build": 26100,
+    "edition": "ServerDatacenter",
+    "machine": "AMD64",
+    "runner_image": "win25-vs2026",
+    "runner_image_version": "20261129.326.1",
+    "system": "Windows"
+  },
+  "admission": "HOLD",
+  "request_validation": {
+    "malformed": "PASS",
+    "oversized": "PASS",
+    "unauthorized": "PASS",
+    "unsupported": "PASS"
+  },
+  "arithmetic": [
+    {
+      "case": "add",
+      "padded": false,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    },
+    {
+      "case": "multiply",
+      "padded": false,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    },
+    {
+      "case": "divide",
+      "padded": false,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    },
+    {
+      "case": "gcd",
+      "padded": false,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "a1b92ec62f279f8099a5533043c5b7d60c5b933bc85c52867db65b01bcdc67a3",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    },
+    {
+      "case": "wide",
+      "padded": false,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "aef46f75ed0e7d953e087b8f2e69d54cec4c01201d27df7366507058b6b1eaad",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    },
+    {
+      "case": "division_zero",
+      "padded": false,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "ed03f3448abaf703ee5c329bd1332c7e3826e4656d562e5b5a6894cd05bce270",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    },
+    {
+      "case": "overflow",
+      "padded": false,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "b5ccba178c4f117e9753d26e3b8bda74f8fa7b3322f81c0ffc83140efe503a30",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    },
+    {
+      "case": "add",
+      "padded": true,
+      "code": "FILESYSTEM_PACKAGE_PATH_MISMATCH",
+      "request_sha256": "c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a",
+      "worker_request_sha256": null,
+      "usage": {
+        "execution_wall_ns": null,
+        "exit_code": null,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "stderr_bytes": 0,
+        "stdout_bytes": 0,
+        "wall_ns": null,
+        "worker_pid": null,
+        "worker_reaped": false
+      },
+      "output": null,
+      "cleanup_completed": false
+    }
+  ],
+  "lifecycle": {
+    "criterion_status": "FAIL",
+    "checks": {
+      "caller_cancel": false,
+      "flood": false,
+      "fresh_recovery": false,
+      "memory": false,
+      "output-at-limit": false,
+      "output-over-limit": false,
+      "supervisor_crash": false,
+      "wait": false
+    },
+    "recovery_output_release": "FAIL"
+  },
+  "summaries": {
+    "arithmetic": {
+      "gate_status": "FAIL",
+      "full_network": "HOLD",
+      "admission": "HOLD",
+      "errors": [
+        "add worker or filesystem/loopback verification",
+        "multiply worker or filesystem/loopback verification",
+        "divide worker or filesystem/loopback verification",
+        "gcd worker or filesystem/loopback verification",
+        "wide worker or filesystem/loopback verification",
+        "division_zero worker or filesystem/loopback verification",
+        "overflow worker or filesystem/loopback verification",
+        "add worker or filesystem/loopback verification"
+      ],
+      "audit_restoration": {
+        "status": "RESTORED",
+        "cleanup_verified": true,
+        "baseline_flags": 0,
+        "active_flags": 2,
+        "restored_flags": 0,
+        "raw_restored": true,
+        "effective_restored": true
+      }
+    },
+    "lifecycle": {
+      "gate_status": "FAIL",
+      "full_network": "NOT_APPLICABLE",
+      "admission": "HOLD",
+      "errors": [
+        "worker lifecycle"
+      ],
+      "audit_restoration": {
+        "status": "RESTORED",
+        "cleanup_verified": true,
+        "baseline_flags": 0,
+        "active_flags": 2,
+        "restored_flags": 0,
+        "raw_restored": true,
+        "effective_restored": true
+      }
+    }
+  }
+}

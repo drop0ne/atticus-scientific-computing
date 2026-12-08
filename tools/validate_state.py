@@ -233,6 +233,12 @@ def validate(root=ROOT):
     if d.get("workspace_construction_registry") != "state/workspace_construction.json":
         raise ValueError("Missing workspace construction registry")
     construction = load("workspace_construction.json", root)
+    candidate = construction.get("windows_default_deny_profile", {})
+    if (candidate.get("profile") != "windows-default-deny" or candidate.get("packet") != "ASC-WP-006A"
+            or candidate.get("admission") != "HOLD"
+            or any(candidate.get(k) is not False for k in
+                   ("ordinary_execution", "production_enabled", "untrusted_execution"))):
+        raise ValueError("Windows default-deny candidate admission mismatch")
     if (construction.get("id") != "ASC-CONSTRUCT-001"
             or construction.get("status") != "DEVELOPER_MILESTONE_IMPLEMENTED"
             or construction.get("authority") != "NOT_INFERRED_FROM_PACKET"

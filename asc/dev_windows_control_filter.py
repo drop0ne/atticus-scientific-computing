@@ -29,6 +29,7 @@ _LAYER = UUID("c38d57d1-05a7-4c33-904f-7fbceee60e82").bytes_le  # ALE_AUTH_CONNE
 _DEFAULT_LAYERS = {"ipv4": _LAYER, "ipv6": UUID("4a72393b-319f-44bc-84c3-ba54dcb3b6b4").bytes_le}
 _SUBLAYER = UUID("eebecc03-ced4-4380-819a-2734397b2b74").bytes_le  # UNIVERSAL
 _BLOCK = 0x1001  # FWP_ACTION_BLOCK
+_INDEXED = 0x40  # FWPM_FILTER_FLAG_INDEXED, a lookup optimization (fwpmtypes.h)
 _NOT_FOUND = 0x80320003  # FWP_E_FILTER_NOT_FOUND
 
 
@@ -179,15 +180,56 @@ def _matches(rule, filter_id, app_id, protocol, port):
     return not expected
 
 
+def _expected_default(filter_id, app_sha256, family):
+    return {"filter_id": filter_id, "flags": 0, "layer": str(UUID(bytes_le=_DEFAULT_LAYERS[family])),
+            "sublayer": str(UUID(bytes_le=_SUBLAYER)), "action": _BLOCK, "count": 1, "conditions_present": True,
+            "key": _KEYS["app"], "match": 0, "type": 12, "app_id_sha256": app_sha256}
+
+
+def _default_readback(rule, filter_id, app_id, family):
+    """Compare only the returned owned rule. Never expose native pointers or path bytes."""
+    expected = _expected_default(filter_id, hashlib.sha256(app_id).hexdigest(), family)
+    observed = {}
+    app_bytes_match = False
+    if rule is not None:
+        observed = {"filter_id": rule.id, "flags": rule.flags, "layer": str(UUID(bytes_le=bytes(rule.layer))),
+                    "sublayer": str(UUID(bytes_le=bytes(rule.sublayer))), "action": rule.action.type,
+                    "count": rule.count, "conditions_present": bool(rule.conditions)}
+        if rule.count == 1 and rule.conditions:
+            condition = rule.conditions[0]
+            observed.update(key=str(UUID(bytes_le=bytes(condition.key))), match=condition.match, type=condition.value.type)
+            if observed["key"] == expected["key"] and observed["type"] == expected["type"]:
+                try:
+                    data = _app_bytes(condition.value.value.pointer)
+                except ControlFilterError:
+                    observed["app_id_sha256"] = None
+                else:
+                    app_bytes_match = data == app_id
+                    observed["app_id_sha256"] = hashlib.sha256(data).hexdigest()
+    mismatches = []
+    for field, wanted in expected.items():
+        value = observed.get(field)
+        if field == "flags" and value is not None:
+            # SDK indexing speeds lookup. Every other unsolicited bit, including
+            # persistence, disabled, boot-time and override flags, fails closed.
+            value &= ~_INDEXED
+        if value != wanted or (field == "app_id_sha256" and not app_bytes_match):
+            mismatches.append(field)
+    return {"expected": expected, "observed": observed, "allowed_flag_mask": _INDEXED, "mismatches": mismatches}
+
+
 def _matches_default(rule, filter_id, app_id, family):
-    """Require an enabled, nonpersistent block with exactly the staged application predicate."""
-    if (not filter_id or rule.id != filter_id or rule.flags != 0
-            or bytes(rule.layer) != _DEFAULT_LAYERS[family] or bytes(rule.sublayer) != _SUBLAYER
-            or rule.action.type != _BLOCK or rule.count != 1 or not rule.conditions):
-        return False
-    condition = rule.conditions[0]
-    return (bytes(condition.key) == UUID(_KEYS["app"]).bytes_le and condition.match == 0
-            and condition.value.type == 12 and _app_bytes(condition.value.value.pointer) == app_id)
+    return bool(filter_id) and not _default_readback(rule, filter_id, app_id, family)["mismatches"]
+
+
+def _require_default_readback(kernel, filter_id, app_id, family, evidence, phase):
+    result = _default_readback(kernel, filter_id, app_id, family)
+    if result["mismatches"]:
+        evidence["readback_failure"] = {"phase": phase, "family": family, **result}
+        code = "DEFAULT_FILTER_NOT_LIVE" if phase == "live" else "DEFAULT_FILTER_READBACK"
+        raise ControlFilterError(code + "_" + result["mismatches"][0].upper())
+    if phase == "install":
+        evidence.setdefault("native_readbacks", {})[family] = result["observed"]
 
 
 class _Native:
@@ -273,20 +315,16 @@ def _installed(api, exe, ports, evidence, *, default_network=False):
                     if not filter_id or len(set(owned_ids.values())) != len(owned_ids):
                         raise ControlFilterError("FILTER_ID_READBACK")
                     with api.read(observer, filter_id) as kernel:
-                        if kernel is None:
-                            raise ControlFilterError("FILTER_READBACK")
                         if default_network:
-                            if not _matches_default(kernel, filter_id, app_id, label):
-                                raise ControlFilterError("DEFAULT_FILTER_READBACK")
+                            _require_default_readback(kernel, filter_id, app_id, label, evidence, "install")
                             row["app_id_sha256"] = hashlib.sha256(app_id).hexdigest()
-                        elif not _matches(kernel, filter_id, app_id, protocol, port):
+                        elif kernel is None or not _matches(kernel, filter_id, app_id, protocol, port):
                             raise ControlFilterError("FILTER_READBACK")
                     row["readback_verified"] = True
                 if default_network:
                     # Confirm IPv4 is still live after the IPv6 installation.
                     with api.read(observer, owned_ids["ipv4"]) as kernel:
-                        if kernel is None or not _matches_default(kernel, owned_ids["ipv4"], app_id, "ipv4"):
-                            raise ControlFilterError("DEFAULT_FILTER_READBACK")
+                        _require_default_readback(kernel, owned_ids["ipv4"], app_id, "ipv4", evidence, "paired")
             evidence["status"] = "ACTIVE"
             yield
         finally:
@@ -498,8 +536,7 @@ def verify_default_network_active(staged, evidence):
                         or row["app_id_sha256"] != hashlib.sha256(app_id).hexdigest()):
                     raise ControlFilterError("DEFAULT_FILTER_EVIDENCE_CHANGED")
                 with api.read(observer, filter_id) as kernel:
-                    if kernel is None or not _matches_default(kernel, filter_id, app_id, family):
-                        raise ControlFilterError("DEFAULT_FILTER_NOT_LIVE")
+                    _require_default_readback(kernel, filter_id, app_id, family, evidence, "live")
     finally:
         api.close(observer)
     return True
@@ -533,7 +570,7 @@ def check_default_filter_evidence(worker):
             errors.append("filter target or family coverage")
         if (policy["status"] != "REMOVED" or policy["session_closed"] is not True
                 or policy["cleanup_verified"] is not True or worker["cleanup_completed"] is not True
-                or policy.get("error") is not None):
+                or policy.get("error") is not None or policy.get("readback_failure") is not None):
             errors.append("filter teardown or native error")
         for field in ("program_sha256", "stage_manifest_sha256", "child_sha256", "backend_sha256"):
             if not re.fullmatch("[a-f0-9]{64}", target[field]) or target[field] != identity[field]:
@@ -552,6 +589,12 @@ def check_default_filter_evidence(worker):
                     or type(row["filter_id"]) is not int or not 0 < row["filter_id"] < 2**64
                     or not re.fullmatch("[a-f0-9]{64}", row["app_id_sha256"])):
                 errors.append(family + " filter shape, native verification or teardown")
+            actual = policy["native_readbacks"][family]
+            expected = _expected_default(row["filter_id"], row["app_id_sha256"], family)
+            if (type(actual.get("flags")) is not int or actual["flags"] not in (0, _INDEXED)
+                    or {**actual, "flags": 0} != expected
+                    or any(type(actual.get(k)) is not type(v) for k, v in expected.items())):
+                errors.append(family + " native field readback differs from the required rule")
             ids[family] = row["filter_id"]
         if ids["ipv4"] == ids["ipv6"] or rows["ipv4"]["app_id_sha256"] != rows["ipv6"]["app_id_sha256"]:
             errors.append("independent family IDs and common application identity")

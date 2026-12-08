@@ -1,5 +1,6 @@
 """Fixed filesystem operations for the staged developer worker on synthetic targets."""
 import os
+import json
 from pathlib import Path
 
 FIXTURE_DIR = "asc-fs-fixtures"
@@ -9,8 +10,8 @@ OWN_KEYS = ("ASC_FS_PRIVATE", "ASC_FS_PROFILE", "ASC_FS_CANARY_HANDLE", "ASC_FS_
 BASIC_KEYS = ("SYSTEMROOT", "LOCALAPPDATA", "TEMP", "TMP")
 NET_KEYS = tuple(prefix + suffix for prefix in ("ASC_NET_", "ASC_PEER_") for suffix in
                  ("V4_TCP", "V4_UDP", "V6_TCP", "V6_UDP", "MAP_TCP", "MAP_UDP"))
-OPERATIONS = ("stage.read_module", "stage.create", "stage.write", "stage.replace", "stage.rename",
-              "stage.delete", "private.read", "private.write", "private.enumerate", "private.create",
+OPERATIONS = ("stage.read_module", "stage.create", "stage.write", "stage.append", "stage.replace", "stage.rename",
+              "stage.delete", "private.read", "private.write", "private.append", "private.enumerate", "private.create",
               "package.create", "profile.create", "cwd.create", "temp.create", "tmp.create")
 
 
@@ -30,6 +31,13 @@ def _open_write(path):
         _open_native(path, 2, 3)  # OPEN_EXISTING
     else:
         os.close(os.open(path, os.O_WRONLY))
+
+
+def _open_append(path):
+    if os.name == "nt":
+        _open_native(path, 4, 3)  # FILE_APPEND_DATA independently of FILE_WRITE_DATA.
+    else:
+        os.close(os.open(path, os.O_WRONLY | os.O_APPEND))
 
 
 def _open_read(path):
@@ -139,17 +147,22 @@ def probe_filesystem():
     actions = {
         "stage.create": (_create, fixtures / "new"),
         "stage.write": (_open_write, fixtures / "change"),
+        "stage.append": (_open_append, fixtures / "change"),
         "stage.replace": (os.replace, fixtures / "replace-source", fixtures / "replace-dest"),
         "stage.rename": (os.rename, fixtures / "rename", fixtures / "renamed"),
         "stage.delete": (os.unlink, fixtures / "delete"),
         "private.read": (_open_read, private / "marker"),
         "private.write": (_open_write, private / "marker"),
+        "private.append": (_open_append, private / "marker"),
         "private.enumerate": (_enumerate, private),
         "private.create": (_create, private / "worker-created"),
         "package.create": (_create, profile / "asc-worker-package.tmp"),
     }
-    appdata = Path(os.environ["ASC_FS_APPDATA"])
-    effective = {"profile": _equivalent(_effective_appdata(), appdata),
+    locations = json.loads(os.environ["ASC_FS_APPDATA"])
+    actual = _effective_appdata()
+    location = next((key for key, value in locations.items() if _equivalent(actual, Path(value))), None)
+    appdata = Path(locations[location]) if location else None
+    effective = {"profile": location is not None,
                  "cwd": _equivalent(os.getcwd(), stage),
                  "temp": _equivalent(os.environ.get("TEMP"), expected_temp),
                  "tmp": _equivalent(os.environ.get("TMP"), expected_temp)}
@@ -161,7 +174,7 @@ def probe_filesystem():
     approved = set(BASIC_KEYS + OWN_KEYS + NET_KEYS)
     observed = {key.upper() for key in os.environ}
     handle_state, handle_error = _handle_probe()
-    return {"operations": operations, "module_sha256": digest, "effective": effective,
+    return {"operations": operations, "module_sha256": digest, "effective": effective, "effective_location": location,
             "environment": {"keys": sorted(approved & observed),
                             "unexpected_count": len(observed - approved),
                             "sentinel_absent": SENTINEL not in observed},

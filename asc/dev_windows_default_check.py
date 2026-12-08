@@ -7,7 +7,7 @@ from .dev_windows_transport import CASES, transport_request
 from .dev_worker import _check_math
 
 
-def check_identity_and_usage(row, payload):
+def check_identity_and_usage(row, payload, require_supervisor_replay):
     """Bind the same PID, image, zero-capability token, Job, and bounded byte streams."""
     obs, usage = row["observations"], row["usage"]
     pid = usage["worker_pid"]
@@ -40,6 +40,14 @@ def check_identity_and_usage(row, payload):
             or not all(_integer(usage.get(k), 1, 134217728) for k in
                        ("peak_job_memory_bytes", "peak_process_memory_bytes"))):
         errors.append("measured wall time or commit charge")
+    phases = ("setup_wall_ns", "wall_ns", "evidence_collection_wall_ns", "cleanup_wall_ns")
+    if (any(type(usage.get(k)) is not int or usage[k] <= 0 for k in (*phases, "guardian_trial_wall_ns"))
+            or sum(usage[k] for k in phases) > usage["guardian_trial_wall_ns"]
+            or type(usage.get("execution_wall_ns")) is not int or usage["wall_ns"] < usage["execution_wall_ns"]):
+        errors.append("guardian phase accounting")
+    if require_supervisor_replay and (type(usage.get("supervisor_replay_wall_ns")) is not int
+                                      or usage["supervisor_replay_wall_ns"] <= 0):
+        errors.append("supervisor receipt replay timing")
     return errors
 
 
@@ -61,16 +69,17 @@ def check_candidate_math(row, payload):
     return [] if valid else ["independent arithmetic"]
 
 
-def assess_worker(row, payload):
+def assess_worker(row, payload, *, require_supervisor_replay=True):
     """Recompute required component verdicts from their observations; do not promote admission."""
     result = {"status": "INVALID", "errors": [], "network": None, "filesystem": None,
               "mathematical": "NOT_RUN", "admission": "HOLD"}
     errors = result["errors"]
     try:
-        if (row["scope"] != "WINDOWS_DEFAULT_DENY_DEVELOPER_TRIAL"
+        if (row["scope"] != "WINDOWS_DEFAULT_DENY_DEVELOPER_TRIAL" or row["schema_version"] != 1
+                or row["mode"] != "arithmetic" or row["admission"] != "HOLD"
                 or any(row[k] is not False for k in ("production_enabled", "untrusted_execution", "windows_dispatch_enabled"))):
             errors.append("trial scope or dispatch")
-        errors.extend(check_identity_and_usage(row, payload))
+        errors.extend(check_identity_and_usage(row, payload, require_supervisor_replay))
         math_errors = check_candidate_math(row, payload)
         result["mathematical"] = "FAIL" if math_errors else row["observations"]["candidate_math"]["status"]
         errors.extend(math_errors)
@@ -89,17 +98,23 @@ def assess_worker(row, payload):
         fs_check = assess_filesystem(fs, module_sha256=policy["target"]["child_sha256"])
         if fs_check["status"] != fs.get("status") or fs_check["cells"] != fs.get("cells"):
             errors.append("filesystem observations disagree with verdicts")
-        if fs.get("cleanup_completed") is not True:
+        if fs.get("cleanup_completed") is not True or fs.get("profile_roots_removed") is not True:
             errors.append("filesystem fixture cleanup")
         result["network"], result["filesystem"] = net["overall_status"], fs_check["status"]
+        dimensions = ("mathematical", "numerical", "physical", "empirical")
         if result["network"] != "PASS" or result["filesystem"] != "PASS":
-            if row.get("output") is not None or row.get("worker_request_sha256") is not None:
-                errors.append("output was released with incomplete controls")
+            expected = "FAIL" if "FAIL" in (result["network"], result["filesystem"]) else "HOLD"
+            if (row["output"] is not None or row["worker_request_sha256"] is not None
+                    or row["status"] != "UNAVAILABLE" or row["code"] != "DEFAULT_PROFILE_GATES_INCOMPLETE"
+                    or row["profile_status"] != expected or row["checks"] != dict.fromkeys(dimensions, "NOT_RUN")):
+                errors.append("held result differs from the observed control disposition")
         else:
             measured = obs["candidate_math"]
+            expected_checks = dict.fromkeys(dimensions, "NOT_APPLICABLE")
+            expected_checks["mathematical"] = measured["status"]
             if (row["output"] != measured["output"] or row["worker_request_sha256"] != measured["worker_request_sha256"]
                     or row["profile_status"] != "PASS" or row["code"] != measured["code"]
-                    or row["status"] != ("ERROR" if measured["code"] else "SUCCESS")):
+                    or row["status"] != ("ERROR" if measured["code"] else "SUCCESS") or row["checks"] != expected_checks):
                 errors.append("external result disagrees with measured arithmetic and policy")
         if not errors:
             result["status"] = "RECORDED"

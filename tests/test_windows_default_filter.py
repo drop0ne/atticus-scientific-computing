@@ -221,3 +221,38 @@ class DefaultFilterTests(unittest.TestCase):
                 self.assertTrue(rules.check_default_filter_evidence(changed))
         for partial in (None, {}, {"filter_control": {"status": "CLEANUP_FAILED"}}):
             self.assertTrue(rules.check_default_filter_evidence(partial))
+
+    def test_indexed_native_metadata_preserves_exact_shape_and_rejects_all_other_flags(self):
+        engine = _Engine()
+        for family in ("ipv4", "ipv6"):
+            rule = rules._default_filter(ct.addressof(engine.blob), family)
+            rule.id = 137
+            for flags in (0, 0x40):
+                rule.flags = flags
+                read = rules._default_readback(rule, 137, engine.app_id, family)
+                self.assertEqual(read["mismatches"], [])
+                self.assertEqual((read["expected"]["flags"], read["observed"]["flags"]), (0, flags))
+                rule.conditions[0].match = 1
+                self.assertEqual(rules._default_readback(rule, 137, engine.app_id, family)["mismatches"], ["match"])
+                rule.conditions[0].match = 0
+            for flags in (1, 2, 4, 8, 16, 32, 0x80, 0x4000, 0x60, 0x48):
+                rule.flags = flags
+                read = rules._default_readback(rule, 137, engine.app_id, family)
+                self.assertEqual(read["mismatches"], ["flags"])
+            rule.flags = 0
+            self.assertEqual(rules._default_readback(rule, 137, b"different", family)["mismatches"], ["app_id_sha256"])
+
+    def test_field_specific_readback_failure_survives_cleanup_without_paths(self):
+        class ReturnedDisabled(_Engine):
+            def add(self, handle, rule):
+                rule.flags = 0x20
+                return super().add(handle, rule)
+        engine, evidence = ReturnedDisabled(), {}
+        with _guarded(engine), self.assertRaisesRegex(rules.ControlFilterError, "DEFAULT_FILTER_READBACK_FLAGS"):
+            with rules.controlled_default_network(None, evidence):
+                self.fail("a disabled native rule must stop the launch")
+        self.assertTrue(evidence["cleanup_verified"])
+        diag = evidence["readback_failure"]
+        self.assertEqual((diag["family"], diag["phase"], diag["mismatches"]), ("ipv4", "install", ["flags"]))
+        self.assertEqual((diag["expected"]["flags"], diag["observed"]["flags"], diag["allowed_flag_mask"]), (0, 32, 64))
+        self.assertNotIn(engine.app_id.decode(), json.dumps(diag))

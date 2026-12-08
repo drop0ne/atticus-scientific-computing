@@ -46,3 +46,4 @@
 - Preserve both R26 Windows post-merge audit failures and the integer-precision corrections. Retry the dedicated control’s exact event query within a bounded interval.
 
 - Measure TCP and UDP filtering on the actual confined Windows worker during the fixed exact addition. Record the per-flow filter IDs, request digest, provider observations and restoration in the [R28 receipt](evidence/construction_001/windows_filtered_arithmetic.json).
+- Add a held Windows default-deny developer profile, dual-family scoped filtering, worker filesystem checks, guardian lifetime measurements and an offline peer fixture. Ordinary SDK/CLI execution returns `PROFILE_NOT_ADMITTED`. [Coverage and reproduction](docs/WINDOWS_DEFAULT_DENY_PROFILE.md)

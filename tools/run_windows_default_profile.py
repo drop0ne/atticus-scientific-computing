@@ -86,7 +86,8 @@ def measure_arithmetic(run, meta, strict):
     if "FAIL" in rejected.values():
         errors.append("reviewed input rejection")
     network_complete = True
-    for case, padded in [(case, False) for case in CASES] + [("add", True)]:
+    fixtures = [(case, False) for case in CASES] + [("add", True)]
+    for index, (case, padded) in enumerate(fixtures):
         payload = request_for(case, padded)
         row = run(payload, disposable_runner=True)
         check = assess_worker(row, payload)
@@ -94,6 +95,12 @@ def measure_arithmetic(run, meta, strict):
         net = obs.get("default_network", {})
         record = dict(meta, kind="ARITHMETIC", case=case, padded=padded, receipt=row, assessment=check)
         emit(record)
+        if row["usage"].get("worker_pid") is None:
+            errors.append(case + " failed before worker launch: " + str(row.get("code")))
+            for pending, is_padded in fixtures[index + 1:]:
+                emit(dict(meta, kind="UNEXECUTED_FIXTURE", case=pending, padded=is_padded, status="NOT_RUN",
+                          reason="WORKER_SETUP_FAILED", setup_code=row.get("code")))
+            return errors, False
         if (check["errors"] or check["filesystem"] != "PASS" or net.get("loopback_status") != "PASS"
                 or net.get("mapped_loopback_status") != "PASS"):
             errors.append(case + " worker or filesystem/loopback verification")
@@ -113,7 +120,7 @@ def main():
     parser.add_argument("--disposable-runner", action="store_true", required=True)
     parser.add_argument("--section", choices=("arithmetic", "lifecycle"), required=True)
     parser.add_argument("--require-isolated-peer", action="store_true",
-                        help="Require attributable native evidence for all ten network cells")
+                        help="Require six isolated-peer cells in addition to the six loopback checks")
     args = parser.parse_args()
     meta = {"scope": "WINDOWS_DEFAULT_DENY_PROFILE_MEASUREMENT", "schema_version": 1,
             "section": args.section, "revision": git(["rev-parse", "HEAD"])["value"],

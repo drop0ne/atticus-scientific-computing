@@ -100,46 +100,76 @@ def run_lifecycle_trial(*, disposable_runner=False):
     payload = transport_request("add")
     digest = hashlib.sha256(payload).hexdigest()
     cases, checks = result["cases"], result["checks"]
-    try:
-        crash = cases["supervisor_crash"] = crash_trial_receipt()
-        checks["supervisor_crash"] = check_crash(crash)
-        cancellation = threading.Event()
-        def cancel_after_ready(_):
-            cancellation.set()
-        row = cases["caller_cancel"] = _launch_guardian(payload, "wait", cancellation, on_ready=cancel_after_ready)
-        checks["caller_cancel"] = _failed_row(row, "CANCELLED", "CANCELLATION_SIGNALED")
-        for workload, code in (("wait", "DEADLINE_EXCEEDED"), ("flood", "OUTPUT_LIMIT_EXCEEDED"),
-                               ("memory", "MEMORY_ALLOCATION_REFUSED")):
-            row = cases[workload] = run_default_profile_trial(disposable_runner=True, workload=workload)
-            checks[workload] = _failed_row(row, code)
-            if workload == "memory":
-                checks[workload] &= row["observations"].get("requested_allocation_bytes") == row["limits"]["memory_bytes"]
-            elif workload == "flood":
-                checks[workload] &= row["usage"].get("output_bytes") == row["limits"]["result_bytes"] + 1
-            elif workload == "wait":
-                checks[workload] &= row["observations"].get("job_termination_requested") is True
-        for workload in ("output-at-limit", "output-over-limit"):
-            row = cases[workload] = run_default_profile_trial(disposable_runner=True, workload=workload)
-            at_limit = workload == "output-at-limit"
-            expected = ("DIAGNOSTIC", "OUTPUT_AT_LIMIT_VERIFIED") if at_limit else ("ERROR", "OUTPUT_LIMIT_EXCEEDED")
-            checks[workload] = ((row.get("status"), row.get("code")) == expected and row.get("output") is None
-                                and row["usage"]["output_bytes"] == row["limits"]["result_bytes"] + int(not at_limit)
-                                and row["usage"]["input_bytes"] == len(payload) + 8
-                                and check_lifetime(row) and _resource_readback(row))
-        row = cases["fresh_recovery"] = run_default_profile_trial(disposable_runner=True, workload="arithmetic")
-        expected = {"type":"rational", "numerator":"1", "denominator":"6"}
-        math = row.get("observations", {}).get("candidate_math", {})
-        computed = math.get("status") == "PASS" and math.get("output") == expected and math.get("worker_request_sha256") == digest
-        released = (row.get("status") == "SUCCESS" and row.get("checks", {}).get("mathematical") == "PASS"
-                    and row.get("worker_request_sha256") == digest and row.get("output") == expected)
-        held = (row.get("status") == "UNAVAILABLE" and row.get("code") == "DEFAULT_PROFILE_GATES_INCOMPLETE"
-                and row.get("profile_status") in ("HOLD", "FAIL") and row.get("output") is None
-                and row.get("worker_request_sha256") is None)
-        checks["fresh_recovery"] = (computed and (released or held) and row.get("request_sha256") == digest
-                                    and check_lifetime(row) and _resource_readback(row))
-        result["recovery_output_release"] = "PASS" if released else row["profile_status"] if held else "FAIL"
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, container._Unavailable) as exc:
-        result.update(criterion_status="FAIL", code=getattr(exc, "step", type(exc).__name__))
-        return result
+    result["case_diagnostics"] = {}
+    labels = ("supervisor_crash", "caller_cancel", "wait", "flood", "memory",
+              "output-at-limit", "output-over-limit", "fresh_recovery")
+    for label in labels:
+        try:
+            if label == "supervisor_crash":
+                record = crash_trial_receipt()
+                cases[label] = record
+                row = record["receipt"]
+                checks[label] = check_crash(record)
+            elif label == "caller_cancel":
+                cancellation = threading.Event()
+                row = cases[label] = _launch_guardian(payload, "wait", cancellation,
+                                                       on_ready=lambda _: cancellation.set())
+                checks[label] = _failed_row(row, "CANCELLED", "CANCELLATION_SIGNALED")
+            else:
+                workload = "arithmetic" if label == "fresh_recovery" else label
+                row = cases[label] = run_default_profile_trial(disposable_runner=True, workload=workload)
+                if label == "fresh_recovery":
+                    checks[label], result["recovery_output_release"] = _recovery(row, digest)
+                else:
+                    checks[label] = _resource_case(label, row, len(payload))
+            usage = row.get("usage", {})
+            guard = row.get("lifecycle", {})
+            if (row.get("status") == "UNAVAILABLE" and usage.get("worker_pid") is None
+                    and guard.get("events") == []):
+                diagnostic = "PRESTART_REFUSAL"
+            else:
+                diagnostic = "RECEIPT_RECORDED"
+            result["case_diagnostics"][label] = {"outcome": diagnostic, "code": row.get("code")}
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError, container._Unavailable) as exc:
+            # Preserve a neighboring test's independent evidence. A missing
+            # receipt does not prove that startup was denied or that teardown succeeded.
+            code = getattr(exc, "step", type(exc).__name__)
+            checks[label] = False
+            result["case_diagnostics"][label] = {"outcome": "UNVERIFIED", "code": code}
+            cases.setdefault(label, {"status":"UNAVAILABLE", "code":code})
     result.update(criterion_status="PASS" if all(checks.values()) else "FAIL", code=None)
     return result
+
+
+def _resource_case(workload, row, payload_size):
+    usage, limits, obs = row.get("usage", {}), row.get("limits", {}), row.get("observations", {})
+    if workload == "memory":
+        return (_failed_row(row, "MEMORY_ALLOCATION_REFUSED")
+                and obs.get("requested_allocation_bytes") == limits["memory_bytes"])
+    if workload == "flood":
+        return (_failed_row(row, "OUTPUT_LIMIT_EXCEEDED")
+                and usage.get("output_bytes") == limits["result_bytes"] + 1)
+    if workload == "wait":
+        return (_failed_row(row, "DEADLINE_EXCEEDED") and obs.get("job_termination_requested") is True
+                and type(usage.get("execution_wall_ns")) is int
+                and usage["execution_wall_ns"] >= limits["wall_time_ms"] * 1_000_000)
+    at_limit = workload == "output-at-limit"
+    expected = ("DIAGNOSTIC", "OUTPUT_AT_LIMIT_VERIFIED") if at_limit else ("ERROR", "OUTPUT_LIMIT_EXCEEDED")
+    return ((row.get("status"), row.get("code")) == expected and row.get("output") is None
+            and usage["output_bytes"] == limits["result_bytes"] + int(not at_limit)
+            and usage["input_bytes"] == payload_size + 8 and check_lifetime(row) and _resource_readback(row))
+
+
+def _recovery(row, digest):
+    expected = {"type": "rational", "numerator": "1", "denominator": "6"}
+    math = row.get("observations", {}).get("candidate_math", {})
+    computed = math.get("status") == "PASS" and math.get("output") == expected and math.get("worker_request_sha256") == digest
+    released = (row.get("status") == "SUCCESS" and row.get("checks", {}).get("mathematical") == "PASS"
+                and row.get("worker_request_sha256") == digest and row.get("output") == expected)
+    held = (row.get("status") == "UNAVAILABLE" and row.get("code") == "DEFAULT_PROFILE_GATES_INCOMPLETE"
+            and row.get("profile_status") in ("HOLD", "FAIL") and row.get("output") is None
+            and row.get("worker_request_sha256") is None)
+    valid = (computed and (released or held) and row.get("request_sha256") == digest
+             and check_lifetime(row) and _resource_readback(row))
+    release = "PASS" if released else row["profile_status"] if held else "FAIL"
+    return valid, release

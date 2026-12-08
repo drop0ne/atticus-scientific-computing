@@ -130,3 +130,34 @@ class GuardianTests(TestCase):
                 lifecycle._records(BytesIO(data),Mock())
         with patch("sys.platform","linux"):
             self.assertEqual(run_lifecycle_trial(disposable_runner=True)["criterion_status"], "UNAVAILABLE")
+
+    def test_prestart_crash_probe_waits_for_supervisor_natural_exit(self):
+        process = Mock(pid=701)
+        process.poll.return_value = process.wait.return_value = 0
+        refused = {"status":"UNAVAILABLE", "code":"FILESYSTEM_PACKAGE_PATH_MISMATCH"}
+        with patch.object(lifecycle, "hosted_default_network_allowed", return_value=True), \
+                patch.object(lifecycle, "_api"), patch.object(lifecycle.subprocess, "Popen", return_value=process), \
+                patch.object(lifecycle, "_records", return_value=refused):
+            row = lifecycle.crash_trial_receipt()
+        self.assertEqual(row["receipt"], refused)
+        self.assertTrue(row["observer"]["supervisor_returned_after_guardian_wait"])
+        self.assertFalse(row["observer"]["supervisor_terminated_after_ready"])
+        process.wait.assert_called_once_with(timeout=10)
+        process.kill.assert_not_called()
+
+    def test_transport_exception_does_not_skip_later_native_cases(self):
+        from asc import dev_windows_default_lifecycle_trial as trial
+        row = {"status":"UNAVAILABLE","usage":{"worker_pid":None},"lifecycle":{"events":[]},
+               "code":"FILESYSTEM_PACKAGE_PATH_MISMATCH"}
+        with patch.object(trial.sys, "platform", "win32"), patch.object(trial.platform,"machine",return_value="AMD64"), \
+                patch.object(trial, "hosted_default_network_allowed", return_value=True), \
+                patch.object(trial, "crash_trial_receipt", side_effect=container._Unavailable("GUARDIAN_PRESTART_DENIED")), \
+                patch.object(trial, "_launch_guardian", return_value=row), \
+                patch("asc.dev_windows_default_worker.run_default_profile_trial", return_value=row) as run:
+            result = trial.run_lifecycle_trial(disposable_runner=True)
+        self.assertEqual(result["criterion_status"], "FAIL")
+        self.assertEqual(len(result["cases"]), 8)
+        self.assertEqual(run.call_count, 6)
+        self.assertEqual(result["case_diagnostics"]["supervisor_crash"], {"outcome":"UNVERIFIED","code":"GUARDIAN_PRESTART_DENIED"})
+        for name in ("caller_cancel", "wait", "flood", "memory", "output-at-limit", "output-over-limit", "fresh_recovery"):
+            self.assertEqual(result["case_diagnostics"][name], {"outcome":"PRESTART_REFUSAL","code":"FILESYSTEM_PACKAGE_PATH_MISMATCH"})

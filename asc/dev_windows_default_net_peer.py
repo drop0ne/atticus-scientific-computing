@@ -14,6 +14,7 @@ from .dev_windows_default_net_child import PROTOCOLS, ROUTES, marker
 SERVICE_ID = "29c80de8-6cc9-4c26-9052-eb2bba9cb7ab"
 PEER_SCOPE = "ASC_DEFAULT_PROFILE_ISOLATED_PEER_V1"
 MAX_MESSAGE = 8192
+ARITHMETIC_SESSIONS = 8  # Seven reviewed requests and one request at the byte limit.
 PEER_CELLS = tuple(route + "_" + p for route in ROUTES if route.endswith("unicast") for p in PROTOCOLS)
 
 
@@ -129,7 +130,7 @@ def serve(stream, topology):
                     any(p is not None and (type(p) is not int or not 1 <= p <= 65535) for p in ports.values())):
                 raise ValueError("Incorrect source-port record")
             send_message(stream, {cell: receive(endpoints[cell], cell, ports[cell], phase) for cell in PEER_CELLS})
-    send_message(stream, {"listeners_closed": True})
+    send_message(stream, {"listeners_closed": all(endpoint.fileno() == -1 for endpoint in endpoints.values())})
 
 
 def main():
@@ -144,12 +145,16 @@ def main():
         listener.bind((socket.HV_GUID_PARENT, SERVICE_ID))
         listener.listen(1)
         listener.settimeout(120)
-        # Two independent profile runs create separate fresh receiver sockets.
-        for _ in range(2):
+        for _ in range(ARITHMETIC_SESSIONS):
             stream, _ = listener.accept()
             with stream:
                 stream.settimeout(90)
-                serve(stream, observe_guest_topology())
+                try:
+                    serve(stream, observe_guest_topology())
+                except (EOFError, OSError, ValueError):
+                    # A failed worker still consumes its slot. Its fresh listeners
+                    # close before the next independent worker can connect.
+                    continue
 
 
 if __name__ == "__main__":

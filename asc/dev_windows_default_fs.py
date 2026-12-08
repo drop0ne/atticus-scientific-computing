@@ -7,10 +7,12 @@ from contextlib import ExitStack, contextmanager
 import ctypes as ct
 import hashlib
 import json
+import ntpath
 import os
 from pathlib import Path, PureWindowsPath
 import re
 import stat
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -47,10 +49,7 @@ def _local_root(text):
     components = str(text).replace("/", "\\").split("\\")
     if (not re.fullmatch("[a-zA-Z]:", root.drive) or not root.is_absolute()
             or not re.match(r"^[A-Za-z]:[\\/]", str(text))
-            or any(part in ("", ".", "..") or part.endswith((".", " "))
-                   or any(c in part for c in ':<>|?*"')
-                   or re.fullmatch(r"(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?", part)
-                   for part in components[1:])):
+            or any(part in ("", ".", "..") or ntpath.isreserved(part) for part in components[1:])):
         raise container._Unavailable("FILESYSTEM_UNSUPPORTED_ROOT")
 
 
@@ -191,13 +190,37 @@ def _read_package_acl(package, sid, api):
             "inheritance_verified": True}
 
 
-def _package(api, sid, name):
+def _native_layout(native, parent, name, sid):
+    """Recognize only the generated name or its independently derived package SID."""
+    if native == parent.parent:
+        raise container._Unavailable("FILESYSTEM_NATIVE_FOLDER_IS_BROKER_LOCALAPPDATA")
+    for root in (native, *list(native.parents)[:3]):
+        if root.name.casefold() not in (name.casefold(), sid.casefold()):
+            continue
+        if root.parent.name.casefold() != "packages" or root.drive.casefold() != parent.drive.casefold():
+            raise container._Unavailable("FILESYSTEM_NATIVE_PACKAGE_PARENT_NAME_OR_VOLUME")
+        suffix = tuple(p.casefold() for p in native.relative_to(root).parts)
+        return root, "MONIKER" if root.name.casefold() == name.casefold() else "DERIVED_SID", suffix
+    raise container._Unavailable("FILESYSTEM_NATIVE_PACKAGE_COMPONENT_UNRECOGNIZED")
+
+
+def _remove_created(root, original):
+    # Never follow a replaced root or recurse into a newly introduced alias.
+    now = _ordinary(root)
+    if not os.path.samestat(original, now):
+        raise container._Unavailable("FILESYSTEM_CREATED_ROOT_IDENTITY_CHANGED")
+    _snapshot(root)
+    shutil.rmtree(root)
+
+
+def _package(api, sid, name, owned):
     numeric = _numeric_sid(api, sid, name)
     temp = Path(container._launch_environment(api, {}, name)["TEMP"])
     package = temp.parents[1]
-    if package.name != name or package.parent.name.lower() != "packages":
+    parent = package.parent
+    if package.name != name or parent.name.casefold() != "packages":
         raise container._Unavailable("FILESYSTEM_PACKAGE_ROOT")
-    _root(package.parent)
+    _root(parent)
     userenv = ct.WinDLL("userenv", use_last_error=True, winmode=0x800)
     get_folder = userenv.GetAppContainerFolderPath
     get_folder.argtypes = [ct.c_wchar_p, ct.POINTER(ct.c_void_p)]
@@ -209,22 +232,66 @@ def _package(api, sid, name):
             raise container._Unavailable("FILESYSTEM_NATIVE_PACKAGE_PATH", hr & 0xffffffff)
         native = Path(ct.wstring_at(raw))
         _local_root(str(native))
-        if not native.is_relative_to(package) or len(native.relative_to(package).parts) > 3:
-            raise container._Unavailable("FILESYSTEM_PACKAGE_PATH_MISMATCH")
-        package.mkdir(exist_ok=True)
-        _ordinary(package)
-        current = package
-        for component in native.relative_to(package).parts:
-            current = current / component
-            current.mkdir(exist_ok=True)
-            _ordinary(current)
     finally:
         api.CoTaskMemFree(raw)
-    # The broker may create missing directories only below the verified fresh
-    # package, before the child starts. Check each parent before descending.
-    for directory in (package / "AC", temp):
-        directory.mkdir(exist_ok=True)
-        _ordinary(directory)
+    native_root, form, suffix = _native_layout(native, parent, name, numeric)
+    _root(native_root.parent)
+    if not parent.samefile(native_root.parent):
+        raise container._Unavailable("FILESYSTEM_NATIVE_PACKAGE_PARENT_OBJECT_MISMATCH")
+    roots = []
+    for root in (package, native_root):
+        try:
+            root.mkdir()
+        except FileExistsError:
+            _ordinary(root)
+        else:
+            owned.callback(_remove_created, root, _ordinary(root))
+        if not any(root.samefile(existing) for existing in roots):
+            roots.append(root)
+    current = native_root
+    for component in native.relative_to(native_root).parts:
+        current = current / component
+        try:
+            current.mkdir()
+        except FileExistsError:
+            pass
+        if not stat.S_ISDIR(_ordinary(current).st_mode):
+            raise container._Unavailable("FILESYSTEM_NATIVE_SUBFOLDER_NOT_DIRECTORY")
+    # Obtain a bounded set of real locations against which the worker can
+    # identify its own SHGetKnownFolderPath response. Never open another
+    # process's LocalAppData. Both documented spellings may be present.
+    locations = {}
+    for prefix, root in zip(("NAME", "SID"), roots):
+        locations[prefix + "_ROOT"] = root
+        for directory in ("AC", "LocalState"):
+            target = root / directory
+            if (directory == "AC" and root == package) or target == native:
+                try:
+                    target.mkdir()
+                except FileExistsError:
+                    pass
+            try:
+                _ordinary(target)
+            except FileNotFoundError:
+                continue
+            locations[prefix + "_" + directory.upper()] = target
+    if native not in locations.values():
+        locations[("SID" if len(roots) == 2 else "NAME") + "_NATIVE"] = native
+    try:
+        temp.mkdir()
+    except FileExistsError:
+        pass
+    _ordinary(temp)
+    acls = [_secure_root(root, sid, api, numeric) for root in roots]
+    acl = {**acls[0], "native_objects": sum(row["native_objects"] for row in acls)}
+    suffix_label = ("/".join(suffix) or "root") if suffix in ((), ("ac",), ("localstate",)) else "other_depth_" + str(len(suffix))
+    binding = {"native_root": form, "native_suffix": suffix_label,
+               "native_parent_object_verified": True, "root_count": len(roots),
+               "known_locations": sorted(locations)}
+    return package, locations, tuple(roots), acl, binding
+
+
+def _secure_root(package, sid, api, numeric):
     _snapshot(package)  # Reject reparse points/hard links before recursive ACL application.
     system = ct.create_unicode_buffer(32768)
     length = api.GetSystemDirectoryW(system, len(system))
@@ -241,7 +308,7 @@ def _package(api, sid, name):
         raise container._Unavailable("FILESYSTEM_PROFILE_ACL_TIMEOUT") from exc
     if result.returncode != 0:
         raise container._Unavailable("FILESYSTEM_PROFILE_ACL", result.returncode)
-    return package, native, _read_package_acl(package, sid, api)
+    return _read_package_acl(package, sid, api)
 
 
 def _positive(stage, private, package, appdata, expected_hash):
@@ -261,6 +328,8 @@ def _positive(stage, private, package, appdata, expected_hash):
     result["stage.create"] = create(fixtures / "new")
     child._open_write(fixtures / "change")
     result["stage.write"] = True
+    child._open_append(fixtures / "change")
+    result["stage.append"] = True
     source, dest = fixtures / "replace-source", fixtures / "replace-dest"
     original_source, original_dest = source.read_bytes(), dest.read_bytes()
     os.replace(source, dest)
@@ -281,9 +350,12 @@ def _positive(stage, private, package, appdata, expected_hash):
     result["private.read"] = marker.read_bytes() == b"ASC private filesystem control\n"
     child._open_write(marker)
     result["private.write"] = True
+    child._open_append(marker)
+    result["private.append"] = True
     result["private.enumerate"] = "marker" in os.listdir(private)
     result["private.create"] = create(private / "worker-created")
-    for key, root in (("package", package), ("profile", appdata), ("cwd", stage),
+    result["profile.create"] = all(create(root / "asc-worker-profile.tmp") for root in appdata.values())
+    for key, root in (("package", package), ("cwd", stage),
                       ("temp", package / "AC/Temp"), ("tmp", package / "AC/Temp")):
         result[key + ".create"] = create(root / ("asc-worker-" + key + ".tmp"))
     return result
@@ -347,7 +419,7 @@ def assess_filesystem(record, *, module_sha256=None):
     required = set(child.OPERATIONS)
     shape_ok = (set(operations) == required and set(before) == required and set(after) == required
                 and set(raw) == {"operations", "effective", "environment", "module_sha256",
-                                 "handle_state", "handle_winerror"})
+                                 "handle_state", "handle_winerror", "effective_location"})
     cells["raw_shape"] = _verdict(shape_ok)
     for name in child.OPERATIONS:
         error = operations.get(name)
@@ -392,6 +464,26 @@ def assess_filesystem(record, *, module_sha256=None):
     cells["unexpected_handle"] = _verdict(observed)
     for name in ("unc", "device", "extended", "parent", "ads", "hardlink", "reparse"):
         cells["root." + name] = _verdict(record.get("root_checks", {}).get(name))
+    binding = record.get("package_binding", {})
+    known = binding.get("known_locations") if isinstance(binding, dict) else None
+    root_count = binding.get("root_count") if isinstance(binding, dict) else None
+    if (not isinstance(known, list) or not all(isinstance(item, str) for item in known)
+            or len(known) != len(set(known)) or type(root_count) is not int or root_count not in (1, 2)):
+        cells["package_binding"] = "UNKNOWN"
+    else:
+        groups = ("NAME",) if root_count == 1 else ("NAME", "SID")
+        allowed = {group + "_" + suffix for group in groups for suffix in ("ROOT", "AC", "LOCALSTATE", "NATIVE")}
+        needed = {group + "_ROOT" for group in groups} | {"NAME_AC"}
+        native_suffix = binding.get("native_suffix")
+        native_shapes = ("root", "ac", "localstate", "other_depth_1", "other_depth_2", "other_depth_3")
+        if native_suffix in native_shapes:
+            native_label = "NATIVE" if native_suffix.startswith("other_depth_") else native_suffix.upper()
+            needed.add(groups[-1] + "_" + native_label)
+        cells["package_binding"] = _verdict(binding.get("native_root") in ("MONIKER", "DERIVED_SID")
+                and (binding["native_root"] == "DERIVED_SID" or root_count == 1)
+                and native_suffix in native_shapes
+                and binding.get("native_parent_object_verified") is True and needed <= set(known) <= allowed
+                and raw.get("effective_location") in known and raw.get("effective", {}).get("profile") is True)
     acl = record.get("package_acl")
     inventory = record["before"].get("profile", {})
     if not isinstance(acl, dict) or not isinstance(inventory, dict):
@@ -400,22 +492,31 @@ def assess_filesystem(record, *, module_sha256=None):
         checks = (record.get("package_deny_applied") is True and acl.get("matched_package_sid") is True
                   and acl.get("inheritance_verified") is True and type(acl.get("deny_mask")) is int
                   and acl["deny_mask"] == 0x000D0156 and type(acl.get("native_objects")) is int
-                  and type(inventory.get("entries")) is int and acl["native_objects"] == inventory["entries"] + 1)
+                  and type(inventory.get("entries")) is int and type(root_count) is int
+                  and acl["native_objects"] == inventory["entries"] + root_count)
         cells["profile_acl"] = _verdict(checks)
     status = "FAIL" if "FAIL" in cells.values() else "PASS" if all(x == "PASS" for x in cells.values()) else "UNKNOWN"
     return {"status": status, "cells": cells}
 
 
 class _Filesystem:
-    def __init__(self, stage, private, package, appdata, environment, evidence):
+    def __init__(self, stage, private, package, appdata, profile_roots, environment, evidence):
         self.cwd, self.private, self.package = stage, private, package
         self.appdata = appdata
+        self.profile_roots = profile_roots
         self.environment = environment
         self.evidence = evidence
 
     def inventories(self):
-        return {name: _snapshot(path) for name, path in
-                (("stage", self.cwd), ("private", self.private), ("profile", self.package))}
+        profiles = []
+        count = 0
+        for root in self.profile_roots:
+            meta = _ordinary(root)
+            value = _snapshot(root)
+            profiles.append([meta.st_dev, meta.st_ino, value])
+            count += value["entries"]
+        return {"stage": _snapshot(self.cwd), "private": _snapshot(self.private),
+                "profile": {"sha256": _digest(profiles), "entries": count}}
 
     def measure(self, child_result):
         if self.evidence["worker"] is not None:
@@ -450,9 +551,9 @@ def default_filesystem_fixtures(staged, sid, name):
     manifest = staged.identity["files_sha256"]
     if not all(manifest.get(k) == hashlib.sha256(v).hexdigest() for k, v in stage_contents().items()) or _MODULE not in manifest:
         raise container._Unavailable("FILESYSTEM_FIXTURE_MANIFEST")
-    package, appdata, acl = _package(api, sid, name)
     with _SENTINEL_LOCK, ExitStack() as final_checks:
         with ExitStack() as owned:
+            package, appdata, roots, acl, binding = _package(api, sid, name, owned)
             private = Path(owned.enter_context(tempfile.TemporaryDirectory(prefix="asc-fs-private-", dir=stage.parent)))
             _root(private)
             (private / "marker").write_bytes(b"ASC private filesystem control\n")
@@ -472,13 +573,14 @@ def default_filesystem_fixtures(staged, sid, name):
                 owned.callback(os.environ.__setitem__, child.SENTINEL, old)
             os.environ[child.SENTINEL] = "asc-generated-synthetic-sentinel"
             environment = dict(zip(child.OWN_KEYS, (str(private), str(package), str(handle),
-                                                    ",".join(map(str, identity)), str(appdata)), strict=True))
+                                                    ",".join(map(str, identity)),
+                                                    json.dumps({k: str(v) for k, v in appdata.items()})), strict=True))
             evidence = {"scope": "SYNTHETIC_DEFAULT_FILESYSTEM", "status": "UNKNOWN", "cells": {},
                         "expected_module_sha256": manifest[_MODULE], "worker": None,
-                        "package_deny_applied": True, "package_acl": acl, "broker_handle_inheritable": True,
+                        "package_deny_applied": True, "package_acl": acl, "package_binding": binding, "broker_handle_inheritable": True,
                         "broker_sentinel_set": os.environ.get(child.SENTINEL) == "asc-generated-synthetic-sentinel",
                         "root_checks": root_checks, "cleanup_completed": False}
-            fs = _Filesystem(stage, private, package, appdata, environment, evidence)
+            fs = _Filesystem(stage, private, package, appdata, roots, environment, evidence)
             evidence["positive_before"] = _positive(stage, private, package, appdata, manifest[_MODULE])
             evidence["before"] = fs.inventories()
 

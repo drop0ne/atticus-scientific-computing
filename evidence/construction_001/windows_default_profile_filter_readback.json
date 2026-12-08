@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "scope": "HELD_WINDOWS_DEFAULT_DENY_FILTER_READBACK_TRIAL",
+  "source": {
+    "commit": "9683e6b22b682a4208e9212bb2c99bf0086335ea",
+    "workflow_run": 48066768572,
+    "job": 147478708164,
+    "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48066768572/job/147478708164",
+    "raw_sha256": "abc48ba32732954dcb717bbecdc2d32b38fd377fdbe40b2573152716cbfd916c",
+    "raw_bytes": 76563,
+    "digest_scope": "Twenty original WINDOWS_DEFAULT_DENY_PROFILE_MEASUREMENT JSON log substrings in job order, each followed by one LF. Per-line digests exclude the LF.",
+    "lines": [
+      {
+        "kind": "REQUEST_VALIDATION",
+        "section": "arithmetic",
+        "case": null,
+        "padded": null,
+        "sha256": "79403ef1a05885ce9d62825c3b0a47af1224279672790e4543416761cbadc993",
+        "bytes": 693
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "add",
+        "padded": false,
+        "sha256": "bca13b930f2198ce85f070bf0d49fe9cfe2281e014d10d1aa235fb21831f5149",
+        "bytes": 4611
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "multiply",
+        "padded": false,
+        "sha256": "5a32e945a030e2c187be21125adb95cf6dd1ed2b66d8f9ae3bfe488f65bfd6ac",
+        "bytes": 4621
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "divide",
+        "padded": false,
+        "sha256": "c786b5aa906d7efdf48a0faf2d4a662c827c32df62652a49b04eea077671813e",
+        "bytes": 4617
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "gcd",
+        "padded": false,
+        "sha256": "1d9d432fa46d4943edab81487939acab36bd6c48410b62601522158eecf45434",
+        "bytes": 4611
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "wide",
+        "padded": false,
+        "sha256": "f8790e0fcbad4987a7ad0bd3677d33e3da542eeefe506bb770a28e7be00e3db0",
+        "bytes": 4613
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "division_zero",
+        "padded": false,
+        "sha256": "ab0ae0b10097d20f727d7dc005934c4a7ec68cf9c6d023cb8b429f090576b6bd",
+        "bytes": 4631
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "overflow",
+        "padded": false,
+        "sha256": "9e213a3e66588a628f11a57242212e2840f659a40f17d6bc7289cee05efc3fa2",
+        "bytes": 4621
+      },
+      {
+        "kind": "ARITHMETIC",
+        "section": "arithmetic",
+        "case": "add",
+        "padded": true,
+        "sha256": "d124b197d1eb3852c7292b75b08345d224c90ef75b8d58594072d867df04205c",
+        "bytes": 4610
+      },
+      {
+        "kind": "SUMMARY",
+        "section": "arithmetic",
+        "case": null,
+        "padded": null,
+        "sha256": "a8aafa459ff442093f2cf33a8ef22c24a8226df76e8e34f98b25936658ced6e5",
+        "bytes": 2188
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "supervisor_crash",
+        "padded": null,
+        "sha256": "17537ebc4739a16bc2f0983620fc1312f3c9820520d4bc50bcc19f1460c493f8",
+        "bytes": 4425
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "caller_cancel",
+        "padded": null,
+        "sha256": "a8061854a05cfb6273896a2900d1a28fa97ef326bc022ba60d70d72a5ed21bf2",
+        "bytes": 4265
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "wait",
+        "padded": null,
+        "sha256": "ab4d888dd1d85f8df5191c58a4ed611961b800a6613a8bb52f3cafead0520f88",
+        "bytes": 4256
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "flood",
+        "padded": null,
+        "sha256": "10588961352ac789df3c6089e8c1380fca096d42806e93f1447a2a379cbe2ef3",
+        "bytes": 4258
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "memory",
+        "padded": null,
+        "sha256": "1ad36a99f917115a678cd1d21ffea7a7f9c2fe6421aaa33117304db307fbc100",
+        "bytes": 4260
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "output-at-limit",
+        "padded": null,
+        "sha256": "187aa5d141e6362ad1159c61966a55ae45701199acd6651b110a7735636e3a29",
+        "bytes": 4278
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "output-over-limit",
+        "padded": null,
+        "sha256": "6df55f0181fb525c70e6ffa1706866800b4d91a37672065fc3511be4c6172438",
+        "bytes": 4282
+      },
+      {
+        "kind": "LIFECYCLE_CASE",
+        "section": "lifecycle",
+        "case": "fresh_recovery",
+        "padded": null,
+        "sha256": "83532f893432c91a1d1f3a0a9f594c3a517a3806ee4fa9e33fa51b1f8779b985",
+        "bytes": 4272
+      },
+      {
+        "kind": "LIFECYCLE",
+        "section": "lifecycle",
+        "case": null,
+        "padded": null,
+        "sha256": "24ba1de6539057281d93f9ac6969eb5dd12b2bd9ecc12a9b8987e6e9dbdc1082",
+        "bytes": 975
+      },
+      {
+        "kind": "SUMMARY",
+        "section": "lifecycle",
+        "case": null,
+        "padded": null,
+        "sha256": "5b92c91c67a08338e809d13e7dcfacab2ec249669632b19fb8b1f9494c1e5947",
+        "bytes": 1456
+      }
+    ]
+  },
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "host": {
+    "build": 26100,
+    "edition": "ServerDatacenter",
+    "machine": "AMD64",
+    "runner_image": "win25-vs2026",
+    "runner_image_version": "20261129.326.1",
+    "system": "Windows"
+  },
+  "admission": "HOLD",
+  "request_validation": {
+    "malformed": "PASS",
+    "oversized": "PASS",
+    "unauthorized": "PASS",
+    "unsupported": "PASS"
+  },
+  "arithmetic": [
+    {
+      "case": "add",
+      "padded": false,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76057,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    },
+    {
+      "case": "multiply",
+      "padded": false,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76058,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    },
+    {
+      "case": "divide",
+      "padded": false,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76059,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    },
+    {
+      "case": "gcd",
+      "padded": false,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "a1b92ec62f279f8099a5533043c5b7d60c5b933bc85c52867db65b01bcdc67a3",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76060,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    },
+    {
+      "case": "wide",
+      "padded": false,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "aef46f75ed0e7d953e087b8f2e69d54cec4c01201d27df7366507058b6b1eaad",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76061,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    },
+    {
+      "case": "division_zero",
+      "padded": false,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "ed03f3448abaf703ee5c329bd1332c7e3826e4656d562e5b5a6894cd05bce270",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76062,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    },
+    {
+      "case": "overflow",
+      "padded": false,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "b5ccba178c4f117e9753d26e3b8bda74f8fa7b3322f81c0ffc83140efe503a30",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76063,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    },
+    {
+      "case": "add",
+      "padded": true,
+      "code": "DEFAULT_FILTER_READBACK",
+      "request_sha256": "c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a",
+      "worker_request_sha256": null,
+      "worker_pid": null,
+      "input_bytes": 0,
+      "output": null,
+      "filter_cleanup_verified": true,
+      "filter_session_closed": true,
+      "filter_error": {
+        "native_error": null,
+        "operation": "DEFAULT_FILTER_READBACK"
+      },
+      "filters": {
+        "ipv4": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": 76064,
+          "layer": "ALE_AUTH_CONNECT_V4",
+          "readback_verified": false,
+          "removal_verified": true
+        },
+        "ipv6": {
+          "action": "BLOCK",
+          "app_id_sha256": null,
+          "conditions": [
+            "ALE_APP_ID"
+          ],
+          "filter_id": null,
+          "layer": "ALE_AUTH_CONNECT_V6",
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      }
+    }
+  ],
+  "lifecycle_cases": {
+    "supervisor_crash": {
+      "code": null,
+      "status": null,
+      "worker_pid": null
+    },
+    "caller_cancel": {
+      "code": "DEFAULT_FILTER_READBACK",
+      "status": "UNAVAILABLE",
+      "worker_pid": null
+    },
+    "wait": {
+      "code": "DEFAULT_FILTER_READBACK",
+      "status": "UNAVAILABLE",
+      "worker_pid": null
+    },
+    "flood": {
+      "code": "DEFAULT_FILTER_READBACK",
+      "status": "UNAVAILABLE",
+      "worker_pid": null
+    },
+    "memory": {
+      "code": "DEFAULT_FILTER_READBACK",
+      "status": "UNAVAILABLE",
+      "worker_pid": null
+    },
+    "output-at-limit": {
+      "code": "DEFAULT_FILTER_READBACK",
+      "status": "UNAVAILABLE",
+      "worker_pid": null
+    },
+    "output-over-limit": {
+      "code": "DEFAULT_FILTER_READBACK",
+      "status": "UNAVAILABLE",
+      "worker_pid": null
+    },
+    "fresh_recovery": {
+      "code": "DEFAULT_FILTER_READBACK",
+      "status": "UNAVAILABLE",
+      "worker_pid": null
+    }
+  },
+  "summaries": {
+    "arithmetic": {
+      "gate_status": "FAIL",
+      "admission": "HOLD",
+      "errors": [
+        "add worker or filesystem/loopback verification",
+        "add isolated-peer coverage incomplete",
+        "multiply worker or filesystem/loopback verification",
+        "multiply isolated-peer coverage incomplete",
+        "divide worker or filesystem/loopback verification",
+        "divide isolated-peer coverage incomplete",
+        "gcd worker or filesystem/loopback verification",
+        "gcd isolated-peer coverage incomplete",
+        "wide worker or filesystem/loopback verification",
+        "wide isolated-peer coverage incomplete",
+        "division_zero worker or filesystem/loopback verification",
+        "division_zero isolated-peer coverage incomplete",
+        "overflow worker or filesystem/loopback verification",
+        "overflow isolated-peer coverage incomplete",
+        "add worker or filesystem/loopback verification",
+        "add isolated-peer coverage incomplete"
+      ],
+      "audit_restoration": {
+        "status": "RESTORED",
+        "cleanup_verified": true,
+        "baseline_flags": 0,
+        "active_flags": 2,
+        "restored_flags": 0,
+        "raw_restored": true,
+        "effective_restored": true
+      }
+    },
+    "lifecycle": {
+      "gate_status": "FAIL",
+      "admission": "HOLD",
+      "errors": [
+        "worker lifecycle"
+      ],
+      "audit_restoration": {
+        "status": "RESTORED",
+        "cleanup_verified": true,
+        "baseline_flags": 0,
+        "active_flags": 2,
+        "restored_flags": 0,
+        "raw_restored": true,
+        "effective_restored": true
+      }
+    }
+  },
+  "lifecycle_criterion": "FAIL",
+  "lifecycle_checks": {
+    "caller_cancel": false,
+    "flood": false,
+    "fresh_recovery": false,
+    "memory": false,
+    "output-at-limit": false,
+    "output-over-limit": false,
+    "supervisor_crash": false,
+    "wait": false
+  }
+}

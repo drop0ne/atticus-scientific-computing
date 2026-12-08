@@ -1,9 +1,11 @@
 """Exercise the fixed developer envelope and output edges without simulating OS policy."""
 import hashlib
 import json
+from pathlib import Path
 import sys
+import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from asc import dev_windows_default_worker as worker
 from asc import dev_windows_transport as transport
@@ -12,6 +14,33 @@ from asc.dev_arithmetic import compute_trusted
 
 
 class DefaultTransportTests(unittest.TestCase):
+    def test_failed_guardian_setup_is_timed_without_worker_activity(self):
+        from asc.dev_windows_default_lifecycle import Guardian
+        wire = transport.transport_request("add")
+        guard = Mock(spec=Guardian)
+        guard.supervisor_alive.return_value = True
+        with (patch.object(worker, "_selected", return_value=True),
+              patch.object(worker, "_host_identity", return_value={}),
+              patch.object(worker.container, "_WinAPI", side_effect=worker.container._Unavailable("TEST_SETUP")),
+              patch.object(worker.time, "monotonic_ns", side_effect=[2, 5, 11, 13, 21])):
+            row = worker._run_guarded_default(wire, "arithmetic", guard)
+        self.assertEqual(row["code"], "TEST_SETUP")
+        usage = row["usage"]
+        self.assertEqual((usage["setup_wall_ns"], usage["cleanup_wall_ns"], usage["guardian_trial_wall_ns"]), (6, 8, 19))
+        for key in ("execution_wall_ns", "evidence_collection_wall_ns", "supervisor_replay_wall_ns", "worker_pid"):
+            self.assertIsNone(usage[key])
+
+    def test_require_each_native_root_gone_and_fail_closed_on_errors(self):
+        with tempfile.TemporaryDirectory() as folder:
+            present = Path(folder)
+            absent = present / "removed"
+            self.assertTrue(worker._roots_removed((absent,)))
+            self.assertFalse(worker._roots_removed((absent, present)))
+            self.assertFalse(worker._roots_removed(()))
+            inaccessible = Mock()
+            inaccessible.lstat.side_effect = PermissionError
+            self.assertFalse(worker._roots_removed((inaccessible,)))
+
     def test_boundary_uses_observed_stderr_and_rejects_unknown_prefix(self):
         image = "staged-python.exe"
         for mode, total in (("output-at-limit", 65536), ("output-over-limit", 65537)):

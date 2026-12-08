@@ -18,3 +18,24 @@ python tools/run_windows_default_profile.py --disposable-runner --section lifecy
 In the prepared lab, select `ASC_DISPOSABLE_OFFLINE_DEFAULT_NETWORK=1` and append `--require-isolated-peer` to the arithmetic command. The strict mode requires the two routed families and the routed mapped-address cases. Without a verified peer, these cases must be reported as unexecuted. The two supplemental mapped-loopback checks do not fill the routed cells.
 
 Each arithmetic measurement includes the request digest, worker digest, native observations, measured commit charge, stream bytes, elapsed time and independently checked result. A successful mathematical check may coexist with a withheld external result. Neither the hosted diagnostic nor offline replay changes the admission state. Raw sockets, inbound listening, multicast and service-mediated networking stay outside this work packet. General Windows dispatch and production acceptance remain on hold.
+
+
+## R29 coverage tracker
+
+Profile admission is **HOLD**. The grid covers ten required network cells on each identified build. Capture the actual per-cell verdicts from a pinned native receipt. The two mapped-loopback probes in the diagnostic are supplemental.
+
+| Destination | TCP evidence required | UDP evidence required |
+| --- | --- | --- |
+| IPv4 loopback | Positive controls plus attributable worker denial | Positive controls plus attributable worker denial |
+| Native IPv6 loopback | Positive controls plus attributable worker denial | Positive controls plus attributable worker denial |
+| Isolated IPv4 peer | Verified two-system fixture and exact flow | Verified two-system fixture and exact flow |
+| Isolated IPv6 peer | Verified two-system fixture and exact flow | Verified two-system fixture and exact flow |
+| IPv4-mapped peer | Mapped application address and observed Windows family | Mapped application address and observed Windows family |
+
+A hosted runner with no verified peer leaves six required routed cells `NOT_RUN`. A controlled attempt without attributable evidence is `UNKNOWN`. File and environment receipts record the individual stage, broker-private, inherited-handle, profile and temporary-directory cases. Lifecycle receipts record cancellation after readiness, deadline, configured output and commit limits, partial setup, supervisor termination and filter retention through worker reaping. A follow-up request checks reuse. The independent verifier must reject modified results or enforcement evidence. Keep incomplete and contradictory observations attached to their original revision.
+
+At the first measured revision, four malformed, oversized, unsupported or unauthorized request fixtures were rejected as expected. All eight arithmetic trials stopped before launch with `FILESYSTEM_PACKAGE_PATH_MISMATCH`. No worker PID, result or scoped socket operation was observed. All ten worker network cells and the worker filesystem probes were unexecuted. All eight lifecycle checks failed their criterion. The audit settings were restored in both dedicated sections. The older R28 filtered fixture passed independently. These results do not qualify the candidate on that Windows build. [Initial failure projection and original log digests](../evidence/construction_001/windows_default_profile_initial.json)
+
+The initial implementation was measured at `120ec1dd57d8e49779240c7b5ef7f29bd12a0f13`. The Windows foundation job ran the PowerShell topology logic against seven synthetic route and switch configurations. Live host and guest observations are required for routed traffic. Review dedicated native diagnostics separately and rerun on each subsequent exact head. [Native foundation](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48066213609/job/147476807867) · [Initial dedicated measurements](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48066213609/job/147476807585)
+
+The second candidate reached native WFP setup on all eight arithmetic cases. Verification of the first IPv4 filter returned `DEFAULT_FILTER_READBACK`. Each installed filter was removed, the session closed, and no worker launched or supplied a PID. The IPv6 filter had no assigned ID. All ten required worker flow cells remained unexecuted, and the lifecycle and arithmetic summary gates failed. Both audit windows restored their original flags. [Second failure and filter IDs](../evidence/construction_001/windows_default_profile_filter_readback.json)

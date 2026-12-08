@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R28",
+  "checkpoint_id": "ASC-CP-20261208-R29",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,9 +57,13 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R27.json",
-    "sha256": "62939f67aa2e69714e6cd10ded631689b9383850cc46eedf9e4d447795fef587",
-    "digest_scope": "Exact downloaded file bytes"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R28.json",
+    "drive_id": "17jjhLFQuQpdURhfcrelkmulRbjTNy2ce",
+    "sha256": "46b9bdf6d549dbb8f60dfbaaf2c6049a08da852eb90a36018e14b0595132d205",
+    "bytes": 86775,
+    "digest_scope": "Exact downloaded file bytes",
+    "main": "ef31df07178c3f8dd10a3414a7db7460428f7bd1",
+    "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
     "README.md",
@@ -181,11 +185,11 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Dedicated Windows verification matched Security event 5157 to both deliberately installed filter IDs. The separate unforced arithmetic process returned 1/6 with no corresponding drop for either protocol. The general rational solver is available to trusted developers with independent solution-set verification. R28 measured the confined arithmetic worker under temporary loopback filters. TCP recorded FILTER_ID_5157_VERIFIED and UDP recorded FILTER_ID_5157_VERIFIED.",
+      "progress": "R28 measured the confined arithmetic worker under deliberately installed IPv4 loopback filters. PR 30 merged the default-deny design. PR 31 implements a named, held candidate with disposable Windows diagnostics, ordinary no-launch refusal and independent receipt checks. The R29 coverage tracker records the scope of native measurements.",
       "remaining": [
-        "Independently review a bounded Windows developer worker profile with default-deny outbound network policy. Verify the intended host and OS coverage, IPv4 and IPv6, protocol scope, scoped filesystem access, resource limits, cancellation, cleanup and repeatability before considering a separate admission decision.",
-        "General Windows dispatch and untrusted execution remain on hold pending independent isolation verification. Production release requires the existing dependency, scientific acceptance and release gates.",
-        "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
+        "Read the candidate tracker. Reproduce the two dedicated arithmetic/lifecycle sections and replay each returned result, filter identity, resource and cleanup measurement. Inspect the exact submitted-head and main CI records separately.",
+        "Run the six routed TCP/UDP cells, including mapped IPv4, on an independently verified disposable internal Hyper-V peer. Verify the peer identity and fixed route on both systems. Retain per-cell NOT_RUN or UNKNOWN until measured.",
+        "Require all intended build, network, filesystem, resource and lifecycle gates before a separate explicit admission decision. General Windows dispatch, untrusted execution, reference data and production dependency gates remain held."
       ]
     },
     {
@@ -335,20 +339,51 @@
     }
   ],
   "verified_continuation": {
-    "main": "84d7c9047da08c4a515fe27d8a57bd97d45e7f20",
-    "tested_pr_head": "68d0d26d85e9b333ee9a510ee21e749c6ec3d61f",
-    "pr": 29,
+    "main": "f63dacb40c1e3ebe8a43588977538dd4aa787d4e",
+    "tested_pr_head": "b8710c771e32a2f96a9cc22defac9d3d85be60e7",
+    "pr": 30,
+    "scope": "Default-deny design packet and resumption link",
     "ci_runs": [
-      47991029755,
-      47991029766,
-      47991202589,
-      47991202593
+      48064082174,
+      48064082384,
+      48064851341,
+      48064851392
     ],
-    "status": "MERGED_VERIFIED"
+    "status": "MERGED_VERIFIED_AFTER_SAME_REVISION_RETRY",
+    "linux_push_history": {
+      "run": 48064851341,
+      "initial_failed_job": 147472069153,
+      "test": "test_cancel_during_execution_and_then_run_again",
+      "observed": "DEADLINE_EXCEEDED before readiness acknowledgement",
+      "successful_retry_job": 147473577260,
+      "underlying_cause": "UNKNOWN"
+    }
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
     "path": "state/workspace_construction.json",
     "status": "DEVELOPER_MILESTONE_IMPLEMENTED"
+  },
+  "candidate_implementation": {
+    "pr": 31,
+    "base": "f63dacb40c1e3ebe8a43588977538dd4aa787d4e",
+    "initial_measured_head": "120ec1dd57d8e49779240c7b5ef7f29bd12a0f13",
+    "foundation_run": 48066213609,
+    "dedicated_job": 147476807585,
+    "symbolic_run": 48066213587,
+    "initial_native_status": "FAILED_BEFORE_WORKER_LAUNCH",
+    "hosted_peer_coverage": "HOLD_PENDING_ISOLATED_PEER",
+    "admission": "HOLD",
+    "public_execution": false,
+    "untrusted_execution": false,
+    "guide": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
+    "lab_guide": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+    "initial_evidence": "evidence/construction_001/windows_default_profile_initial.json",
+    "filter_readback_trial": {
+      "commit": "9683e6b22b682a4208e9212bb2c99bf0086335ea",
+      "job": 147478708164,
+      "disposition": "FAILED_BEFORE_WORKER_LAUNCH",
+      "evidence": "evidence/construction_001/windows_default_profile_filter_readback.json"
+    }
   }
 }

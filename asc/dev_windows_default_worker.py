@@ -1,5 +1,5 @@
 """Opt-in Windows developer candidate for the seven reviewed framed scalar fixtures."""
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import ctypes
 import hashlib
 import json
@@ -8,6 +8,7 @@ from pathlib import Path
 import platform
 import re
 import sys
+import time
 
 from . import dev_windows_appcontainer as container
 from . import dev_windows_job as jobs
@@ -39,7 +40,9 @@ def _record(payload, case, workload):
             "untrusted_execution": False, "limits": plan_resources(payload)["effective_limits"],
             "observations": {"ready": False, "job_termination_requested": False},
             "usage": {"worker_pid": None, "worker_reaped": False, "input_bytes": 0, "output_bytes": 0,
-                      "stdout_bytes": 0, "stderr_bytes": 0, "wall_ns": None, "execution_wall_ns": None, "exit_code": None},
+                      "stdout_bytes": 0, "stderr_bytes": 0, "wall_ns": None, "execution_wall_ns": None, "exit_code": None,
+                      "setup_wall_ns": None, "evidence_collection_wall_ns": None, "cleanup_wall_ns": None,
+                      "guardian_trial_wall_ns": None, "supervisor_replay_wall_ns": None},
             "identity": {}, "filter_control": {}, "cleanup_completed": False, "output": None,
             "request_sha256": hashlib.sha256(payload).hexdigest(), "worker_request_sha256": None,
             "checks": dict.fromkeys(("mathematical", "numerical", "physical", "empirical"), "NOT_RUN")}
@@ -79,13 +82,15 @@ def run_default_profile_trial(payload=None, *, disposable_runner=False, workload
         return row
     from .dev_windows_default_lifecycle import supervise_default_trial
     row = supervise_default_trial(payload, workload, cancel)
-    if row.get("profile_status") == "PASS" or row.get("output") is not None:
+    releasing = row.get("profile_status") == "PASS" or row.get("output") is not None
+    if releasing or (workload == "arithmetic" and row.get("profile_status") in ("HOLD", "FAIL")):
         # The guardian's terminal record now includes filter removal and reap.
         # Recompute each component before releasing an outcome to this caller.
         from .dev_windows_default_check import assess_worker
-        verification = assess_worker(row, payload)
-        if (verification["status"] != "RECORDED" or verification["network"] != "PASS"
-                or verification["filesystem"] != "PASS"):
+        with _timed(row["usage"], "supervisor_replay_wall_ns"):
+            verification = assess_worker(row, payload, require_supervisor_replay=False)
+        if releasing and (verification["status"] != "RECORDED" or verification["network"] != "PASS"
+                          or verification["filesystem"] != "PASS"):
             row.update(status="ERROR", code="DEFAULT_PROFILE_REPLAY_FAILED", profile_status="FAIL",
                        output=None, worker_request_sha256=None)
             row["checks"] = dict.fromkeys(row["checks"], "NOT_RUN")
@@ -144,6 +149,31 @@ def _host_identity():
             "runner_image": image_tag("ImageOS"), "runner_image_version": image_tag("ImageVersion")}
 
 
+@contextmanager
+def _timed(usage, key):
+    """Retain elapsed monotonic time for both normal completion and failed attempts."""
+    start = time.monotonic_ns()
+    try:
+        yield
+    finally:
+        usage[key] = time.monotonic_ns() - start
+
+
+def _roots_removed(roots):
+    """Only an actual missing-directory result demonstrates root removal."""
+    if not roots:
+        return False
+    for root in roots:
+        try:
+            root.lstat()
+        except FileNotFoundError:
+            continue
+        except OSError:
+            return False
+        return False
+    return True
+
+
 def _run_guarded_default(payload, workload, guardian):
     """Execute inside the process that owns the dynamic policy and observes Job exit."""
     case, request = _case(payload, workload)
@@ -156,34 +186,51 @@ def _run_guarded_default(payload, workload, guardian):
     if not isinstance(guardian, Guardian) or not guardian.supervisor_alive():
         row["code"] = "DEFAULT_GUARDIAN_UNVERIFIED"
         return row
-    obs = row["observations"]
-    row["host"] = _host_identity()
+    obs, usage = row["observations"], row["usage"]
+    started = time.monotonic_ns()
+    cleanup_started = fs = None
     try:
-        api, native = container._WinAPI(), jobs._native()
-        system = ctypes.create_unicode_buffer(32768)
-        if not 0 < api.GetSystemDirectoryW(system, len(system)) < len(system):
-            raise container._Unavailable("SYSTEM_DIRECTORY")
-        with (default_network_endpoints() as endpoints,
-              container._temporary_profile(api) as (sid, name),
-              stage_python(sid, name, structured=True, network_probe=True, default_profile=True) as staged):
-            if staged.identity.get("pre_launch_readback") is not True:
-                raise container._Unavailable("STAGE_PRE_LAUNCH_UNVERIFIED")
-            with default_filesystem_fixtures(staged, sid, name) as fs:
-                obs["default_filesystem"] = fs.evidence
-                env = {"SystemRoot": str(Path(system.value).parent), **endpoints.environment, **fs.environment}
-                with _required_policy(staged, row["filter_control"]):
+        try:
+            with ExitStack() as owned:
+                try:
+                    with _timed(usage, "setup_wall_ns"):
+                        row["host"] = _host_identity()
+                        api, native = container._WinAPI(), jobs._native()
+                        system = ctypes.create_unicode_buffer(32768)
+                        if not 0 < api.GetSystemDirectoryW(system, len(system)) < len(system):
+                            raise container._Unavailable("SYSTEM_DIRECTORY")
+                        endpoints = owned.enter_context(default_network_endpoints())
+                        sid, name = owned.enter_context(container._temporary_profile(api))
+                        staged = owned.enter_context(stage_python(sid, name, structured=True, network_probe=True,
+                                                                   default_profile=True))
+                        if staged.identity.get("pre_launch_readback") is not True:
+                            raise container._Unavailable("STAGE_PRE_LAUNCH_UNVERIFIED")
+                        fs = owned.enter_context(default_filesystem_fixtures(staged, sid, name))
+                        obs["default_filesystem"] = fs.evidence
+                        env = {"SystemRoot": str(Path(system.value).parent), **endpoints.environment, **fs.environment}
+                        owned.enter_context(_required_policy(staged, row["filter_control"]))
                     data, failure = transport._launch(api, native, fs.cwd, staged, sid, name, env,
                                                       payload, guardian, row, guardian=guardian)
                     if not failure:
-                        reply = _checked_reply(data, row, request)
-                        obs["default_filesystem"] = fs.measure(reply["filesystem"])
-                        obs["default_network"] = endpoints.measure(
-                            reply["network"], pid=row["usage"]["worker_pid"], executable=staged.executable,
-                            start_ns=obs["resume_utc_ns"], end_ns=obs["reaped_utc_ns"],
-                            filters=row["filter_control"]["filters"])
-            if fs.evidence.get("cleanup_completed") is not True:
-                raise container._Unavailable("DEFAULT_FILESYSTEM_CLEANUP_UNVERIFIED")
-        if staged.identity.get("post_run_readback") is not True or staged.executable.parent.exists():
+                        with _timed(usage, "evidence_collection_wall_ns"):
+                            reply = _checked_reply(data, row, request)
+                            obs["default_filesystem"] = fs.measure(reply["filesystem"])
+                            obs["default_network"] = endpoints.measure(
+                                reply["network"], pid=usage["worker_pid"], executable=staged.executable,
+                                start_ns=obs["resume_utc_ns"], end_ns=obs["reaped_utc_ns"],
+                                filters=row["filter_control"]["filters"])
+                finally:
+                    cleanup_started = time.monotonic_ns()
+        finally:
+            # The outer AppContainer deletion has now run, even if another owned
+            # resource raised during setup or cleanup. Never publish local roots.
+            if fs is not None:
+                fs.evidence["profile_roots_removed"] = _roots_removed(fs.profile_roots)
+        if fs.evidence.get("profile_roots_removed") is not True:
+            raise container._Unavailable("DEFAULT_PROFILE_ROOT_CLEANUP_UNVERIFIED")
+        if fs.evidence.get("cleanup_completed") is not True:
+            raise container._Unavailable("DEFAULT_FILESYSTEM_CLEANUP_UNVERIFIED")
+        if staged.identity.get("post_run_readback") is not True or not _roots_removed((staged.executable.parent,)):
             raise container._Unavailable("DEFAULT_STAGE_CLEANUP_UNVERIFIED")
         obs["stage_pre_post_verified"] = True
         row["cleanup_completed"] = True
@@ -208,4 +255,9 @@ def _run_guarded_default(payload, workload, guardian):
         row.update(code="DEFAULT_PROFILE_CONTROL_UNAVAILABLE", native_error=getattr(exc, "winerror", None))
     except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
         row.update(status="ERROR", code="INVALID_DEFAULT_PROFILE_EVIDENCE")
+    finally:
+        ended = time.monotonic_ns()
+        if cleanup_started is not None:
+            usage["cleanup_wall_ns"] = ended - cleanup_started
+        usage["guardian_trial_wall_ns"] = ended - started
     return row

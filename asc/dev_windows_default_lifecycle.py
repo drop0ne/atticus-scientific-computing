@@ -178,6 +178,7 @@ class Guardian:
             if complete:
                 self._mark("FILTERS_REMOVED")
             else:
+                row["observations"]["pre_cleanup_code"] = row.get("code")
                 row.update(status="ERROR", code="GUARDIAN_CLEANUP_UNVERIFIED", output=None, worker_request_sha256=None)
                 row["checks"] = dict.fromkeys(row["checks"], "NOT_RUN")
         elif row.get("output") is not None or row.get("status") == "SUCCESS":
@@ -197,8 +198,13 @@ def _records(stream, ready, tick=lambda: None):
                 messages.put(line)
                 if not line or len(line) > _MAX_MESSAGE:
                     return
+                data = json.loads(line, object_pairs_hook=unique_object)
+                if type(data) is not dict or data.get("event") != "READY":
+                    return
         except (OSError, ValueError):
             messages.put(b"")
+        finally:
+            stream.close()
 
     threading.Thread(target=drain, daemon=True).start()
     deadline = time.monotonic() + 90
@@ -269,8 +275,8 @@ def _launch_guardian(payload, workload, cancel, *, forwarding=False, on_ready=No
             # Never kill the independent policy owner. Its job must be reaped before filter teardown.
             api.SetEvent(event)
             child.stdin.close()
-            if child.stdout is not None:
-                child.stdout.close()
+            # The bounded reader owns stdout; synchronous close could wait on
+            # its BufferedReader lock during a watchdog or quarantine.
 
 
 def supervise_default_trial(payload, workload, cancel=None):
@@ -319,11 +325,15 @@ def crash_trial_receipt():
 
         try:
             result = _records(supervisor.stdout, interrupt)
+            if not handles:
+                # The supervisor forwards the guardian's exit status after wait().
+                # Leave both helpers to exit normally on a structured prestart refusal.
+                observer["supervisor_exit_code"] = supervisor.wait(timeout=10)
+                observer["supervisor_returned_after_guardian_wait"] = observer["supervisor_exit_code"] == 0
             for key, handle in handles.items():
                 observer[key + "_signaled_on_return"] = api.WaitForSingleObject(handle, 5000) == 0
             return {"observer": observer, "receipt": result}
         finally:
-            supervisor.stdout.close()
             if supervisor.poll() is None:
                 # Even startup failure targets only our owned supervisor. Its guardian retains policy.
                 supervisor.kill()

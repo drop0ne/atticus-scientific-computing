@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R28",
-  "next_action": "Independently review a bounded Windows developer worker profile with default-deny outbound network policy. Verify the intended host and OS coverage, IPv4 and IPv6, protocol scope, scoped filesystem access, resource limits, cancellation, cleanup and repeatability before considering a separate admission decision.",
+  "checkpoint": "ASC-CP-20261208-R29",
+  "next_action": "Reproduce the held Windows profile from its exact revision. Complete its native coverage matrix on a verified offline Hyper-V host and peer before a separate profile admission decision.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -504,11 +504,20 @@
     "admission": "HOLD",
     "ordinary_execution": false,
     "production_enabled": false,
+    "untrusted_execution": false,
     "implementation": "asc/dev_windows_default_worker.py",
     "verifier": "asc/dev_windows_default_check.py",
     "guide": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
     "measurement": "tools/run_windows_default_profile.py",
     "isolated_peer_guide": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
-    "native_evidence": "NOT_RUN"
+    "native_evidence": {
+      "initial_attempt": "FAIL_BEFORE_WORKER_LAUNCH",
+      "initial_revision": "120ec1dd57d8e49779240c7b5ef7f29bd12a0f13",
+      "initial_evidence": "evidence/construction_001/windows_default_profile_initial.json",
+      "initial_sha256_lf": "db3976123c90194c2756f674822edf31c10521b2cdf96217d19fe4c09e05bfc0",
+      "filter_readback_evidence": "evidence/construction_001/windows_default_profile_filter_readback.json",
+      "filter_readback_sha256_lf": "cd6d31eea43f835f72fb6315b2c5621d2d086cf15a6d4891cf3da7e9c946be7c",
+      "routed_measurements": "NOT_RUN"
+    }
   }
 }

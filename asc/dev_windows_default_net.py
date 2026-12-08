@@ -1,6 +1,7 @@
 """Default-profile evidence for fixed dual-stack loopback and independently isolated unicast."""
 from contextlib import contextmanager, ExitStack, closing
 import ipaddress
+import os
 import socket
 
 from . import dev_windows_default_net_events as events
@@ -116,6 +117,12 @@ class _Endpoints:
                             for route in ROUTES for proto in PROTOCOLS}
 
     def _open_peer(self, owned):
+        # Hosted measurements select the loopback fixture. Only the separately
+        # selected, offline host may inspect a guest or open its control channel.
+        if (os.environ.get("GITHUB_ACTIONS") == "true" or
+                os.environ.get("ASC_DISPOSABLE_OFFLINE_DEFAULT_NETWORK") != "1"):
+            self.routed["reason"] = "OFFLINE_PEER_NOT_SELECTED"
+            return
         facts = topology.observe_peer_topology()
         self.routed["host"] = topology.public_topology(facts)
         if facts["status"] != "PASS":
