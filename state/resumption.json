@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R18",
+  "checkpoint_id": "ASC-CP-20261207-R19",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,9 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R17.json",
-    "sha256": "683b5e66479964ac9e296e2e7fef218c0fda278490cdb5e57d1df621d14fda2b"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R18.json",
+    "sha256": "65449429f5bfc1d148a02d0a432f4df0617bd9ca0b6ebcdb454cc94744c3676c",
+    "digest_scope": "Canonical UTF-8 checkpoint text read back from the native Google document"
   },
   "bootstrap": [
     "README.md",
@@ -153,7 +154,8 @@
         "docs/DEVELOPER_WORKER.md",
         "state/developer_acceptance.json",
         "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md",
-        "docs/WINDOWS_WORKER_CONSTRUCTION.md"
+        "docs/WINDOWS_WORKER_CONSTRUCTION.md",
+        "docs/WINDOWS_APPCONTAINER_TRIAL.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -165,9 +167,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R17 verified the Linux worker. The fixed Windows Job Object trial measures native controls. Consult its exact-revision CI receipt for each observed outcome.",
+      "progress": "Six native Windows Job Object controls passed at R18. R19 probes token identity, protected-file access and IPv4 loopback with independent status for each observation.",
       "remaining": [
-        "Read the Windows Job Object trial receipt for the current revision. Verify file and network confinement independently. Verify all controls together on the fixed arithmetic path before enabling a Windows worker.",
+        "Read the exact Windows receipts for each control. Keep the Windows supervised arithmetic API unavailable until the pinned arithmetic worker itself meets the complete resource, I/O, cancellation and independent result checks.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -318,13 +320,13 @@
     }
   ],
   "verified_continuation": {
-    "main": "25753f61b8390323f119e5c346754c55c1ceec53",
-    "pr": 18,
+    "main": "bd0996601fb1aca627222cb9770c1fa1252833c2",
+    "pr": 19,
     "ci_runs": [
-      47965064588,
-      47965064534,
-      47965221210,
-      47965221116
+      47970489943,
+      47970489944,
+      47970682248,
+      47970682339
     ],
     "status": "MERGED_VERIFIED"
   },

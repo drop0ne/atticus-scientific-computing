@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "Historical observations from Windows CI. Each result applies only to its tested revision.",
+  "observations": [
+    {
+      "tested_head": "266507d33d02d4055a530fe09fe0f4f6b3d938d6",
+      "workflow_run": 47970453000,
+      "job": 147154900401,
+      "foundation_conclusion": "failure",
+      "trial": {
+        "code": "PROCESS_CREATE",
+        "native_error": 203,
+        "observations": {
+          "positive_exit_code": 85,
+          "positive_loopback_accepted": true
+        },
+        "production_enabled": false,
+        "status": "UNAVAILABLE",
+        "trial": "ASC-WINDOWS-APPCONTAINER-001",
+        "untrusted_execution": false
+      }
+    },
+    {
+      "tested_head": "77e004122a728db3715dbc5318389504c8b7ce0b",
+      "workflow_run": 47970823953,
+      "job": 147156164275,
+      "foundation_conclusion": "failure",
+      "trial": {
+        "code": "RESOURCE_DENIAL_INCONCLUSIVE",
+        "observations": {
+          "bootstrap_environment_keys": [
+            "ASC_MARKER",
+            "ASC_PORT",
+            "LOCALAPPDATA",
+            "PSModulePath",
+            "SystemRoot",
+            "TEMP",
+            "TMP",
+            "windir"
+          ],
+          "cleanup_completed": true,
+          "positive_exit_code": 85,
+          "positive_loopback_accepted": true,
+          "restricted_exit_code": 88,
+          "restricted_loopback_accepted": false,
+          "token": {
+            "capability_count": 0,
+            "is_appcontainer": true,
+            "package_sid_matches": true
+          }
+        },
+        "production_enabled": false,
+        "status": "UNAVAILABLE",
+        "trial": "ASC-WINDOWS-APPCONTAINER-001",
+        "untrusted_execution": false
+      }
+    }
+  ]
+}

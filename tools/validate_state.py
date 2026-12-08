@@ -254,6 +254,12 @@ def validate(root=ROOT):
             and trial.get("arithmetic_worker") == "UNAVAILABLE"
             and all(trial.get(key) is False for key in ("public_execution", "untrusted_execution", "production_enabled"))):
         raise ValueError("Invalid Windows control trial scope")
+    access_trial = construction.get("windows_appcontainer_trial", {})
+    if not (d.get("windows_appcontainer_scope") == "FIXED_DIAGNOSTIC_ONLY"
+            and access_trial.get("scope") == "FIXED_DIAGNOSTIC_ONLY"
+            and access_trial.get("windows_supervised_arithmetic") == "UNAVAILABLE"
+            and all(access_trial.get(k) is False for k in ("untrusted_execution", "production_enabled"))):
+        raise ValueError("Invalid AppContainer trial scope")
     resumption = load("resumption.json", root)
     if (construction.get("checkpoint") != resumption.get("checkpoint_id")
             or resumption["workspace_construction"].get("status") != construction["status"]):

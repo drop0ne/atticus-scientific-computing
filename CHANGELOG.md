@@ -30,3 +30,4 @@
 - Implement four trusted developer-only exact arithmetic operations, independent arithmetic oracles and reproducible analytic examples. Bind foundation and symbolic PR checks to the submitted revision.
 - Add a measured Linux x86-64 worker for trusted exact arithmetic, platform-specific refusal, control probes and versioned developer acceptance. Refresh the symbolic dependency review and preserve its production hold.
 - Add a fixed Windows Job Object control trial, native evidence, cross-platform refusal tests and the R18 resumption checkpoint.
+- Add Windows AppContainer identity, protected-file and controlled IPv4 loopback diagnostics with separate observations and R19 resumption evidence.

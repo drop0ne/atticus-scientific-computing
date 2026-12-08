@@ -4,6 +4,7 @@ Microsoft Learn: https://learn.microsoft.com/windows/win32/secauthz/implementing
 https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation
 https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-deleteappcontainerprofile
 https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath
+https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationgetappcontainerconfig
 """
 import ctypes as C
 from ctypes import wintypes as W
@@ -25,7 +26,7 @@ import uuid
 # from explicit ACCESS_DENIED and WSAEACCES observations.
 _SCRIPT = r"""
 $ErrorActionPreference = 'Stop'
-$f = 0; $n = 0
+$f = 0; $n = 65533
 try {
     $data = [IO.File]::ReadAllBytes($env:ASC_MARKER)
     if (($data.Length -eq 1) -and ($data[0] -eq 42)) { $f = 1 }
@@ -34,20 +35,26 @@ try {
     if (($cause -is [UnauthorizedAccessException]) -and
         (($cause.HResult -band 65535) -eq 5)) { $f = 2 }
 }
-$client = [Net.Sockets.TcpClient]::new([Net.Sockets.AddressFamily]::InterNetwork)
+$client = $null
 try {
+    $client = [Net.Sockets.TcpClient]::new([Net.Sockets.AddressFamily]::InterNetwork)
     $connect = $client.BeginConnect([Net.IPAddress]::Loopback, [int]$env:ASC_PORT, $null, $null)
-    if ($connect.AsyncWaitHandle.WaitOne(3000)) {
+    if ($connect.AsyncWaitHandle.WaitOne(5000)) {
         $client.EndConnect($connect)
-        $n = 1
+        $n = 0
+    } else {
+        $n = 65534
     }
 } catch {
     $cause = $_.Exception.GetBaseException()
-    if (($cause -is [Net.Sockets.SocketException]) -and ($cause.NativeErrorCode -eq 10013)) { $n = 2 }
+    if (($cause -is [Net.Sockets.SocketException]) -and
+        ($cause.NativeErrorCode -gt 0) -and ($cause.NativeErrorCode -lt 65533)) {
+        $n = $cause.NativeErrorCode
+    }
 } finally {
-    $client.Close()
+    if ($null -ne $client) { $client.Close() }
 }
-exit (80 + 4*$f + $n)
+exit (0x41000000 + 65536*$f + $n)
 """
 
 
@@ -83,6 +90,10 @@ class _Capabilities(C.Structure):
                 ("count", W.DWORD), ("reserved", W.DWORD)]
 
 
+class _SidAndAttributes(C.Structure):
+    _fields_ = [("sid", C.c_void_p), ("attributes", W.DWORD)]
+
+
 class _WinAPI:
     """Declare the small subset of Win32 calls needed by the experiment."""
 
@@ -97,6 +108,8 @@ class _WinAPI:
         declarations = [
             (shell, "SHGetKnownFolderPath", C.c_long, [ptr, dword, handle, pptr]),
             (ole, "CoTaskMemFree", None, [ptr]),
+            (k32, "GetProcessHeap", handle, []),
+            (k32, "HeapFree", boolean, [handle, dword, ptr]),
             (k32, "GetDriveTypeW", W.UINT, [W.LPCWSTR]),
             (k32, "GetSystemDirectoryW", W.UINT, [W.LPWSTR, W.UINT]),
             (k32, "InitializeProcThreadAttributeList", boolean, [ptr, dword, dword, C.POINTER(C.c_size_t)]),
@@ -167,6 +180,35 @@ def _close(api, handle):
 
 def _free_sid(api, sid):
     _checked(not api.FreeSid(sid), "PACKAGE_SID_FREE")
+
+
+def _loopback_policy(api, sid):
+    """Read this package's exemption membership without retaining other identities."""
+    try:
+        dll = C.WinDLL("FirewallAPI", use_last_error=True, winmode=0x800)
+        get_config = dll.NetworkIsolationGetAppContainerConfig
+    except (OSError, AttributeError) as exc:
+        return {"status": "UNAVAILABLE", "error": getattr(exc, "winerror", None)}
+    rows = C.POINTER(_SidAndAttributes)()
+    count = W.DWORD()
+    get_config.argtypes = [C.POINTER(W.DWORD), C.POINTER(C.POINTER(_SidAndAttributes))]
+    get_config.restype = W.DWORD
+    heap = api.GetProcessHeap()
+    _checked(heap, "EXEMPTION_PROCESS_HEAP")
+    try:
+        rc = get_config(C.byref(count), C.byref(rows))
+        if rc or (count.value and not rows):
+            return {"status": "UNAVAILABLE", "error": rc}
+        matches = any(api.EqualSid(sid, rows[i].sid) for i in range(count.value))
+        return {"status": "EXEMPT" if matches else "NOT_EXEMPT", "error": None}
+    finally:
+        if rows:
+            freed = True
+            for i in range(count.value):
+                if rows[i].sid and not api.HeapFree(heap, 0, rows[i].sid):
+                    freed = False
+            if not api.HeapFree(heap, 0, rows) or not freed:
+                raise _Unavailable("EXEMPTION_BUFFER_CLEANUP")
 
 
 def _stop_process(api, handle):
@@ -246,6 +288,7 @@ def _run_restricted(api, env, cwd, observations):
         observations["token"] = observed
         if observed != {"is_appcontainer": True, "package_sid_matches": True, "capability_count": 0}:
             raise _Unavailable("TOKEN_IDENTITY_MISMATCH")
+        observations["loopback_policy"] = _loopback_policy(api, sid)
         _checked(api.ResumeThread(proc.thread) == 1, "PROBE_RESUME")
         if api.WaitForSingleObject(proc.handle, 15000) != 0:
             raise _Unavailable("PROBE_WAIT")
@@ -254,27 +297,55 @@ def _run_restricted(api, env, cwd, observations):
         return code.value
 
 
-def _assess(code, connected):
-    """Classify the fixed exit protocol; a generic I/O failure proves no denial."""
-    file_result, net_result = divmod(code - 80, 4)
-    if connected:
+def _decode_probe(code):
+    """Keep native socket errors separate from the application's bounded wait."""
+    if code >> 16 not in (0x4100, 0x4101, 0x4102):
+        return {"exit_code": code, "file": "UNKNOWN", "socket": "INVALID_PROTOCOL", "winsock_error": None}
+    file_result = ("UNKNOWN", "READ_OK", "ACCESS_DENIED")[code // 65536 - 0x4100]
+    native = code & 65535
+    socket_result = {0: "CONNECTED", 65534: "WAIT_EXPIRED", 65533: "OTHER_EXCEPTION"}.get(native, "WINSOCK_ERROR")
+    return {"exit_code": code, "file": file_result, "socket": socket_result,
+            "winsock_error": native if socket_result == "WINSOCK_ERROR" else None}
+
+
+def _assess(probe, accepted, policy):
+    """Classify measured access, explicit errors and inconclusive observations."""
+    if accepted or probe["file"] == "READ_OK" or probe["socket"] == "CONNECTED":
         return "FAIL", "RESOURCE_ACCESS_OBSERVED"
-    if file_result not in (0, 1, 2) or net_result not in (0, 1, 2):
-        return "UNAVAILABLE", "PROBE_STARTUP_OR_PROTOCOL"
-    if file_result == 1 or net_result == 1:
-        return "FAIL", "RESOURCE_ACCESS_OBSERVED"
-    if file_result == 2 and net_result == 2:
-        return "PASS", "FILE_ACCESS_DENIED_AND_LOOPBACK_WSAEACCES"
-    return "UNAVAILABLE", "RESOURCE_DENIAL_INCONCLUSIVE"
+    if probe["file"] != "ACCESS_DENIED":
+        return "UNAVAILABLE", "FILE_DENIAL_UNVERIFIED"
+    if probe["socket"] == "WINSOCK_ERROR" and probe["winsock_error"] == 10013:
+        if policy == "NOT_EXEMPT":
+            return "PASS", "FILE_ACCESS_DENIED_AND_LOOPBACK_WSAEACCES"
+        return "HOLD", "LOOPBACK_POLICY_UNCONFIRMED"
+    return "HOLD", "LOOPBACK_DENIAL_UNCONFIRMED"
+
+
+def _accept_pending(listener, timeout):
+    if not select.select([listener], [], [], timeout)[0]:
+        return False
+    client, _ = listener.accept()
+    client.close()
+    return True
+
+
+def _positive_control(command, env, cwd, listener):
+    baseline = subprocess.run(command, env=env, cwd=cwd, shell=False, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15,
+                              creationflags=subprocess.CREATE_NO_WINDOW)
+    probe = _decode_probe(baseline.returncode)
+    probe["listener_accepted"] = _accept_pending(listener, 1)
+    probe["passed"] = probe["file"] == "READ_OK" and probe["socket"] == "CONNECTED" and probe["listener_accepted"]
+    return probe
 
 
 def run_appcontainer_trial():
     """Run one fixed desktop trial. Return measured status; never grant dispatch.
 
-    PASS requires a successful unconfined control, queried no-capability token
-    and package SID, Windows access-denied errors for both synthetic targets,
-    and completed cleanup. Unsupported platforms and inconclusive checks yield
-    UNAVAILABLE. FAIL records actual contrary resource access.
+    PASS requires two successful positive controls bracketing the run, the expected
+    no-capability token, denied file read, no loopback exemption, explicit socket
+    access denial and cleanup. HOLD preserves scoped evidence when network denial
+    is inconclusive. FAIL indicates observed access.
     """
     result = {"trial": "ASC-WINDOWS-APPCONTAINER-001", "status": "UNAVAILABLE",
               "code": "UNSUPPORTED_PLATFORM", "observations": {},
@@ -301,21 +372,19 @@ def run_appcontainer_trial():
             env = {"SystemRoot": str(cwd.parent), "windir": str(cwd.parent),
                    "PSModulePath": str(Path(command[0]).parent / "Modules"),
                    "ASC_MARKER": str(marker), "ASC_PORT": str(listener.getsockname()[1])}
-            baseline = subprocess.run(command, env=env, cwd=cwd, shell=False,
-                                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                      stderr=subprocess.DEVNULL, timeout=15,
-                                      creationflags=subprocess.CREATE_NO_WINDOW)
-            observations["positive_exit_code"] = baseline.returncode
-            if baseline.returncode != 85 or not select.select([listener], [], [], 1)[0]:
-                raise _Unavailable("POSITIVE_CONTROL")
-            client, _ = listener.accept()
-            client.close()
-            observations["positive_loopback_accepted"] = True
+            before = _positive_control(command, env, cwd, listener)
+            observations["positive_before"] = before
+            if not before["passed"]:
+                raise _Unavailable("POSITIVE_CONTROL_BEFORE")
             code = _run_restricted(api, env, cwd, observations)
-            observations["restricted_exit_code"] = code
-            connected = bool(select.select([listener], [], [], 0)[0])
-            observations["restricted_loopback_accepted"] = connected
-            status, reason = _assess(code, connected)
+            probe = _decode_probe(code)
+            probe["listener_accepted"] = _accept_pending(listener, 0)
+            observations["restricted"] = probe
+            observations["connect_wait_ms"] = 5000
+            status, reason = _assess(probe, probe["listener_accepted"], observations["loopback_policy"]["status"])
+            observations["positive_after"] = _positive_control(command, env, cwd, listener)
+            if not observations["positive_after"]["passed"] and status != "FAIL":
+                status, reason = "UNAVAILABLE", "POSITIVE_CONTROL_AFTER"
         result.update(status=status, code=reason)
         observations["cleanup_completed"] = True
     except _Unavailable as exc:
@@ -331,4 +400,4 @@ if __name__ == "__main__":
         raise SystemExit("The fixed trial takes no arguments")
     result = run_appcontainer_trial()
     print(json.dumps(result, sort_keys=True))
-    raise SystemExit({"PASS": 0, "FAIL": 1, "UNAVAILABLE": 2}[result["status"]])
+    raise SystemExit({"PASS": 0, "FAIL": 1, "UNAVAILABLE": 2, "HOLD": 2}[result["status"]])

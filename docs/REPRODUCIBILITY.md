@@ -30,3 +30,7 @@ Run `python tools/run_worker_examples.py` under the pinned interpreter. Compare 
 ## Windows Job Object trial
 
 Run `python tools/run_windows_job_trial.py` from the repository root. Retrieve the receipt for the tested revision from the Windows foundation job log. [Trial scope and interpretation](WINDOWS_WORKER_CONSTRUCTION.md).
+
+## Windows access checks
+
+Run `python -m asc.dev_windows_appcontainer` on the pinned Windows host. Read the token, file, loopback and cleanup observations independently. The [AppContainer guide](WINDOWS_APPCONTAINER_TRIAL.md) describes the supported status values and historical failures.
