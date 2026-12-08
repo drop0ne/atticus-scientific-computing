@@ -1,0 +1,13 @@
+test_axis_and_layer_identity (verified_fields.NonseparableHeatTests.test_axis_and_layer_identity) ... ok
+test_local_trace_jump_and_compensating_field_change (verified_fields.NonseparableHeatTests.test_local_trace_jump_and_compensating_field_change) ... ok
+test_one_sided_extrapolation_uses_more_than_the_face_pair (verified_fields.NonseparableHeatTests.test_one_sided_extrapolation_uses_more_than_the_face_pair) ... ok
+test_opposite_cell_heats_preserve_layer_and_total (verified_fields.NonseparableHeatTests.test_opposite_cell_heats_preserve_layer_and_total) ... ok
+test_registered_orders_and_two_direction_contact (verified_fields.NonseparableHeatTests.test_registered_orders_and_two_direction_contact) ... ok
+test_reversed_layer_assignment (verified_fields.NonseparableHeatTests.test_reversed_layer_assignment) ... ok
+test_strip_permutation_preserves_the_total (verified_fields.NonseparableHeatTests.test_strip_permutation_preserves_the_total) ... ok
+test_wrong_conductance (verified_fields.NonseparableHeatTests.test_wrong_conductance) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.042s
+
+OK

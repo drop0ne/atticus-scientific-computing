@@ -237,6 +237,9 @@ def validate_accepted_slices(root, record, tasks):
             or score.get("statistics_receipt_sha256") != accepted[FOUNDATION_SLICE]["receipt_sha256"]):
         raise ValueError("Invalid measurement slice source, scope or admission")
     _replay_accepted_statistics(root, result, score)
+    if (revision != "c6696e9557c73f6ffd62be5555071aa9c8731cbb"
+            or identity["sha256"] != "c0bc27d851a37dd74cb53fbf5cbd2acfe4b9c99b8df66ad77796fd09b710a036"):
+        raise ValueError("Scoped downstream transitions require the original accepted R37 archive")
 
     roadmap = load("statistical_roadmap.json", root)
     gates = roadmap.get("gates", {})
@@ -326,15 +329,15 @@ def validate_release_decision(root, development):
 
 def validate_interface_checkpoint(root, development, construction, stage):
     """Check the R37 inventory, preregistrations, producer identity and limits of the recorded results."""
-    from tools.numerical_cycle import FILES, identity
+    from tools.numerical_cycle import R37_FILES as FILES, identity
     from trials.interface_operations import INTERFACE_OPERATIONS
 
     run = construction.get("interface_statistics", {})
     archive = root / "evidence/interface_statistics_001"
     checkpoint = "ASC-CP-20261208-R37"
     link = "state/workspace_construction.json#interface_statistics"
-    if (run.get("checkpoint") != checkpoint or construction.get("checkpoint") != checkpoint
-            or development.get("interface_statistics") != link or stage.get("latest_evidence") != link
+    if (run.get("checkpoint") != checkpoint
+            or development.get("interface_statistics") != link or stage.get("previous_evidence") != link
             or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
             or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES"
             or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
@@ -396,6 +399,113 @@ def validate_interface_checkpoint(root, development, construction, stage):
             or package.get("platform", {}).get("separate_debian_boot") != "NOT_QUALIFIED"
             or failure.get("disposition") != "FAIL" or failure.get("historical_timeout_cause") != "UNKNOWN"):
         raise ValueError("R37 package or historical readiness outcome mismatch")
+
+
+def validate_nonseparable_checkpoint(root, development, construction, stage):
+    """Bind the R38 physical and statistical claims to the retained Linux measurements."""
+    from tools.numerical_cycle import R37_FILES, identity
+    from tools.verify_gaussian_copula import verify_study as verify_copulas
+    from tools.verify_nonseparable_heat import verify_study as verify_heat
+    from trials.r38_operations import COPULA_OPERATIONS, NONSEPARABLE_OPERATIONS
+
+    run = construction.get("nonseparable_copula", {})
+    checkpoint = "ASC-CP-20261208-R38"
+    link = "state/workspace_construction.json#nonseparable_copula"
+    archive = Path("evidence/nonseparable_copula_001")
+    operations = (*NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS)
+    expected_files = set(R37_FILES) | {op+".json" for op in operations}
+    if (construction.get("checkpoint") != checkpoint or run.get("checkpoint") != checkpoint
+            or development.get("nonseparable_copula") != link or stage.get("latest_evidence") != link
+            or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
+            or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES" or run.get("new_operations") != list(operations)
+            or run.get("original_downstream_transitions") != "evidence/interface_statistics_001/manifest.json"
+            or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
+            or run.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or any(run.get(k) != "NOT_RUN" for k in
+                   ("empirical_validation", "separately_booted_debian", "fem_execution", "offline_windows_peer"))
+            or any(run.get(k) is not False for k in
+                   ("formal_alpha_release", "production_enabled", "ordinary_native_dispatch", "untrusted_execution"))):
+        raise ValueError("R38 checkpoint, inventory or qualification boundary mismatch")
+
+    producer = "7012cc263ebfdecca0b1b8062a742dfff79f2d69"
+    manifest_path = archive/"manifest.json"
+    manifest, original = _slice_file(root/manifest_path, 65536)
+    if (manifest.get("schema") != "ASC-NUMERICAL-CYCLE-5" or manifest.get("revision") != producer
+            or original["sha256"] != "8d3e05fd935b9e2948b144902e77bac0b9ee11c3cb936bb7f83204948b05914d"
+            or run.get("evidence") != {"path":manifest_path.as_posix(), "producer_revision":producer,
+                                        "tree":manifest.get("tree"), **original}
+            or (manifest.get("system"), manifest.get("architecture")) != ("Linux", "x86_64")
+            or manifest.get("execution_authenticity_on_replay") != "UNKNOWN" or manifest.get("ordinary_dispatch") is not False
+            or set(manifest.get("captures", {})) != expected_files or run.get("receipt_count_including_manifest") != len(expected_files)+1):
+        raise ValueError("R38 source or original archive identity mismatch")
+    for filename, expected in manifest["captures"].items():
+        path = root/archive/filename
+        if not path.is_file() or identity(path) != expected:
+            raise ValueError(f"Missing or changed R38 capture: {filename}")
+
+    groups = (("nonseparable_heat", "7ed3429e8247523517106e513c3661362e90bb30",
+               "ASC-S2-NONSEPARABLE-HEAT-1", NONSEPARABLE_OPERATIONS, verify_heat),
+              ("gaussian_copula", "de632dbe76084727f8ce64d6f41364cc8faa26b7",
+               "ASC-STAT-GAUSSIAN-COPULA-1", COPULA_OPERATIONS, verify_copulas))
+    registrations = run.get("registrations", {})
+    if set(registrations) != {name for name, *_ in groups} or stage.get("nonseparable_fixture") != groups[0][2]:
+        raise ValueError("R38 preregistration inventory mismatch")
+    for name, revision, fixture_id, selectors, verify in groups:
+        fixture = f"trials/{name}_v1.json"
+        spec, content = _slice_file(root/fixture, 65536)
+        if (spec.get("id") != fixture_id or set(spec.get("operations", {})) != set(selectors)
+                or registrations[name] != {"id":fixture_id, "revision":revision, "fixture":fixture,
+                                           "sha256":content["sha256"]}):
+            raise ValueError(f"R38 preregistration mismatch: {name}")
+        gate_path = f"evidence/{name}_001_gate/manifest.json"
+        gate, gate_identity = _slice_file(root/gate_path, 65536)
+        if (run.get("entry_gate_manifests", {}).get(name) != {"path":gate_path, **gate_identity}
+                or gate.get("preregistration") != revision or gate.get("fixture_sha256") != content["sha256"]):
+            raise ValueError(f"R38 original scientific gate mismatch: {name}")
+        results = {}
+        for op in selectors:
+            receipt, _ = _slice_file(root/archive/(op+".json"), 192*1024)
+            result, source = receipt.get("result", {}), receipt.get("source", {})
+            digest = binding(result)
+            if (receipt.get("schema") != "ASC-NATIVE-TRIAL-4" or receipt.get("status") != "PASS"
+                    or receipt.get("admission") != "HOLD" or receipt.get("operation") != op
+                    or source.get("revision") != producer or source.get("tree") != manifest["tree"]
+                    or source.get("clean") is not True or source.get("sha256", {}).get(fixture) != content["sha256"]
+                    or result.get("fixture_sha256") != content["sha256"] or receipt.get("result_sha256") != digest
+                    or receipt.get("process", {}).get("terminal", {}).get("result_sha256") != digest):
+                raise ValueError(f"R38 result or producer binding mismatch: {op}")
+            results[op] = result
+        verify(results)
+
+    roadmap = load("statistical_roadmap.json", root)
+    trial = roadmap.get("gaussian_copula_trial", {})
+    if (trial.get("registration") != groups[1][1] or trial.get("status") != "VERIFIED_FIXED_SYNTHETIC_SLICE"
+            or trial.get("evidence") != link or trial.get("operations") != list(COPULA_OPERATIONS)
+            or trial.get("sample_pairs_per_operation") != 512 or trial.get("production_enabled") is not False
+            or trial.get("empirical_validation") != "NOT_APPLICABLE"):
+        raise ValueError("R38 statistical roadmap exceeds the verified copula scope")
+
+    package_path = "evidence/r38_linux_devkit_001/qualification.json"
+    package, content = _slice_file(root/package_path, 2*1024*1024)
+    attempts_path = "evidence/r38_linux_devkit_001/attempts.json"
+    attempts, _ = _slice_file(root/attempts_path, 65536)
+    failures = attempts.get("first_attempt", {})
+    log_path = Path(package_path).parent/"first_attempt.log"
+    if (attempts.get("revision") != producer or failures.get("disposition") != "VIRTUAL_ENVIRONMENT_SETUP_FAILED"
+            or not (root/log_path).is_file() or failures.get("log") != {"path":log_path.name, **identity(root/log_path)}
+            or attempts.get("second_attempt", {}).get("receipt") != {"path":"qualification.json", **content}):
+        raise ValueError("R38 package attempts differ from the original observations")
+    platform_path = "evidence/r38_platform_availability/local.json"
+    inventory, _ = _slice_file(root/platform_path, 65536)
+    if (content["sha256"] != "fb445221714d8a8984ed246d45ad80cc27ea7f887d01c87599117b8b355b243e"
+            or package.get("revision") != producer or package.get("status") != "PASS" or package.get("release") != "UNRELEASED"
+            or package.get("uninstall_checked") is not True or package.get("identical_builds") != 2
+            or package.get("platform", {}).get("separate_debian_boot") != "NOT_QUALIFIED"
+            or run.get("linux_installation") != {"path":package_path, "revision":producer, "attempts":attempts_path,
+                                                  "wheel_sha256":package.get("wheel", {}).get("sha256"), **content}
+            or run.get("platform_availability") != platform_path or inventory.get("separate_debian_boot") != "NOT_RUN"
+            or inventory.get("dolfinx_benchmark") != "NOT_RUN" or inventory.get("windows_offline_routed_laboratory") != "NOT_RUN"):
+        raise ValueError("R38 installation or platform qualification mismatch")
 
 
 def validate(root=ROOT):
@@ -471,7 +581,7 @@ def validate(root=ROOT):
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
             or roadmap.get("simulation_implemented") is not True
-            or d.get("simulation_status") != "FIXED_SPATIAL_HEAT_AND_LAYERED_POISSON"
+            or d.get("simulation_status") != "FIXED_SPATIAL_HEAT_LAYERED_POISSON_AND_NONSEPARABLE_INTERFACE"
             or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
             or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
             or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
@@ -488,7 +598,7 @@ def validate(root=ROOT):
             or roadmap["stages"][2].get("production_enabled") is not False
             or roadmap["stages"][2].get("ordinary_dispatch") is not False
             or roadmap["stages"][3]["status"] != "VERIFIED_FIXED_ROD_BENCHMARK"
-            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_LAYERED_TRANSIENT_AND_POISSON"
+            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_NONSEPARABLE_LAYERED_TRANSIENT"
             or roadmap["stages"][5]["status"] != "PLANNED"):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
@@ -540,6 +650,7 @@ def validate(root=ROOT):
             or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
         raise ValueError("Spatial heat benchmark scope mismatch")
     validate_interface_checkpoint(root, d, construction, stage)
+    validate_nonseparable_checkpoint(root, d, construction, stage)
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:

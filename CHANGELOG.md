@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- R38 adds six nonseparable heat histories with signed per-strip contact power, independent modal and energy-balance checks, and separate spatial and temporal convergence. Three Gaussian copulas preserve 1,536 actual pairs with independently checked marginal distributions, joint dependence and generator restarts. The full Linux cycle archives 36 captures and their manifest. [Heat](docs/NONSEPARABLE_HEAT.md) · [Copulas](docs/GAUSSIAN_COPULA.md) · [Original measurements](evidence/nonseparable_copula_001/manifest.json)
+
 - R37 adds a conservative cell-centered two-material heat model, per-cell and per-material energy checks, and a versioned descriptor exercised by a second fixed steady Poisson problem. Refinement, signed contact transfer and rejection of incorrect face conductance are independently checked. [Interface](docs/THERMAL_INTERFACE_BENCHMARK.md) · [Poisson](docs/THERMAL_POISSON.md)
 - Add fixed statistical axes, weighted covariance and correlation, explicit missing data, reproducible Philox sampling and restart, finite Markov transitions and scalar Ornstein–Uhlenbeck checks. Two accepted synthetic slices support bounded scoring and a directed four-tick adapter. [Statistics](docs/STATISTICAL_FOUNDATIONS.md) · [Synthetic measurement](docs/SYNTHETIC_MEASUREMENT_TRIAL.md)
 - Add a reproducible offline Linux developer wheel and install/uninstall checks for all 21 exact capability revisions. The native qualification records three runs of the existing 3,000 ms cancellation and recovery probe. The formal alpha decision and separately booted Debian qualification remain open. [Package](docs/LINUX_DEVELOPER_PACKAGE.md) · [Scientific capture manifest](evidence/interface_statistics_001/manifest.json)

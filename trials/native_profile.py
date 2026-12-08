@@ -20,15 +20,19 @@ sys.path.insert(0, str(ROOT))
 from asc.contracts import unique_object
 from asc.dev_worker_child import Filter, Instruction, checked_prctl
 from trials.interface_operations import INTERFACE_OPERATIONS
+from trials.r38_operations import COPULA_OPERATIONS, NONSEPARABLE_OPERATIONS
 from trials.spatial_operations import PLATE_OPERATIONS
 
 TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution", "sparse": "trials.sparse_stencil",
            "heat": "trials.heat_rod", "asymmetric": "trials.asymmetric_rod",
            **dict.fromkeys(PLATE_OPERATIONS, "trials.heat_plate"),
            **dict.fromkeys(INTERFACE_OPERATIONS, "trials.thermal_interface"),
+           **dict.fromkeys(NONSEPARABLE_OPERATIONS, "trials.nonseparable_heat"),
+           **dict.fromkeys(COPULA_OPERATIONS, "trials.gaussian_copula"),
            "statistics": "trials.statistical_foundations", "thermal_poisson": "trials.thermal_poisson"}
-SPARSE_SOLVES = {"thermal_poisson", "heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS, *INTERFACE_OPERATIONS, "cancel_interface"}
-SCIPY_ROLES = {"evolution", "sparse", "cancel_evolution", *SPARSE_SOLVES}
+SPARSE_SOLVES = {"thermal_poisson", "heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS, *INTERFACE_OPERATIONS,
+                *NONSEPARABLE_OPERATIONS, "cancel_interface"}
+SCIPY_ROLES = {"evolution", "sparse", "cancel_evolution", *SPARSE_SOLVES, *COPULA_OPERATIONS}
 PROBES = ("traits", "memory", "cpu", "file", "stdout", "stderr", "wait", "cancel", "malformed", "unsupported", "oversized", "cancel_evolution")
 MEMORY = 512 * 1024 * 1024
 FILE = 65536
@@ -203,13 +207,15 @@ def child():
     load_start = time.monotonic_ns()
     import numpy as np
     versions = {"numpy": np.__version__}
-    if role == "statistics":
+    if role == "statistics" or role in COPULA_OPERATIONS:
         import numpy.random
     packages = [(np, "scipy_openblas_get_num_threads64_")]
     if role in SCIPY_ROLES:
         import scipy
         if role in SPARSE_SOLVES:
             import scipy.sparse.linalg
+        elif role in COPULA_OPERATIONS:
+            import scipy.special
         elif role == "sparse":
             import scipy.sparse
         else:
@@ -249,7 +255,7 @@ def child():
         return 0
     emit({"frame": "BOUND", "request_sha256": binding})
     before = time.monotonic_ns()
-    if role in (*PLATE_OPERATIONS, *INTERFACE_OPERATIONS):
+    if role in (*PLATE_OPERATIONS, *INTERFACE_OPERATIONS, *NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS):
         result = mod.run(role)
     elif mod:
         result = mod.run()

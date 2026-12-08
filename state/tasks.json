@@ -26,7 +26,7 @@
       "id": "ASC-DEV-005",
       "title": "Scientific verification contracts and reference datasets",
       "status": "PARTIAL",
-      "progress": "Seven bounded transient/homogeneous interface runs with independent source, signed face, cell, material and global energy checks. Versioned thermal descriptors and a second fixed layered steady Poisson benchmark passed."
+      "progress": "Six fixed nonseparable two-material heat histories with tangentially varying contact flux, three-level spatial/temporal refinement, and per-cell and material heat balances."
     },
     {
       "id": "ASC-DEV-006",
@@ -38,7 +38,7 @@
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R33 tracks R32 by downloaded SHA-256, publishes Linux foundation evidence and maintains universal resumption. ASC-DOC-20261208-002 records current source map, PR #39 retry and next-cycle routing; Drive parity requires independent readback."
+      "progress": "R38 archives the fixed Linux cycle and retains R37 public predecessor hashes and original downstream acceptance. Verify the current revision, required hosted jobs and public archive readback separately."
     },
     {
       "id": "ASC-DEV-008",
@@ -68,7 +68,7 @@
       "id": "ASC-DEV-011",
       "title": "Probability, statistical and stochastic mathematical foundations",
       "status": "PARTIAL",
-      "progress": "Five covariance estimators, PSD and missingness semantics, a bound Philox stream of 512 pairs with exact restart, finite Markov powers and exact OU transition moments passed independent replay."
+      "progress": "Three fixed Gaussian copulas with negative, zero and positive latent correlation; 512 actual sample pairs per case, independently replayed joint/rank dependence, marginal checks and stream restart."
     },
     {
       "id": "ASC-DEV-012",

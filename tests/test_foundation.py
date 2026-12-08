@@ -33,15 +33,20 @@ class FoundationTests(unittest.TestCase):
             shutil.copytree(ROOT / "requirements", root / "requirements")
             # Keep the normal validator's scientific inputs available so a mutation
             # cannot pass a rejection test through an unrelated missing file.
-            evidence = Path("evidence/interface_statistics_001")
-            shutil.copytree(ROOT / evidence, root / evidence)
+            for archive in ("interface_statistics_001", "nonseparable_copula_001"):
+                evidence = Path("evidence") / archive
+                shutil.copytree(ROOT / evidence, root / evidence)
             (root/"trials").mkdir()
-            for fixture in ("thermal_interface", "thermal_poisson", "statistical_foundations", "synthetic_measurement"):
+            for fixture in ("thermal_interface", "thermal_poisson", "statistical_foundations", "synthetic_measurement",
+                            "nonseparable_heat", "gaussian_copula"):
                 filename = fixture + "_v1.json"
                 shutil.copyfile(ROOT/"trials"/filename, root/"trials"/filename)
             for original in ("interface_gate_001/manifest.json", "statistics_gate_001/manifest.json",
                              "thermal_poisson_001_gate/manifest.json", "exact_readiness_001_attempts/manifest.json",
-                             "linux_exact_devkit_001/published_debian_userland.json"):
+                             "linux_exact_devkit_001/published_debian_userland.json",
+                             "r38_linux_devkit_001/qualification.json", "r38_linux_devkit_001/attempts.json",
+                             "r38_linux_devkit_001/first_attempt.log", "nonseparable_heat_001_gate/manifest.json",
+                             "gaussian_copula_001_gate/manifest.json", "r38_platform_availability/local.json"):
                 local = root/"evidence"/original
                 local.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT/"evidence"/original, local)
@@ -51,6 +56,12 @@ class FoundationTests(unittest.TestCase):
             path.write_text(json.dumps(record), encoding="utf-8")
             with self.assertRaises(ValueError):
                 validate(root)
+
+    def test_r38_cannot_claim_independent_debian(self):
+        self.mutate("workspace_construction.json", lambda d: d["nonseparable_copula"].update(separately_booted_debian="PASS"))
+
+    def test_r38_copula_requires_all_registered_partitions(self):
+        self.mutate("statistical_roadmap.json", lambda d: d["gaussian_copula_trial"]["operations"].pop())
 
     def test_unknown_task(self):
         self.mutate("development.json", lambda d: d.update(next_task="UNKNOWN"))

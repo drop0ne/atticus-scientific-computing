@@ -1,0 +1,38 @@
+{
+  "id": "ASC-S2-NONSEPARABLE-HEAT-1",
+  "descriptor": {
+    "schema": "ASC-THERMAL-PROBLEM-2",
+    "id": "ASC-S2-NONSEPARABLE-HEAT-1",
+    "geometry": {"length_x_m": 1.0, "length_y_m": 0.5, "thickness_m": 0.025, "interface_x_m": 0.5},
+    "materials": [{"conductivity_W_m_K": 50.0, "volumetric_capacity_J_m3_K": 500000.0},
+                  {"conductivity_W_m_K": 200.0, "volumetric_capacity_J_m3_K": 2000000.0}],
+    "model": {
+      "name": "TRANSIENT_CONTACT_COSINE_SUM",
+      "reference_K": 293.15,
+      "modes": [
+        {"x_harmonic": 2, "y_harmonic": 0, "contact_scaling": "CONTINUOUS", "left_amplitude_K": 5.0, "decay_rate_per_s": 0.003},
+        {"x_harmonic": 1, "y_harmonic": 0, "contact_scaling": "INVERSE_CONDUCTIVITY", "left_amplitude_K": 3.0, "decay_rate_per_s": 0.0015},
+        {"x_harmonic": 1, "y_harmonic": 1, "contact_scaling": "INVERSE_CONDUCTIVITY", "left_amplitude_K": 8.0, "decay_rate_per_s": 0.002}
+      ]
+    },
+    "boundaries": {"x": "INSULATED", "y": "INSULATED", "thickness": "INSULATED", "interface": "PERFECT_CONTACT"},
+    "coordinates": {"location": "CELL_CENTERS", "ordering": ["time", "y", "x"]},
+    "meshes": [[4,4], [8,8], [16,16], [16,16], [16,16], [16,16]],
+    "time": {"mode": "TRANSIENT", "observations_s": [0.0, 100.0, 200.0], "step_counts": [256,256,256,8,16,32]},
+    "outputs": {"max_result_bytes": 62000, "field_unit": "K", "heat_flow_unit": "W"},
+    "limits": {"space_order": [1.15, 2.35], "time_order": [1.85, 2.15],
+      "space_time_error_fraction": 0.01, "space_max_continuum_K": [1.2, 0.40, 0.11],
+      "time_max_semidiscrete_K": [0.035, 0.009, 0.00225],
+      "space_strip_continuum_fraction": [0.12, 0.035, 0.012],
+      "initial_K": 3e-13, "fully_discrete_K": 1e-9, "trace_K": 1e-8,
+      "power_W": 2e-7, "heat_J": 2e-5, "cell_balance_J": 2e-6,
+      "material_balance_J": 4e-5, "total_balance_J": 8e-5}
+  },
+  "operations": {"nonsep_space_1": 0, "nonsep_space_2": 1, "nonsep_space_3": 2,
+                 "nonsep_time_1": 3, "nonsep_time_2": 4, "nonsep_time_3": 5},
+  "method": "CELL_CENTERED_FINITE_VOLUME_CRANK_NICOLSON_TRAPEZOIDAL_SOURCE",
+  "contact_orientation": "POSITIVE_LEFT_TO_RIGHT",
+  "source": "CONTINUUM_MODAL_TIME_DERIVATIVE_MINUS_DIFFUSION",
+  "initial": "SUM_OF_DECLARED_MODES_AT_ZERO",
+  "contact_observables": ["CENTER_FLUX_DENSITY", "STRIP_INTEGRAL", "CUMULATIVE_STRIP_HEAT"]
+}

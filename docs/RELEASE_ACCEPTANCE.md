@@ -1,5 +1,9 @@
 # ASC release acceptance
 
+## R38 installed SDK evidence
+
+The offline Linux wheel passed a fresh install, exact outputs and malformed-input checks for 21 capability revisions, installed CLI smoke and uninstall in Debian 13.7 userland. The first setup attempt and successful retry are both retained. The local platform survey could not identify an independent guest or host. Formal alpha approval, broader native dispatch and production remain held. [R38 package evidence](../evidence/r38_linux_devkit_001/qualification.json) · [Original attempts](../evidence/r38_linux_devkit_001/attempts.json) · [Platform inventory](../evidence/r38_platform_availability/local.json)
+
 ## R37 Linux exact SDK development package
 
 **Unreleased · scoped acceptance proposed December 8, 2026.** The tested artifact is an installable trusted-developer package for standard-GIL CPython 3.14.10 and Linux x86-64. The scientific and symbolic fixtures have separate execution profiles. The production registry contains zero admitted capabilities. [Package scope and reproduction](LINUX_DEVELOPER_PACKAGE.md) · [Production registry](../state/capabilities.json)

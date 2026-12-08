@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R37",
-  "next_action": "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion.",
+  "checkpoint": "ASC-CP-20261208-R38",
+  "next_action": "Preregister a face-aligned two-material transient with unequal thermal diffusivities. Derive independent coupled interface and time-evolution references before implementing the fixed solve.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -997,5 +997,77 @@
     "production_enabled": false,
     "ordinary_native_dispatch": false,
     "untrusted_execution": false
+  },
+  "nonseparable_copula": {
+    "checkpoint": "ASC-CP-20261208-R38",
+    "scientific_packet": "ASC-WP-005A",
+    "statistics_packet": "ASC-WP-011A",
+    "scope": "FIXED_TRUSTED_SYNTHETIC_FIXTURES",
+    "registrations": {
+      "nonseparable_heat": {
+        "id": "ASC-S2-NONSEPARABLE-HEAT-1",
+        "revision": "7ed3429e8247523517106e513c3661362e90bb30",
+        "fixture": "trials/nonseparable_heat_v1.json",
+        "sha256": "73d56b0de47d5d02bebb38c8ffebfaceab16e1dbc0355679397375673b6463f2"
+      },
+      "gaussian_copula": {
+        "id": "ASC-STAT-GAUSSIAN-COPULA-1",
+        "revision": "de632dbe76084727f8ce64d6f41364cc8faa26b7",
+        "fixture": "trials/gaussian_copula_v1.json",
+        "sha256": "2d7fd3e687f81dbe25d0abd77e0ec9a14d8164f85c7eb9587feb914534ebd968"
+      }
+    },
+    "evidence": {
+      "path": "evidence/nonseparable_copula_001/manifest.json",
+      "producer_revision": "7012cc263ebfdecca0b1b8062a742dfff79f2d69",
+      "tree": "0bcedc3a441728e23b57d2e9091ad482851e16bf",
+      "bytes": 5341,
+      "sha256": "8d3e05fd935b9e2948b144902e77bac0b9ee11c3cb936bb7f83204948b05914d"
+    },
+    "receipt_count_including_manifest": 37,
+    "new_operations": [
+      "nonsep_space_1",
+      "nonsep_space_2",
+      "nonsep_space_3",
+      "nonsep_time_1",
+      "nonsep_time_2",
+      "nonsep_time_3",
+      "copula_negative",
+      "copula_independent",
+      "copula_positive"
+    ],
+    "original_downstream_transitions": "evidence/interface_statistics_001/manifest.json",
+    "platform_availability": "evidence/r38_platform_availability/local.json",
+    "readiness_deadline_ms": 3000,
+    "readiness_root_cause": "UNKNOWN",
+    "execution_authenticity_on_replay": "UNKNOWN",
+    "empirical_validation": "NOT_RUN",
+    "separately_booted_debian": "NOT_RUN",
+    "fem_execution": "NOT_RUN",
+    "offline_windows_peer": "NOT_RUN",
+    "formal_alpha_release": false,
+    "production_enabled": false,
+    "ordinary_native_dispatch": false,
+    "untrusted_execution": false,
+    "linux_installation": {
+      "path": "evidence/r38_linux_devkit_001/qualification.json",
+      "revision": "7012cc263ebfdecca0b1b8062a742dfff79f2d69",
+      "wheel_sha256": "2d5d0520f05a208f3b017651e22a2afa1ff95d463aabaaff576d2b0b839c1e6a",
+      "bytes": 127374,
+      "sha256": "fb445221714d8a8984ed246d45ad80cc27ea7f887d01c87599117b8b355b243e",
+      "attempts": "evidence/r38_linux_devkit_001/attempts.json"
+    },
+    "entry_gate_manifests": {
+      "nonseparable_heat": {
+        "path": "evidence/nonseparable_heat_001_gate/manifest.json",
+        "bytes": 3430,
+        "sha256": "68a5b0581446952a98a9f64564d5f52cd31aaeb75ee5980d1da0739bf2ee6d64"
+      },
+      "gaussian_copula": {
+        "path": "evidence/gaussian_copula_001_gate/manifest.json",
+        "bytes": 1487,
+        "sha256": "a9d5f1595b4b58f26eaa818928bd9c7e65b0c9824fc8fdb6c4fb73ead45fed78"
+      }
+    }
   }
 }

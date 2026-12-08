@@ -1,0 +1,31 @@
+{
+  "id": "ASC-STAT-GAUSSIAN-COPULA-1",
+  "scope": "FIXED_BIVARIATE_SYNTHETIC_ONLY",
+  "backend": {"numpy": "2.5.5", "scipy": "1.18.1", "dtype": "float64"},
+  "operations": {
+    "copula_negative": {"rho": -0.75, "spawn_path": [381]},
+    "copula_independent": {"rho": 0.0, "spawn_path": [382]},
+    "copula_positive": {"rho": 0.75, "spawn_path": [383]}
+  },
+  "stream": {"generator": "numpy.random.Generator", "bit_generator": "Philox4x64-10",
+    "root_seed": 20261208, "key_words_little_endian": ["root_seed", "spawn_path[0]"],
+    "initial_counter": 0, "sample_pairs": 512, "chunk_pairs": 64, "restart_after_pairs": 257,
+    "ordering": "TWO_ROW_MAJOR_BINARY64_UNIFORMS_U_V_PER_PAIR",
+    "normal_transform": "R=sqrt(-2*log1p(-U)); Z0=R*cos(2*pi*V); Z1=R*sin(2*pi*V)",
+    "latent_transform": "A=Z0; B=rho*Z0+sqrt(1-rho^2)*Z1"},
+  "marginals": {"X": "UNIFORM_MINUS_2_PLUS_2: X=4*Phi(A)-2",
+    "Y": "EXPONENTIAL_UNIT_RATE: Y=-log(Phi(-B))"},
+  "continuous_reference": {"quadrant": "P(X<=0,Y<=ln(2))=1/4+asin(rho)/(2*pi)",
+    "concordance": "P((X1-X2)*(Y1-Y2)>0)=1/2+asin(rho)/pi",
+    "pairing": "DISJOINT_CONSECUTIVE_ROWS_0_1_THEN_2_3",
+    "marginal_cdfs": ["max(0,min(1,(X+2)/4))","1-exp(-Y) for Y>=0; zero below"]},
+  "joint_budget": {"family_alpha": 0.01, "comparisons": 12, "unit": "PROBABILITY",
+    "per_case": ["DKW_X","DKW_Y","HOEFFDING_QUADRANT","HOEFFDING_DISJOINT_CONCORDANCE"],
+    "bound": "sqrt(log(2*comparisons/family_alpha)/(2*m)); m=512,512,512,256 respectively",
+    "ties": "REJECT_RECORDED_TIES_IN_DISJOINT_PAIRS"},
+  "tolerances": {"transformed_absolute": 2e-12, "transformed_relative": 2e-12, "reported_probability": 2e-14},
+  "max_compact_result_bytes": 60000,
+  "restart_rule": "EXACT_SAME_RUNTIME_RAW_AND_TRANSFORMED_SUFFIX_BYTES_AND_FINAL_STATE",
+  "empirical_validation": "NOT_APPLICABLE",
+  "production_enabled": false
+}

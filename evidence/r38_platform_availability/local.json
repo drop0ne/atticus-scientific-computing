@@ -1,0 +1,66 @@
+{
+  "schema": "ASC-PLATFORM-AVAILABILITY-1",
+  "observed_date": "2026-12-08",
+  "scope": "Current executor and its configured workspace only",
+  "debian_userland": "13.7",
+  "machine": "x86_64",
+  "kernel": "6.18.64",
+  "virtualization_detector": "container-other",
+  "local_paths_present": {
+    "/dev/kvm": false,
+    "/dev/loop-control": false,
+    "/dev/loop0": false,
+    "/dev/vhost-vsock": false,
+    "/dev/fuse": false,
+    "/boot": false,
+    "/lib/modules": false,
+    "/usr/lib/uml": false,
+    "/var/lib/libvirt/images": false,
+    "/var/lib/machines": false,
+    "/sys/module/kvm": false
+  },
+  "local_program_available": {
+    "qemu-system-x86_64": false,
+    "qemu-kvm": false,
+    "qemu-img": false,
+    "linux.uml": false,
+    "uml_mconsole": false,
+    "virsh": false,
+    "virt-install": false,
+    "firecracker": false,
+    "cloud-hypervisor": false,
+    "crosvm": false,
+    "lkvm": false,
+    "systemd-vmspawn": false
+  },
+  "existing_guest_media": {
+    "checked": "Workspace, installed software, common guest-image and locally cached package roots",
+    "matches": "NONE_OBSERVED",
+    "types": [
+      "qemu-system-x86_64 executable",
+      "linux.uml kernel",
+      "vmlinuz boot kernel",
+      "qcow2",
+      "VDI",
+      "VHDX",
+      "Debian ISO"
+    ]
+  },
+  "system_fem": {
+    "python": "3.13.5",
+    "module_visible": {
+      "dolfinx": false,
+      "petsc4py": false,
+      "mpi4py": true,
+      "ffcx": false,
+      "basix": false,
+      "ufl": false
+    }
+  },
+  "mpi_launcher": "mpiexec (Open MPI) 5.0.7",
+  "separate_debian_boot": "NOT_RUN",
+  "original_3000ms_worker_in_independent_guest": "NOT_RUN",
+  "dolfinx_benchmark": "NOT_RUN",
+  "windows_offline_routed_laboratory": "NOT_RUN",
+  "limits": "No VM, guest kernel or authorized offline peer pair was available to this executor. The presence of MPI does not verify the native FEM dependency, ABI, form or execution gates."
+}

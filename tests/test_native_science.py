@@ -80,12 +80,24 @@ class NativeScienceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wire size"):
             profile.check_case(row, "heat", receipt["result"])
 
+    def test_r38_selectors_require_the_new_envelope_and_reviewed_scipy(self):
+        for role in ("copula_negative", "nonsep_space_1"):
+            with self.subTest(role=role):
+                with self.assertRaisesRegex(ValueError, "envelope"):
+                    profile.verify({"operation": role, "schema": profile.INTERFACE_ENVELOPE})
+                readiness = self.sample(role)["ready"]
+                with self.assertRaisesRegex(ValueError, "native identity"):
+                    profile.check_ready(readiness, role, profile.ceilings(role))
+
     def test_exposed_dispatch_is_finite(self):
         self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse", "heat",
                          "asymmetric", "spatial_controls", "plate_space_1", "plate_space_2", "plate_space_3",
                          "plate_time_1", "plate_time_2", "plate_time_3",
                          "interface_space_1", "interface_space_2", "interface_space_3",
                          "interface_time_1", "interface_time_2", "interface_time_3",
-                         "interface_homogeneous", "interface_controls", "thermal_poisson", "statistics"})
+                         "interface_homogeneous", "interface_controls", "thermal_poisson", "statistics",
+                         "nonsep_space_1", "nonsep_space_2", "nonsep_space_3",
+                         "nonsep_time_1", "nonsep_time_2", "nonsep_time_3",
+                         "copula_negative", "copula_independent", "copula_positive"})
         with self.assertRaisesRegex(ValueError, "UNSUPPORTED_PROFILE"):
             profile.run("/unused", "arbitrary")

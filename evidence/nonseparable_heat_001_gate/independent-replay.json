@@ -1,0 +1,129 @@
+{
+  "producer": "7012cc263ebfdecca0b1b8062a742dfff79f2d69",
+  "orders": {
+    "space": [
+      1.6946455755500307,
+      1.9299860831477675
+    ],
+    "time": [
+      2.0010499081262463,
+      2.0002622310566585
+    ]
+  },
+  "cases": {
+    "nonsep_space_1": {
+      "status": "PASS",
+      "operation": "nonsep_space_1",
+      "field_values": 48,
+      "result_bytes": 8538,
+      "max_continuum_K": 0.4820940582219464,
+      "max_semidiscrete_K": 2.7772171051765326e-07,
+      "max_fully_discrete_K": 1.1368683772161603e-13,
+      "strip_midpoint_fraction": 0.02409269596546765,
+      "strip_integral_fraction": 0.01995849087994498,
+      "strip_heat_fraction": 0.015495730561258681,
+      "max_cell_imbalance_J": 2.0600054995156825e-10,
+      "max_material_imbalance_J": 1.8826540326699615e-10,
+      "max_total_imbalance_J": 1.1084466677857563e-10,
+      "final_contact_power_range_W": [
+        -1.386762483766564,
+        3.5353749100476057
+      ]
+    },
+    "nonsep_space_2": {
+      "status": "PASS",
+      "operation": "nonsep_space_2",
+      "field_values": 192,
+      "result_bytes": 15578,
+      "max_continuum_K": 0.148933579860568,
+      "max_semidiscrete_K": 8.366725410269282e-07,
+      "max_fully_discrete_K": 1.7053025658242404e-13,
+      "strip_midpoint_fraction": 0.0063235293234333275,
+      "strip_integral_fraction": 0.005321881796754023,
+      "strip_heat_fraction": 0.004105082973440225,
+      "max_cell_imbalance_J": 1.1254996934439987e-10,
+      "max_material_imbalance_J": 1.000444171950221e-10,
+      "max_total_imbalance_J": 1.1550582712516189e-10,
+      "final_contact_power_range_W": [
+        -0.7514974888360042,
+        1.8383304617053309
+      ]
+    },
+    "nonsep_space_3": {
+      "status": "PASS",
+      "operation": "nonsep_space_3",
+      "field_values": 768,
+      "result_bytes": 42169,
+      "max_continuum_K": 0.03908489291058004,
+      "max_semidiscrete_K": 1.0279049433847831e-06,
+      "max_fully_discrete_K": 1.1368683772161603e-13,
+      "strip_midpoint_fraction": 0.001599984101550423,
+      "strip_integral_fraction": 0.0013517373760176506,
+      "strip_heat_fraction": 0.0010412223102115844,
+      "max_cell_imbalance_J": 1.0749090506578796e-10,
+      "max_material_imbalance_J": 2.2509993868879974e-11,
+      "max_total_imbalance_J": 2.0463630789890885e-11,
+      "final_contact_power_range_W": [
+        -0.3829532623581322,
+        0.9279132284868417
+      ]
+    },
+    "nonsep_time_1": {
+      "status": "PASS",
+      "operation": "nonsep_time_1",
+      "field_values": 768,
+      "result_bytes": 42165,
+      "max_continuum_K": 0.038032325613301055,
+      "max_semidiscrete_K": 0.0010535952022223682,
+      "max_fully_discrete_K": 5.684341886080802e-14,
+      "strip_midpoint_fraction": 0.001599984101550423,
+      "strip_integral_fraction": 0.0013302392900646058,
+      "strip_heat_fraction": 0.0011211723098170753,
+      "max_cell_imbalance_J": 1.2430234619387193e-10,
+      "max_material_imbalance_J": 3.558398020686582e-11,
+      "max_total_imbalance_J": 2.8535396268125623e-11,
+      "final_contact_power_range_W": [
+        -0.3829242420254033,
+        0.927864143563333
+      ]
+    },
+    "nonsep_time_2": {
+      "status": "PASS",
+      "operation": "nonsep_time_2",
+      "field_values": 768,
+      "result_bytes": 42144,
+      "max_continuum_K": 0.03882271363130485,
+      "max_semidiscrete_K": 0.00026320718421857237,
+      "max_fully_discrete_K": 5.684341886080802e-14,
+      "strip_midpoint_fraction": 0.001599984101550423,
+      "strip_integral_fraction": 0.0013463846562576972,
+      "strip_heat_fraction": 0.0010611462524746504,
+      "max_cell_imbalance_J": 1.2806822269340046e-10,
+      "max_material_imbalance_J": 7.253220246639103e-11,
+      "max_total_imbalance_J": 7.253220246639103e-11,
+      "final_contact_power_range_W": [
+        -0.38294603670517047,
+        0.9279010017667839
+      ]
+    },
+    "nonsep_time_3": {
+      "status": "PASS",
+      "operation": "nonsep_time_3",
+      "field_values": 768,
+      "result_bytes": 42191,
+      "max_continuum_K": 0.03902013097882673,
+      "max_semidiscrete_K": 6.578983669669469e-05,
+      "max_fully_discrete_K": 5.684341886080802e-14,
+      "strip_midpoint_fraction": 0.001599984101550423,
+      "strip_integral_fraction": 0.001350415311834602,
+      "strip_heat_fraction": 0.0010461443912685405,
+      "max_cell_imbalance_J": 1.1013412404281553e-10,
+      "max_material_imbalance_J": 2.1714186004828662e-11,
+      "max_total_imbalance_J": 1.6825651982799172e-11,
+      "final_contact_power_range_W": [
+        -0.3829514776996019,
+        0.9279102082934472
+      ]
+    }
+  }
+}

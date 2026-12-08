@@ -1,0 +1,243 @@
+{
+  "adapter": {
+    "checkpoint": {
+      "model_sha256": "5183aea16bfe16e3f112f27116d5429e0f376c9cd9e62a2248d00d75dbbcbd2c",
+      "next_draw": 4,
+      "state": [
+        1,
+        -1
+      ],
+      "stream_sha256": "2c5246f9a6ec57c3737daddd6f46d85ced3ee59c992944a71d44ddcd9e69e1a3",
+      "tick": 2
+    },
+    "events": [
+      {
+        "active_tenths": 6,
+        "draw_index": 0,
+        "entity": "unit_a",
+        "state": 1,
+        "tick": 0
+      },
+      {
+        "active_tenths": 3,
+        "draw_index": 1,
+        "entity": "unit_b",
+        "state": -1,
+        "tick": 0
+      },
+      {
+        "active_tenths": 7,
+        "draw_index": 2,
+        "entity": "unit_a",
+        "state": 1,
+        "tick": 1
+      },
+      {
+        "active_tenths": 4,
+        "draw_index": 3,
+        "entity": "unit_b",
+        "state": -1,
+        "tick": 1
+      },
+      {
+        "active_tenths": 6,
+        "draw_index": 4,
+        "entity": "unit_a",
+        "state": -1,
+        "tick": 2
+      },
+      {
+        "active_tenths": 3,
+        "draw_index": 5,
+        "entity": "unit_b",
+        "state": -1,
+        "tick": 2
+      },
+      {
+        "active_tenths": 3,
+        "draw_index": 6,
+        "entity": "unit_a",
+        "state": -1,
+        "tick": 3
+      },
+      {
+        "active_tenths": 2,
+        "draw_index": 7,
+        "entity": "unit_b",
+        "state": -1,
+        "tick": 3
+      }
+    ],
+    "final": [
+      -1,
+      -1
+    ],
+    "initial": [
+      1,
+      -1
+    ]
+  },
+  "chunk_sha256": "163a0972312ce41cf45927ee7e487c8b31c3da4a537b519d58616cd6f7d67ab0",
+  "derivation_sha256": "c1f3d08e2ed8368faa25c0eff2094bc4930f9b200caf231dc663c402a8d7dde6",
+  "empirical_validation": "NOT_RUN",
+  "fixture_sha256": "ce905dc3922d07e1e1d943122784cdd695f96b93b7bb4e7d2e6f7e43bc1c3cc0",
+  "measurement": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "covariance": [
+      [
+        2.5,
+        5.0
+      ],
+      [
+        5.0,
+        10.0
+      ]
+    ],
+    "eigenvalue": 12.5,
+    "heldout_projection": [
+      0.0,
+      2.23606797749979,
+      -2.23606797749979,
+      null
+    ],
+    "holdout": [
+      {
+        "counts": [
+          2,
+          2
+        ],
+        "missing": [],
+        "scores": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "counts": [
+          1,
+          2
+        ],
+        "missing": [
+          [
+            1,
+            "PLANNED"
+          ]
+        ],
+        "scores": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "counts": [
+          1,
+          1
+        ],
+        "missing": [
+          [
+            0,
+            "UNAVAILABLE"
+          ],
+          [
+            3,
+            "PLANNED"
+          ]
+        ],
+        "scores": [
+          -1.0,
+          -2.0
+        ]
+      },
+      {
+        "counts": [
+          2,
+          0
+        ],
+        "missing": [
+          [
+            2,
+            "PLANNED"
+          ],
+          [
+            3,
+            "UNAVAILABLE"
+          ]
+        ],
+        "scores": [
+          2.0,
+          null
+        ]
+      }
+    ],
+    "loading": [
+      0.4472135954999579,
+      0.8944271909999159
+    ],
+    "train": [
+      {
+        "counts": [
+          2,
+          2
+        ],
+        "missing": [],
+        "scores": [
+          -2.0,
+          -4.0
+        ]
+      },
+      {
+        "counts": [
+          2,
+          2
+        ],
+        "missing": [],
+        "scores": [
+          -1.0,
+          -2.0
+        ]
+      },
+      {
+        "counts": [
+          2,
+          2
+        ],
+        "missing": [],
+        "scores": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "counts": [
+          2,
+          2
+        ],
+        "missing": [],
+        "scores": [
+          2.0,
+          4.0
+        ]
+      }
+    ]
+  },
+  "production_enabled": false,
+  "schema": "ASC-SYNTHETIC-SLICES-1",
+  "scope": "FIXED_SYNTHETIC_ONLY",
+  "source_revision": "7012cc263ebfdecca0b1b8062a742dfff79f2d69",
+  "source_tree": "0bcedc3a441728e23b57d2e9091ad482851e16bf",
+  "statistics_receipt_sha256": "3afc8046504a4974fd19a9e61b556785be452fa2312f2159fdd5cb6ba5f2412f",
+  "statistics_revision": "7012cc263ebfdecca0b1b8062a742dfff79f2d69",
+  "uniforms": [
+    0.5097912304783958,
+    0.7089551445550171,
+    0.6138638658931095,
+    0.9250923869099575,
+    0.821872107640575,
+    0.3948062095691194,
+    0.3052348121571279,
+    0.40174784473823133
+  ]
+}

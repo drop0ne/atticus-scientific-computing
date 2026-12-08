@@ -16,7 +16,7 @@
   "scheduling": {
     "policy": "SUPPLEMENTARY_DEPENDENCY_ORDERED",
     "primary": "ASC-WP-005A",
-    "physical_next": "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion.",
+    "physical_next": "Preregister a face-aligned two-material transient with unequal thermal diffusivities. Derive independent coupled interface and time-evolution references before implementing the fixed solve.",
     "parallel_entry": "ASC-WP-011A",
     "rule": "Do not replace or duplicate physical, FEM, Windows or Debian assignments. Admit bounded slices only against applicable prerequisites. Empirical admission is not required for a labeled synthetic demo."
   },
@@ -77,13 +77,14 @@
     {
       "id": "STAT-05",
       "packet": "ASC-WP-011A",
-      "status": "PLANNED",
+      "status": "PARTIAL_FIXED_SYNTHETIC",
       "scope": "Gaussian, Student-t and vine copulas; joint distributions and tail dependence",
       "reuse": "STAT-02/03/04 prerequisites",
-      "gap": "Bivariate then multivariate/pair-copula methods; distinguish latent and observed dependence",
+      "gap": "Student-t and vine copula models, broader margins, inference, tail and empirical acceptance",
       "verification": "Known limiting dependence, tail checks, discrete margins, invalid matrices",
       "execution_enabled": false,
-      "production_enabled": false
+      "production_enabled": false,
+      "accepted_slice": "Three fixed Gaussian copulas with negative, zero and positive latent correlation; 512 actual sample pairs per case, independently replayed joint/rank dependence, marginal checks and stream restart."
     },
     {
       "id": "STAT-06",
@@ -478,7 +479,7 @@
     "rule": "Preregister fixtures, seeds, sample counts, tolerance/confidence/multiplicity policy and expected failure outcomes. Preserve actual bounded samples and exact source identity.",
     "registration": "249039f3e8c40395ae37df0ff17fc4b9f963cf67",
     "evidence": "evidence/interface_statistics_001/statistics.json",
-    "next_proposal": "Preregister a fixed bivariate Gaussian copula with interior correlations, known independence/rank references, bound uniform draws, invertible margins and restart rejection tests."
+    "next_proposal": "Preregister a bounded bivariate Student-t copula with specified degrees of freedom, signed dependence, tail-probability references and stream restart. Verify family-specific tails independently before fitting or widening dispatch."
   },
   "gates": {
     "new_implementation": "FIXED_SYNTHETIC_TRIALS_ONLY",
@@ -492,5 +493,19 @@
     "real_person_profiling": "OUT_OF_SCOPE"
   },
   "production_enabled": false,
-  "execution_enabled": false
+  "execution_enabled": false,
+  "gaussian_copula_trial": {
+    "status": "VERIFIED_FIXED_SYNTHETIC_SLICE",
+    "registration": "de632dbe76084727f8ce64d6f41364cc8faa26b7",
+    "evidence": "state/workspace_construction.json#nonseparable_copula",
+    "operations": [
+      "copula_negative",
+      "copula_independent",
+      "copula_positive"
+    ],
+    "sample_pairs_per_operation": 512,
+    "next_proposal": "Preregister a bounded bivariate Student-t copula with specified degrees of freedom, signed dependence, tail-probability references and stream restart. Verify family-specific tails independently before fitting or widening dispatch.",
+    "production_enabled": false,
+    "empirical_validation": "NOT_APPLICABLE"
+  }
 }

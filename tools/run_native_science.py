@@ -18,12 +18,14 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from trials.native_profile import (DIAGNOSTIC, FILE, MEMORY, OUTPUT, PROBES, REQUEST, SCHEMA, SCIPY_ROLES,
-                                  INTERFACE_OPERATIONS, PLATE_OPERATIONS, TARGETS,
+                                  COPULA_OPERATIONS, INTERFACE_OPERATIONS, NONSEPARABLE_OPERATIONS,
+                                  PLATE_OPERATIONS, TARGETS,
                                   canonical, decode, digest)
 
 CHILD = ROOT / "trials/native_profile.py"
 R35_OPERATIONS = ("controls", "dense", "evolution", "sparse", "heat")
 R36_OPERATIONS = (*R35_OPERATIONS, "asymmetric", "spatial_controls", *PLATE_OPERATIONS)
+R37_OPERATIONS = (*R36_OPERATIONS, *INTERFACE_OPERATIONS, "interface_controls", "thermal_poisson", "statistics")
 OPERATIONS = (*TARGETS, "controls", "spatial_controls", "interface_controls")
 EXPECTED = {"traits": "OK", "memory": "OK", "file": "OK", "cpu": "CPU_LIMIT", "wait": "DEADLINE",
             "cancel": "CANCELLED", "stdout": "OUTPUT_LIMIT", "stderr": "DIAGNOSTIC_LIMIT",
@@ -34,7 +36,8 @@ CONTROL_SUITES = {"controls": SEQUENCE, "spatial_controls": ("cancel_asymmetric"
                   "interface_controls": ("cancel_interface", "traits")}
 LEGACY_ENVELOPE = "ASC-NATIVE-TRIAL-1"
 SPATIAL_ENVELOPE = "ASC-NATIVE-TRIAL-2"
-ENVELOPE = "ASC-NATIVE-TRIAL-3"
+INTERFACE_ENVELOPE = "ASC-NATIVE-TRIAL-3"
+ENVELOPE = "ASC-NATIVE-TRIAL-4"
 THERMAL_CHECKPOINT = {"cancel_asymmetric": "ROD_STEP", "cancel_interface": "INTERFACE_STEP"}
 
 
@@ -88,15 +91,23 @@ def input_paths(operation, schema):
     if operation in PLATE_OPERATIONS:
         paths += ("trials/heat_plate.py", "trials/heat_plate_v1.json",
                   "asc/spatial_mesh.py", "tools/verify_heat_plate.py")
-    if schema == ENVELOPE:
+    if schema in (INTERFACE_ENVELOPE, ENVELOPE):
         paths += ("trials/interface_operations.py",)
+    if schema == ENVELOPE:
+        paths += ("trials/r38_operations.py",)
     if operation in (*INTERFACE_OPERATIONS, "interface_controls"):
         paths += ("trials/thermal_interface.py", "trials/thermal_interface_v1.json", "asc/spatial_mesh.py",
                   "tools/verify_thermal_interface.py")
     if operation == "thermal_poisson":
         paths += ("asc/thermal_descriptor.py", "asc/spatial_mesh.py", "trials/thermal_interface.py",
                   "trials/thermal_poisson.py", "trials/thermal_poisson_v1.json", "tools/verify_thermal_poisson.py")
-    if operation == "statistics":
+    if operation in NONSEPARABLE_OPERATIONS:
+        paths += ("asc/thermal_descriptor.py", "asc/spatial_mesh.py", "trials/thermal_interface.py",
+                  "tools/verify_thermal_interface.py", "trials/nonseparable_heat_v1.json",
+                  "trials/nonseparable_heat.py", "tools/verify_nonseparable_heat.py")
+    if operation in COPULA_OPERATIONS:
+        paths += ("trials/gaussian_copula_v1.json", "trials/gaussian_copula.py", "tools/verify_gaussian_copula.py")
+    if operation == "statistics" or operation in COPULA_OPERATIONS:
         paths += ("trials/statistical_foundations.py", "trials/statistical_foundations_v1.json",
                   "tools/verify_statistical_foundations.py", "asc/statistical_arrays.py", "asc/uncertainty.py",
                   "asc/verification.py")
@@ -349,7 +360,8 @@ def verify(report, revision=None):
     """Offline envelope checks. Direct process observation and mathematics have separate evidence."""
     op = report["operation"]
     schema = report["schema"]
-    allowed = {LEGACY_ENVELOPE: R35_OPERATIONS, SPATIAL_ENVELOPE: R36_OPERATIONS, ENVELOPE: OPERATIONS}
+    allowed = {LEGACY_ENVELOPE: R35_OPERATIONS, SPATIAL_ENVELOPE: R36_OPERATIONS,
+               INTERFACE_ENVELOPE: R37_OPERATIONS, ENVELOPE: OPERATIONS}
     need(op in allowed.get(schema, ()) and report["admission"] == "HOLD"
          and report["status"] == "PASS" and report["execution_authenticity"] == "UNKNOWN", "envelope")
     identity = report["source"]
@@ -361,6 +373,8 @@ def verify(report, revision=None):
             need(not git("ls-tree", "--name-only", sha, "--", "trials/spatial_operations.py"), "legacy producer")
         if schema == SPATIAL_ENVELOPE:
             need(not git("ls-tree", "--name-only", sha, "--", "trials/interface_operations.py"), "spatial producer")
+        if schema == INTERFACE_ENVELOPE:
+            need(not git("ls-tree", "--name-only", sha, "--", "trials/r38_operations.py"), "interface producer")
         need(revision == sha and identity["clean"] is True and source_matches(sha, identity["sha256"], input_paths(op, schema)),
              "producer revision/clean source closure")
     if op in CONTROL_SUITES:

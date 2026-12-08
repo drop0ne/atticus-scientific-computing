@@ -1,0 +1,6 @@
+{"operation":"copula_negative","revision":"b7370ca91f0a3287dda8a974c890e26320530cda","status":"PASS"}
+{"status":"VERIFIED","execution_authenticity":"UNKNOWN"}
+{"operation":"copula_independent","revision":"b7370ca91f0a3287dda8a974c890e26320530cda","status":"PASS"}
+{"status":"VERIFIED","execution_authenticity":"UNKNOWN"}
+{"operation":"copula_positive","revision":"b7370ca91f0a3287dda8a974c890e26320530cda","status":"PASS"}
+{"status":"VERIFIED","execution_authenticity":"UNKNOWN"}
