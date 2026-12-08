@@ -36,9 +36,45 @@ def _product_equals(a, b, target):
     return True
 
 
+def _check_solution(left, right, result):
+    """Use exact minors, residuals and free-coordinate normalization to prove the set."""
+    rank = _rank(left)
+    augmented_rank = _rank([a + b for a, b in zip(left, right)])
+    if result["rank"] != rank or result["augmented_rank"] != augmented_rank:
+        return False
+    free, particular, basis = result["free_columns"], result["particular"], result["nullspace_basis"]
+    if augmented_rank > rank:
+        return result["classification"] == "INCONSISTENT" and particular is None and not free and not basis
+
+    n = len(left[0])
+    if result["classification"] != ("UNIQUE" if rank == n else "AFFINE") or particular is None:
+        return False
+    if len(free) != n - rank or not _product_equals(left, particular, right):
+        return False
+    # A column is free exactly when appending it leaves the prefix rank unchanged.
+    previous = 0
+    canonical_free = []
+    for j in range(n):
+        prefix_rank = rank if j == n - 1 else _rank([row[:j + 1] for row in left])
+        if prefix_rank == previous:
+            canonical_free.append(j)
+        previous = prefix_rank
+    if free != canonical_free or any(particular[j][0] != 0 for j in free):
+        return False
+    zero = [[0] for _ in left]
+    for index, vector in enumerate(basis):
+        if any(vector[j][0] != int(index == k) for k, j in enumerate(free)):
+            return False
+        if not _product_equals(left, vector, zero):
+            return False
+    return True
+
+
 def check_result(operation, left, right, value):
     """Verify a previously shape-validated input and decoded candidate."""
     m, n = len(left), len(left[0])
+    if operation == "solve_general":
+        return _check_solution(left, right, value)
     if operation == "rank":
         return value == _rank(left)
     if operation == "determinant":

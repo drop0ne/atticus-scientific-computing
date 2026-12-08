@@ -32,7 +32,7 @@ def matrix(rows, *, output=False):
 
 
 def kernel_examples():
-    """Return fourteen dimensionless cases with independently hand-derived outputs."""
+    """Return fifteen dimensionless cases with independently hand-derived outputs."""
     p, q = poly(1, 2), poly(-1, 1)
     for op, args, out in (
         ("add", {"a": p, "b": q}, poly(0, 3, output=True)),
@@ -54,6 +54,14 @@ def kernel_examples():
         ("solve", {"a": a, "b": b}, [[0, -6], [1, 3]]),
     ):
         yield "math.matrix." + op, args, matrix(out, output=True)
+    # x + 2y = 3, y + z = 1, so (x,y,z) = (1,1,0) + z*(2,-1,1).
+    yield "math.matrix.solve_general", {
+        "a": matrix([[1, 2, 0], [0, 1, 1]]), "b": matrix([[3], [1]]),
+    }, {
+        "type": "linear_solution", "classification": "AFFINE", "rank": 2, "augmented_rank": 2,
+        "free_columns": [2], "particular": matrix([[1], [1], [0]], output=True),
+        "nullspace_basis": [matrix([[2], [-1], [1]], output=True)],
+    }
     yield "math.matrix.determinant", {"a": b}, rational(6)
     yield "math.matrix.rank", {"a": matrix([[1, 2], [-2, -4]])}, integer(1)
 

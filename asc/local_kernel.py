@@ -26,6 +26,7 @@ SIGNATURES = {
     "math.matrix.rank": (("matrix",), "integer"),
     "math.matrix.inverse": (("matrix",), "matrix"),
     "math.matrix.solve": (("matrix", "matrix"), "matrix"),
+    "math.matrix.solve_general": (("matrix", "matrix"), "linear_solution"),
 }
 
 
@@ -79,6 +80,9 @@ def decode_local(payload):
         actual = args[key]["type"]
         require(actual == kind or (kind == "scalar" and actual in ("integer", "rational")),
                 "Wrong argument type for " + key)
+    if capability == "math.matrix.solve_general":
+        require(args["b"]["rows"] == args["a"]["rows"] and args["b"]["columns"] == 1,
+                "General solve requires one right-hand-side column with one entry per equation")
     return request
 
 

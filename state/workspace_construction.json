@@ -278,7 +278,8 @@
       "determinant",
       "rank",
       "inverse",
-      "solve"
+      "solve",
+      "solve_general"
     ],
     "max_polynomial_degree": 32,
     "max_matrix_dimension": 4,
@@ -311,6 +312,26 @@
         "path": "evidence/construction_001/normalized_polynomial_integral.json",
         "sha256_lf": "1cfce42cfa3162abbae2ac894f495265a4b7081a1a68914f7b161673dd135c81"
       }
+    },
+    "general_linear_systems": {
+      "capability_id": "math.matrix.solve_general",
+      "revision": "1",
+      "domain": "Ax=b over Q, dimensions from 1 to 4, one right-hand column",
+      "classifications": [
+        "UNIQUE",
+        "AFFINE",
+        "INCONSISTENT"
+      ],
+      "component_digits_after_reduction": 128,
+      "verification": [
+        "minors for coefficient and augmented ranks",
+        "exact residual and normalized nullspace basis",
+        "729 small systems checked by point membership",
+        "128 exact comparisons in the locked symbolic trial"
+      ],
+      "benchmark": "tests/test_general_solve_benchmark.py",
+      "locked_trial": "trials/matrix_general_reference.py",
+      "production_enabled": false
     }
   },
   "local_interface": {
@@ -321,7 +342,7 @@
     "examples": "python tools/run_local_math_examples.py",
     "reviewed_scalar_profile": "Seven explicitly selected v0.1 fixtures on Windows and Linux x64",
     "supervised_platform": "Linux x86-64 with verified controls",
-    "capabilities": 18,
+    "capabilities": 19,
     "production_enabled": false,
     "untrusted_execution": false,
     "verified_example": {

@@ -22,10 +22,13 @@ ARGS = {"a": P, "b": ONE}
 class LocalInterfaceTests(unittest.TestCase):
     def test_discovery_policies(self):
         catalog = discover()
-        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 18)
+        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 19)
         integral = next(op for op in catalog["capabilities"] if op["id"] == "math.polynomial.integrate")
         self.assertEqual((integral["normalization"], integral["max_output_degree"]), ("F(0)=0", 32))
         self.assertEqual(integral["arguments"], {"a": "polynomial"})
+        general = next(op for op in catalog["capabilities"] if op["id"] == "math.matrix.solve_general")
+        self.assertEqual(general["output"], "linear_solution")
+        self.assertEqual(general["argument_shapes"], {"a": "m by n", "b": "m by 1"})
         self.assertFalse(catalog["production_enabled"])
         for key, policy in catalog["policies"].items():
             payload = make_request("math.polynomial.evaluate", ARGS, policy=key)
@@ -57,6 +60,13 @@ class LocalInterfaceTests(unittest.TestCase):
                        {"capability_revisions": {"math.matrix.unknown": "1"}}):
             with self.subTest(update=update), self.assertRaises(ContractError):
                 validate_local_acceptance({**registry, **update})
+
+    def test_general_solve_requires_a_single_matching_rhs_before_launch(self):
+        a = {"type": "matrix", "rows": 1, "columns": 2, "values": [[ONE, ONE]]}
+        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
+            for bad in (a, {"type": "matrix", "rows": 2, "columns": 1, "values": [[ONE], [ONE]]}):
+                with self.subTest(b=bad), self.assertRaises(ContractError):
+                    make_request("math.matrix.solve_general", {"a": a, "b": bad})
 
     def test_archived_results_replay_without_a_worker(self):
         state = json.loads((ROOT / "state/workspace_construction.json").read_text(encoding="utf-8"))
