@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- R34 adds dimensionless binary64 arrays, scaled dense solves, fixed CSR matrix-vector products and three-level scalar/vector RK45 trajectories. The Linux native profile measures and verifies the fixed requests, controls and cleanup. The two-wheel lock, independently checked numerical references, full trial receipts and R33 recovery erratum accompany the new scientific CI job.
+
 - R33 adds a versioned exact inconsistency certificate and scalar definite polynomial integration to the local SDK and CLI, plus source-bound research replay. A private four-step composition trial measures single-worker execution. A separately locked NumPy dense-solve trial checks analytic error, conditioning and residuals. Debian 13.7 userland verification and all original measurements are retained.
 - Establish proposed ASC foundation, contributor rules and independent resumption.
 - Add candidate upstream registry and scientific verification specification.

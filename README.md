@@ -10,6 +10,8 @@ The exact solver can return a normalized inconsistency witness. A definite polyn
 
 A separate fixed [binary64 dense-solve trial](docs/NUMERICAL_F1_TRIAL.md) compares NumPy results with analytic solutions and the exact matrix kernel. The [four-step scalar trial](docs/SCALAR_CHAIN_TRIAL.md) measures separate and composed execution. [Debian verification](docs/DEBIAN_FOUNDATION.md) records which controls were exercised in the Debian 13.7 userland.
 
+The [fixed Linux numerical cycle](docs/NUMERICAL_CYCLE.md) runs dense systems through dimension 64, scalar and two-component adaptive decay, and a three-point sparse spatial operator. Each fixture retains actual numerical outputs and separately replayable mathematical checks. [Time-evolution results](docs/TIME_EVOLUTION_TRIAL.md) · [Native execution limits](docs/NATIVE_NUMERICAL_PROFILE.md)
+
 ## Scientific direction
 
 Linux-first scientific development, with Debian as the preferred separately verified deployment target and Ubuntu CI; Windows compatibility is maintained independently. Extend mathematical and numerical foundations toward reproducible time-dependent PDE, finite element and coupled multiphysics modeling. COMSOL-class capability is a long-term ambition, not a current feature claim. See [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [machine-readable phase plan](state/scientific_roadmap.json).

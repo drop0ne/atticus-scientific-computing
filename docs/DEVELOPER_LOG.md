@@ -1,5 +1,15 @@
 # Developer log
 
+## December 8, 2026 — R34 numerical foundations and time evolution
+
+Construction resumed from R33 main `c331f6646be66d9dfba2971770dc938659e58d76` with no open PRs. The [versioned erratum](R33_ARCHIVE_RECOVERY_ERRATUM.md) fixes the original development report's extraction example. Its separate readback restored five distinct original files.
+
+The [numerical cycle](NUMERICAL_CYCLE.md) at local producer `cefba31047a1965184f941095eafaa52d4ecdb3b` passed 17 scaled dense fixtures, verified all nine sparse products, and checked 135 component values across 18 actual adaptive trajectories. Two solver failure controls and altered-receipt checks confirm the refusal paths. The standalone numerical profile measured 13 control invocations including a cancelled derivative followed by a successful fresh process. Independent review checked all trajectory values again with exact rational Taylor bounds. The largest reference interval was below 2.1e-53. These are synthetic checks.
+
+Qualification now binds the actual selected interpreter and every original scientific package/native library file to the preparation receipt. Six local substitution probes were rejected, including a changed scientific module and a changed BLAS byte. Restoring the original installation passed. The earlier loose match on version strings was corrected before the source-bound run. The kernel and library startup observations cannot identify the cause of the earlier Ubuntu timeout. The project retains its original readiness deadlines and records failed CI attempts at their actual revisions. [Dependency and license review](NUMERICAL_EVOLUTION_DEPENDENCIES.md) · [Readiness evidence](R34_RUNTIME_QUALIFICATION.md)
+
+The next milestone is the first constant-property 1D heat fixture. The dimensionless spatial operator and adaptive vector trajectory have independent evidence. Physical assumptions, units, spatial/temporal convergence and heat balance still require verification. Ordinary numerical dispatch, Windows peer admission and production retain separate holds.
+
 ## December 8, 2026 — R33 Linux scientific foundations
 
 R32 main was `fb98f1dcdd652e9f887226a6aa0af4991edd4270`. The R33 [exact changes](MATRICES.md) at `656eb82b36a16b9d0b0a985c4c817cef7791c789` preserve revision 1 and add scalar definite integration through degree 32. The [new benchmark](RESEARCH_REUSE_BENCHMARK.md) gave 36 independently checked exact values and six expected errors in 42 worker calls. The [fixed scalar composition](SCALAR_CHAIN_TRIAL.md) returned all four verified intermediates in one confined worker, with three paired cost samples and two terminal-error controls.

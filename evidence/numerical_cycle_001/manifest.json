@@ -1,0 +1,35 @@
+{
+  "architecture": "x86_64",
+  "captures": {
+    "controls.json": {
+      "bytes": 19615,
+      "sha256": "2e1948da410ad53b5c43a349468e4c15004c8ea1c5dacc4d073469295ba3f12e"
+    },
+    "dense.json": {
+      "bytes": 32538,
+      "sha256": "66706e1f313d4289b5bafd0619f8dc8711b5529525f16e59db06139af45d469f"
+    },
+    "evolution.json": {
+      "bytes": 53467,
+      "sha256": "c7a4af8ce33b04ca321c2668fc48e7d37cd46ffae50976e24fa32be500d633ad"
+    },
+    "preparation.json": {
+      "bytes": 3462,
+      "sha256": "687c405ac5c259779898144c0d178756f5bffcadc4bf4ff1e43a1fafa8760209"
+    },
+    "sparse.json": {
+      "bytes": 14391,
+      "sha256": "46d9771f95c62041b607342d363a295e95814cb4170f1dd674360d0e922bacc3"
+    },
+    "startup.json": {
+      "bytes": 24670,
+      "sha256": "6937fa1629ba9f7933da7ef9aa9b04da4b947eb4e979625ca0dfd4289fa635f8"
+    }
+  },
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "ordinary_dispatch": false,
+  "revision": "cefba31047a1965184f941095eafaa52d4ecdb3b",
+  "schema": "ASC-NUMERICAL-CYCLE-1",
+  "system": "Linux",
+  "tree": "36a1277ac980a6b2268a7b8511bbadff0b92e0d7"
+}

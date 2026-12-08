@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R33",
-  "next_action": "Independently repeat the fixed dense numerical trial and extend bounded conditioning and scaling evidence under ASC-WP-005A. Prepare F2 time evolution against the analytic decay benchmark. Ordinary Windows execution, production and untrusted execution remain held.",
+  "checkpoint": "ASC-CP-20261208-R34",
+  "next_action": "Under ASC-WP-005A, construct the first fixed constant-property 1D heat-diffusion benchmark with independent semi-discrete and continuum references. Record space/time refinement and the field energy or flux balance before making a physical claim.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -738,5 +738,90 @@
         "production_enabled": false
       }
     ]
+  },
+  "numerical_cycle": {
+    "checkpoint": "ASC-CP-20261208-R34",
+    "packet": "ASC-WP-005A",
+    "profile_admission": "HOLD",
+    "fixed_trusted_execution": true,
+    "ordinary_dispatch": false,
+    "production_enabled": false,
+    "untrusted_execution": false,
+    "physical_heat_simulation": false,
+    "debian_booted_kernel": "NOT_RUN",
+    "execution_authenticity_on_replay": "UNKNOWN",
+    "evidence": {
+      "path": "evidence/numerical_cycle_001/manifest.json",
+      "producer_revision": "cefba31047a1965184f941095eafaa52d4ecdb3b",
+      "bytes": 1107,
+      "sha256": "a0a4c153e4278f3351d7fffa4f18fc4e829ed1389915981cea32d0942314af6b",
+      "producer_tree": "36a1277ac980a6b2268a7b8511bbadff0b92e0d7"
+    },
+    "guide": "docs/NUMERICAL_CYCLE.md",
+    "previous_erratum": "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md",
+    "dependency_lock": "requirements/numerical-evolution-linux-x86_64.txt",
+    "dense": {
+      "dimensions": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "accepted_fixtures": 11,
+      "expected_rejections": 6,
+      "solve_repeats": 3,
+      "units": "dimensionless"
+    },
+    "time_evolution": {
+      "states": [
+        1,
+        2
+      ],
+      "observations": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "refinements": 3,
+      "repetitions": 3,
+      "trajectories": 18,
+      "component_values": 135,
+      "reference": "independent decimal exponential at 80 digits",
+      "global_fine_error": {
+        "scalar": {
+          "max_absolute": 8.075839930803328e-11,
+          "max_relative": 2.1185081472756908e-10
+        },
+        "vector": {
+          "max_absolute": 4.779367191716902e-12,
+          "max_relative": 1.2489333785509592e-09
+        }
+      },
+      "rejected_internal_steps": "UNKNOWN",
+      "physical": "NOT_APPLICABLE",
+      "empirical": "NOT_APPLICABLE"
+    },
+    "sparse": {
+      "storage": "CSR",
+      "sizes": [
+        8,
+        32,
+        64
+      ],
+      "products_verified": 9,
+      "regular_grid_only": true
+    },
+    "native_controls": {
+      "fixed_processes": 13,
+      "status": "PASS_ON_MEASURED_HOST",
+      "remaining": [
+        "Native loading before filter",
+        "Filesystem read access outside a confined data root",
+        "Independent Debian installation"
+      ]
+    },
+    "next_stage": "ASC-SCI-S1"
   }
 }

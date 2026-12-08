@@ -251,9 +251,12 @@ def validate(root=ROOT):
     stage_ids = [s["id"] for s in roadmap["stages"]]
     if (stage_ids != ["ASC-SCI-F0", "ASC-SCI-F1", "ASC-SCI-F2", "ASC-SCI-S1", "ASC-SCI-S2", "ASC-SCI-S3"]
             or roadmap["stages"][0]["status"] != "BENCHMARK_DRIVEN_EXACT_SLICE_IMPLEMENTED"
-            or roadmap["stages"][1]["status"] != "FIXED_DENSE_TRIAL"
+            or roadmap["stages"][1]["status"] != "SCALED_DENSE_AND_CSR_FIXED_TRIALS"
             or roadmap["stages"][1].get("production_enabled") is not False
-            or any(s["status"] != "PLANNED" for s in roadmap["stages"][2:])):
+            or roadmap["stages"][2]["status"] != "FIXED_SCALAR_VECTOR_DECAY_TRIAL"
+            or roadmap["stages"][2].get("production_enabled") is not False
+            or roadmap["stages"][2].get("ordinary_dispatch") is not False
+            or any(s["status"] != "PLANNED" for s in roadmap["stages"][3:])):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
     trial = foundations.get("numerical_dense_trial", {})
@@ -263,6 +266,15 @@ def validate(root=ROOT):
             or foundations.get("scalar_composition", {}).get("ordinary_sdk_dispatch") is not False
             or roadmap["stages"][1].get("trial", {}).get("standard_input_dispatch") is not False):
         raise ValueError("Invalid scientific trial admission scope")
+    cycle = construction.get("numerical_cycle", {})
+    if (cycle.get("checkpoint") != construction["checkpoint"] or
+            cycle.get("profile_admission") != "HOLD" or cycle.get("fixed_trusted_execution") is not True or
+            any(cycle.get(k) is not False for k in ("production_enabled", "ordinary_dispatch", "untrusted_execution",
+                                                     "physical_heat_simulation")) or
+            cycle.get("debian_booted_kernel") != "NOT_RUN" or
+            cycle.get("evidence", {}).get("path") != "evidence/numerical_cycle_001/manifest.json" or
+            cycle.get("execution_authenticity_on_replay") != "UNKNOWN"):
+        raise ValueError("Numerical cycle acceptance boundary mismatch")
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:

@@ -29,7 +29,7 @@
       "status": "BENCHMARK_DRIVEN_EXACT_SLICE_IMPLEMENTED",
       "depends_on": [],
       "deliverables": [
-        "Preserve the existing 19 trusted Linux operations and their independent verification.",
+        "Preserve the 20 trusted Linux operation IDs and 21 advertised capability/revision pairs.",
         "Complete R31 benchmark-driven improvements: exact linear inconsistency witness and bounded scalar definite polynomial integral; version changed contracts and test negative cases.",
         "Extend typed shapes, units/dimensions, uncertainty and precision semantics as needed; measure safe composition and overhead."
       ],
@@ -49,7 +49,7 @@
     {
       "id": "ASC-SCI-F1",
       "title": "Numerical scientific foundations",
-      "status": "FIXED_DENSE_TRIAL",
+      "status": "SCALED_DENSE_AND_CSR_FIXED_TRIALS",
       "depends_on": [
         "ASC-SCI-F0"
       ],
@@ -68,12 +68,14 @@
         "status": "FIXED_SYNTHETIC_ONLY",
         "dependency_lock": "requirements/numerical-f1-linux-x86_64.txt",
         "standard_input_dispatch": false
-      }
+      },
+      "expanded_trial": "docs/SCALED_DENSE_TRIAL.md",
+      "sparse_operator": "docs/SPARSE_STENCIL_TRIAL.md"
     },
     {
       "id": "ASC-SCI-F2",
       "title": "Time evolution and dynamical systems",
-      "status": "PLANNED",
+      "status": "FIXED_SCALAR_VECTOR_DECAY_TRIAL",
       "depends_on": [
         "ASC-SCI-F1"
       ],
@@ -105,7 +107,10 @@
           "Monotone decay, positive state, deterministic failure and accepted/rejected internal steps if observable",
           "Time-indexed state, units, dtype, runtime, tolerances and provenance"
         ]
-      }
+      },
+      "guide": "docs/TIME_EVOLUTION_TRIAL.md",
+      "ordinary_dispatch": false,
+      "production_enabled": false
     },
     {
       "id": "ASC-SCI-S1",
@@ -122,6 +127,11 @@
       ],
       "exit": [
         "Applicable mathematical prerequisites and simulation profile accepted; reproducible solved fields and convergence evidence."
+      ],
+      "entry_evidence": [
+        "docs/TIME_EVOLUTION_TRIAL.md",
+        "docs/SPARSE_STENCIL_TRIAL.md",
+        "docs/SCIENTIFIC_ROADMAP.md"
       ]
     },
     {
