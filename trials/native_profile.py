@@ -19,9 +19,13 @@ sys.path.insert(0, str(ROOT))
 
 from asc.contracts import unique_object
 from asc.dev_worker_child import Filter, Instruction, checked_prctl
+from trials.spatial_operations import PLATE_OPERATIONS
 
 TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution", "sparse": "trials.sparse_stencil",
-           "heat": "trials.heat_rod"}
+           "heat": "trials.heat_rod", "asymmetric": "trials.asymmetric_rod",
+           **dict.fromkeys(PLATE_OPERATIONS, "trials.heat_plate")}
+SPARSE_SOLVES = {"heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS}
+SCIPY_ROLES = {"evolution", "sparse", "cancel_evolution", *SPARSE_SOLVES}
 PROBES = ("traits", "memory", "cpu", "file", "stdout", "stderr", "wait", "cancel", "malformed", "unsupported", "oversized", "cancel_evolution")
 MEMORY = 512 * 1024 * 1024
 FILE = 65536
@@ -129,6 +133,15 @@ def blas_readers(packages):
 def fixed_probe(operation, fd):
     if operation in {"wait", "cancel"}:
         time.sleep(65)
+    elif operation == "cancel_asymmetric":
+        from trials.asymmetric_rod import cancel_probe
+
+        def acknowledge(step, temperature):
+            emit({"frame": "ROD_STEP", "observation": [step, float(temperature)]})
+            time.sleep(65)  # The supervisor cancels at this actual post-solve checkpoint.
+
+        cancel_probe(acknowledge)
+        raise RuntimeError("asymmetric cancellation checkpoint missed")
     elif operation == "cancel_evolution":
         import scipy.integrate
         def rhs(time_point, state):
@@ -168,7 +181,7 @@ def fixed_probe(operation, fd):
 def child():
     start = time.monotonic_ns()
     role, parent = sys.argv[1:]
-    if role not in (*TARGETS, *PROBES) or platform.machine() != "x86_64" or sys.platform != "linux":
+    if role not in (*TARGETS, *PROBES, "cancel_asymmetric") or platform.machine() != "x86_64" or sys.platform != "linux":
         return 61
     libc = ct.CDLL(None, use_errno=True)
     checked_prctl(libc, 1, signal.SIGKILL)
@@ -183,9 +196,9 @@ def child():
     import numpy as np
     versions = {"numpy": np.__version__}
     packages = [(np, "scipy_openblas_get_num_threads64_")]
-    if role in {"evolution", "sparse", "heat", "cancel_evolution"}:
+    if role in SCIPY_ROLES:
         import scipy
-        if role == "heat":
+        if role in SPARSE_SOLVES:
             import scipy.sparse.linalg
         elif role == "sparse":
             import scipy.sparse
@@ -204,7 +217,7 @@ def child():
     def threads():
         return {name: fun() for name, fun in readers.items()}
     expected = {"numpy": "2.5.5"}
-    if role in {"evolution", "sparse", "heat", "cancel_evolution"}:
+    if role in SCIPY_ROLES:
         expected["scipy"] = "1.18.1"
     if (versions != expected or any(v != 1 for v in threads().values()) or not controls["read_canary"] or
             not all(controls[k] == errno.EPERM for k in ("create_errno", "ipv4_socket_errno", "ipv6_socket_errno", "fork_errno")) or
@@ -226,7 +239,12 @@ def child():
         return 0
     emit({"frame": "BOUND", "request_sha256": binding})
     before = time.monotonic_ns()
-    result = mod.run() if mod else fixed_probe(role, file_fd)
+    if role in PLATE_OPERATIONS:
+        result = mod.run(role)
+    elif mod:
+        result = mod.run()
+    else:
+        result = fixed_probe(role, file_fd)
     elapsed = time.monotonic_ns() - before
     if file_fd is not None:
         os.close(file_fd)

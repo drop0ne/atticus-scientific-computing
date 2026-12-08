@@ -1,4 +1,4 @@
-"""Restore one set of original R35 CI captures from the public machine checkpoint."""
+"""Restore one set of original R35 or R36 CI captures from the public machine checkpoint."""
 import argparse
 import base64
 import gzip
@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.numerical_cycle import FILES, MAX_CAPTURE_BYTES, read
+from tools.numerical_cycle import FILES, MAX_CAPTURE_BYTES, R35_FILES, read
 
 
 def recover(archive, event, revision, output):
@@ -20,8 +20,11 @@ def recover(archive, event, revision, output):
         raise ValueError("invalid producer or event")
     capture = record["scientific_evidence"][event]
     origin = record["main_commit" if event == "push" else "pr_head"]
-    names = (*FILES, "manifest.json")
-    if (record.get("checkpoint") != "ASC-CP-20261208-R35" or origin != revision
+    inventories = {"ASC-CP-20261208-R35": R35_FILES, "ASC-CP-20261208-R36": FILES}
+    if record.get("checkpoint") not in inventories:
+        raise ValueError("unknown numerical checkpoint")
+    names = (*inventories[record["checkpoint"]], "manifest.json")
+    if (origin != revision
             or capture["source_revision"] != revision or set(capture["files"]) != set(names)):
         raise ValueError("checkpoint, producer or capture inventory mismatch")
     checked = {}

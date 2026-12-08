@@ -1,4 +1,4 @@
-"""Supervise and verify the Linux fixed dense and time-evolution trial envelopes."""
+"""Supervise and verify the Linux fixed scientific trial envelopes."""
 import argparse
 import errno
 import io
@@ -17,16 +17,20 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from trials.native_profile import (DIAGNOSTIC, FILE, MEMORY, OUTPUT, PROBES, REQUEST, SCHEMA, TARGETS,
+from trials.native_profile import (DIAGNOSTIC, FILE, MEMORY, OUTPUT, PROBES, REQUEST, SCHEMA, SCIPY_ROLES,
+                                  PLATE_OPERATIONS, TARGETS,
                                   canonical, decode, digest)
 
 CHILD = ROOT / "trials/native_profile.py"
-OPERATIONS = (*TARGETS, "controls")
+OPERATIONS = (*TARGETS, "controls", "spatial_controls")
 EXPECTED = {"traits": "OK", "memory": "OK", "file": "OK", "cpu": "CPU_LIMIT", "wait": "DEADLINE",
             "cancel": "CANCELLED", "stdout": "OUTPUT_LIMIT", "stderr": "DIAGNOSTIC_LIMIT",
-            "malformed": "INVALID_REQUEST", "unsupported": "UNSUPPORTED_REQUEST", "oversized": "INVALID_REQUEST", "cancel_evolution": "CANCELLED"}
+            "malformed": "INVALID_REQUEST", "unsupported": "UNSUPPORTED_REQUEST", "oversized": "INVALID_REQUEST", "cancel_evolution": "CANCELLED",
+            "cancel_asymmetric": "CANCELLED"}
 SEQUENCE = (*PROBES, "traits")
-ENVELOPE = "ASC-NATIVE-TRIAL-1"
+CONTROL_SUITES = {"controls": SEQUENCE, "spatial_controls": ("cancel_asymmetric", "traits")}
+LEGACY_ENVELOPE = "ASC-NATIVE-TRIAL-1"
+ENVELOPE = "ASC-NATIVE-TRIAL-2"
 
 
 def need(condition, reason):
@@ -68,18 +72,33 @@ INPUTS = (
 )
 
 
-def source():
+def input_paths(operation, schema):
+    """Return the reviewed, version-specific source closure for one finite operation."""
+    if schema == LEGACY_ENVELOPE:
+        return INPUTS
+    paths = (*INPUTS, "trials/spatial_operations.py")
+    if operation in ("asymmetric", "spatial_controls"):
+        paths += ("trials/asymmetric_rod.py", "trials/asymmetric_rod_v1.json",
+                  "tools/verify_asymmetric_rod.py",)
+    if operation in PLATE_OPERATIONS:
+        paths += ("trials/heat_plate.py", "trials/heat_plate_v1.json",
+                  "asc/spatial_mesh.py", "tools/verify_heat_plate.py")
+    return paths
+
+
+def source(operation):
     """Hash the fixed local closure at run time outside the supervised deadline."""
+    paths = input_paths(operation, ENVELOPE)
     return {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
-            "sha256": {p: digest((ROOT/p).read_bytes()) for p in INPUTS},
-            "clean": not git("status", "--porcelain", "--", *INPUTS)}
+            "sha256": {p: digest((ROOT/p).read_bytes()) for p in paths},
+            "clean": not git("status", "--porcelain", "--", *paths)}
 
 
-def source_matches(sha, hashes):
+def source_matches(sha, hashes, paths):
     """Check captured file digests against immutable producer Git contents without executing them."""
-    data = subprocess.check_output(["git", "archive", "--format=tar", sha, "--", *INPUTS], cwd=ROOT, timeout=30)
+    data = subprocess.check_output(["git", "archive", "--format=tar", sha, "--", *paths], cwd=ROOT, timeout=30)
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as tar:
-        expected = {name: digest(tar.extractfile(name).read()) for name in INPUTS}
+        expected = {name: digest(tar.extractfile(name).read()) for name in paths}
     return expected == hashes
 
 
@@ -91,7 +110,7 @@ def check_ready(frame, role, caps):
          "fork_errno": errno.EPERM, "ipv4_socket_errno": errno.EPERM, "ipv6_socket_errno": errno.EPERM,
          "Threads": 1, "Seccomp": 2, "NoNewPrivs": 1}), "worker control readback")
     expected = {"numpy": "2.5.5"}
-    if role in {"evolution", "sparse", "heat", "cancel_evolution"}:
+    if role in SCIPY_ROLES:
         expected["scipy"] = "1.18.1"
     need(frame["versions"] == expected and type(frame["native_import_ns"]) is int
          and 0 < frame["native_import_ns"] <= frame["bootstrap_ns"], "native identity or clock")
@@ -191,6 +210,11 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
                                 code = "CANCELLED"
                         elif count == 2 and frame == {"frame": "REJECT", "request_sha256": binding, "code": EXPECTED.get(role)}:
                             record["terminal"] = frame
+                        elif count == 3 and role == "cancel_asymmetric" and frame.get("frame") == "ROD_STEP":
+                            need(set(frame) == {"frame", "observation"}, "rod checkpoint frame")
+                            check_rod_step(frame["observation"])
+                            record["step_observation"] = frame["observation"]
+                            code = "CANCELLED"
                         elif count == 3 and role == "cancel_evolution" and frame == {"frame": "RHS", "observation": [0.0, 1.0, -1.0]}:
                             record["rhs_observation"] = frame["observation"]
                             code = "CANCELLED"
@@ -234,6 +258,12 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
     return record
 
 
+def check_rod_step(observation):
+    """Check the completed CN step and its physical temperature using the independent oracle."""
+    from tools.verify_asymmetric_rod import check_cancel_sample
+    check_cancel_sample(observation)
+
+
 def check_case(row, role, result=None):
     """Recompute request/response digests, readbacks, resource and expected failure invariants."""
     caps = ceilings(role)
@@ -252,9 +282,13 @@ def check_case(row, role, result=None):
     need(0 < u["stdout_bytes"] <= caps["stdout"]+1 and 0 <= u["stderr_bytes"] <= caps["stderr"]+1, "channel count")
     rejected = role in ("malformed", "unsupported", "oversized")
     need(row["rhs_observation"] == ([0.0, 1.0, -1.0] if role == "cancel_evolution" else None), "numerical cancellation acknowledgement")
+    if role == "cancel_asymmetric":
+        check_rod_step(row["step_observation"])
+    else:
+        need("step_observation" not in row, "unexpected spatial checkpoint")
     need(row["bound_sha256"] == (None if rejected else binding), "worker input binding")
     frame = row["terminal"]
-    if role in ("cpu", "stdout", "stderr", "wait", "cancel", "cancel_evolution"):
+    if role in ("cpu", "stdout", "stderr", "wait", "cancel", "cancel_evolution", "cancel_asymmetric"):
         need(frame is None and u["exit"] == -signal.SIGKILL, "negative lifecycle")
         if role == "wait":
             need(u["wall_ns"] >= caps["wall_ms"]*1_000_000, "premature deadline")
@@ -278,6 +312,11 @@ def check_case(row, role, result=None):
                     "memory": {"allocation": "MEMORY_LIMIT"}, "traits": {"fixture": "COMPLETE"}}
         need(result == expected[role], "probe evidence")
     raw = canonical(result)
+    if role in TARGETS:
+        bound = {"frame": "BOUND", "request_sha256": binding}
+        wire = (row["ready"], bound, {**frame, "result": result})
+        wire_bytes = sum(len(canonical(item)) + 1 for item in wire)
+        need(u["stdout_bytes"] == wire_bytes <= caps["stdout"], "complete scientific wire size")
     need(frame["frame"] == "RESULT" and frame["request_sha256"] == binding and
          frame["result_sha256"] == digest(raw) and frame["result_bytes"] == len(raw)
          and 0 <= frame["compute_verify_ns"] <= u["exchange_ns"] and
@@ -289,19 +328,24 @@ def check_case(row, role, result=None):
 def verify(report, revision=None):
     """Offline envelope checks. Direct process observation and mathematics have separate evidence."""
     op = report["operation"]
-    need(op in OPERATIONS and report["schema"] == ENVELOPE and report["admission"] == "HOLD"
+    schema = report["schema"]
+    allowed = ("controls", "dense", "evolution", "sparse", "heat") if schema == LEGACY_ENVELOPE else OPERATIONS
+    need(op in allowed and schema in (LEGACY_ENVELOPE, ENVELOPE) and report["admission"] == "HOLD"
          and report["status"] == "PASS" and report["execution_authenticity"] == "UNKNOWN", "envelope")
     identity = report["source"]
     sha = identity["revision"]
     need(type(sha) is str and re.fullmatch("[a-f0-9]{40}", sha) and
          git("rev-parse", sha+"^{tree}") == identity["tree"], "producer tree")
     if revision is not None:
-        need(revision == sha and identity["clean"] is True and source_matches(sha, identity["sha256"]),
+        if schema == LEGACY_ENVELOPE:
+            need(not git("ls-tree", "--name-only", sha, "--", "trials/spatial_operations.py"), "legacy producer")
+        need(revision == sha and identity["clean"] is True and source_matches(sha, identity["sha256"], input_paths(op, schema)),
              "producer revision/clean source closure")
-    if op == "controls":
+    if op in CONTROL_SUITES:
+        sequence = CONTROL_SUITES[op]
         need(report["process"] is None and report["result"]["status"] == "PASS" and
-             len(report["result"]["cases"]) == len(SEQUENCE), "control suite")
-        for row, role in zip(report["result"]["cases"], SEQUENCE, strict=True):
+             len(report["result"]["cases"]) == len(sequence), "control suite")
+        for row, role in zip(report["result"]["cases"], sequence, strict=True):
             check_case(row, role)
     else:
         check_case(report["process"], op, report["result"])
@@ -314,15 +358,15 @@ def run(python, operation, cancel=None):
         raise ValueError("UNSUPPORTED_PROFILE")
     # Resolve relative paths without following the venv's interpreter symlink.
     python = str(Path(python).absolute())
-    identity = source()
+    identity = source(operation)
     rows = []
-    for role in (SEQUENCE if operation == "controls" else [operation]):
+    for role in CONTROL_SUITES.get(operation, (operation,)):
         with tempfile.TemporaryDirectory(prefix="asc-native-") as work:
             (Path(work)/"read-canary").write_bytes(b"ASC PUBLIC SYNTHETIC\n")
             rows.append(_supervise(python, role, request(role), ceilings(role), work, cancel))
         if cancel is not None and cancel.is_set():
             break
-    if operation == "controls":
+    if operation in CONTROL_SUITES:
         result, proc = {"status": "PASS", "cases": rows}, None
     else:
         proc = rows[0]
