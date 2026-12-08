@@ -34,6 +34,10 @@ def _contact_modes(model, materials, cut):
             raise ValueError("unsupported spatial eigenfunction")
         _number(mode["left_amplitude_K"])
         _number(mode["decay_rate_per_s"], True)
+    # The (1,0) and (1,1) components share the same x factor. Both the (2,0)
+    # and (1,1) terms are needed for an excess field of spatial rank two.
+    if modes[0]["left_amplitude_K"] == 0 or modes[2]["left_amplitude_K"] == 0:
+        raise ValueError("nonseparable contact field requires nonzero (2,0) and (1,1) modes")
 
 
 def validate(descriptor):
@@ -135,6 +139,15 @@ def validate(descriptor):
               "trace_K power_W heat_J cell_balance_J material_balance_J total_balance_J")
         if len(meshes) != 6:
             raise ValueError("three space and three time partitions required")
+        for coarse, fine in zip(meshes[:2], meshes[1:3], strict=True):
+            if fine != [2*coarse[0], 2*coarse[1]]:
+                raise ValueError("spatial refinement must double both cell counts")
+        if counts[:3] != [counts[0]]*3:
+            raise ValueError("spatial refinement requires a fixed timestep")
+        if meshes[3:] != [meshes[2]]*3:
+            raise ValueError("temporal refinement requires the finest spatial mesh")
+        if counts[4] != 2*counts[3] or counts[5] != 2*counts[4]:
+            raise ValueError("temporal refinement must double the step count")
         vectors = {"space_max_continuum_K", "time_max_semidiscrete_K", "space_strip_continuum_fraction"}
         for key in vectors:
             if type(limits[key]) is not list or len(limits[key]) != 3:

@@ -37,6 +37,36 @@ class ThermalDescriptorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"timestep"):
             validate(bad)
 
+    def test_nonseparable_excess_requires_two_independent_spatial_factors(self):
+        descriptor = json.loads((ROOT/"trials/nonseparable_heat_v1.json").read_bytes())["descriptor"]
+        self.assertEqual(validate(descriptor), binding(descriptor))
+        for index in (0, 2):
+            with self.subTest(index=index):
+                bad = copy.deepcopy(descriptor)
+                bad["model"]["modes"][index]["left_amplitude_K"] = 0
+                with self.assertRaisesRegex(ValueError, "nonseparable"):
+                    validate(bad)
+
+    def test_nonseparable_h_and_dt_refinements_vary_one_parameter_each(self):
+        descriptor = json.loads((ROOT/"trials/nonseparable_heat_v1.json").read_bytes())["descriptor"]
+        # A non-square bounded grid and different time budgets still satisfy the same study design.
+        descriptor["meshes"] = [[4,3], [8,6], [16,12], [16,12], [16,12], [16,12]]
+        descriptor["time"]["step_counts"] = [64,64,64,4,8,16]
+        self.assertEqual(validate(descriptor), binding(descriptor))
+        cases = (
+            ([[4,4]]*6, [256]*6),
+            ([[4,3], [8,3], [16,12], [16,12], [16,12], [16,12]], [64,64,64,4,8,16]),
+            (descriptor["meshes"], [64,128,256,4,8,16]),
+            (descriptor["meshes"][:3] + [[8,6]]*3, [64,64,64,4,8,16]),
+            (descriptor["meshes"], [64,64,64,4,4,16]),
+        )
+        for meshes, counts in cases:
+            with self.subTest(meshes=meshes, counts=counts):
+                bad = copy.deepcopy(descriptor)
+                bad["meshes"], bad["time"]["step_counts"] = meshes, counts
+                with self.assertRaisesRegex(ValueError, "refinement"):
+                    validate(bad)
+
     def test_scalar_thresholds_reject_array_substitution(self):
         steady = json.loads((ROOT/"trials/thermal_poisson_v1.json").read_bytes())
         transient = from_interface_fixture(json.loads((ROOT/"trials/thermal_interface_v1.json").read_bytes()))
