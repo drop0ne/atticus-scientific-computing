@@ -4,7 +4,7 @@
   "stage": "construction",
   "target_version": "0.1.0-alpha.1",
   "release_status": "unreleased",
-  "implementation_status": "TRUSTED_DEVELOPER_ARITHMETIC",
+  "implementation_status": "TRUSTED_DEVELOPER_WORKER",
   "scientific_runtime": false,
   "public_boundary": "public-approved-only",
   "required_merge_gates": [
@@ -34,9 +34,9 @@
   "capability_proposal_registry": "state/capability_proposals.json",
   "capability_discovery_status": "PROPOSALS_ONLY_NO_EXECUTION",
   "scientific_evidence_contract_status": "SCALAR_REFINEMENT_DIMENSION_BOOLEAN_COVARIANCE_PROTOTYPES",
-  "result_contract_status": "SYNTHETIC_SUCCESS_FIXTURES_ONLY",
+  "result_contract_status": "PUBLIC_SYNTHETIC_ONLY_AND_SEPARATE_DEV_WORKER_V1",
   "resource_policy_registry": "state/resource_policy.json",
-  "resource_enforcement_status": "NOT_IMPLEMENTED",
+  "resource_enforcement_status": "LINUX_X86_64_DEVELOPER_ONLY",
   "verification_prototype_registry": "state/verification_prototypes.json",
   "reference_source_registry": "state/reference_sources.json",
   "reference_data_status": "REVIEWED_TRANSCRIPTIONS_ONLY",
@@ -45,5 +45,6 @@
   "reference_artifact_trial_status": "ACQUISITION_TRIAL_ONLY",
   "reference_receipt_registry": "state/reference_artifact_receipts.json",
   "workspace_construction_registry": "state/workspace_construction.json",
-  "developer_arithmetic_status": "IN_PROCESS_FIXED_OPERATIONS"
+  "developer_arithmetic_status": "IN_PROCESS_FIXED_OPERATIONS",
+  "developer_acceptance_registry": "state/developer_acceptance.json"
 }

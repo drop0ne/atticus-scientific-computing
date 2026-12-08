@@ -14,7 +14,8 @@
     {
       "id": "ASC-DEV-003",
       "title": "Upstream software inventory and licensing audit",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "progress": "C001-D dependency review retained the production hold for the symbolic pair."
     },
     {
       "id": "ASC-DEV-004",
@@ -30,19 +31,19 @@
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
       "status": "PARTIAL",
-      "progress": "Four developer-only arithmetic operations implemented. Worker controls are next."
+      "progress": "Trusted Linux worker implemented. Windows worker, untrusted inputs and production routing remain outside its acceptance."
     },
     {
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R16 construction checkpoint; reconcile exact revision and CI with the append-only public archive."
+      "progress": "R17 documents worker evidence, production holds and the exact-revision verification procedure."
     },
     {
       "id": "ASC-DEV-008",
       "title": "Computational kernel implementation",
       "status": "BLOCKED",
-      "progress": "Local arithmetic precursor implemented. Production kernel remains blocked on packet prerequisites."
+      "progress": "Developer-only exact computation and per-run mathematical checks delivered. Production kernel depends on explicit resource and capability acceptance."
     },
     {
       "id": "ASC-DEV-009",

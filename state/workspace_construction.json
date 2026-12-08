@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "ASC-CONSTRUCT-001",
   "title": "First executable mathematical kernel and worker-boundary construction",
-  "status": "IN_CONSTRUCTION",
+  "status": "DEVELOPER_MILESTONE_IMPLEMENTED",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "starting_evidence": {
@@ -73,7 +73,20 @@
         "verification": "tests/test_dev_arithmetic.py",
         "reproduce": "python tools/run_arithmetic_examples.py",
         "reference": "docs/DEVELOPER_ARITHMETIC.md",
-        "output_digits_after_reduction": 128
+        "output_digits_after_reduction": 128,
+        "verified_pr": {
+          "number": 17,
+          "head": "45e143f51b0f816599a3ea9148715c486b5b4440",
+          "main": "e935e9348979564114496aadbfec6a27334e6270",
+          "pr_runs": [
+            47964212812,
+            47964212680
+          ],
+          "push_runs": [
+            47964366705,
+            47964366708
+          ]
+        }
       }
     },
     {
@@ -89,7 +102,20 @@
         "Actual platform-specific control evidence, not only a resource planner or subprocess timeout. Any unavailable control denies the corresponding execution scope.",
         "Trusted development results and errors reproducible; no production approval inferred."
       ],
-      "status": "PENDING"
+      "status": "LINUX_X86_64_TRUSTED_ONLY",
+      "evidence": {
+        "worker": "asc/dev_worker.py",
+        "worker_contract": "docs/DEVELOPER_WORKER.md",
+        "tests": "tests/test_dev_worker.py",
+        "reproduce": "python tools/run_worker_examples.py",
+        "local_measured_receipt": "evidence/construction_001/linux_worker_examples.json",
+        "platforms": {
+          "linux_x86_64": "Requires pinned runtime, prlimit, /proc and all tested controls",
+          "windows_x64": "UNAVAILABLE, no child launched"
+        },
+        "input_scope": "Fixed reviewed developer operations and synthetic probes only",
+        "local_receipt_sha256": "54775827c3ed61287ec654ca2eefd25f344d8cfd9732bcf816e5781e32363501"
+      }
     },
     {
       "id": "C001-D",
@@ -104,7 +130,13 @@
         "At least one independently verified local experimental computation path, with clearly stated supported platforms and limits, or precise HOLD with evidence. Production registration only if every applicable gate is actually resolved and authorized.",
         "No full-stack compatibility, physics certification or release claim from partial evidence."
       ],
-      "status": "HOLD_PRODUCTION"
+      "status": "EXPERIMENTAL_ONLY_HOLD_PRODUCTION",
+      "evidence": {
+        "developer_acceptance": "state/developer_acceptance.json",
+        "dependency_decision": "state/release_acceptance.json",
+        "review": "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md",
+        "production_enabled": false
+      }
     }
   ],
   "out_of_scope": [
@@ -122,6 +154,6 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R16",
-  "next_action": "Verify arithmetic on the exact PR revision and complete C001-C developer worker controls."
+  "checkpoint": "ASC-CP-20261207-R17",
+  "next_action": "Review the latest exact-revision CI and Drive receipts. Continue ASC-WP-006A with a separately verified Windows worker if Windows isolation is needed. Reopen production acceptance only with evidence for its intended input and capability scope."
 }

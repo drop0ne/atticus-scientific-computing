@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from asc.developer_acceptance import validate_developer_acceptance
 from asc.registry import validate_catalog
 from asc.resources import validate_policy
 from asc.references import validate_reference_catalog
@@ -205,8 +206,12 @@ def validate(root=ROOT):
         raise ValueError('Proposal or evidence state mismatch')
     profile_ids = {p['id'] for p in load('backend_profiles.json', root)['profiles']}
     proposal_count = validate_catalog(load('capability_proposals.json', root), profile_ids)
-    if d.get('resource_policy_registry') != 'state/resource_policy.json' or d.get('resource_enforcement_status') != 'NOT_IMPLEMENTED' or d.get('result_contract_status') != 'SYNTHETIC_SUCCESS_FIXTURES_ONLY':
+    if d.get('resource_policy_registry') != 'state/resource_policy.json' or d.get('resource_enforcement_status') != 'LINUX_X86_64_DEVELOPER_ONLY' or d.get('result_contract_status') != 'PUBLIC_SYNTHETIC_ONLY_AND_SEPARATE_DEV_WORKER_V1':
         raise ValueError('Invalid result or resource enforcement state')
+    if d.get("developer_acceptance_registry") != "state/developer_acceptance.json":
+        raise ValueError("Missing developer acceptance decision")
+    dev_count = validate_developer_acceptance(load("developer_acceptance.json", root),
+                                             load("capability_proposals.json", root))
     resource_policy = validate_policy(load('resource_policy.json', root))
     if d.get('reference_source_registry') != 'state/reference_sources.json' or d.get('reference_data_status') != 'REVIEWED_TRANSCRIPTIONS_ONLY':
         raise ValueError('Reference source state mismatch')
@@ -229,7 +234,7 @@ def validate(root=ROOT):
         raise ValueError("Missing workspace construction registry")
     construction = load("workspace_construction.json", root)
     if (construction.get("id") != "ASC-CONSTRUCT-001"
-            or construction.get("status") != "IN_CONSTRUCTION"
+            or construction.get("status") != "DEVELOPER_MILESTONE_IMPLEMENTED"
             or construction.get("authority") != "NOT_INFERRED_FROM_PACKET"
             or construction.get("production_enabled") is not False
             or construction.get("primary_packet") != d["next_work_packet"]
@@ -238,7 +243,7 @@ def validate(root=ROOT):
     if [p["id"] for p in construction["phases"]] != ["C001-A", "C001-B", "C001-C", "C001-D"] or any(not p["deliverables"] or not p["exit"] for p in construction["phases"]):
         raise ValueError("Incomplete workspace construction phases")
     phase_states = [phase.get("status") for phase in construction["phases"]]
-    if (phase_states != ["VERIFIED", "IMPLEMENTED_DEVELOPER_ONLY", "PENDING", "HOLD_PRODUCTION"]
+    if (phase_states != ["VERIFIED", "IMPLEMENTED_DEVELOPER_ONLY", "LINUX_X86_64_TRUSTED_ONLY", "EXPERIMENTAL_ONLY_HOLD_PRODUCTION"]
             or d.get("developer_arithmetic_status") != "IN_PROCESS_FIXED_OPERATIONS"
             or construction["phases"][1].get("evidence", {}).get("output_digits_after_reduction") != 128):
         raise ValueError("Unexpected development computation scope")
@@ -265,7 +270,7 @@ def validate(root=ROOT):
         raise ValueError("Unexpected verification prototype")
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates, "observed_reference_pins": len(observed_pins), "construction_phases": len(construction["phases"])}
+    return {"developer_operations": dev_count, "tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates, "observed_reference_pins": len(observed_pins), "construction_phases": len(construction["phases"])}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))
