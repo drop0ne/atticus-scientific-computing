@@ -229,8 +229,12 @@ class FoundationTests(unittest.TestCase):
     def test_workspace_packet_requires_all_phases(self):
         self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
 
-    def test_scientific_roadmap_does_not_approve_simulation(self):
-        self.mutate("scientific_roadmap.json", lambda d: d.update(simulation_implemented=True))
+    def test_roadmap_records_only_the_fixed_heat_benchmark(self):
+        self.mutate("scientific_roadmap.json", lambda d: d.update(simulation_implemented=False))
+        self.mutate("scientific_roadmap.json", lambda d: d["stages"][3].update(production_enabled=True))
+        for change in ({"ordinary_dispatch": True}, {"empirical_validation": "PASS"}, {"untrusted_execution": True}):
+            with self.subTest(change=change):
+                self.mutate("workspace_construction.json", lambda d: d["heat_benchmark"].update(change))
 
     def test_numerical_trial_requires_fixed_fixtures(self):
         self.mutate("workspace_construction.json",

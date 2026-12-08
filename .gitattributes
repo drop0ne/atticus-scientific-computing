@@ -5,3 +5,6 @@ evidence/numerical_f1_001/* -text
 evidence/debian_foundation_001/* -text
 evidence/numerical_evolution_001/* -text
 evidence/numerical_cycle_001/* -text
+evidence/heat_rod_001/* -text
+evidence/heat_rod_001_attempts/* -text
+trials/heat_rod_v1.json text eol=lf

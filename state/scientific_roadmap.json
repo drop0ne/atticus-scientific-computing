@@ -115,7 +115,7 @@
     {
       "id": "ASC-SCI-S1",
       "title": "First verified physical simulation",
-      "status": "PLANNED",
+      "status": "VERIFIED_FIXED_ROD_BENCHMARK",
       "depends_on": [
         "ASC-SCI-F1",
         "ASC-SCI-F2"
@@ -132,7 +132,13 @@
         "docs/TIME_EVOLUTION_TRIAL.md",
         "docs/SPARSE_STENCIL_TRIAL.md",
         "docs/SCIENTIFIC_ROADMAP.md"
-      ]
+      ],
+      "scope": "FIXED_TRUSTED_LINUX_FIXTURE",
+      "fixture": "ASC-S1-ROD-1",
+      "guide": "docs/HEAT_ROD_BENCHMARK.md",
+      "empirical_validation": "NOT_RUN",
+      "production_enabled": false,
+      "ordinary_dispatch": false
     },
     {
       "id": "ASC-SCI-S2",
@@ -147,7 +153,8 @@
       ],
       "exit": [
         "Independent spatial/time refinement, residual, convergence, units and physical-balance checks on public benchmarks."
-      ]
+      ],
+      "first_proposed_fixture": "Asymmetric 1D boundary-lifted heat conduction with distinct end fluxes."
     },
     {
       "id": "ASC-SCI-S3",
@@ -179,9 +186,9 @@
   "resource_profiles": {
     "existing_small_worker": "Preserve current narrow exact-worker limits and acceptance.",
     "future": "Separately reviewed bounded numerical and simulation profiles with justified deadlines, memory/CPU/storage quotas, controlled native libraries and scratch/artifact paths, cancellation, checkpoint/restart, network/filesystem restrictions and optional reviewed parallelism.",
-    "status": "PROPOSED_ONLY"
+    "status": "FIXED_LINUX_FIXTURE_ONLY_GENERAL_PROFILE_PROPOSED"
   },
   "production_enabled": false,
-  "simulation_implemented": false,
+  "simulation_implemented": true,
   "authority": "NOT_INFERRED_FROM_ROADMAP"
 }

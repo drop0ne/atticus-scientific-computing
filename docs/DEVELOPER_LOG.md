@@ -1,5 +1,9 @@
 # Developer log
 
+## December 8, 2026 — R35 fixed transient heat conduction
+
+R35 computes one fixed dimensional rod using sparse Crank–Nicolson time stepping. Six histories and both end heats pass independent continuum, semi-discrete, fully discrete, refinement and interval heat checks. The model and thresholds were registered at `263444d8f1187f9e3991b902525ba139f3d6d978` before the first solve. The retained Debian run covers 790 temperature values and 24 observation intervals. The first setup refused an interpreter-path alias. The first heat receipt omitted a required success field and was rejected. The corrected run used a fresh installation and replayed all eight original captures. [Model and results](HEAT_ROD_BENCHMARK.md) · [Original evidence](../evidence/heat_rod_001/manifest.json)
+
 ## December 8, 2026 — R34 numerical foundations and time evolution
 
 Construction resumed from R33 main `c331f6646be66d9dfba2971770dc938659e58d76` with no open PRs. The [versioned erratum](R33_ARCHIVE_RECOVERY_ERRATUM.md) fixes the original development report's extraction example. Its separate readback restored five distinct original files.

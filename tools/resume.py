@@ -41,6 +41,7 @@ def report():
             "scientific_reuse_benchmark": construction["scientific_reuse_benchmark"],
             "scientific_foundations": construction["scientific_foundations"],
             "numerical_cycle": construction["numerical_cycle"],
+            "heat_benchmark": construction["heat_benchmark"],
             "local_interface": construction["local_interface"],
             "local_capability_registry": state["local_capability_registry"],
             "developer_arithmetic_status": state["developer_arithmetic_status"],

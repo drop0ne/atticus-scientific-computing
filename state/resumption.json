@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R34",
+  "checkpoint_id": "ASC-CP-20261208-R35",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,14 +57,13 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R33.json",
-    "drive_id": "15d3DYEKhkKHquITUDyKjHsOO5a1-Svbc",
-    "bytes": 97828,
-    "sha256": "886a3bb2a53470e51983faefda0d51659a10cafe83598fc30f3f5a6c40bdeec3",
-    "digest_scope": "SHA-256 of downloaded original machine checkpoint",
-    "main": "c331f6646be66d9dfba2971770dc938659e58d76",
-    "disposition": "MERGED_VERIFIED",
-    "recovery_erratum": "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R34.json",
+    "drive_id": "15wKWjgwDiwBkSe9KdZHzQWCvKgSLqlEj",
+    "bytes": 88922,
+    "sha256": "3caeeeb52d09ea457c4beef9e59b97a0af0390e85280adb7536efb747c080e46",
+    "digest_scope": "Original R34 checkpoint matched Drive SHA-256 and all seven merged captures replayed.",
+    "main": "a40e5c5a1a3de8c1548a227c204e515dba4a7680",
+    "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
     "README.md",
@@ -244,7 +243,8 @@
         "docs/SPARSE_STENCIL_TRIAL.md",
         "docs/R34_RUNTIME_QUALIFICATION.md",
         "docs/NUMERICAL_EVOLUTION_DEPENDENCIES.md",
-        "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md"
+        "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md",
+        "docs/HEAT_ROD_BENCHMARK.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -255,23 +255,22 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "R34 runs scaled dense and sparse numerical fixtures and scalar/vector adaptive time evolution using independently replayed synthetic references. The native numerical profile remains restricted to fixed trusted fixtures.",
+      "progress": "R35 computes one fixed dimensional rod using sparse Crank–Nicolson time stepping. Six histories and both end heats pass independent continuum, semi-discrete, fully discrete, refinement and interval heat checks.",
       "remaining": [
-        "Prepare the constant-property one-dimensional heat fixture from the specified sine mode and independently refine time and space.",
-        "Evaluate a bounded physical-state execution profile, units, deterministic failure, storage, conditioning and scientific applicability for S1.",
+        "Under ASC-WP-005A, enter ASC-SCI-S2 with an asymmetric manufactured 1D rod. Specify nonidentical end conditions, boundary lifting, independent field and end-flux references, and separate time/space convergence before solving.",
         "Independently qualify a booted Debian target when available. Preserve Windows routed evidence and dependency holds.",
         "External model, dataset, rights and formal-proof acceptance continue separately."
       ],
       "parallel_developer_benchmark": "R31 archive retained. Replay that report at its producer; R33 extends the same benchmark to the new contracts.",
       "local_receipt": "evidence/research_reuse_002/local.json",
       "next_subtask": {
-        "id": "ASC-SCI-S1",
-        "status": "READY_TO_CONSTRUCT_FIXED_BENCHMARK",
+        "id": "ASC-SCI-S2",
+        "status": "READY_TO_SPECIFY_ASYMMETRIC_1D_FIXTURE",
+        "scope": "Fixed public synthetic PDE benchmark development. General FEM and profile admission remain open.",
         "deliverables": [
-          "Bounded dimensional 1D diffusion fixture with explicit initial/boundary conditions.",
-          "Independent semi-discrete and continuum comparisons, spatial/temporal refinement and balance evidence."
-        ],
-        "scope": "Fixed synthetic benchmark development. Physical calculation and acceptance still outstanding."
+          "Preregister the boundary lift and a manufactured field with unequal end gradients.",
+          "Verify each outward face heat, field values and independent spatial and temporal convergence."
+        ]
       }
     },
     {
@@ -387,18 +386,18 @@
     }
   ],
   "verified_continuation": {
-    "pr": 34,
-    "tested_pr_head": "c891d4258f7c8794bd8e709a40fcdcfd7c3d375c",
-    "main": "fb98f1dcdd652e9f887226a6aa0af4991edd4270",
-    "tree": "844911bc60a27b2f91468a740bad057661709b78",
+    "pr": 36,
+    "tested_pr_head": "4ca440470d86993d1b918d0676ed25323d31da6c",
+    "main": "a40e5c5a1a3de8c1548a227c204e515dba4a7680",
+    "tree": "4c51b4abba6688f74311904e5f6b067503c22403",
     "ci_runs": [
-      48100960047,
-      48100959957,
-      48101482534,
-      48101482486
+      48115696224,
+      48115696083,
+      48116129267,
+      48116129327
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "Linux scientific roadmap. First Ubuntu readiness timeout retained, same-head retry passed."
+    "scope": "R34 numerical foundations and adaptive decay"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -507,8 +506,8 @@
     "guide": "docs/SCIENTIFIC_ROADMAP.md",
     "priority": "LINUX_FIRST",
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
-    "next_stage": "ASC-SCI-S1",
+    "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#numerical_cycle"
+    "evidence": "state/workspace_construction.json#heat_benchmark"
   }
 }

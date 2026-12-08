@@ -30,14 +30,14 @@ Acceptance: Reproducible local results, independent checks and no regression or 
 
 Acceptance: Scoped numerical backend acceptance and appropriate resource controls; evidence for mathematical operations required by the first simulation.
 
-### 3. Time evolution and dynamical systems — planned
+### 3. Time evolution and dynamical systems — fixed scalar and vector trials
 
 - Introduce typed initial-value models, bounded ODE integration, adaptive time steps, events, trajectories and parameter studies.
 - Evaluate suitable SciPy or separate Julia/SciML profiles; verify analytic references, stability, convergence and relevant invariants.
 
 Acceptance: Actual computed time histories and independent error evidence on a supported Linux build.
 
-### 4. First verified physical simulation — planned
+### 4. First verified physical simulation — fixed 1D rod
 
 - Implement a small time-dependent heat diffusion benchmark, initially constant-property 1D conduction with explicit geometry, units, coefficients and initial/boundary conditions.
 - Use an independently reviewed discretization/backend; compare analytic or manufactured solution, refine spatial and temporal grids separately, and evaluate error and energy balance where applicable.
@@ -74,7 +74,7 @@ Use the existing numerical, symbolic, Julia dynamics and DOLFINx candidate profi
 
 ## Current routing
 
-**Default next: ASC-WP-005A, trusted Linux scientific foundations.** R34 provides scaled dense and sparse operator checks and scalar/vector adaptive decay in a fixed native fixture profile. Prepare the constant-property, one-dimensional heat benchmark with the separate spatial and temporal references below. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
+**Default next: ASC-WP-005A, trusted Linux scientific foundations.** R34 provides scaled dense and sparse operator checks and scalar/vector adaptive decay in a fixed native fixture profile. R35 verifies the fixed constant-property rod with independent spatial, temporal and heat-budget checks. The next bounded spatial PDE study uses asymmetric fields and distinguishable end fluxes. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
 
 Read the [machine-readable roadmap](../state/scientific_roadmap.json), live [resumption](../state/resumption.json), [construction state](../state/workspace_construction.json), [backend profiles](../state/backend_profiles.json), [scientific verification](SCIENTIFIC_VERIFICATION.md), [research benchmark](RESEARCH_REUSE_BENCHMARK.md) and [runtime compatibility](RUNTIME_COMPATIBILITY.md). Update actual phase evidence as work progresses. This document supplies direction, not execution permission, provisioning authority or completion evidence.
 
@@ -85,8 +85,8 @@ The first ODE fixture is dimensionless decay on 0 ≤ t ≤ 1, with u′ = −u 
 
 R34 exercises the fixed synthetic ODE fixtures under a bounded native profile with verified deterministic failure and recovery. The first heat benchmark then adds physical units, diffusivity, geometry and boundary data. Validate a sine mode with homogeneous Dirichlet boundaries against its analytic time-indexed temperature field and perform independent spatial and temporal refinement. [Machine-readable milestones](../state/scientific_roadmap.json)
 
-## S1 construction packet after fixed F2 verification
+## S1 specification and measured result
 
 Use a rod of length $L$ metres with a specified positive constant diffusivity $a$ in square metres per second. Record temperature relative to a specified reference in kelvin. Prescribe zero temperature difference at both ends and an initial difference $A\sin(\pi x/L)$, where $A$ is in kelvin. The continuum comparison is $A\exp[-a(\pi/L)^2t]\sin(\pi x/L)$. Choose all dimensional constants, output times, refinement levels and tolerances before the first actual simulation.
 
-For $n$ interior nodes take $h=L/(n+1)$. R34 verified the dimensionless tridiagonal operator $K$ with diagonal 2 and adjacent entries −1. Assemble the evolution law $\dot T=-(a/h^2)KT$. On this mesh the sampled sine has eigenvalue $4\sin^2(\pi/(2(n+1)))$ for $K$. Use the corresponding semi-discrete decay to isolate the time integrator's error on each fixed mesh. Then compare to the continuum reference across independently refined meshes with time error controlled. Check units, boundary values, stable decay, heat flux or an appropriate discrete energy balance, and persist time-indexed fields. The scientific and operational acceptance decision for this physical calculation remains open. [Spatial operator](SPARSE_STENCIL_TRIAL.md) · [F2 trajectory evidence](TIME_EVOLUTION_TRIAL.md)
+For $n$ interior nodes take $h=L/(n+1)$. R34 verified the dimensionless tridiagonal operator $K$ with diagonal 2 and adjacent entries −1. Assemble the evolution law $\dot T=-(a/h^2)KT$. On this mesh the sampled sine has eigenvalue $4\sin^2(\pi/(2(n+1)))$ for $K$. Use the corresponding semi-discrete decay to isolate the time integrator's error on each fixed mesh. Then compare to the continuum reference across independently refined meshes with time error controlled. Check units, boundary values, stable decay, heat flux or an appropriate discrete energy balance, and persist time-indexed fields. R35 accepts this fixed synthetic benchmark on the measured Linux profile. The [heat guide](HEAT_ROD_BENCHMARK.md) records the limits, outputs and replay procedure. [Spatial operator](SPARSE_STENCIL_TRIAL.md) · [F2 trajectory evidence](TIME_EVOLUTION_TRIAL.md)

@@ -26,7 +26,7 @@
       "id": "ASC-DEV-005",
       "title": "Scientific verification contracts and reference datasets",
       "status": "PARTIAL",
-      "progress": "R34 runs scaled dense and sparse numerical fixtures and scalar/vector adaptive time evolution using independently replayed synthetic references. The native numerical profile remains restricted to fixed trusted fixtures."
+      "progress": "R35 computes one fixed dimensional rod using sparse Crank–Nicolson time stepping. Six histories and both end heats pass independent continuum, semi-discrete, fully discrete, refinement and interval heat checks."
     },
     {
       "id": "ASC-DEV-006",

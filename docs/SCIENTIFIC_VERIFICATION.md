@@ -43,3 +43,8 @@ For the fixed binary64 trial, report native execution, the residual on the repre
 ## Fixed R34 numerical evidence
 
 The scaled dense trial checks error against both the original rational system and the actual binary64 inputs. Exact residuals, forward error and infinity-norm conditioning have distinct meanings. An explicit ill-conditioned case passes the backward-error criterion with a unit forward error. Adaptive trajectory checks compare each numerical observation with a separate 80-digit exponential reference, instrument local solver work, and test independent global error ceilings. Sparse matrix-vector products use exact integer finite differences as their reference. The three studies are dimensionless. Mathematical evidence and observed numerical error are recorded, and physical and empirical checks are NOT_APPLICABLE. Offline replay leaves process authenticity UNKNOWN. [Cycle guide and reproduction](NUMERICAL_CYCLE.md) · [Dense verification](SCALED_DENSE_TRIAL.md) · [Time evolution](TIME_EVOLUTION_TRIAL.md) · [Spatial operator](SPARSE_STENCIL_TRIAL.md)
+
+
+## Fixed physical heat benchmark
+
+The six histories in ASC-SCI-S1 distinguish continuum discretization error, temporal error against the semi-discrete operator, the fully discrete field, and dimensional heat balance. Independent replay checks each boundary heat separately and reconstructs internal energy from every saved field. A physical apparatus has not supplied measurements for empirical comparison. [Verified model, bounds and reproduction](HEAT_ROD_BENCHMARK.md)

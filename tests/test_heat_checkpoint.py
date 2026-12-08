@@ -1,0 +1,49 @@
+"""Portable archival round trips for the complete fixed numerical cycle."""
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from tools.numerical_cycle import FILES
+from tools.recover_numerical_checkpoint import recover
+
+
+class HeatCheckpointTests(unittest.TestCase):
+    def checkpoint(self):
+        files = {}
+        for name in (*FILES, "manifest.json"):
+            data = name.encode("ascii")
+            packed = gzip.compress(data, mtime=0)
+            files[name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                           "compressed_bytes": len(packed), "compressed_sha256": hashlib.sha256(packed).hexdigest(),
+                           "encoding": "gzip+base64", "payload": base64.b64encode(packed).decode("ascii")}
+        return {"checkpoint": "ASC-CP-20261208-R35", "main_commit": "a"*40,
+                "scientific_evidence": {"push": {"source_revision": "a"*40, "files": files}}}
+
+    def test_restores_each_name_and_refuses_existing_destination(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, dest = Path(temp)/"archive", Path(temp)/"captures"
+            source.write_text(json.dumps(self.checkpoint()))
+            self.assertEqual(recover(source, "push", "a"*40, dest), 8)
+            self.assertTrue(all(p.name.encode("ascii") == p.read_bytes() for p in dest.iterdir()))
+            with self.assertRaises(FileExistsError):
+                recover(source, "push", "a"*40, dest)
+
+    def test_invalid_payload_or_inventory_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, dest = Path(temp)/"archive", Path(temp)/"captures"
+            record = self.checkpoint()
+            files = record["scientific_evidence"]["push"]["files"]
+            files["heat.json"]["sha256"] = "0"*64
+            source.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, "original capture"):
+                recover(source, "push", "a"*40, dest)
+            self.assertFalse(dest.exists())
+            files["../heat.json"] = files.pop("heat.json")
+            source.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                recover(source, "push", "a"*40, dest)
+            self.assertFalse(dest.exists())
