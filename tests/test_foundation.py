@@ -31,11 +31,20 @@ class FoundationTests(unittest.TestCase):
             shutil.copytree(ROOT / "state", root / "state")
             shutil.copy2(ROOT / ".python-version", root / ".python-version")
             shutil.copytree(ROOT / "requirements", root / "requirements")
-            if "accepted_slices" in json.loads((root / "state/resumption.json").read_bytes()):
-                evidence = Path("evidence/interface_statistics_001")
-                (root / evidence).mkdir(parents=True)
-                for filename in ("manifest.json", "statistics.json", "synthetic_measurement.json"):
-                    shutil.copyfile(ROOT / evidence / filename, root / evidence / filename)
+            # Keep the normal validator's scientific inputs available so a mutation
+            # cannot pass a rejection test through an unrelated missing file.
+            evidence = Path("evidence/interface_statistics_001")
+            shutil.copytree(ROOT / evidence, root / evidence)
+            (root/"trials").mkdir()
+            for fixture in ("thermal_interface", "thermal_poisson", "statistical_foundations", "synthetic_measurement"):
+                filename = fixture + "_v1.json"
+                shutil.copyfile(ROOT/"trials"/filename, root/"trials"/filename)
+            for original in ("interface_gate_001/manifest.json", "statistics_gate_001/manifest.json",
+                             "thermal_poisson_001_gate/manifest.json", "exact_readiness_001_attempts/manifest.json",
+                             "linux_exact_devkit_001/published_debian_userland.json"):
+                local = root/"evidence"/original
+                local.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT/"evidence"/original, local)
             path = root / "state" / name
             record = json.loads(path.read_text(encoding="utf-8"))
             function(record)
@@ -248,6 +257,16 @@ class FoundationTests(unittest.TestCase):
                 self.mutate("workspace_construction.json", lambda d: d["spatial_heat"].update(change))
         self.mutate("dolfinx_review.json", lambda d: d.update(benchmark_execution="PASS"))
         self.mutate("scientific_roadmap.json", lambda d: d["stages"][4].update(ordinary_dispatch=True))
+
+    def test_layered_checkpoint_cannot_relabel_scientific_or_platform_acceptance(self):
+        for key, value in (("formal_alpha_release", True), ("separately_booted_debian", "PASS"),
+                           ("empirical_validation", "PASS"), ("readiness_deadline_ms", 3500),
+                           ("receipt_count_including_manifest", 27)):
+            with self.subTest(key=key):
+                self.mutate("workspace_construction.json", lambda d: d["interface_statistics"].update({key:value}))
+        self.mutate("workspace_construction.json", lambda d:
+                    d["interface_statistics"]["registrations"]["thermal_poisson"].update(sha256="0"*64))
+        self.mutate("scientific_roadmap.json", lambda d: d["stages"][4]["additional_fixtures"].reverse())
 
     def test_spatial_checkpoint_capture_bytes(self):
         directory = ROOT / "evidence/spatial_heat_001"

@@ -297,6 +297,80 @@ def validate_release_decision(root, development):
         raise ValueError("Missing production hold or next verification")
     return len(record["gates"])
 
+def validate_interface_checkpoint(root, development, construction, stage):
+    """Check the R37 inventory, preregistrations, producer identity and limits of the recorded results."""
+    from tools.numerical_cycle import FILES, identity
+    from trials.interface_operations import INTERFACE_OPERATIONS
+
+    run = construction.get("interface_statistics", {})
+    archive = root / "evidence/interface_statistics_001"
+    checkpoint = "ASC-CP-20261208-R37"
+    link = "state/workspace_construction.json#interface_statistics"
+    if (run.get("checkpoint") != checkpoint or construction.get("checkpoint") != checkpoint
+            or development.get("interface_statistics") != link or stage.get("latest_evidence") != link
+            or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
+            or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES"
+            or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
+            or run.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or any(run.get(k) != "NOT_RUN" for k in
+                   ("empirical_validation", "separately_booted_debian", "fem_execution", "offline_windows_peer"))
+            or any(run.get(k) is not False for k in
+                   ("formal_alpha_release", "production_enabled", "ordinary_native_dispatch", "untrusted_execution"))):
+        raise ValueError("Interface checkpoint or qualification boundary mismatch")
+
+    wanted = {"thermal_interface": ("ecaa81135e90aa33d08031df1e42568b2e172673", "ASC-S2-THERMAL-INTERFACE-1"),
+              "thermal_poisson": ("5fe07069d4710ee19d9467467d01867fd6f01b65", "ASC-S2-RESISTANCE-POISSON-1"),
+              "statistical_foundations": ("249039f3e8c40395ae37df0ff17fc4b9f963cf67", "ASC-STAT-FOUNDATIONS-1"),
+              "synthetic_measurement": ("8bf00838b822a778e41a2feffff5658f8807704f", "ASC-SYNTHETIC-MEASUREMENT-1")}
+    registrations = run.get("registrations", {})
+    if set(registrations) != set(wanted) or stage.get("additional_fixtures") != [
+            wanted[name][1] for name in ("thermal_interface", "thermal_poisson")]:
+        raise ValueError("R37 preregistered fixture inventory mismatch")
+    for name, (revision, fixture_id) in wanted.items():
+        path = f"trials/{name}_v1.json"
+        spec, actual = _slice_file(root/path, 65536)
+        if (spec.get("id") != fixture_id or registrations[name] != {
+                "revision": revision, "fixture": path, "sha256": actual["sha256"]}):
+            raise ValueError(f"Wrong fixture or preregistration: {name}")
+
+    manifest, _ = _slice_file(archive/"manifest.json", 2*1024*1024)
+    if (set(manifest.get("captures", {})) != set(FILES) or run.get("receipt_count_including_manifest") != 1+len(FILES)
+            or (manifest.get("system"), manifest.get("architecture")) != ("Linux", "x86_64")):
+        raise ValueError("R37 capture inventory or platform mismatch")
+    for filename in FILES:
+        try:
+            observed = identity(archive / filename)
+        except OSError as exc:
+            raise ValueError(f"Missing R37 capture: {filename}") from exc
+        if manifest["captures"][filename] != observed:
+            raise ValueError(f"R37 captured bytes differ: {filename}")
+    for op in (*INTERFACE_OPERATIONS, "thermal_poisson"):
+        receipt, _ = _slice_file(archive/(op+".json"), 192*1024)
+        fixture = registrations["thermal_poisson" if op == "thermal_poisson" else "thermal_interface"]
+        source = receipt.get("source", {})
+        if (receipt.get("operation") != op or receipt.get("status") != "PASS" or receipt.get("admission") != "HOLD"
+                or source.get("revision") != manifest["revision"] or source.get("tree") != manifest["tree"]
+                or source.get("clean") is not True or source.get("sha256", {}).get(fixture["fixture"]) != fixture["sha256"]
+                or receipt.get("result", {}).get("fixture_sha256") != fixture["sha256"]):
+            raise ValueError(f"R37 physics evidence disagrees with the registration or source: {op}")
+
+    packages = "evidence/linux_exact_devkit_001/published_debian_userland.json"
+    failed = "evidence/exact_readiness_001_attempts/manifest.json"
+    gates = [f"evidence/{name}/manifest.json" for name in
+             ("interface_gate_001", "statistics_gate_001", "thermal_poisson_001_gate")]
+    if (run.get("linux_installation") != packages or run.get("failed_readiness_measurement") != failed
+            or run.get("entry_gate_manifests") != gates or not all((root/path).is_file() for path in gates)
+            or development.get("linux_developer_package") != "QUALIFIED_FIXED_EXACT_SDK_UNRELEASED"):
+        raise ValueError("R37 independent evidence records missing or mislabelled")
+    package, _ = _slice_file(root/packages, 2*1024*1024)
+    failure, _ = _slice_file(root/failed, 65536)
+    if (package.get("status") != "PASS" or package.get("release") != "UNRELEASED"
+            or package.get("uninstall_checked") is not True or package.get("identical_builds") != 2
+            or package.get("platform", {}).get("separate_debian_boot") != "NOT_QUALIFIED"
+            or failure.get("disposition") != "FAIL" or failure.get("historical_timeout_cause") != "UNKNOWN"):
+        raise ValueError("R37 package or historical readiness outcome mismatch")
+
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -370,7 +444,7 @@ def validate(root=ROOT):
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
             or roadmap.get("simulation_implemented") is not True
-            or d.get("simulation_status") != "FIXED_1D_AND_2D_HEAT_BENCHMARKS_ONLY"
+            or d.get("simulation_status") != "FIXED_SPATIAL_HEAT_AND_LAYERED_POISSON"
             or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
             or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
             or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
@@ -387,7 +461,7 @@ def validate(root=ROOT):
             or roadmap["stages"][2].get("production_enabled") is not False
             or roadmap["stages"][2].get("ordinary_dispatch") is not False
             or roadmap["stages"][3]["status"] != "VERIFIED_FIXED_ROD_BENCHMARK"
-            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_ROD_AND_RECTANGULAR_PLATE"
+            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_LAYERED_TRANSIENT_AND_POISSON"
             or roadmap["stages"][5]["status"] != "PLANNED"):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
@@ -422,7 +496,7 @@ def validate(root=ROOT):
     spatial = construction.get("spatial_heat", {})
     stage = roadmap["stages"][4]
     fem = load("dolfinx_review.json", root)
-    if (spatial.get("checkpoint") != construction["checkpoint"]
+    if (spatial.get("checkpoint") != "ASC-CP-20261208-R36"
             or spatial.get("stage") != stage["id"]
             or spatial.get("profile_scope") != "FIXED_TRUSTED_LINUX_FIXTURE"
             or stage.get("fixtures") != ["ASC-S2-ASYMMETRIC-ROD-1", "ASC-S2-PLATE-1"]
@@ -438,6 +512,7 @@ def validate(root=ROOT):
             or any(spatial.get(k) is not False for k in ("ordinary_dispatch", "production_enabled", "untrusted_execution"))
             or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
         raise ValueError("Spatial heat benchmark scope mismatch")
+    validate_interface_checkpoint(root, d, construction, stage)
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:
