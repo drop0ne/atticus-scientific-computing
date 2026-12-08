@@ -109,7 +109,10 @@ def run():
     if resource.getrlimit(resource.RLIMIT_AS) != (memory, memory):
         return 72
     os.environ.clear()  # CPython may have set LC_CTYPE during locale coercion.
-    measured = measure_identity()
+    if kind == "local_math":
+        # Load the allowlisted implementations before the file-access filter.
+        from asc.local_kernel import compute, decode_local
+    measured = measure_identity(local_math=kind == "local_math")
     # Bootstrap imports and some Python builds open their own descriptors.
     # Close them too, even though Popen already closes inherited descriptors.
     with os.scandir("/proc/self/fd") as listing:
@@ -138,6 +141,8 @@ def run():
     try:
         if kind == "arithmetic":
             output = compute_trusted(payload)
+        elif kind == "local_math":
+            output = compute(decode_local(payload))
         elif kind == "timeout":
             time.sleep(60)
         elif kind == "memory":

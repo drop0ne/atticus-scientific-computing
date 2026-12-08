@@ -50,7 +50,11 @@ def plan_resources(payload, policy=None):
     A supplied policy is a local test/integration argument, not a wire field.
     The checked-in policy is the default. No control is asserted to exist.
     """
-    request = decode_request(payload)
+    return _plan_validated(decode_request(payload), policy)
+
+
+def _plan_validated(request, policy=None):
+    """Intersect a validated request with the fixed local resource ceiling."""
     policy = read_policy() if policy is None else validate_policy(policy)
     ceilings = policy["ceilings"]
     return {
