@@ -1,0 +1,57 @@
+{
+  "id": "ASC-S2-FEM-REVIEW-1",
+  "reviewed": "2026-12-08",
+  "applies_to": "asc-native-dolfinx",
+  "benchmark_execution": "NOT_RUN",
+  "candidate_registry": "state/backend_profiles.json",
+  "acceptance_proposal": "docs/DOLFINX_BACKEND_REVIEW.md",
+  "userland": "Debian 13.7",
+  "architecture": "x86_64",
+  "kernel_release": "6.18.64",
+  "independently_booted_debian": "NOT_ESTABLISHED",
+  "interpreters": {
+    "fixed_native_trial": {
+      "python": "3.14.10",
+      "module_specs": {
+        "dolfinx": false,
+        "basix": false,
+        "ffcx": false,
+        "ufl": false,
+        "petsc4py": false,
+        "mpi4py": false,
+        "skfem": false
+      }
+    },
+    "distribution": {
+      "python": "3.13.5",
+      "module_specs": {
+        "dolfinx": false,
+        "basix": false,
+        "ffcx": false,
+        "ufl": false,
+        "petsc4py": false,
+        "mpi4py": true,
+        "skfem": false
+      }
+    }
+  },
+  "mpiexec_version_output": "mpiexec (Open MPI) 5.0.7",
+  "local_probe_scope": "Read-only interpreter module discovery and launcher version query. No application, form compiler or MPI job launched.",
+  "archive_candidate": {
+    "distribution": "Debian trixie",
+    "arch": "amd64",
+    "binary": "python3-dolfinx-real",
+    "observed_version": "1:0.9.0-7",
+    "interpreter": "3.13",
+    "source": "https://packages.debian.org/trixie/amd64/python3-dolfinx-real",
+    "status": "VERSION_OBSERVATION_ONLY"
+  },
+  "unmet": [
+    "FEM package set absent from fixed native trial",
+    "Candidate runtime pin and dependency lock absent",
+    "Form artifact provenance and MPI/process qualification unavailable",
+    "Candidate execution disabled"
+  ],
+  "redistribution_review": "OPEN",
+  "scientific_verification": "NOT_RUN"
+}
