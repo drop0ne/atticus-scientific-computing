@@ -8,7 +8,6 @@ import json
 from pathlib import Path
 import re
 import subprocess
-import tarfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,10 +33,23 @@ def from_commit(revision):
     """Read the whitelisted files from an immutable commit independently of worktree edits."""
     if not re.fullmatch("[0-9a-f]{40}", revision):
         raise ValueError("a full commit SHA is required")
-    command = ["git", "archive", "--format=tar", revision, "--", *FILES]
-    archive = subprocess.check_output(command, cwd=ROOT)
-    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
-        return {name: tar.extractfile(name).read() for name in FILES}
+    # cat-file preserves raw bytes even when the caller's checkout uses autocrlf.
+    requests = "".join(f"{revision}:{name}\n" for name in FILES).encode("ascii")
+    response = io.BytesIO(subprocess.check_output(["git", "cat-file", "--batch"], input=requests, cwd=ROOT))
+    sources = {}
+    for name in FILES:
+        header = response.readline().split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError(f"missing package source {name}")
+        size = int(header[2])
+        if not 0 < size <= 512 * 1024:
+            raise ValueError("package source outside size bounds")
+        sources[name] = response.read(size)
+        if len(sources[name]) != size or response.read(1) != b"\n":
+            raise ValueError("incomplete source blob")
+    if response.read(1):
+        raise ValueError("unexpected source response")
+    return sources
 
 
 def build(revision, directory):
