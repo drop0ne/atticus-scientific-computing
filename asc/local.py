@@ -51,7 +51,7 @@ def discover():
                              "arguments": dict(zip(("a", "b"), arguments)), "output": output,
                              "precision": "exact", "reference_method": method, "guide": guide})
     return {"schema_version": VERSION, "scope": "TRUSTED_LOCAL_DEVELOPER", "acceptance": "DEVELOPER_ONLY",
-            "profiles": {"supervised": "All 17 operations on verified Linux x86-64",
+            "profiles": {"supervised": f"All {len(capabilities)} operations on verified Linux x86-64",
                          "reviewed-scalar": {"scope": "Seven fixed v0.1 request values on Linux and Windows x64",
                                             "cases": ["add", "multiply", "divide", "gcd", "wide", "division_zero", "overflow"],
                                             "windows_network_gate": "HOLD_PENDING_EXPLICIT_DENIAL"}},

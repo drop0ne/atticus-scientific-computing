@@ -112,6 +112,46 @@ class PolynomialTests(unittest.TestCase):
         self.assertFalse(verify_polynomial("evaluate", coefficients(3), integer(-3), integer(3)))
         self.assertFalse(verify_polynomial("add", coefficients(3), coefficients(0), poly(integer(3))))
 
+    def test_normalized_antiderivative_identities(self):
+        for p in (coefficients(0), coefficients(-7), poly(rational(1, 3), rational(-7, 10)),
+                  coefficients(2, 0, -3, 4)):
+            with self.subTest(p=p):
+                primitive = self.checked("integrate", p)
+                self.assertEqual(self.checked("differentiate", primitive), p)
+                self.assertEqual(self.checked("evaluate", primitive, integer(0)), rational(0))
+                p_minus_constant = self.checked("subtract", p, poly(p["coefficients"][0]))
+                self.assertEqual(self.checked("integrate", self.checked("differentiate", p)),
+                                 p_minus_constant)
+        p, q = coefficients(1, -3), poly(rational(-1, 2), rational(5, 6))
+        self.assertEqual(self.checked("integrate", self.checked("add", p, q)),
+                         self.checked("add", self.checked("integrate", p), self.checked("integrate", q)))
+
+    def test_antiderivative_degree_and_reduced_denominator(self):
+        boundary = coefficients(*([0] * (MAX_DEGREE - 1) + [1]))
+        expected = poly(*([rational(0)] * MAX_DEGREE + [rational(1, MAX_DEGREE)]))
+        self.assertEqual(self.checked("integrate", boundary), expected)
+        with self.assertRaises(OutputLimitError):
+            compute_polynomial("integrate", expected)
+        self.assertFalse(verify_polynomial("integrate", expected, None, expected))
+        largest = 10**128 - 1
+        # Multiplying the denominator by two exceeds the limit until the numerator cancels it.
+        self.assertEqual(self.checked("integrate", poly(integer(0), rational(2, largest))),
+                         poly(rational(0), rational(0), rational(1, largest)))
+        with self.assertRaises(OutputLimitError):
+            compute_polynomial("integrate", poly(integer(0), rational(1, largest)))
+
+    def test_antiderivative_rejects_false_and_noncanonical_candidates(self):
+        p = coefficients(-2, 0, 3)
+        self.assertEqual(self.checked("integrate", p), coefficients(0, -2, 0, 1))
+        for invalid in (coefficients(1, -2, 0, 1), coefficients(0, -2, 0, 2),
+                        coefficients(0, -2), coefficients(0, -2, 0, 1, 1),
+                        coefficients(0, -2, 0, 1, 0), poly(integer(0), rational(-2), rational(0), rational(1))):
+            with self.subTest(invalid=invalid):
+                self.assertFalse(verify_polynomial("integrate", p, None, invalid))
+        with self.assertRaises(ContractError):
+            compute_polynomial("integrate", p, integer(0))
+        self.assertFalse(verify_polynomial("integrate", p, integer(0), coefficients(0, -2, 0, 1)))
+
     def test_perturbed_result_that_agrees_at_first_three_points(self):
         # q - p = x(x - 1)(x - 2). Testing just 0, 1 and 2 would falsely pass.
         p, q = coefficients(0, 0, 0, 1), coefficients(0, 2, -3, 2)

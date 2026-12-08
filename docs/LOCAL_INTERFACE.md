@@ -1,6 +1,6 @@
 # Local mathematical interface, revision 1
 
-Authorized developers can discover 17 exact operations, send a UTF-8 request, retain the returned JSON receipt and independently check its answer. This interface runs from a trusted checkout with the pinned CPython 3.14.10 x64 standard-GIL interpreter. Its supervised backend currently requires Linux x86-64, procfs, prlimit and the worker's complete per-run controls. Windows developers can use the separate direct kernel functions and reproduce the scoped Windows transport tests. The local CLI opens no network listener.
+Authorized developers can discover 18 exact operations, send a UTF-8 request, retain the returned JSON receipt and independently check its answer. This interface runs from a trusted checkout with the pinned CPython 3.14.10 x64 standard-GIL interpreter. Its supervised backend currently requires Linux x86-64, procfs, prlimit and the worker's complete per-run controls. Windows developers can use the separate direct kernel functions and reproduce the scoped Windows transport tests. The local CLI opens no network listener.
 
 ## Example
 

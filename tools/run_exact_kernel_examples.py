@@ -32,7 +32,7 @@ def matrix(rows, *, output=False):
 
 
 def kernel_examples():
-    """Return thirteen dimensionless cases with independently hand-derived outputs."""
+    """Return fourteen dimensionless cases with independently hand-derived outputs."""
     p, q = poly(1, 2), poly(-1, 1)
     for op, args, out in (
         ("add", {"a": p, "b": q}, poly(0, 3, output=True)),
@@ -40,6 +40,8 @@ def kernel_examples():
         ("multiply", {"a": p, "b": q}, poly(-1, -1, 2, output=True)),
         ("evaluate", {"a": p, "b": rational(1, 2)}, rational(2)),
         ("differentiate", {"a": poly(3, 0, -2)}, poly(0, -4, output=True)),
+        ("integrate", {"a": poly(-2, 0, 1)},
+         {"type": "polynomial", "coefficients": [rational(0), rational(-2), rational(0), rational(1, 3)]}),
     ):
         yield "math.polynomial." + op, args, out
     a, b = matrix([[1, 2], [0, 1]]), matrix([[2, 0], [1, 3]])

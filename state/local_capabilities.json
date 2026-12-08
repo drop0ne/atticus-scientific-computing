@@ -16,6 +16,7 @@
     "math.polynomial.multiply": "1",
     "math.polynomial.evaluate": "1",
     "math.polynomial.differentiate": "1",
+    "math.polynomial.integrate": "1",
     "math.matrix.add": "1",
     "math.matrix.subtract": "1",
     "math.matrix.multiply": "1",

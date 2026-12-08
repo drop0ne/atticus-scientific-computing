@@ -267,7 +267,8 @@
       "subtract",
       "multiply",
       "differentiate",
-      "evaluate"
+      "evaluate",
+      "integrate"
     ],
     "matrix_operations": [
       "add",
@@ -294,6 +295,17 @@
       "head": "1a4379481240bbedcb3a6d65718bce822dca5fae",
       "sha256_lf": "be0d86b6e0a4aa7007b0a7fe96a267446035309532b8934b36d4ab4abedafc59",
       "platform": "Linux x86-64"
+    },
+    "normalized_antiderivative": {
+      "capability_id": "math.polynomial.integrate",
+      "revision": "1",
+      "domain": "Q[x]",
+      "normalization": "F(0)=0",
+      "maximum_output_degree": 32,
+      "component_digits_after_reduction": 128,
+      "verification": "Exact integer cross-products for each derivative coefficient and a zero constant",
+      "benchmark": "tests/test_polynomial_integral_benchmark.py",
+      "production_enabled": false
     }
   },
   "local_interface": {
@@ -304,7 +316,7 @@
     "examples": "python tools/run_local_math_examples.py",
     "reviewed_scalar_profile": "Seven explicitly selected v0.1 fixtures on Windows and Linux x64",
     "supervised_platform": "Linux x86-64 with verified controls",
-    "capabilities": 17,
+    "capabilities": 18,
     "production_enabled": false,
     "untrusted_execution": false,
     "verified_example": {

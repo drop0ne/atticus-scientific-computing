@@ -22,7 +22,7 @@ ARGS = {"a": P, "b": ONE}
 class LocalInterfaceTests(unittest.TestCase):
     def test_discovery_policies(self):
         catalog = discover()
-        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 17)
+        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 18)
         self.assertFalse(catalog["production_enabled"])
         for key, policy in catalog["policies"].items():
             payload = make_request("math.polynomial.evaluate", ARGS, policy=key)
@@ -33,6 +33,7 @@ class LocalInterfaceTests(unittest.TestCase):
     def test_invalid_input_denied_before_launch(self):
         with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
             for name, args in (("math.polynomial.evaluate", {"a": P}), ("math.polynomial.unknown", ARGS),
+                               ("math.polynomial.integrate", ARGS),
                                ("math.matrix.transpose", {"a": P}), ("math.rational.divide", ARGS)):
                 with self.subTest(name=name), self.assertRaises(ContractError):
                     make_request(name, args)
@@ -94,6 +95,15 @@ class LocalInterfaceTests(unittest.TestCase):
         stop = threading.Event()
         stop.set()
         self.assertEqual(execute(payload, cancel=stop)["status"], "CANCELLED")
+
+    @unittest.skipUnless(discover()["host_availability"] == "REQUIRES_PER_RUN_CONTROLS", "requires supported host")
+    def test_antiderivative_output_limit_is_bound_in_worker(self):
+        p = {"type": "polynomial", "coefficients": [{"type": "integer", "value": "0"}] * 32 + [ONE]}
+        payload = make_request("math.polynomial.integrate", {"a": p})
+        row = execute(payload)
+        self.assertEqual((row["status"], row["code"], row["output"]), ("ERROR", "OUTPUT_LIMIT_EXCEEDED", None))
+        self.assertEqual(row["worker_request_sha256"], hashlib.sha256(payload).hexdigest())
+        self.assertEqual(verify_result(payload, row)["mathematical"], "NOT_RUN")
 
     @unittest.skipUnless(discover()["host_availability"] == "REQUIRES_PER_RUN_CONTROLS", "requires supported host")
     def test_singular_error_is_bound_and_has_no_result(self):
