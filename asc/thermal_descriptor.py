@@ -1,0 +1,117 @@
+"""Read-only validation for two versioned fixed thermal problem families in SI units."""
+import math
+
+from asc.numerical_arrays import binding
+
+
+def _keys(obj, names):
+    if type(obj) is not dict or set(obj) != set(names.split()):
+        raise ValueError("thermal descriptor fields")
+
+
+def _number(value, positive=False):
+    if type(value) not in (float,int) or not math.isfinite(value) or (positive and value <= 0):
+        raise ValueError("finite thermal parameter")
+
+
+def validate(descriptor):
+    """Validate the SI model, face-aligned grids and declared output bounds and return its SHA-256."""
+    d = descriptor
+    _keys(d,"schema id geometry materials model boundaries coordinates meshes time outputs limits")
+    if d["schema"] != "ASC-THERMAL-PROBLEM-1" or type(d["id"]) is not str or not 0 < len(d["id"]) <= 80:
+        raise ValueError("thermal descriptor identity")
+    geometry = d["geometry"]
+    _keys(geometry,"length_x_m length_y_m thickness_m interface_x_m")
+    for value in geometry.values():
+        _number(value,True)
+    cut = geometry["interface_x_m"]/geometry["length_x_m"]
+    if not 0 < cut < 1:
+        raise ValueError("thermal interface position")
+    if type(d["materials"]) is not list or len(d["materials"]) != 2:
+        raise ValueError("two ordered materials required")
+    for m in d["materials"]:
+        _keys(m,"conductivity_W_m_K volumetric_capacity_J_m3_K")
+        for v in m.values():
+            _number(v,True)
+    model = d["model"]
+    if type(model) is not dict or model.get("name") not in ("STEADY_RESISTANCE_QUADRATIC","TRANSIENT_RESISTANCE_COSINE"):
+        raise ValueError("thermal model identity")
+    steady = model["name"] == "STEADY_RESISTANCE_QUADRATIC"
+    _keys(model, "name left_K right_K excess_K" if steady else
+          "name reference_K steady_difference_K ramp_time_s cosine_amplitude_K decay_rate_per_s")
+    for key,v in model.items():
+        if key != "name":
+            _number(v,key in ("left_K","right_K","reference_K","ramp_time_s","decay_rate_per_s"))
+    expected = {"x":"DIRICHLET" if steady else "MANUFACTURED_NEUMANN","y":"INSULATED",
+                "thickness":"INSULATED","interface":"PERFECT_CONTACT"}
+    if d["boundaries"] != expected or d["coordinates"] != {
+            "location":"CELL_CENTERS","ordering":["y","x"] if steady else ["time","y","x"]}:
+        raise ValueError("thermal boundary or coordinate convention")
+    meshes = d["meshes"]
+    if type(meshes) is not list or not 1 <= len(meshes) <= 16:
+        raise ValueError("thermal mesh schedule")
+    times = d["time"]
+    _keys(times,"mode observations_s step_counts")
+    observations = times["observations_s"]
+    counts = times["step_counts"]
+    if type(observations) is not list or type(counts) is not list:
+        raise ValueError("thermal time dimensions")
+    if steady:
+        if times["mode"] != "STEADY" or observations or counts:
+            raise ValueError("steady time contract")
+    else:
+        if times["mode"] != "TRANSIENT" or not 2 <= len(observations) <= 64 or len(counts) != len(meshes):
+            raise ValueError("thermal transient schedule")
+        for v in observations:
+            _number(v)
+        if observations[0] != 0 or any(a >= b for a,b in zip(observations,observations[1:])):
+            raise ValueError("increasing thermal observations")
+        for n in counts:
+            if type(n) is not int or not 1 <= n <= 4096:
+                raise ValueError("thermal timestep budget")
+            for v in observations:
+                step = n*(v/observations[-1])
+                if abs(step-round(step)) > 1e-12:
+                    raise ValueError("observation outside timestep grid")
+    for pair in meshes:
+        if type(pair) is not list or len(pair) != 2 or any(type(n) is not int or not 3 <= n <= 63 for n in pair):
+            raise ValueError("thermal mesh extent")
+        nx,ny = pair
+        if abs(nx*cut-round(nx*cut)) > 1e-12:
+            raise ValueError("contact must lie on a mesh face")
+        if nx*ny*max(1,len(observations)) > 4096:
+            raise ValueError("temperature field exceeds SI array limit")
+    outputs = d["outputs"]
+    _keys(outputs,"max_result_bytes field_unit heat_flow_unit")
+    if (type(outputs["max_result_bytes"]) is not int or not 1 <= outputs["max_result_bytes"] <= 62000
+            or outputs["field_unit"] != "K" or outputs["heat_flow_unit"] != "W"):
+        raise ValueError("thermal output units or byte ceiling")
+    limits = d["limits"]
+    if type(limits) is not dict or not limits:
+        raise ValueError("thermal acceptance thresholds")
+    for v in limits.values():
+        values = v if type(v) is list else [v]
+        if not 1 <= len(values) <= 16:
+            raise ValueError("thermal threshold dimensions")
+        for scalar in values:
+            _number(scalar,True)
+    return binding(d)
+
+
+def from_interface_fixture(fixture):
+    """Describe the fixed heterogeneous transient and its observation/refinement settings without dispatch."""
+    if fixture["field_location"] != "CELL_CENTERS" or fixture["axis_order"] != ["time","y","x"]:
+        raise ValueError("registered interface axis semantics")
+    cases = [case for case in fixture["operations"].values() if not case.get("homogeneous")]
+    descriptor = {"schema":"ASC-THERMAL-PROBLEM-1", "id":fixture["id"], "geometry":fixture["geometry"],
+                  "materials":[fixture["materials"]["left"],fixture["materials"]["right"]],
+                  "model":{"name":"TRANSIENT_RESISTANCE_COSINE",**fixture["manufactured"]},
+                  "boundaries":{"x":"MANUFACTURED_NEUMANN","y":"INSULATED","thickness":"INSULATED","interface":"PERFECT_CONTACT"},
+                  "coordinates":{"location":"CELL_CENTERS","ordering":["time","y","x"]},
+                  "meshes":[case["cells_xy"] for case in cases],
+                  "time":{"mode":"TRANSIENT","observations_s":fixture["observation_times_s"],
+                          "step_counts":[case["steps"] for case in cases]},
+                  "outputs":{"max_result_bytes":fixture["limits"]["max_encoded_result_bytes"],
+                             "field_unit":"K","heat_flow_unit":"W"}, "limits":fixture["limits"]}
+    validate(descriptor)
+    return descriptor
