@@ -6,7 +6,7 @@
 
 ASC is intended to grow from reusable verified mathematics into an open, AI-first, provider-neutral scientific modeling and multiphysics environment with capabilities comparable in ambition to COMSOL-class modeling. This is a long-term functional goal, not a clone, present equivalence claim, or requirement to recreate mature solvers. Reuse established mathematical and scientific libraries behind independently accepted language-neutral profiles.
 
-**Linux is primary. Debian is the preferred deployment distribution; Ubuntu remains the existing CI environment.** Current trusted arithmetic uses Linux x86-64, pinned standard-GIL CPython, procfs, util-linux prlimit and required kernel controls. Debian support is not yet verified. Add a pinned supported Debian test environment; record distribution/kernel/ABI, interpreter and dependencies; reproduce foundation, worker-control probes, representative scientific workflows and refusal cases. Document reproducible installation and actual system prerequisites. Avoid unnecessary Ubuntu-specific dependencies. Do not infer Debian or arbitrary container compatibility from Ubuntu CI.
+**Linux is primary. Debian is the preferred deployment distribution; Ubuntu remains the existing CI environment.** Current trusted arithmetic uses Linux x86-64, pinned standard-GIL CPython, procfs, util-linux prlimit and required kernel controls. Debian 13.7 x86-64 container measurements now cover the pinned interpreter and exact worker. Other host kernels and deployments require separate validation. Add a pinned supported Debian test environment; record distribution/kernel/ABI, interpreter and dependencies; reproduce foundation, worker-control probes, representative scientific workflows and refusal cases. Document reproducible installation and actual system prerequisites. Avoid unnecessary Ubuntu-specific dependencies. Do not infer Debian or arbitrary container compatibility from Ubuntu CI.
 
 **Windows is a maintained secondary compatibility target.** Keep common mathematical contracts portable; retain existing Windows CI and scoped native tests, record unsupported operations, defects and build-specific evidence. Do not delay independent Linux scientific work while awaiting Windows-specific lab evidence. R31 recorded the required disposable offline host and guest unavailable to its Linux executor; availability elsewhere is unknown. All six routed cells and the independent repeat remain NOT_RUN. Ordinary windows-default-deny calls remain PROFILE_NOT_ADMITTED. Resume that separate conditional peer packet when the required authorized environment exists. Never lower platform admission or production gates.
 
@@ -22,7 +22,7 @@ The 19-operation ASC-LOCAL-1 trusted Linux interface and R31 research benchmark 
 
 Acceptance: Reproducible local results, independent checks and no regression or inferred production promotion.
 
-### 2. Numerical scientific foundations — planned
+### 2. Numerical scientific foundations — fixed dense trial
 
 - Evaluate the existing asc-python-numerical candidate profile and its applicable dependencies, runtime and execution gates.
 - Add approximate scalar/array semantics, larger dense/sparse matrices, conditioning/residuals, error tolerances, multivariate derivatives, vectors/tensors, quadrature, optimization, probability and uncertainty propagation in bounded slices.
@@ -74,6 +74,13 @@ Use the existing numerical, symbolic, Julia dynamics and DOLFINx candidate profi
 
 ## Current routing
 
-**Default next: ASC-WP-005A, trusted Linux scientific foundations.** Begin with R31's proposed checkable inconsistency witness and bounded definite polynomial integral returning a scalar. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Then prepare the smallest useful Linux numerical profile and verified capability slice. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
+**Default next: ASC-WP-005A, trusted Linux scientific foundations.** R33 implements the R31 witness and definite integral proposals. Continue the fixed dense numerical trial and evaluate native resource controls. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Then prepare the smallest useful Linux numerical profile and verified capability slice. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
 
 Read the [machine-readable roadmap](../state/scientific_roadmap.json), live [resumption](../state/resumption.json), [construction state](../state/workspace_construction.json), [backend profiles](../state/backend_profiles.json), [scientific verification](SCIENTIFIC_VERIFICATION.md), [research benchmark](RESEARCH_REUSE_BENCHMARK.md) and [runtime compatibility](RUNTIME_COMPATIBILITY.md). Update actual phase evidence as work progresses. This document supplies direction, not execution permission, provisioning authority or completion evidence.
+
+
+## Entry to F2
+
+The first ODE fixture is dimensionless decay on 0 ≤ t ≤ 1, with u′ = −u and u(0) = 1. Specify float64 state and a strictly increasing output-time axis at 0, 0.25, 0.5, 0.75 and 1. Compare every returned sample against exp(−t), using a separately evaluated high-precision reference; report maximum absolute and relative errors. Tighten tolerances in a separate run. Check positive monotonically decreasing values and preserve failure to reach the final time. Keep requested output times distinct from the solver’s internal adaptive steps. Record internal-step counts, rejection counts and function evaluations only when the backend exposes them.
+
+The next execution prerequisite is a reviewed, bounded ODE solver profile with deterministic limits and retained error evidence. The first heat benchmark then adds physical units, diffusivity, geometry and boundary data. Validate a sine mode with homogeneous Dirichlet boundaries against its analytic time-indexed temperature field and perform independent spatial and temporal refinement. [Machine-readable milestones](../state/scientific_roadmap.json)

@@ -30,6 +30,22 @@ The first command fetches exactly one published wheel. The second uses the ident
 
 For example, the system with rows [3,1], [1,2] and right-hand side [1,0] has exact solution [2/5,−1/5] and condition 16/5. Binary64 approximations have a nonzero exact residual. Default tolerances pass, while zero tolerances reject the same native calculation. Row permutation preserves the solution and doubling the right-hand side doubles the solution. A zero right-hand side exercises the zero denominator in the backward error definition. A distinct diagonal fixture has condition 2⁴⁰ and is rejected before residual acceptance. A deliberately incorrect vector must fail both residual and forward checks. The 21 fixtures include singular, malformed and bounded extreme cases. They do not estimate accuracy for arbitrary large systems, different precisions or machine-dependent numerical workloads.
 
+## Verified local measurement
+
+The archived raw receipt comes from clean detached producer `09ea275a05b1952d2e3b2a80121b0d0d3ca24111`, tree `b0cc7498d00044ddfeb8f5aeb023b0c1d66e9dbc`, on CPython 3.14.10 x86-64 with glibc 2.41. Run the offline replay command above from that revision, then verify the archived bytes with `sha256sum evidence/numerical_f1_001/local.json` in the evidence checkout. The preserved file is 22,420 bytes with SHA-256 `d5e7f82d4f4845379f23ff47f1d490b6c73ab13c24a3f7d6aff1b9373aa110fb`. A second new venv fetched the wheel online and reproduced all 21 case records after excluding measured times. Both runs reported one OpenBLAS thread and one Linux task after solving. All six solutions passed the exact residual and independent forward-error criteria. All 15 expected rejections and the additional wrong-vector mutation matched their expected outcomes. A separate same-size corrupted wheel was rejected during setup with `wheel identity mismatch`.
+
+| Measurement | Cached wheel | Fresh download |
+| --- | ---: | ---: |
+| Child wall time including startup | 116.13 ms | 115.84 ms |
+| Fixture wall time after NumPy import | 8.41 ms | 8.11 ms |
+| Fixture CPU time | 8.18 ms | 7.91 ms |
+| Process peak RSS | 31,136 KiB | 31,164 KiB |
+| Median solve plus condition across six successes | 53.02 µs | 39.35 µs |
+| Median exact residual check across six successes | 43.15 µs | 38.71 µs |
+| Median analytic and ASC reference check across six successes | 130.64 µs | 139.33 µs |
+
+The two columns describe separate local trial processes. Child costs exclude wheel retrieval, venv creation and installation. Readback independently rehashed the artifact, publisher bundle and scoped source files, checked the success and rejection records, recomputed forward error for all six vectors and recomputed the exact residuals for the rounded, row-swapped and scaled systems. All five portable contract tests passed on the same producer. [Raw local receipt](../evidence/numerical_f1_001/local.json)
+
 ## Artifact and native review
 
 | Item | Review determination |

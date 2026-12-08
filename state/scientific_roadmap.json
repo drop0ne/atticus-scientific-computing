@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "id": "ASC-SCI-ROADMAP-001",
-  "status": "ADOPTED_DIRECTION_NOT_IMPLEMENTATION",
+  "status": "FOUNDATION_DEVELOPMENT",
   "operator_direction_date": "2026-12-08",
   "goal": "AI-first, open, modular and reproducible COMSOL-class scientific modeling and multiphysics capability over time; integrate established solvers, not clone commercial code or claim current equivalence.",
   "platforms": {
     "priority": "LINUX_FIRST",
     "preferred_distribution": "Debian",
     "current_ci": "Ubuntu Linux x86-64",
-    "debian_acceptance": "NOT_VERIFIED",
+    "debian_acceptance": "SCOPED_DEBIAN_13_7_CONTAINER",
     "windows": "MAINTAINED_SECONDARY_COMPATIBILITY_TARGET",
     "windows_admission": "HOLD",
     "windows_peer_cells": "NOT_RUN",
@@ -26,7 +26,7 @@
     {
       "id": "ASC-SCI-F0",
       "title": "Exact and verified research foundations",
-      "status": "IN_PROGRESS",
+      "status": "BENCHMARK_DRIVEN_EXACT_SLICE_IMPLEMENTED",
       "depends_on": [],
       "deliverables": [
         "Preserve the existing 19 trusted Linux operations and their independent verification.",
@@ -35,12 +35,21 @@
       ],
       "exit": [
         "Reproducible local results, independent checks and no regression or inferred production promotion."
-      ]
+      ],
+      "implementation": {
+        "trusted_operations": 20,
+        "general_solver_revisions": [
+          "1",
+          "2"
+        ],
+        "definite_integral": "math.polynomial.integrate_definite",
+        "guide": "docs/RESEARCH_REUSE_BENCHMARK.md"
+      }
     },
     {
       "id": "ASC-SCI-F1",
       "title": "Numerical scientific foundations",
-      "status": "PLANNED",
+      "status": "FIXED_DENSE_TRIAL",
       "depends_on": [
         "ASC-SCI-F0"
       ],
@@ -51,7 +60,15 @@
       ],
       "exit": [
         "Scoped numerical backend acceptance and appropriate resource controls; evidence for mathematical operations required by the first simulation."
-      ]
+      ],
+      "production_enabled": false,
+      "trial": {
+        "id": "ASC-F1-DENSE-SOLVE-1",
+        "reference": "docs/NUMERICAL_F1_TRIAL.md",
+        "status": "FIXED_SYNTHETIC_ONLY",
+        "dependency_lock": "requirements/numerical-f1-linux-x86_64.txt",
+        "standard_input_dispatch": false
+      }
     },
     {
       "id": "ASC-SCI-F2",
@@ -66,7 +83,29 @@
       ],
       "exit": [
         "Actual computed time histories and independent error evidence on a supported Linux build."
-      ]
+      ],
+      "entry_benchmark": {
+        "model": "du/dt = -u, u(0)=1",
+        "dimension": "one dimensionless state and dimensionless time",
+        "interval": [
+          0,
+          1
+        ],
+        "sample_times": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "reference": "exp(-t)",
+        "required_evidence": [
+          "Accepted execution profile for selected solver",
+          "Analytic error on fixed observation times and tolerance refinement",
+          "Monotone decay, positive state, deterministic failure and accepted/rejected internal steps if observable",
+          "Time-indexed state, units, dtype, runtime, tolerances and provenance"
+        ]
+      }
     },
     {
       "id": "ASC-SCI-S1",

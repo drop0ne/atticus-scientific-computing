@@ -1,0 +1,120 @@
+{
+  "execution_authenticity": "UNKNOWN",
+  "historical_ubuntu_readiness": {
+    "bytes": 7170,
+    "file": "r32_ubuntu_readiness.json",
+    "sha256": "1999ab566d87541c24c83b2b34193532322f3040a84b9b073fe5f9f5d59c0a9f"
+  },
+  "host": {
+    "bytes": 1181,
+    "file": "host.json",
+    "sha256": "2215c07bdbe80a10c2665709f0ddc383239dab5705bee39e3e47536cabd74c51"
+  },
+  "production_enabled": false,
+  "runs": {
+    "r32": {
+      "acknowledged_cancel_and_clean_reuse_pairs": 5,
+      "arithmetic_wall_ns": {
+        "maximum": 71723638,
+        "minimum": 56144598
+      },
+      "cancel_wall_ns": {
+        "maximum": 87562489,
+        "minimum": 76942006
+      },
+      "clean_checkout_at_readback": true,
+      "control_probes_verified": 7,
+      "examples_verified": 4,
+      "fresh_followup_wall_ns": {
+        "maximum": 77609320,
+        "minimum": 62594801
+      },
+      "peak_rss_bytes": {
+        "maximum": 17608704,
+        "minimum": 17432576
+      },
+      "revision": "fb98f1dcdd652e9f887226a6aa0af4991edd4270",
+      "tests": {
+        "discovered": 477,
+        "passed": 454,
+        "seconds": 4.518,
+        "skip_reasons": {
+          "Native AppContainer checks require Windows x64": 1,
+          "Windows PowerShell required": 1,
+          "native Windows handles required": 1,
+          "native Windows x64 required": 6,
+          "native Windows x64 required for the combined trial": 4,
+          "requires pinned Windows x64 CPython": 7,
+          "requires real Windows x64": 3
+        },
+        "skipped": 23
+      },
+      "timeout_wall_ns": 2003100578,
+      "tree": "844911bc60a27b2f91468a740bad057661709b78",
+      "unit_test_log": {
+        "bytes": 70094,
+        "file": "r32_unittest.txt",
+        "sha256": "dda9708852c84ace6b02f56d12b64641db41a2f60daa35758ba85629af4ceeb5"
+      },
+      "worker_report": {
+        "bytes": 25014,
+        "file": "r32_worker.json",
+        "sha256": "a2294c0f1f12f98bf193fa9a67e542b3071838eb559bc4115be2834d2cd74d6c"
+      }
+    },
+    "r33": {
+      "acknowledged_cancel_and_clean_reuse_pairs": 5,
+      "arithmetic_wall_ns": {
+        "maximum": 63390918,
+        "minimum": 52730441
+      },
+      "cancel_wall_ns": {
+        "maximum": 148152644,
+        "minimum": 78010311
+      },
+      "clean_checkout_at_readback": true,
+      "control_probes_verified": 7,
+      "examples_verified": 4,
+      "fresh_followup_wall_ns": {
+        "maximum": 63876150,
+        "minimum": 54384749
+      },
+      "peak_rss_bytes": {
+        "maximum": 17547264,
+        "minimum": 17379328
+      },
+      "revision": "09ea275a05b1952d2e3b2a80121b0d0d3ca24111",
+      "tests": {
+        "discovered": 505,
+        "passed": 482,
+        "seconds": 6.648,
+        "skip_reasons": {
+          "Native AppContainer checks require Windows x64": 1,
+          "Windows PowerShell required": 1,
+          "native Windows handles required": 1,
+          "native Windows x64 required": 6,
+          "native Windows x64 required for the combined trial": 4,
+          "requires pinned Windows x64 CPython": 7,
+          "requires real Windows x64": 3
+        },
+        "skipped": 23
+      },
+      "timeout_wall_ns": 2006019485,
+      "tree": "b0cc7498d00044ddfeb8f5aeb023b0c1d66e9dbc",
+      "unit_test_log": {
+        "bytes": 74558,
+        "file": "r33_unittest.txt",
+        "sha256": "eb25c04dd77a4815aa2c0f9ba8e2a8565afebad51eafd1ee6c633c190a5edf5c"
+      },
+      "worker_report": {
+        "bytes": 25011,
+        "file": "r33_worker.json",
+        "sha256": "65c029edf6c84d29a410d558fcb0ddcfbd35e97048e7892c1603dde15c89870e"
+      }
+    }
+  },
+  "schema": "ASC-DEBIAN-FOUNDATION-1",
+  "scope": "LOCAL_DEBIAN_13_7_USERLAND_LINUX_X86_64_SHARED_KERNEL",
+  "untrusted_execution": false,
+  "windows_admission": "HOLD"
+}

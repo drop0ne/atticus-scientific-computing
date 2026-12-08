@@ -12,6 +12,32 @@ R33 extends the six R31 synthetic workflows with three cases. It compares both r
 
 The revision-2 report records every advertised capability revision. The replay reconstructs each original request with its explicit revision, then checks the measured worker limits, sources, exact output and error disposition. The summary compares the common solver fields and both degree-32 outcomes directly. Its counts distinguish unique operation IDs from unique (ID, revision) pairs.
 
+The local Debian 13 x86-64 run used commit `3392d457d23c7a27381619d92cb5e0dc61245687` and pinned CPython 3.14.10. In three repetitions the 27 workflow samples matched all 27 fixed expectations and all 27 in-process baselines. The 42 supervised requests exercised eight operation IDs and nine (ID, revision) pairs. The worker returned 36 exact successes, three expected degree-limit errors and three expected divide-by-zero errors. All six common-field comparisons across the two solver fixtures and three repetitions matched. Every inconsistent revision-2 result included the normalized three-entry witness. Every definite-integral result was 1/33. [Original local report](../evidence/research_reuse_002/local.json)
+
+| Compared outcome | Median end-to-end workflow (ms) | Median independent final check (ms) |
+| --- | ---: | ---: |
+| Affine system, revision 1 | 87.978 | 0.101 |
+| Affine system, revision 2 | 85.645 | 0.098 |
+| Inconsistent system, revision 1 | 81.744 | 0.010 |
+| Inconsistent system, revision 2 | 98.861 | 0.054 |
+| Degree-32 polynomial-valued integral, expected rejection | 86.955 | 0.001 |
+| Degree-32 scalar definite integral | 82.705 | 0.027 |
+
+Each median uses three observations. End-to-end times include one supervised worker launch and SDK recheck in each displayed case. The final certificate check is measured separately. SDK import took 20.306 ms and catalog discovery took 0.960 ms. These timings describe this host and run.
+
+The retained report is 233,083 bytes with SHA-256 `d9e178b87ec2f6005a79a689cf730dece78796f639e1c446d5eb1d16184d21de`, including its final LF. Its original worker and verifier source digests are bound to the producer commit. To replay those bytes from a later checkout, use a new worktree at that producer. The report itself was committed after the measurement and is read from the current checkout.
+
+```sh
+report="$(pwd)/evidence/research_reuse_002/local.json"
+producer=3392d457d23c7a27381619d92cb5e0dc61245687
+git worktree add --detach /tmp/asc-r33-reuse-producer "$producer"
+(
+    cd /tmp/asc-r33-reuse-producer || exit 1
+    python tools/verify_research_reuse.py "$report" --revision "$producer"
+    python tools/summarize_research_reuse.py "$report" --revision "$producer"
+)
+```
+
 From a clean checkout run the commands below with a new output filename. The live measurement requires the pinned Linux runtime. The offline checker replays the exact source-bound requests without starting workers.
 
 ```sh

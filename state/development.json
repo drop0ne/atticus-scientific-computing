@@ -86,6 +86,6 @@
   "scientific_roadmap_registry": "state/scientific_roadmap.json",
   "scientific_platform_priority": "LINUX_FIRST",
   "preferred_linux_distribution": "Debian",
-  "debian_compatibility": "NOT_VERIFIED",
+  "debian_compatibility": "SCOPED_DEBIAN_13_7_CONTAINER",
   "simulation_status": "PLANNED_FOUNDATIONS_FIRST"
 }

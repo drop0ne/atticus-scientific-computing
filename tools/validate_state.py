@@ -237,7 +237,7 @@ def validate(root=ROOT):
     if (d.get("scientific_roadmap_registry") != "state/scientific_roadmap.json"
             or d.get("scientific_platform_priority") != "LINUX_FIRST"
             or roadmap.get("id") != "ASC-SCI-ROADMAP-001"
-            or roadmap.get("status") != "ADOPTED_DIRECTION_NOT_IMPLEMENTATION"
+            or roadmap.get("status") != "FOUNDATION_DEVELOPMENT"
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
             or roadmap.get("simulation_implemented") is not False
@@ -250,9 +250,19 @@ def validate(root=ROOT):
         raise ValueError("Scientific roadmap boundary mismatch")
     stage_ids = [s["id"] for s in roadmap["stages"]]
     if (stage_ids != ["ASC-SCI-F0", "ASC-SCI-F1", "ASC-SCI-F2", "ASC-SCI-S1", "ASC-SCI-S2", "ASC-SCI-S3"]
-            or roadmap["stages"][0]["status"] != "IN_PROGRESS"
-            or any(s["status"] != "PLANNED" for s in roadmap["stages"][1:])):
+            or roadmap["stages"][0]["status"] != "BENCHMARK_DRIVEN_EXACT_SLICE_IMPLEMENTED"
+            or roadmap["stages"][1]["status"] != "FIXED_DENSE_TRIAL"
+            or roadmap["stages"][1].get("production_enabled") is not False
+            or any(s["status"] != "PLANNED" for s in roadmap["stages"][2:])):
         raise ValueError("Unexpected roadmap implementation claim")
+    foundations = construction.get("scientific_foundations", {})
+    trial = foundations.get("numerical_dense_trial", {})
+    if (foundations.get("packet") != "ASC-WP-005A" or foundations.get("production_enabled") is not False
+            or foundations.get("untrusted_execution") is not False or trial.get("fixed_fixture_only") is not True
+            or trial.get("production_enabled") is not False or trial.get("untrusted_execution") is not False
+            or foundations.get("scalar_composition", {}).get("ordinary_sdk_dispatch") is not False
+            or roadmap["stages"][1].get("trial", {}).get("standard_input_dispatch") is not False):
+        raise ValueError("Invalid scientific trial admission scope")
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:

@@ -1,0 +1,549 @@
+{
+  "artifact": {
+    "abi_tags": [
+      "cp314-cp314-manylinux_2_27_x86_64",
+      "cp314-cp314-manylinux_2_28_x86_64"
+    ],
+    "bundled_native_libraries": [
+      "numpy.libs/libscipy_openblas64_-4b78795a.so"
+    ],
+    "bytes": 15718051,
+    "filename": "numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "license_files": {
+      "LICENSE.txt": "8c3433f4b8b93e30a2b54a376ef8d0576a3e1e8d14b14eb288da0a75e0c99627",
+      "numpy/_core/include/numpy/libdivide/LICENSE.txt": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+      "numpy/_core/src/common/pythoncapi-compat/COPYING": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98",
+      "numpy/_core/src/highway/LICENSE": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+      "numpy/_core/src/multiarray/dragon4_LICENSE.txt": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c",
+      "numpy/_core/src/npysort/x86-simd-sort/LICENSE.md": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910",
+      "numpy/_core/src/umath/svml/LICENSE": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9",
+      "numpy/fft/pocketfft/LICENSE.md": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+      "numpy/linalg/lapack_lite/LICENSE.txt": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55",
+      "numpy/ma/LICENSE": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+      "numpy/random/LICENSE.md": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "numpy/random/src/distributions/LICENSE.md": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+      "numpy/random/src/mt19937/LICENSE.md": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+      "numpy/random/src/pcg64/LICENSE.md": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+      "numpy/random/src/philox/LICENSE.md": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+      "numpy/random/src/sfc64/LICENSE.md": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+      "numpy/random/src/splitmix64/LICENSE.md": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9"
+    },
+    "license_inventory_sha256": "7e8a10e6e8dd8c2f3371f02d4d641cab84537f4f306d6866888a5ab613ff6d7c",
+    "required_python_distributions": [],
+    "sha256": "c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe",
+    "source_url": "https://files.pythonhosted.org/packages/a4/1f/fcdce1061fba2bfb2e9bfda01fbd8132d5f7522a4f7c8e2b2f629d54ee38/numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  "glibc": "2.41",
+  "limits": {
+    "address_space_bytes": 536870912,
+    "blas_threads_requested": 1,
+    "cpu_seconds": 10,
+    "regular_file_bytes": 65536,
+    "wall_seconds": 25
+  },
+  "native_process_wall_ns": 116134380,
+  "publisher_bundle_sha256": "aa32f4377b8fbd127376e04a23c79b84e405a35e13083868da13f89ba9dc646b",
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "schema": "ASC-NUMERICAL-F1-RECEIPT-1",
+  "source": {
+    "recorded_inputs_clean": true,
+    "revision": "09ea275a05b1952d2e3b2a80121b0d0d3ca24111",
+    "sha256": {
+      "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+      "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+      "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+      "asc/dev_definite_integral.py": "cc986a0389c7b2e8dec41cf1837c27eb4ccefc331cd2a9ded66c104125c39eb3",
+      "asc/dev_matrix.py": "0a03ff59188fe847647fe73f4948775d76db9e049ab732ecd5e9d1e7a1880959",
+      "asc/dev_matrix_check.py": "00daf97803ce35b0312fc5d80d4d987766c406710ca5a1ad174c27a9a913c31a",
+      "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+      "asc/dev_scalar_chain.py": "fc841d767a535dbf040cbcc6aade2ece3162d68f8758e7b0b24f67ca446f3e3f",
+      "asc/dev_windows_appcontainer.py": "c21b9899dbe06c9a6bdc539953f013e5aca6fae9a59d00c64516c4c7854b7332",
+      "asc/dev_windows_arithmetic_check.py": "789792c0dc840edd6d71bee8d65555508b773e27701bb29fd51a14d1452490d1",
+      "asc/dev_windows_audit_check.py": "28d86981cbe1c4abbe6b5505719106a5bfd9a93f265ed832aee358588dcf18d4",
+      "asc/dev_windows_block_child.py": "66f08261dc1109a4ed3c74e7a15409fab82e06e9059c2198ee163d459a343bbe",
+      "asc/dev_windows_block_control.py": "ac6d2e49388f671ee24f673f9a2693ed0d524f2133e55b0985f91c71c2e4821d",
+      "asc/dev_windows_calibration_check.py": "f9af2e1a819cbcc73184d3c8275f4e55268bdcb762232a4de59d2fdddb561d39",
+      "asc/dev_windows_child.py": "be3879188b819e716ee6dda2981683aa1b822b454678c5452fc68b2a234a8eb6",
+      "asc/dev_windows_combined.py": "344eace18ee094476816e3c7801819000f813ef8f08a5c802512e5797c3dcdf5",
+      "asc/dev_windows_control_filter.py": "3c1a2a38122c83cba0d4fbe4f77e2808bd199dbf825a26bfac123ea972729ccf",
+      "asc/dev_windows_default_check.py": "5a6aa95fcbf0b7550b81e413c5308b16153fda0165608a6f5177dcf0abfb0788",
+      "asc/dev_windows_default_child.py": "145ed01d9e2507f572791d19b00a0ecaf2ec7d0e86461c314e378c27baff0c66",
+      "asc/dev_windows_default_fs.py": "6144b5f832c5861dce40ec8769ce17620e815887199aeacf8b73ca48b752bd0d",
+      "asc/dev_windows_default_fs_child.py": "519af0e26bd6a94cdf3a1ac209381e54c86e72f4ffef6d5e48053828f2b24343",
+      "asc/dev_windows_default_lifecycle.py": "54dd6fb63ad120f1b40e5d336dd0d913f89680505cb80cc94a2dc40f10ac6af8",
+      "asc/dev_windows_default_lifecycle_child.py": "3a3f31f4f8c9aa2e301a6bca772776e1de1c6b1d03ca521a2d3c673c22ab82db",
+      "asc/dev_windows_default_lifecycle_trial.py": "83a262b507d11ffab409d333524193363ab2782b5e1b5c41064887f8831309cb",
+      "asc/dev_windows_default_net.py": "6101be4ea03120044b3fff82ff0073248a16cba1f8bf5c93d008e62379c46d47",
+      "asc/dev_windows_default_net_child.py": "ca37382f533a2183b5e1990db1c665f0d2350689d2bdfe41c8ab25b1106f65e6",
+      "asc/dev_windows_default_net_events.py": "486a6b7b089e2ff146c2a8767a560556cc4864d336a7edb7896220ede9588593",
+      "asc/dev_windows_default_net_peer.py": "96fd2a7262f44aff06e00bbe3c4f7dd3fa9fb8bdf6c4601712f5add1667a9b0c",
+      "asc/dev_windows_default_worker.py": "c1b744ad212110b69742bd49cc8164ca64ae5ce2bfcaa1b764faef3d1a88a322",
+      "asc/dev_windows_drop_capture.py": "c050efc32b8fe6502d4a1413484bf626f41b804a281b2f086d2c3add03a36c7e",
+      "asc/dev_windows_failure_capture.py": "11efc939c8198e7b02b135c2e89c7b7e77aead2b6b04baba17caab6ba65a13f7",
+      "asc/dev_windows_filtered_check.py": "fd71e3ee5c4d13ff7e3d73e8a21419c5fee3c178d18098a1f99f867fdbe8b714",
+      "asc/dev_windows_job.py": "f06c7e6f20889ee9eb266ec40e656651b145dd57ca77c6153aae83a6e97b180d",
+      "asc/dev_windows_loopback_audit.py": "daabb0bea30c282b44a4c8a562e58d0b0ed8f5497805459a9fa1e4ff40da8fa9",
+      "asc/dev_windows_network.py": "31557c4b2c923afec74ee43f069262c2aab5c2f6e73ff3509ad7a164dcdd4d1b",
+      "asc/dev_windows_peer_topology.py": "5b10e7d8e6cd00e5973568f724ca3896aec1a92d17a45abf173ec27db43d533d",
+      "asc/dev_windows_python.py": "efa3c4429ec2bd9e7f7b6ca78f5d7d7eb1358c29fc2bc0049d9edccfb7d864ac",
+      "asc/dev_windows_python_child.py": "af39fec816bccb0520d2f53eb49d86f9ba6dadbedf446f43d996aa1bfae1f3bf",
+      "asc/dev_windows_staging.py": "3c77d904a15f3323c17b460b96efda0ece393aa1bab712417c01276bae7733e9",
+      "asc/dev_windows_telemetry_status.py": "ea812078f0ac4d44d6539c65fd53009d66d832aff050bb38c6bbb90e4161b552",
+      "asc/dev_windows_transport.py": "7e3e3a9548eb1a121bd325d38f0aaf2ab130aecb1867640896f73027eef48393",
+      "asc/dev_windows_wfp.py": "63ffde37b9077219cb46587c1c4f1a29bcf88119d36764b26fa5d7b245b0b0a4",
+      "asc/dev_worker.py": "215bb29bae2615126e7d4f8252be2b791ebac80d1cd2d316d6de06b0f99cfa7e",
+      "asc/dev_worker_child.py": "1f656da9850745d401d712442200821f8913f9bc95d3628c53cf75378c19c3b6",
+      "asc/developer_acceptance.py": "60f80204c146bb38fcf2d1a5e744b2a3635a3188e43a7261d7c318d9ac99a89b",
+      "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+      "asc/formal.py": "51cb0fb930b70e232e7f3276ad59e129dcbe10af09aaabb9a5718f37e1a4a6e0",
+      "asc/local.py": "9e7760fbcbd99b46c087b2fe1aacbdf93fc498c788d81be5a2a435ae2a9addf3",
+      "asc/local_kernel.py": "5d5e2ff6c087b9914360e3260d54474b462dad97c8eb86fd1da84df8dfabd4bd",
+      "asc/reference_acceptance.py": "6501b2f65d96cb41cdafc84653f481462a20b4e00d3a0e9a7516627fe460571c",
+      "asc/reference_artifacts.py": "b7c517f16b3aefdd81857277fdc6d921791c9aa8e1e41fc96563b9071d77c07f",
+      "asc/references.py": "b94c6be948a14a13f29b3d0357fc212a97330e14d8b505ba8ce8535b2d1b0889",
+      "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+      "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+      "asc/results.py": "879d9c8d4f3d8cae15cc909a4f74365b06f810b487eef7b0d5eb8398095e7667",
+      "asc/uncertainty.py": "6d680197b5152a98487edd84df9a37ec1d0191854de9db68d8492a147ee75a58",
+      "asc/verification.py": "ac0c56ae2aeefd32542e7224060de4d7789191031d00780198477ac2dd012950",
+      "evidence/numerical_f1_001/pypi_provenance.json": "aa32f4377b8fbd127376e04a23c79b84e405a35e13083868da13f89ba9dc646b",
+      "requirements/numerical-f1-linux-x86_64.txt": "7352c2445648e20f3a35950eaffd2df68689b74ccc419a4e931b9c1eeaeb06a3",
+      "state/runtime.json": "19e26d6555d472bc91fe4bb49ff2eb9783bfe68add065f0a3448d694cc93d682",
+      "tools/check_runtime.py": "4995178e4b8a7bde980dd3a12a320e66a6ebbabfb2561d380f9d23d54a1e98a6",
+      "tools/run_numerical_f1.py": "ba752c28004c3f436650bc419315957683f0ee47d0c94866c3b994f6b161334c",
+      "tools/validate_state.py": "5d51bd6bbf6c4a09298ee2f26fc83413f9b1f8c1b6cac584d7a550507e1009a9",
+      "trials/numerical_f1.py": "093aa96fea007b4cc06d437f0e2cbc7fcd4b921718f040a90f7e7292bab4dc08"
+    }
+  },
+  "trial": {
+    "blas": {
+      "configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+      "name": "scipy-openblas",
+      "version": "0.3.34.237.2"
+    },
+    "cases": [
+      {
+        "case": "rounded",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 3.1999999999999997
+        },
+        "execution": "PASS",
+        "expected_status": "OK",
+        "passed": true,
+        "reference": {
+          "analytic_solution": [
+            "2/5",
+            "-1/5"
+          ],
+          "asc_exact_solve_verified": true,
+          "forward_check": "PASS",
+          "forward_error_inf_exact": "3/90071992547409920",
+          "forward_limit_exact": "6338253001141147/1584563250285286751870879006720"
+        },
+        "reference_verification_wall_ns": 5891957,
+        "residual": {
+          "backward_error_exact": "3/93674872249306312",
+          "limit_exact": "74216880020709909924451893752483/2854495385411919762116571938898990272765493248",
+          "norm_inf_exact": "3/36028797018963968",
+          "scale_exact": "11709359031163289/4503599627370496"
+        },
+        "residual_check": "PASS",
+        "residual_verification_wall_ns": 79320,
+        "result": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            0.39999999999999997,
+            -0.19999999999999998
+          ]
+        },
+        "solve_and_condition_wall_ns": 193203,
+        "status": "OK"
+      },
+      {
+        "case": "row_swap",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 3.1999999999999997
+        },
+        "execution": "PASS",
+        "expected_status": "OK",
+        "passed": true,
+        "reference": {
+          "analytic_solution": [
+            "2/5",
+            "-1/5"
+          ],
+          "asc_exact_solve_verified": true,
+          "forward_check": "PASS",
+          "forward_error_inf_exact": "3/90071992547409920",
+          "forward_limit_exact": "6338253001141147/1584563250285286751870879006720"
+        },
+        "reference_verification_wall_ns": 137769,
+        "residual": {
+          "backward_error_exact": "3/93674872249306312",
+          "limit_exact": "74216880020709909924451893752483/2854495385411919762116571938898990272765493248",
+          "norm_inf_exact": "3/36028797018963968",
+          "scale_exact": "11709359031163289/4503599627370496"
+        },
+        "residual_check": "PASS",
+        "residual_verification_wall_ns": 47462,
+        "result": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            0.39999999999999997,
+            -0.19999999999999998
+          ]
+        },
+        "solve_and_condition_wall_ns": 109055,
+        "status": "OK"
+      },
+      {
+        "case": "scaled_rhs",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 3.1999999999999997
+        },
+        "execution": "PASS",
+        "expected_status": "OK",
+        "passed": true,
+        "reference": {
+          "analytic_solution": [
+            "4/5",
+            "-2/5"
+          ],
+          "asc_exact_solve_verified": true,
+          "forward_check": "PASS",
+          "forward_error_inf_exact": "3/45035996273704960",
+          "forward_limit_exact": "6338253001141147/792281625142643375935439503360"
+        },
+        "reference_verification_wall_ns": 123517,
+        "residual": {
+          "backward_error_exact": "3/93674872249306312",
+          "limit_exact": "74216880020709909924451893752483/1427247692705959881058285969449495136382746624",
+          "norm_inf_exact": "3/18014398509481984",
+          "scale_exact": "11709359031163289/2251799813685248"
+        },
+        "residual_check": "PASS",
+        "residual_verification_wall_ns": 38839,
+        "result": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            0.7999999999999999,
+            -0.39999999999999997
+          ]
+        },
+        "solve_and_condition_wall_ns": 70627,
+        "status": "OK"
+      },
+      {
+        "case": "zero_rhs",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 3.1999999999999997
+        },
+        "execution": "PASS",
+        "expected_status": "OK",
+        "passed": true,
+        "reference": {
+          "analytic_solution": [
+            "0",
+            "0"
+          ],
+          "asc_exact_solve_verified": true,
+          "forward_check": "PASS",
+          "forward_error_inf_exact": "0",
+          "forward_limit_exact": "0"
+        },
+        "reference_verification_wall_ns": 109126,
+        "residual": {
+          "backward_error_exact": "0",
+          "limit_exact": "0",
+          "norm_inf_exact": "0",
+          "scale_exact": "0"
+        },
+        "residual_check": "PASS",
+        "residual_verification_wall_ns": 24867,
+        "result": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_and_condition_wall_ns": 35403,
+        "status": "OK"
+      },
+      {
+        "case": "min_shape",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 1.0
+        },
+        "execution": "PASS",
+        "expected_status": "OK",
+        "passed": true,
+        "reference": {
+          "analytic_solution": [
+            "1/1048576"
+          ],
+          "asc_exact_solve_verified": true,
+          "forward_check": "PASS",
+          "forward_error_inf_exact": "0",
+          "forward_limit_exact": "6338253001141147/664613997892457936451903530140172288"
+        },
+        "reference_verification_wall_ns": 59691,
+        "residual": {
+          "backward_error_exact": "0",
+          "limit_exact": "6338253001141147/316912650057057350374175801344",
+          "norm_inf_exact": "0",
+          "scale_exact": "2"
+        },
+        "residual_check": "PASS",
+        "residual_verification_wall_ns": 15844,
+        "result": {
+          "dtype": "float64",
+          "shape": [
+            1
+          ],
+          "values": [
+            9.5367431640625e-07
+          ]
+        },
+        "solve_and_condition_wall_ns": 28583,
+        "status": "OK"
+      },
+      {
+        "case": "max_shape",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 7.333333333333333
+        },
+        "execution": "PASS",
+        "expected_status": "OK",
+        "passed": true,
+        "reference": {
+          "analytic_solution": [
+            "1",
+            "-2",
+            "3",
+            "-4"
+          ],
+          "asc_exact_solve_verified": true,
+          "forward_check": "PASS",
+          "forward_error_inf_exact": "0",
+          "forward_limit_exact": "6338253001141147/158456325028528675187087900672"
+        },
+        "reference_verification_wall_ns": 340806,
+        "residual": {
+          "backward_error_exact": "0",
+          "limit_exact": "6338253001141147/19807040628566084398385987584",
+          "norm_inf_exact": "0",
+          "scale_exact": "32"
+        },
+        "residual_check": "PASS",
+        "residual_verification_wall_ns": 54773,
+        "result": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ],
+          "values": [
+            1.0,
+            -2.0,
+            3.0,
+            -4.0
+          ]
+        },
+        "solve_and_condition_wall_ns": 33160,
+        "status": "OK"
+      },
+      {
+        "case": "singular",
+        "execution": "REJECTED",
+        "expected_status": "LINALG_ERROR",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "solve_and_condition_wall_ns": 38067,
+        "status": "LINALG_ERROR"
+      },
+      {
+        "case": "conditioning",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 1099511627776.0
+        },
+        "execution": "PASS",
+        "expected_status": "ILL_CONDITIONED",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "solve_and_condition_wall_ns": 32059,
+        "status": "ILL_CONDITIONED"
+      },
+      {
+        "case": "zero_tolerances",
+        "condition_inf": {
+          "dtype": "float64",
+          "value": 3.1999999999999997
+        },
+        "execution": "PASS",
+        "expected_status": "RESIDUAL",
+        "passed": true,
+        "residual": {
+          "backward_error_exact": "3/93674872249306312",
+          "limit_exact": "0",
+          "norm_inf_exact": "3/36028797018963968",
+          "scale_exact": "11709359031163289/4503599627370496"
+        },
+        "residual_check": "FAIL",
+        "residual_verification_wall_ns": 33150,
+        "solve_and_condition_wall_ns": 21312,
+        "status": "RESIDUAL"
+      },
+      {
+        "case": "rectangular",
+        "execution": "NOT_RUN",
+        "expected_status": "SHAPE",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "SHAPE"
+      },
+      {
+        "case": "rhs_length",
+        "execution": "NOT_RUN",
+        "expected_status": "SHAPE",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "SHAPE"
+      },
+      {
+        "case": "oversized",
+        "execution": "NOT_RUN",
+        "expected_status": "SHAPE",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "SHAPE"
+      },
+      {
+        "case": "short_data",
+        "execution": "NOT_RUN",
+        "expected_status": "SHAPE",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "SHAPE"
+      },
+      {
+        "case": "dtype",
+        "execution": "NOT_RUN",
+        "expected_status": "ARRAY_TYPE",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "ARRAY_TYPE"
+      },
+      {
+        "case": "nan",
+        "execution": "NOT_RUN",
+        "expected_status": "INVALID_NUMBER",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "INVALID_NUMBER"
+      },
+      {
+        "case": "infinity",
+        "execution": "NOT_RUN",
+        "expected_status": "INVALID_NUMBER",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "INVALID_NUMBER"
+      },
+      {
+        "case": "out_of_range",
+        "execution": "NOT_RUN",
+        "expected_status": "INVALID_NUMBER",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "INVALID_NUMBER"
+      },
+      {
+        "case": "bool",
+        "execution": "NOT_RUN",
+        "expected_status": "INVALID_NUMBER",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "INVALID_NUMBER"
+      },
+      {
+        "case": "negative_tolerance",
+        "execution": "NOT_RUN",
+        "expected_status": "TOLERANCE",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "TOLERANCE"
+      },
+      {
+        "case": "large_tolerance",
+        "execution": "NOT_RUN",
+        "expected_status": "TOLERANCE",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "TOLERANCE"
+      },
+      {
+        "case": "unknown_field",
+        "execution": "NOT_RUN",
+        "expected_status": "REQUEST",
+        "passed": true,
+        "residual_check": "NOT_RUN",
+        "status": "REQUEST"
+      }
+    ],
+    "empirical_confirmation": "NOT_APPLICABLE",
+    "linux_threads_after_solve": 1,
+    "mapped_shared_object_basenames": [
+      "_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "_umath_linalg.cpython-314-x86_64-linux-gnu.so",
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libdl.so.2",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0",
+      "librt.so.1",
+      "libscipy_openblas64_-4b78795a.so",
+      "libstdc++.so.6.0.33",
+      "libutil.so.1"
+    ],
+    "numpy_version": "2.5.5",
+    "openblas_threads_observed": 1,
+    "peak_rss_kib": 31136,
+    "physical_consistency": "NOT_APPLICABLE",
+    "production_admission": "HOLD",
+    "status": "PASS",
+    "trial": "ASC-F1-DENSE-SOLVE-1",
+    "trial_cpu_ns": 8176244,
+    "trial_wall_ns": 8409881,
+    "untrusted_execution": "HOLD",
+    "wrong_vector_rejected_by_residual_and_forward_checks": true
+  }
+}
