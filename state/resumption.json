@@ -166,7 +166,8 @@
         "docs/LOCAL_INTERFACE.md",
         "docs/WINDOWS_NETWORK_VERIFICATION.md",
         "docs/WINDOWS_NETWORK_CALIBRATION.md",
-        "evidence/construction_001/windows_filtered_arithmetic.json"
+        "evidence/construction_001/windows_filtered_arithmetic.json",
+        "docs/WINDOWS_DEFAULT_DENY_WORK_PACKET.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
