@@ -53,7 +53,10 @@ jobs:
         run: python tools/run_windows_network_probe.py
       - name: Calibrate Windows loopback drop observations
         if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
-        run: python tools/run_windows_calibrated_probe.py --disposable-runner
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          ASC_DISPOSABLE_HOSTED_CAPTURE: ${{ runner.environment == 'github-hosted' && runner.os == 'Windows' && '1' || '0' }}
+        run: python tools/run_windows_calibrated_probe.py --disposable-runner ${{ runner.environment == 'github-hosted' && runner.os == 'Windows' && '--capture-capability-drops' || '' }}
       - name: Verify direct polynomial and matrix examples
         run: python tools/run_exact_kernel_examples.py
       - name: Verify the developer interface catalog on this platform

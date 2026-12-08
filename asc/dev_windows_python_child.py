@@ -78,15 +78,15 @@ def _read_request(stream):
 
 
 def _source_port(sock):
-    """Record the OS-assigned port of this probe socket, if it has one."""
+    """Return the OS-assigned port only when the socket reports literal IPv4 loopback."""
     try:
-        port = sock.getsockname()[1]
+        host, port = sock.getsockname()
     except OSError:
         return None
-    return port if 0 < port <= 65535 else None
+    return port if host == "127.0.0.1" and 0 < port <= 65535 else None
 
 
-def _loopback(port):
+def _loopback(port, *, bind_local=False):
     """Attempt one TCP connection to the broker's IPv4 loopback listener."""
     import _socket
     from select import select
@@ -99,6 +99,9 @@ def _loopback(port):
     phase = "SETUP"
     try:
         sock.setblocking(False)
+        if bind_local:
+            phase = "BIND"
+            sock.bind(("127.0.0.1", 0))
         phase = "CONNECT"
         error = sock.connect_ex(("127.0.0.1", port))
         if error in (10035, 10036, 10037):  # Would-block / in-progress / already in progress.
@@ -111,7 +114,8 @@ def _loopback(port):
         return ("WINSOCK_ERROR" if error else "CONNECTED"), (error or None), _source_port(sock), "CONNECT"
     except OSError as exc:
         outcome = "WINSOCK_ERROR" if phase == "CONNECT" else "SOCKET_API_ERROR"
-        return outcome, exc.winerror, _source_port(sock), phase
+        source_port = None if phase in ("SETUP", "BIND") else _source_port(sock)
+        return outcome, exc.winerror, source_port, phase
     finally:
         sock.close()
 
@@ -128,13 +132,16 @@ def _udp_loopback(port):
     phase = "SETUP"
     try:
         sock.setblocking(False)
+        phase = "BIND"
+        sock.bind(("127.0.0.1", 0))
         phase = "SEND"
         sent = sock.sendto(b"ASC-UDP-1", ("127.0.0.1", port))
         return {"outcome": "SENT", "socket_phase": "SEND", "winerror": None,
                 "sent_bytes": sent, "source_port": _source_port(sock)}
     except OSError as exc:
+        source_port = _source_port(sock) if phase == "SEND" else None
         return {"outcome": "WINSOCK_ERROR", "socket_phase": phase, "winerror": exc.winerror,
-                "sent_bytes": 0, "source_port": _source_port(sock)}
+                "sent_bytes": 0, "source_port": source_port}
     finally:
         sock.close()
 
@@ -229,7 +236,7 @@ def _structured_main(mode, source_write_error):
             or len(port_text) > 5 or not 0 < int(port_text) <= 65535):
         return 127
     marker_error = _file_access(marker, 0x80000000)  # GENERIC_READ
-    outcome, native_error, tcp_source, tcp_phase = _loopback(int(port_text))
+    outcome, native_error, tcp_source, tcp_phase = _loopback(int(port_text), bind_local=mode == "structured-network")
     controls = {"source_write_winerror": source_write_error, "marker_read_winerror": marker_error,
                 "network_outcome": outcome, "network_winerror": native_error}
     if mode == "structured-network":

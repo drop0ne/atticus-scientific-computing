@@ -109,3 +109,5 @@ The repository receipt comes from a clean checkout at `2236eb21b0c4a6e580bce459e
 ## 2026-12-07 — R26 Windows loopback calibration
 
 Restored R25 main `9fe5f8157a56c0d4646b669a7515ecdffde0203f` and its verified public checkpoint. R25 lacked a blocking event for both restricted flows. R26 tests the telemetry with a temporary filter against a separate, known local flow before interpreting the arithmetic worker. [Operational guide](WINDOWS_NETWORK_CALIBRATION.md)
+
+At the first Windows head `cac473a122d4c6b670e3639e4933989790f1d262`, the staged calibration process returned code 1 before installing any filter. The initial validator reported PASS on the unavailable calibration. The independent verifier now rejects unexpected native setup failures. A sparse CPython reproduction identified a missing startup import on the inline-command path. Native readback showed WFP collection enabled, the capability keyword absent, and audit flags zero. [Initial failed calibration](../evidence/construction_001/windows_calibration_initial.json)

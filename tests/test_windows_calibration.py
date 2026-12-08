@@ -191,3 +191,58 @@ class CalibrationAssessmentTests(unittest.TestCase):
         self.assertEqual(self.assess(cal, worker)["flows"]["tcp"]["unforced_worker"], "WINSOCK_ACCESS_DENIED")
         obs["token_pid"] += 1
         self.assertEqual(self.assess(cal, worker)["flows"]["tcp"]["unforced_worker"], "UNVERIFIED_CONTROL")
+
+
+class CaptureEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        from asc.dev_windows_calibration_check import assess_capture
+        self.assess = assess_capture
+        self.row = {"requested": True, "scope": "SECOND_UNFORCED_ARITHMETIC_TRIAL", "acceptance_changed": False,
+                    "sensor": {"status": "RESTORED", "code": None, "native_error": None, "original_mask": 8,
+                               "requested_mask": 12, "active_mask": 12, "restored_mask": 8,
+                               "collection_before": 1, "collection_after": 1, "write_attempted": True,
+                               "change_applied": True, "cleanup_verified": True, "session_closed": True},
+                    "flows": dict.fromkeys(("tcp","udp"), "HOLD_PENDING_EXPLICIT_DENIAL"),
+                    "arithmetic_worker": CalibrationAssessmentTests.worker()}
+        obs = self.row["arithmetic_worker"]["observations"]
+        self.row["window_utc_ns"] = [obs["resume_utc_ns"] - 1, obs["reaped_utc_ns"] + 1]
+
+    def test_restored_global_setting_cannot_confirm_either_worker_flow(self):
+        observation = self.assess(self.row)
+        self.assertEqual((observation["status"], observation["errors"]), ("RECORDED", []))
+        self.assertEqual(observation["flows"], dict.fromkeys(("tcp","udp"), "HOLD_PENDING_EXPLICIT_DENIAL"))
+        self.row["flows"]["tcp"] = "WFP_CAPABILITY_DROP"
+        self.assertEqual(self.assess(self.row)["status"], "INVALID")
+
+    def test_one_actual_worker_event_can_confirm_only_its_own_protocol(self):
+        event = self.row["arithmetic_worker"]["observations"]["network_probe"]["udp_wfp"]
+        event.update(status="MATCHED", event_type="CAPABILITY_DROP", package_sid_matched=True,
+                     app_id_matched=True, flow_time_matched=True, loopback=True)
+        self.row["flows"]["udp"] = "WFP_CAPABILITY_DROP"
+        self.assertEqual(self.assess(self.row)["errors"], [])
+        event["flow_time_matched"] = False
+        self.assertEqual(self.assess(self.row)["status"], "INVALID")
+
+    def test_all_saved_bits_survive_opt_in_and_reset(self):
+        for field, value in (("original_mask", 4), ("requested_mask", 4), ("active_mask", 4),
+                             ("restored_mask", 0), ("write_attempted", 1), ("change_applied", 1),
+                             ("collection_before", True), ("collection_after", 0), ("session_closed", False),
+                             ("status", "ACTIVE"), ("cleanup_verified", False), ("native_error", 5)):
+            with self.subTest(field=field):
+                forged = self.row | {"sensor": self.row["sensor"] | {field: value}}
+                self.assertEqual(self.assess(forged)["status"], "INVALID")
+        self.row["sensor"].update(original_mask=12, restored_mask=12, write_attempted=False, change_applied=False)
+        self.assertEqual(self.assess(self.row)["errors"], [])
+
+    def test_capture_selection_and_platform_gate_cannot_reuse_a_previous_process(self):
+        for requested, sensor, status in ((False, None, "NOT_REQUESTED"),
+                (True, {"status": "UNAVAILABLE", "code": "UNSUPPORTED_PLATFORM", "write_attempted": False}, "UNAVAILABLE")):
+            row = self.row | {"requested": requested, "sensor": sensor, "arithmetic_worker": None, "window_utc_ns": None,
+                              "flows": dict.fromkeys(("tcp","udp"), "NOT_RUN")}
+            self.assertEqual(self.assess(row)["status"], status)
+            self.assertEqual(self.assess(row | {"arithmetic_worker": self.row["arithmetic_worker"]})["status"], "INVALID")
+
+    def test_old_worker_receipt_cannot_supply_an_opt_in_capture_event(self):
+        window = self.row["window_utc_ns"]
+        self.assertEqual(self.assess(self.row | {"window_utc_ns": [window[1], window[1] + 5_000_000]})["status"],
+                         "INVALID")

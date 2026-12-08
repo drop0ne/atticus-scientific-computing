@@ -1,9 +1,13 @@
 """Portable calibration rule and teardown checks. Native measurements run separately."""
 from contextlib import contextmanager
 import ctypes as ct
+import hashlib
+import os
+from pathlib import Path
 import socket
+import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from asc import dev_windows_control_filter as rules
 
@@ -76,6 +80,37 @@ class ControlFilterTests(unittest.TestCase):
             r.conditions[2].value.value.uint32 = rules._LOOPBACK
             r.conditions[0].match = 1
             self.assertFalse(rules._matches(r, 123, api.app_id, protocol, 45021))
+
+    def test_canonical_temp_alias_exact_manifest_and_single_link(self):
+        with tempfile.TemporaryDirectory() as temp:
+            outer = Path(temp)
+            base = outer / "real"
+            directory = base / "asc-cpython-ab23xy_z"
+            directory.mkdir(parents=True)
+            exe = directory / "python.exe"
+            exe.write_bytes(b"fixed staged bytes")
+            manifest = {"python.exe": hashlib.sha256(exe.read_bytes()).hexdigest(), "asc/dev_windows_block_child.py": "fixture"}
+            identity = {"files_sha256": manifest, "pre_launch_readback": True, "post_run_readback": False,
+                        "package_sid_matched": True}
+            def record(d):
+                return rules.staging.StagedPython(d / "python.exe", d / "asc/dev_windows_python_child.py", identity)
+            with patch.object(rules.tempfile, "gettempdir", return_value=str(base)):
+                self.assertEqual(rules._stage_exe(record(directory)), exe.resolve())
+                os.link(exe, outer / "second-link")
+                with self.assertRaisesRegex(rules.ControlFilterError, "STAGE_FILE_LINK_COUNT"):
+                    rules._stage_exe(record(directory))
+                (outer / "second-link").unlink()
+                alias = outer / "parent-alias"
+                try:
+                    alias.symlink_to(base, target_is_directory=True)
+                except OSError:
+                    # Windows software may lack symbolic-link creation privilege.
+                    return
+                self.assertEqual(rules._stage_exe(record(alias / directory.name)), exe.resolve())
+                inside_alias = base / "asc-cpython-alias000"
+                inside_alias.symlink_to(directory, target_is_directory=True)
+                with self.assertRaisesRegex(rules.ControlFilterError, "STAGE_REPARSE_POINT"):
+                    rules._stage_exe(record(inside_alias))
 
     def test_rejects_missing_listen_and_non_loopback_targets(self):
         with socket.socket() as tcp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:

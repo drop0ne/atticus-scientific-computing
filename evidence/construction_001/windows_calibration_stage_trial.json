@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "commit": "f19eaf004e045568fdbafcec8322bdddc7e60c2e",
+  "workflow_run": 47987720666,
+  "windows_job": 147212136890,
+  "criterion_status": "FAIL",
+  "calibration": {
+    "cleanup_completed": false,
+    "code": "CLEANUP_UNVERIFIED",
+    "filter_control": {
+      "cleanup_verified": false,
+      "filters": {
+        "tcp": {
+          "filter_id": null,
+          "readback_verified": false,
+          "removal_verified": false
+        },
+        "udp": {
+          "filter_id": null,
+          "readback_verified": false,
+          "removal_verified": false
+        }
+      },
+      "session_closed": false,
+      "status": "UNAVAILABLE"
+    },
+    "filter_error": {
+      "native_error": null,
+      "operation": "CALIBRATION_STAGE"
+    },
+    "identity": {
+      "child_sha256": "c76a8750fb92ebd51b1f965f6c91eeb905c90642aa7e0e25e797ffd2b44c2885",
+      "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+      "stage_manifest_sha256": "31b9b6b3b1fc9d6152f5a8c6d96e9f891691c5022d6943e655cc18fd7bf5d9c5"
+    },
+    "native_error": null,
+    "phases": {
+      "baseline": {
+        "end_utc_ns": 1796704579134026500,
+        "exit_code": 0,
+        "is_appcontainer": false,
+        "job_active_after": 0,
+        "job_controls": {
+          "active_process_limit": 1,
+          "assignment_verified": true,
+          "breakaway_allowed": false,
+          "job_memory_limit_bytes": 134217728,
+          "kill_on_job_close": true,
+          "process_memory_limit_bytes": 134217728
+        },
+        "pid": 10040,
+        "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+        "start_utc_ns": 1796704579048996600,
+        "tcp": {
+          "dest_port": 50105,
+          "filter_id": null,
+          "observed": true,
+          "outcome": "CONNECTED",
+          "phase": "CONNECT",
+          "source_port": 50106,
+          "telemetry": null,
+          "winerror": null
+        },
+        "udp": {
+          "dest_port": 51087,
+          "filter_id": null,
+          "observed": true,
+          "outcome": "SENT",
+          "phase": "SEND",
+          "source_port": 51088,
+          "telemetry": null,
+          "winerror": null
+        },
+        "worker_reaped": true
+      },
+      "restored": {
+        "end_utc_ns": 1796704579216008700,
+        "exit_code": 0,
+        "is_appcontainer": false,
+        "job_active_after": 0,
+        "job_controls": {
+          "active_process_limit": 1,
+          "assignment_verified": true,
+          "breakaway_allowed": false,
+          "job_memory_limit_bytes": 134217728,
+          "kill_on_job_close": true,
+          "process_memory_limit_bytes": 134217728
+        },
+        "pid": 6512,
+        "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+        "start_utc_ns": 1796704579137755400,
+        "tcp": {
+          "dest_port": 50105,
+          "filter_id": null,
+          "observed": true,
+          "outcome": "CONNECTED",
+          "phase": "CONNECT",
+          "source_port": 50107,
+          "telemetry": null,
+          "winerror": null
+        },
+        "udp": {
+          "dest_port": 51087,
+          "filter_id": null,
+          "observed": true,
+          "outcome": "SENT",
+          "phase": "SEND",
+          "source_port": 51089,
+          "telemetry": null,
+          "winerror": null
+        },
+        "worker_reaped": true
+      }
+    },
+    "scope": "DISPOSABLE_WINDOWS_KNOWN_BLOCK",
+    "status": "HOLD"
+  },
+  "independent_assessment": {
+    "errors": [
+      "phase completeness or filter cleanup",
+      "incomplete calibration receipt"
+    ],
+    "flows": {
+      "tcp": {
+        "known_block_verified": false,
+        "telemetry_verified": false,
+        "unforced_worker": "HOLD_PENDING_EXPLICIT_DENIAL"
+      },
+      "udp": {
+        "known_block_verified": false,
+        "telemetry_verified": false,
+        "unforced_worker": "HOLD_PENDING_EXPLICIT_DENIAL"
+      }
+    },
+    "general_network_enforcement": "HOLD",
+    "status": "INVALID"
+  }
+}

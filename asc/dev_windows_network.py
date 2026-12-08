@@ -21,8 +21,10 @@ def validate_probe(control):
     outcome = control["network_outcome"]
     require((outcome in ("CONNECTED", "WINSOCK_ERROR") and phase == "CONNECT")
             or (outcome == "WAIT_EXPIRED" and phase == "WAIT")
-            or (outcome == "SOCKET_API_ERROR" and phase in ("CREATE", "SETUP", "WAIT", "QUERY")),
+            or (outcome == "SOCKET_API_ERROR" and phase in ("CREATE", "SETUP", "BIND", "WAIT", "QUERY")),
             "Invalid TCP action and outcome")
+    require(phase not in ("CREATE", "SETUP", "BIND") or control["tcp_source_port"] is None,
+            "TCP source port requires a completed bind")
     udp = control["udp_probe"]
     fields(udp, {"outcome", "winerror", "sent_bytes", "socket_phase", "source_port"})
     require(udp["source_port"] is None or _port(udp["source_port"]), "Invalid UDP source port")
@@ -32,8 +34,8 @@ def validate_probe(control):
                 and udp["sent_bytes"] == len(_UDP_MESSAGE), "Invalid successful datagram")
     else:
         require(udp["outcome"] == "WINSOCK_ERROR" and type(udp["winerror"]) is int and udp["winerror"] > 0
-                and udp["sent_bytes"] == 0 and udp["socket_phase"] in ("CREATE", "SETUP", "SEND")
-                and (udp["socket_phase"] != "CREATE" or udp["source_port"] is None), "Invalid UDP error")
+                and udp["sent_bytes"] == 0 and udp["socket_phase"] in ("CREATE", "SETUP", "BIND", "SEND")
+                and (udp["socket_phase"] == "SEND" or udp["source_port"] is None), "Invalid UDP error")
     capability = control["netiso_probe"]
     fields(capability, {"status", "return_code", "netiso_error", "native_error"})
     rc, kind, native = (capability[key] for key in ("return_code", "netiso_error", "native_error"))

@@ -8,6 +8,7 @@ https://learn.microsoft.com/windows/win32/fwp/object-management
 from contextlib import contextmanager
 import ctypes as ct
 import hashlib
+import os
 from pathlib import Path
 import platform
 import re
@@ -66,22 +67,41 @@ def _check(operation, status):
 
 def _stage_exe(stage):
     if type(stage) is not staging.StagedPython:
-        raise ControlFilterError("CALIBRATION_STAGE")
-    exe = stage.executable
-    directory = exe.parent
-    if (not re.fullmatch(r"asc-cpython-[a-z0-9_]{8}", directory.name)
-            or directory.parent.resolve() != Path(tempfile.gettempdir()).resolve()
-            or exe.name != "python.exe" or stage.child != directory / "asc" / "dev_windows_python_child.py"
-            or stage.identity.get("pre_launch_readback") is not True
-            or stage.identity.get("post_run_readback") is not False
-            or stage.identity.get("package_sid_matched") is not True
-            or exe.resolve(strict=True) != exe or exe.samefile(sys.executable)
-            or any(getattr(p.lstat(), "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
-                   for p in (directory, exe)) or exe.stat().st_nlink != 1):
-        raise ControlFilterError("CALIBRATION_STAGE")
-    if hashlib.sha256(staging._bounded_bytes(exe)).hexdigest() != stage.identity["files_sha256"].get("python.exe"):
-        raise ControlFilterError("CALIBRATION_STAGE_DIGEST")
-    return exe
+        raise ControlFilterError("STAGE_RECORD_TYPE")
+    exe, directory = stage.executable, stage.executable.parent
+    if not exe.is_absolute() or not re.fullmatch(r"asc-cpython-[a-z0-9_]{8}", directory.name):
+        raise ControlFilterError("STAGE_TEMP_NAME")
+    if exe.name != "python.exe" or stage.child != directory / "asc" / "dev_windows_python_child.py":
+        raise ControlFilterError("STAGE_APP_LAYOUT")
+    if stage.identity.get("pre_launch_readback") is not True or stage.identity.get("post_run_readback") is not False:
+        raise ControlFilterError("STAGE_READBACK_LIFETIME")
+    if stage.identity.get("package_sid_matched") is not True:
+        raise ControlFilterError("STAGE_PROFILE_IDENTITY")
+    if "asc/dev_windows_block_child.py" not in stage.identity.get("files_sha256", {}):
+        raise ControlFilterError("STAGE_CALIBRATION_MANIFEST")
+    base = Path(tempfile.gettempdir()).resolve(strict=True)
+    if not directory.parent.samefile(base):
+        raise ControlFilterError("STAGE_TEMP_PARENT")
+    for path in (directory, exe):
+        meta = path.lstat()
+        if path.is_symlink() or getattr(meta, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ControlFilterError("STAGE_REPARSE_POINT")
+    # Windows TEMP can be spelled with an 8.3 alias. Resolve the trusted parent
+    # separately, keeping the exact two new path components and matching file ID.
+    canonical = exe.resolve(strict=True)
+    if canonical != base / directory.name / "python.exe" or not canonical.samefile(exe):
+        raise ControlFilterError("STAGE_CANONICAL_LOCATION")
+    if canonical.samefile(sys.executable):
+        raise ControlFilterError("STAGE_SHARED_INTERPRETER")
+    with canonical.open("rb") as stream:
+        meta = os.fstat(stream.fileno())
+        if not stat.S_ISREG(meta.st_mode) or meta.st_nlink != 1:
+            raise ControlFilterError("STAGE_FILE_LINK_COUNT")
+        data = stream.read(staging._MAX_FILE_BYTES + 1)
+    if (len(data) > staging._MAX_FILE_BYTES
+            or hashlib.sha256(data).hexdigest() != stage.identity["files_sha256"].get("python.exe")):
+        raise ControlFilterError("STAGE_EXECUTABLE_DIGEST")
+    return canonical
 
 
 def _ports(tcp, udp):

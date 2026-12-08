@@ -157,6 +157,36 @@ class EvidenceInputTests(unittest.TestCase):
 
 
 class SocketPhaseTests(unittest.TestCase):
+    def test_only_diagnostic_tcp_binds_explicitly_and_both_sources_match_the_flow(self):
+        with patch("_socket.socket") as factory:
+            sock = factory.return_value
+            sock.connect_ex.return_value = 10013
+            sock.getsockname.return_value = ("127.0.0.1", 50001)
+            _loopback(50003)
+            sock.bind.assert_not_called()
+            self.assertEqual(_loopback(50003, bind_local=True), ("WINSOCK_ERROR", 10013, 50001, "CONNECT"))
+            sock.bind.assert_called_once_with(("127.0.0.1", 0))
+            sock.bind.reset_mock()
+            sock.sendto.return_value = 9
+            self.assertEqual(_udp_loopback(50003)["source_port"], 50001)
+            sock.bind.assert_called_once_with(("127.0.0.1", 0))
+            for source in ("0.0.0.0", "127.0.0.2"):
+                sock.getsockname.return_value = (source, 50001)
+                self.assertIsNone(_loopback(50003, bind_local=True)[2])
+                self.assertIsNone(_udp_loopback(50003)["source_port"])
+
+    def test_bind_denial_never_reaches_either_endpoint(self):
+        denied = OSError("synthetic bind denial")
+        denied.winerror = 10013
+        with patch("_socket.socket") as factory:
+            sock = factory.return_value
+            sock.bind.side_effect = denied
+            self.assertEqual(_loopback(50003, bind_local=True), ("SOCKET_API_ERROR", 10013, None, "BIND"))
+            self.assertEqual(_udp_loopback(50003), {"outcome": "WINSOCK_ERROR", "socket_phase": "BIND",
+                                                    "winerror": 10013, "sent_bytes": 0, "source_port": None})
+            sock.connect_ex.assert_not_called()
+            sock.sendto.assert_not_called()
+
     def test_setup_denial_is_distinct_from_denial_at_connect(self):
         denied = OSError("synthetic permission denial")
         denied.winerror = 10013

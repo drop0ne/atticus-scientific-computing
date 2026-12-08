@@ -63,7 +63,7 @@ def _unforced(worker, name):
     obs = worker.get("observations", {})
     control, probe = obs.get("child_controls", {}), obs.get("network_probe", {})
     if not control or not probe:
-        return "NOT_RUN"
+        return "UNVERIFIED_CONTROL" if worker.get("usage", {}).get("worker_pid") is not None else "NOT_RUN"
     usage = worker.get("usage", {})
     pid = usage.get("worker_pid")
     token = obs.get("token", {})
@@ -229,4 +229,76 @@ def assess_calibration(calibration, arithmetic_worker):
         for flow in result["flows"].values():
             flow["telemetry_verified"] = False
             flow["known_block_verified"] = False
+    return result
+
+
+def assess_capture(capture):
+    """Check the optional second worker's result and the telemetry setting's restoration.
+
+    A collected event can support only its matching arithmetic flow. Readiness,
+    a changed keyword mask and results for the deliberately blocked process carry
+    no weight in that flow classification.
+    """
+    flows = dict.fromkeys(_FLOWS, "NOT_RUN")
+    errors = []
+    result = {"status": "NOT_REQUESTED", "flows": flows, "errors": errors, "general_network_enforcement": "HOLD"}
+    if type(capture) is not dict:
+        return result | {"status": "INVALID", "errors": ["missing capture receipt"]}
+    if capture.get("scope") != "SECOND_UNFORCED_ARITHMETIC_TRIAL" or capture.get("acceptance_changed") is not False:
+        errors.append("capture scope or acceptance")
+    requested, sensor, worker, window = (capture.get(k) for k in (
+        "requested", "sensor", "arithmetic_worker", "window_utc_ns"))
+    if type(requested) is not bool:
+        errors.append("capture selection")
+    elif not requested:
+        if sensor is not None or worker is not None or window is not None:
+            errors.append("unselected capture measured resources")
+    elif type(sensor) is not dict or sensor.get("status") not in ("UNAVAILABLE", "RESTORED"):
+        errors.append("capture final setting status")
+    elif sensor["status"] == "UNAVAILABLE":
+        result["status"] = "UNAVAILABLE"
+        if worker is not None or window is not None or not sensor.get("code"):
+            errors.append("unavailable capture ran worker or omitted reason")
+        if sensor.get("write_attempted") is True and (sensor.get("cleanup_verified") is not True
+                or sensor.get("restored_mask") != sensor.get("original_mask")):
+            errors.append("unavailable capture restoration")
+    else:
+        original, requested_mask, active, restored = (sensor.get(k) for k in (
+            "original_mask", "requested_mask", "active_mask", "restored_mask"))
+        if (not all(_integer(value, 0, 2**32-1) for value in (original, requested_mask, active, restored))
+                or active != requested_mask or active != original | 4 or restored != original
+                or sensor.get("write_attempted") is not (active != original)
+                or sensor.get("change_applied") is not (active != original)
+                or sensor.get("session_closed") is not True or sensor.get("cleanup_verified") is not True
+                or not _integer(sensor.get("collection_before"), 1, 1) or not _integer(sensor.get("collection_after"), 1, 1)
+                or sensor.get("code") is not None or sensor.get("native_error") is not None):
+            errors.append("capture keyword readback or restoration")
+        if type(worker) is not dict:
+            errors.append("capture missing its worker")
+        else:
+            obs = worker.get("observations", {})
+            resume, reaped = obs.get("resume_utc_ns"), obs.get("reaped_utc_ns")
+            if (type(window) is not list or len(window) != 2
+                    or not all(_integer(t, 1, 2**63 - 1) for t in (*window, resume, reaped))
+                    or not window[0] <= resume <= reaped <= window[1]):
+                errors.append("capture window does not contain this worker")
+            for name in _FLOWS:
+                flows[name] = _unforced(worker, name)
+            if any(value in ("NOT_RUN", "UNVERIFIED_CONTROL") for value in flows.values()):
+                errors.append("capture worker flow controls")
+        result["status"] = "RECORDED"
+    reported = capture.get("flows")
+    if type(reported) is not dict or set(reported) != set(_FLOWS):
+        errors.append("reported capture flows")
+    else:
+        for name in _FLOWS:
+            # The original transport labels its dedicated 5157 result separately
+            # from the network_probe TCP verdict. Both fields stay in the raw row.
+            if (flows[name] == "SECURITY_5157_APPCONTAINER_LOOPBACK_BLOCK"
+                    and reported[name] == "HOLD_PENDING_EXPLICIT_DENIAL"):
+                continue
+            if reported[name] != flows[name]:
+                errors.append(name + " capture flow verdict disagrees")
+    if errors:
+        result["status"] = "INVALID"
     return result
