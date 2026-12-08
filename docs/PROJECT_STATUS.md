@@ -1,17 +1,18 @@
 # ASC project maturity and current verified scope
 
-**Unreleased scientific research prototype — verified developer capabilities.** The target remains `0.1.0-alpha.1`; no formal alpha release or production admission is asserted. Functional engineering maturity and release designation are independent. This status summarizes the verified R36 baseline (PR #38, c112cca94febf7439472dac9f30e4cdeadbd1b1c); consult live [resumption](../state/resumption.json) for newer work.
+**Unreleased scientific research prototype.** The proposed release target is `0.1.0-alpha.1`. The R37 Debian userland scientific cycle ran and replayed at producer `c6696e9557c73f6ffd62be5555071aa9c8731cbb`, with 27 capture hashes. The submitted and merged CI jobs belong to their respective revisions in GitHub and the public checkpoint. [Complete scientific capture manifest](../evidence/interface_statistics_001/manifest.json) · [Live resumption state](../state/resumption.json)
 
-| Capability | Verified scope at R36 |
+| Capability | Measured scope or remaining requirement |
 | --- | --- |
-| Exact SDK | 20 supervised Linux operation IDs, 21 capability-revision contracts, rational arithmetic, polynomials, matrices and exact inconsistency witness |
-| Numerical foundations | Fixed binary64 dense solves through dimension 64, sparse stencil products, independent residual/forward-error/conditioning checks |
-| Dynamics | Fixed scalar and vector adaptive decay trajectories |
-| Physical models | Fixed symmetric/asymmetric 1D rod and rectangular 2D plate; computed temperature fields, separate spatial/time refinement, signed boundary powers and interval energy balances |
-| FEM | DOLFINx/PETSc/MPI candidate assessment; missing dependency lock/form/native execution acceptance; execution NOT_RUN |
-| Linux | Ubuntu CI and Debian 13.7 userland on shared kernel; independently booted Debian qualification open |
-| Windows | Direct developer examples and scoped diagnostics; default-deny ordinary execution PROFILE_NOT_ADMITTED; six routed peer cells and repeat NOT_RUN |
-| Production | Zero approved production capabilities; ordinary native dispatch, dependency release, empirical reference-data and untrusted execution held |
+| Exact SDK and packaging | 20 supervised Linux operation IDs and 21 capability-revision contracts. The offline developer-wheel trial compared repeated builds and exercised installation, installed requests, malformed inputs and removal on shared-kernel Debian. [Package guide](LINUX_DEVELOPER_PACKAGE.md) |
+| Numerical foundations | Dense binary64 solves through dimension 64, sparse stencil products, independent residual and error checks, scalar and vector adaptive trajectories. |
+| Fixed physical benchmarks | Symmetric/asymmetric rods and a homogeneous rectangular plate. R37 adds seven two-material interface partitions and a second steady layered Poisson problem. Every interface cell, both material inventories and each side's heat transfer are checked. [Interface evidence](THERMAL_INTERFACE_BENCHMARK.md) · [Poisson evidence](THERMAL_POISSON.md) |
+| Synthetic statistics and measurement | Fixed covariance/PSD checks, a 512-pair stream and restart, Markov powers, OU moments, a two-scale measurement fixture and a four-tick directed simulation. All parameters are synthetic. [Statistical trial](STATISTICAL_FOUNDATIONS.md) · [Downstream trial](SYNTHETIC_MEASUREMENT_TRIAL.md) |
+| FEM | DOLFINx, PETSc, MPI, form compilation and the Debian-native dependency closure require separate qualification. FEM execution remains NOT_RUN. |
+| Platform qualification | Debian 13.7 userland shares the host kernel. Independently booted Debian and the six routed Windows peer cells plus their repeat remain open. Ordinary Windows default-deny execution returns PROFILE_NOT_ADMITTED. |
+| Release | Formal alpha designation, production dependency approval, empirical validation and untrusted/public execution remain held. |
+
+## Historical R36 evidence
 
 R36 all six required jobs passed at the submitted and merged revisions. The foundation suites discovered 572 tests; Ubuntu 549 passed/23 skipped, Windows 544 passed/28 skipped. The separate symbolic jobs passed 11 each. The retained R36 report describes 6,346 new nodal values independently compared per environment (Debian, PR CI, main CI), maximum second-solver difference 1.71e-13 K and 32 original hosted captures. These are fixed synthetic-model evidence, not experimental validation of real materials. Offline byte or numerical replay does not authenticate execution.
 
@@ -19,7 +20,7 @@ R36 all six required jobs passed at the submitted and merged revisions. The foun
 
 ## Current direction
 
-Preserve ASC-WP-005A / ASC-SCI-S2 as the primary assignment: two-material interface benchmark with independent temperature/heat-flux continuity, conservative face conductance and energy checks. The [statistical and stochastic roadmap](STATISTICAL_BEHAVIORAL_ROADMAP.md) adds a parallel planning track, not a scientific implementation claim. Keep all original gates. A formal alpha designation requires an explicit release decision and separately documented acceptance scope; no requirement to call this working prototype merely "pre-alpha" in public-facing prose.
+The next proposed ASC-WP-005A benchmark is a nonseparable 2D field with normal heat flow that varies along the material interface. The independent statistical proposal is a fixed Gaussian copula with a separately registered reference and sampling budget. Release engineers can continue the exact SDK qualification on an independently booted Debian machine when one is available. [Next construction packet](NEXT_CONSTRUCTION_PACKET.md)
 
 ## Documentation registration after R36
 

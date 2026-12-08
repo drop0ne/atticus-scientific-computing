@@ -45,10 +45,14 @@ Acceptance: Actual computed time histories and independent error evidence on a s
 
 Acceptance: Applicable mathematical prerequisites and simulation profile accepted; reproducible solved fields and convergence evidence.
 
-### 5. Spatial PDE and finite element modeling — fixed 1D and 2D transient benchmarks
+### 5. Spatial PDE and finite element modeling — fixed transient and steady conduction
 
 - Evaluate existing asc-native-dolfinx and full native solver/mesh dependency closure. Reuse appropriate finite element, finite volume or other mature methods.
 - Support geometry, mesh/topology, material laws, boundary/initial conditions, discretization and diagnostics in 1D, 2D and 3D; add stationary, transient and frequency-domain models with applicable evidence.
+
+R37 used a cell-centred finite-volume mesh for two materials with unequal conductivity and heat capacity. Seven transient partitions include the homogeneous limit. The finest 16 × 12 spatial grid matched the continuum reference within 0.009928 K, and the time refinement orders were 2.00093 and 2.00023. A versioned descriptor validated the model, mesh and output controls for a second steady Poisson calculation with piecewise internal heat generation. Both measured space-refinement orders for that calculation were 2.00000. [Transient model and original measurements](THERMAL_INTERFACE_BENCHMARK.md) · [Steady model and original measurements](THERMAL_POISSON.md)
+
+The axial part of the first transient field is affine in thermal resistance, so its normal flux is constant along the interface at a given time. The next proposed benchmark introduces genuine variation in this flux along the interface. Its manufactured temperature should include independent x and y contributions that do not factor into a single product. Verify both one-sided temperature traces and every transverse face's signed power against a separate reference. Equal whole-edge integrals can conceal an incorrect permutation of face values.
 
 Acceptance: Independent spatial/time refinement, residual, convergence, units and physical-balance checks on public benchmarks.
 
@@ -74,11 +78,11 @@ Use the existing numerical, symbolic, Julia dynamics and DOLFINx candidate profi
 
 ## Supplementary statistical sciences track
 
-[ASC-SCI-STAT-ROADMAP-001](STATISTICAL_BEHAVIORAL_ROADMAP.md) extends probability, inference, covariance, graph mathematics and stochastic dynamics with a synthetic psychometrics/personality adapter. ASC-WP-011A is a separate ready entry; ASC-WP-012A and 013A follow applicable accepted slices. Preserve current physical priorities and execution/dependency/empirical holds. These are planning records, not implemented capabilities.
+R37 exercised fixed covariance and distribution cases, a named seeded stream with exact restart, and Markov and scalar Ornstein–Uhlenbeck transitions under ASC-WP-011A. Separately bound fixtures used accepted draws for keyed synthetic scoring and a four-tick directed simulation under the applicable 012A and 013A slices. A wider statistical or behavioral model requires its own evidence and authorization. [Statistical roadmap](STATISTICAL_BEHAVIORAL_ROADMAP.md) · [Synthetic measurement](SYNTHETIC_MEASUREMENT_TRIAL.md)
 
 ## Current routing
 
-**Default next: ASC-WP-005A, trusted Linux scientific foundations.** R34 provides scaled dense and sparse operator checks and scalar/vector adaptive decay in a fixed native fixture profile. R35 verifies the fixed constant-property rod with independent spatial, temporal and heat-budget checks. R36 verifies a multimode rod with distinct end fluxes and a rectangular plate with independent spatial and temporal refinements. Continue S2 with a manufactured two-material interface and independent continuity and flux checks. The [FEM profile review](DOLFINX_BACKEND_REVIEW.md) records the separate Debian, PETSc, MPI and form-compilation requirements. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
+**ASC-WP-005A remains the primary packet.** R34 supplied dense, sparse and time-evolution checks. R35 and R36 established the homogeneous rod, multimode asymmetric rod and rectangular plate. R37 supplies two-material finite-volume conservation, separately checked steady conduction and reusable fixed thermal descriptors. The next construction cycle proposes the nonseparable interface benchmark above, subject to preregistration and the fixed profile's existing resource limits. Independent Debian boot, Windows peer qualification and the DOLFINx/PETSc/MPI runtime remain separate. [Complete R37 captures](../evidence/interface_statistics_001/manifest.json) · [Next packet](NEXT_CONSTRUCTION_PACKET.md) · [FEM profile review](DOLFINX_BACKEND_REVIEW.md)
 
 Read the [machine-readable roadmap](../state/scientific_roadmap.json), live [resumption](../state/resumption.json), [construction state](../state/workspace_construction.json), [backend profiles](../state/backend_profiles.json), [scientific verification](SCIENTIFIC_VERIFICATION.md), [research benchmark](RESEARCH_REUSE_BENCHMARK.md) and [runtime compatibility](RUNTIME_COMPATIBILITY.md). Update actual phase evidence as work progresses. This document supplies direction, not execution permission, provisioning authority or completion evidence.
 
