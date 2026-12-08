@@ -1,0 +1,190 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "disposition": "PASS",
+      "operation": "plate_space_1",
+      "stdout_bytes": 6323,
+      "worker_code": "OK"
+    },
+    {
+      "attempt": 1,
+      "disposition": "PASS",
+      "operation": "plate_space_2",
+      "stdout_bytes": 10298,
+      "worker_code": "OK"
+    },
+    {
+      "attempt": 1,
+      "disposition": "PASS",
+      "operation": "plate_space_3",
+      "stdout_bytes": 26335,
+      "worker_code": "OK"
+    },
+    {
+      "attempt": 1,
+      "disposition": "PASS",
+      "operation": "plate_time_1",
+      "stdout_bytes": 26341,
+      "worker_code": "OK"
+    },
+    {
+      "attempt": 1,
+      "disposition": "PASS",
+      "operation": "plate_time_2",
+      "stdout_bytes": 26342,
+      "worker_code": "OK"
+    },
+    {
+      "attempt": 1,
+      "disposition": "PASS",
+      "operation": "plate_time_3",
+      "stdout_bytes": 26334,
+      "worker_code": "OK"
+    }
+  ],
+  "base": "448306e8a7f7b1098fa3f2ce38358f6e6cbb2556",
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "files": {
+    "plate_space_1.json": {
+      "bytes": 10967,
+      "sha256": "3c3ec7c953140b01feaeeca108c0d5faf28d27a89350b6fd75b0dac651619dc9"
+    },
+    "plate_space_2.json": {
+      "bytes": 14943,
+      "sha256": "428568e83c96182eec2afdf79d971c078d97fc65e8709154c0be733bd0679b84"
+    },
+    "plate_space_3.json": {
+      "bytes": 30991,
+      "sha256": "7ede96a8ab8aa00e286416f7447ba7949c3f88aaa269f19c1da7ec1ffb25f45b"
+    },
+    "plate_time_1.json": {
+      "bytes": 30985,
+      "sha256": "1a2ebc1248caf942ac1dfa5bce973a5df5766d2d56f5accbb1bcadc2389978a6"
+    },
+    "plate_time_2.json": {
+      "bytes": 30985,
+      "sha256": "326447b4c84114cec65d6c7e6f4129edf839f01bc3ca5793a403460c0bc789cf"
+    },
+    "plate_time_3.json": {
+      "bytes": 30999,
+      "sha256": "3df6f8222cfcae5510f41d48503c43e723bb7b1ede7ac63924f49b28c9494aa2"
+    },
+    "producer.bundle.b64": {
+      "bytes": 25082,
+      "sha256": "7c00c827f59c1dc4de7ac20837624cbbf00a65e5419f16c34e60c74a5275913f"
+    }
+  },
+  "incremental_bundle_decoded": {
+    "bytes": 18566,
+    "sha256": "6d10e58f8f7c23ea219ad701b347e1d7fd50c570917240d48560bd48f5f2ef6f"
+  },
+  "independently_booted_Debian": "NOT_RUN",
+  "mathematical_replay": {
+    "cases": {
+      "plate_space_1": {
+        "field_values": 105,
+        "max_balance_J": 2.1827872842550278e-10,
+        "max_continuum_K": 0.1030256537050036,
+        "max_continuum_face_fraction": 0.12034718874510542,
+        "max_face_heat_error_J": 1.2369127944111824e-10,
+        "max_face_power_error_W": 6.146194664324867e-13,
+        "max_fully_discrete_K": 1.1368683772161603e-13,
+        "max_semidiscrete_K": 6.607446550788154e-06,
+        "operation": "plate_space_1",
+        "raw_field_bytes": 840,
+        "result_bytes": 5383,
+        "status": "PASS"
+      },
+      "plate_space_2": {
+        "field_values": 351,
+        "max_balance_J": 1.6370904631912708e-10,
+        "max_continuum_K": 0.025670830040269266,
+        "max_continuum_face_fraction": 0.031076914913697462,
+        "max_face_heat_error_J": 5.820766091346741e-11,
+        "max_face_power_error_W": 2.3447910280083306e-13,
+        "max_fully_discrete_K": 5.684341886080802e-14,
+        "max_semidiscrete_K": 6.865751061013725e-06,
+        "operation": "plate_space_2",
+        "raw_field_bytes": 2808,
+        "result_bytes": 9358,
+        "status": "PASS"
+      },
+      "plate_space_3": {
+        "field_values": 1275,
+        "max_balance_J": 4.256435204297304e-10,
+        "max_continuum_K": 0.006407300704722729,
+        "max_continuum_face_fraction": 0.007832291039854389,
+        "max_face_heat_error_J": 1.7644197214394808e-10,
+        "max_face_power_error_W": 8.100187187665142e-13,
+        "max_fully_discrete_K": 1.1368683772161603e-13,
+        "max_semidiscrete_K": 6.93121950234854e-06,
+        "operation": "plate_space_3",
+        "raw_field_bytes": 10200,
+        "result_bytes": 25394,
+        "status": "PASS"
+      },
+      "plate_time_1": {
+        "field_values": 1275,
+        "max_balance_J": 4.18367562815547e-11,
+        "max_continuum_K": 0.0006999712870765507,
+        "max_continuum_face_fraction": 0.007832291039854389,
+        "max_face_heat_error_J": 1.6370904631912708e-11,
+        "max_face_power_error_W": 9.947598300641403e-14,
+        "max_fully_discrete_K": 5.684341886080802e-14,
+        "max_semidiscrete_K": 0.0071142032113016285,
+        "operation": "plate_time_1",
+        "raw_field_bytes": 10200,
+        "result_bytes": 25400,
+        "status": "PASS"
+      },
+      "plate_time_2": {
+        "field_values": 1275,
+        "max_balance_J": 5.093170329928398e-11,
+        "max_continuum_K": 0.004638805604315621,
+        "max_continuum_face_fraction": 0.007832291039854389,
+        "max_face_heat_error_J": 6.730260793119669e-11,
+        "max_face_power_error_W": 2.6290081223123707e-13,
+        "max_fully_discrete_K": 5.684341886080802e-14,
+        "max_semidiscrete_K": 0.0017754263199094567,
+        "operation": "plate_time_2",
+        "raw_field_bytes": 10200,
+        "result_bytes": 25401,
+        "status": "PASS"
+      },
+      "plate_time_3": {
+        "field_values": 1275,
+        "max_balance_J": 3.092281986027956e-11,
+        "max_continuum_K": 0.005970570045974455,
+        "max_continuum_face_fraction": 0.007832291039854389,
+        "max_face_heat_error_J": 5.093170329928398e-11,
+        "max_face_power_error_W": 2.0605739337042905e-13,
+        "max_fully_discrete_K": 5.684341886080802e-14,
+        "max_semidiscrete_K": 0.000443661878250623,
+        "operation": "plate_time_3",
+        "raw_field_bytes": 10200,
+        "result_bytes": 25393,
+        "status": "PASS"
+      }
+    },
+    "empirical_validation": "NOT_RUN",
+    "orders": {
+      "space": [
+        2.0048017677867755,
+        2.0023413395930745
+      ],
+      "time": [
+        2.0025366945333927,
+        2.0006329901480338
+      ]
+    },
+    "status": "PASS"
+  },
+  "phase1_manifest": "../spatial_heat_001_phase1/manifest.json",
+  "portable_regression_count_at_producer": 6,
+  "portable_regressions": "PASS",
+  "producer": "14fecd4301f04041e079f9c5ab8f4859f3e4b32f",
+  "purpose": "First six independent supervised plate partitions after the phase-1 gate",
+  "schema": "ASC-SPATIAL-PHASE2-EVIDENCE-1",
+  "tree": "14fc42513e10d4c92f8c246bdcd3168a637dedf5"
+}

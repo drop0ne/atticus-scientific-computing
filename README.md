@@ -14,6 +14,8 @@ The [fixed Linux numerical cycle](docs/NUMERICAL_CYCLE.md) runs dense systems th
 
 The fixed heat benchmark evolves a homogeneous rod with both ends held at 293.15 K. It records the solved temperature at every mesh node and checks spatial convergence, temporal convergence and heat leaving the two ends. [Physical model, verification and reproduction](docs/HEAT_ROD_BENCHMARK.md)
 
+Two further fixed Linux benchmarks solve heat conduction with sparse Crank–Nicolson stepping. A rod with unequal end temperatures verifies a reversal of heat flow at one end. A rectangular plate records complete nodal fields at three times, heat transfer at each of four edges and interval energy balance. Independent continuum and discrete references check both refinement studies. [Asymmetric rod](docs/ASYMMETRIC_ROD_BENCHMARK.md) · [Rectangular plate](docs/HEAT_PLATE_BENCHMARK.md) · [Finite element candidate review](docs/DOLFINX_BACKEND_REVIEW.md)
+
 ## Scientific direction
 
 Linux-first scientific development, with Debian as the preferred separately verified deployment target and Ubuntu CI; Windows compatibility is maintained independently. Extend mathematical and numerical foundations toward reproducible time-dependent PDE, finite element and coupled multiphysics modeling. COMSOL-class capability is a long-term ambition, not a current feature claim. See [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [machine-readable phase plan](state/scientific_roadmap.json).

@@ -26,7 +26,7 @@
       "id": "ASC-DEV-005",
       "title": "Scientific verification contracts and reference datasets",
       "status": "PARTIAL",
-      "progress": "R35 computes one fixed dimensional rod using sparse Crank–Nicolson time stepping. Six histories and both end heats pass independent continuum, semi-discrete, fully discrete, refinement and interval heat checks."
+      "progress": "R36 verifies transient conduction with unequal rod ends and two modes, and a rectangular plate with six separately bound space/time refinement runs. Independent verifiers consume the computed fields, each boundary history and interval energy. Native FEM preparation is documented."
     },
     {
       "id": "ASC-DEV-006",

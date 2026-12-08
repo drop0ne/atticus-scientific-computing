@@ -8,3 +8,8 @@ evidence/numerical_cycle_001/* -text
 evidence/heat_rod_001/* -text
 evidence/heat_rod_001_attempts/* -text
 trials/heat_rod_v1.json text eol=lf
+evidence/spatial_heat_001/* -text
+evidence/spatial_heat_001_phase1/* -text
+evidence/spatial_heat_001_phase2/* -text
+trials/asymmetric_rod_v1.json text eol=lf
+trials/heat_plate_v1.json text eol=lf

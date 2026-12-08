@@ -69,7 +69,20 @@ class NativeScienceTests(unittest.TestCase):
             profile.decode(b'{"schema":1,"schema":2}')
         self.assertNotIn(profile.decode(profile.request("unsupported"))["operation"], profile.OPERATIONS)
 
+    def test_scientific_pipe_count_matches_actual_frames(self):
+        import json
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[1] / "evidence/heat_rod_001/heat.json"
+        receipt = json.loads(path.read_bytes())
+        row = receipt["process"]
+        profile.check_case(row, "heat", receipt["result"])
+        row["usage"]["stdout_bytes"] -= 1
+        with self.assertRaisesRegex(ValueError, "wire size"):
+            profile.check_case(row, "heat", receipt["result"])
+
     def test_exposed_dispatch_is_finite(self):
-        self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse", "heat"})
+        self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse", "heat",
+                         "asymmetric", "spatial_controls", "plate_space_1", "plate_space_2", "plate_space_3",
+                         "plate_time_1", "plate_time_2", "plate_time_3"})
         with self.assertRaisesRegex(ValueError, "UNSUPPORTED_PROFILE"):
             profile.run("/unused", "arbitrary")

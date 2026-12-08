@@ -7,20 +7,21 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.numerical_cycle import FILES
+from tools.numerical_cycle import FILES, R35_FILES
 from tools.recover_numerical_checkpoint import recover
 
 
 class HeatCheckpointTests(unittest.TestCase):
-    def checkpoint(self):
+    def checkpoint(self, revision="R35"):
         files = {}
-        for name in (*FILES, "manifest.json"):
+        inventory = R35_FILES if revision == "R35" else FILES
+        for name in (*inventory, "manifest.json"):
             data = name.encode("ascii")
             packed = gzip.compress(data, mtime=0)
             files[name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
                            "compressed_bytes": len(packed), "compressed_sha256": hashlib.sha256(packed).hexdigest(),
                            "encoding": "gzip+base64", "payload": base64.b64encode(packed).decode("ascii")}
-        return {"checkpoint": "ASC-CP-20261208-R35", "main_commit": "a"*40,
+        return {"checkpoint": "ASC-CP-20261208-" + revision, "main_commit": "a"*40,
                 "scientific_evidence": {"push": {"source_revision": "a"*40, "files": files}}}
 
     def test_restores_each_name_and_refuses_existing_destination(self):
@@ -31,6 +32,17 @@ class HeatCheckpointTests(unittest.TestCase):
             self.assertTrue(all(p.name.encode("ascii") == p.read_bytes() for p in dest.iterdir()))
             with self.assertRaises(FileExistsError):
                 recover(source, "push", "a"*40, dest)
+
+    def test_spatial_inventory_requires_every_distinct_partition(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, dest = Path(temp)/"archive", Path(temp)/"captures"
+            archive = self.checkpoint("R36")
+            source.write_text(json.dumps(archive))
+            self.assertEqual(recover(source, "push", "a"*40, dest), 16)
+            del archive["scientific_evidence"]["push"]["files"]["plate_time_3.json"]
+            source.write_text(json.dumps(archive))
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                recover(source, "push", "a"*40, Path(temp)/"incomplete")
 
     def test_invalid_payload_or_inventory_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temp:

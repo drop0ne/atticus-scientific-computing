@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R35",
-  "next_action": "Under ASC-WP-005A, enter ASC-SCI-S2 with an asymmetric manufactured 1D rod. Specify nonidentical end conditions, boundary lifting, independent field and end-flux references, and separate time/space convergence before solving.",
+  "checkpoint": "ASC-CP-20261208-R36",
+  "next_action": "Continue ASC-SCI-S2. For a fixed heterogeneous plate, preregister a two-material manufactured interface benchmark, conservative face conductances and checks of temperature and heat-flux continuity. The DOLFINx candidate can proceed separately after its dependency and execution gates.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -872,5 +872,76 @@
       }
     ],
     "next_stage": "ASC-SCI-S2"
+  },
+  "spatial_heat": {
+    "checkpoint": "ASC-CP-20261208-R36",
+    "packet": "ASC-WP-005A",
+    "stage": "ASC-SCI-S2",
+    "profile_scope": "FIXED_TRUSTED_LINUX_FIXTURE",
+    "fixtures": {
+      "ASC-S2-ASYMMETRIC-ROD-1": {
+        "registration": "f9c67ca7b93a42f99b13e8ebcb650c97ba5cf77b",
+        "sha256": "63e8ea6345fba30e1316857f6c75044de0d54f1cc05a084428f43897bacd4829",
+        "guide": "docs/ASYMMETRIC_ROD_BENCHMARK.md"
+      },
+      "ASC-S2-PLATE-1": {
+        "registration": "50fe24a593c0497771873a87360c744fbc4f451a",
+        "sha256": "7bad2101d64aa491214e97a77b56da881ffe541669148f15eab7ca8e881f303b",
+        "guide": "docs/HEAT_PLATE_BENCHMARK.md"
+      }
+    },
+    "evidence": {
+      "path": "evidence/spatial_heat_001/manifest.json",
+      "producer_revision": "5f32ca3cf7b5c2aa4ed8440b1ec577816cb92582",
+      "tree": "5a4984946fd56cf5cf9a1252cb08d77c7b71e953",
+      "bytes": 2354,
+      "sha256": "488af534928b374fe5317fb9f6a4ceda11b623b85e492f247f6053b92f337afc"
+    },
+    "initial_gate_manifests": [
+      "evidence/spatial_heat_001_phase1/manifest.json",
+      "evidence/spatial_heat_001_phase2/manifest.json"
+    ],
+    "rod": {
+      "field_samples": 790,
+      "orders": {
+        "space": [
+          1.948504484673461,
+          2.0043203400066494
+        ],
+        "time": [
+          2.001615662143389,
+          2.000403384525281
+        ]
+      }
+    },
+    "plate": {
+      "axis_order": [
+        "time",
+        "y",
+        "x"
+      ],
+      "partitions": 6,
+      "field_samples": 5556,
+      "orders": {
+        "space": [
+          2.0048017677867755,
+          2.0023413395930745
+        ],
+        "time": [
+          2.0025366945333927,
+          2.0006329901480338
+        ]
+      },
+      "maximum_result_bytes": 25401,
+      "maximum_stdout_bytes": 26342
+    },
+    "fem_review": "state/dolfinx_review.json",
+    "fem_execution": "NOT_RUN",
+    "empirical_validation": "NOT_RUN",
+    "independent_debian_kernel": "NOT_RUN",
+    "ordinary_dispatch": false,
+    "untrusted_execution": false,
+    "production_enabled": false,
+    "execution_authenticity_on_replay": "UNKNOWN"
   }
 }

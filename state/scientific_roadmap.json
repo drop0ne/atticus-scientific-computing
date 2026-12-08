@@ -143,7 +143,7 @@
     {
       "id": "ASC-SCI-S2",
       "title": "Spatial PDE and finite element modeling",
-      "status": "PLANNED",
+      "status": "VERIFIED_FIXED_ROD_AND_RECTANGULAR_PLATE",
       "depends_on": [
         "ASC-SCI-S1"
       ],
@@ -154,7 +154,15 @@
       "exit": [
         "Independent spatial/time refinement, residual, convergence, units and physical-balance checks on public benchmarks."
       ],
-      "first_proposed_fixture": "Asymmetric 1D boundary-lifted heat conduction with distinct end fluxes."
+      "fixtures": [
+        "ASC-S2-ASYMMETRIC-ROD-1",
+        "ASC-S2-PLATE-1"
+      ],
+      "evidence": "state/workspace_construction.json#spatial_heat",
+      "fem_review": "state/dolfinx_review.json",
+      "fem_execution": "NOT_RUN",
+      "production_enabled": false,
+      "ordinary_dispatch": false
     },
     {
       "id": "ASC-SCI-S3",

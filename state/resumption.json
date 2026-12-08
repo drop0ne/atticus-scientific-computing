@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R35",
+  "checkpoint_id": "ASC-CP-20261208-R36",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,12 +57,12 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R34.json",
-    "drive_id": "15wKWjgwDiwBkSe9KdZHzQWCvKgSLqlEj",
-    "bytes": 88922,
-    "sha256": "3caeeeb52d09ea457c4beef9e59b97a0af0390e85280adb7536efb747c080e46",
-    "digest_scope": "Original R34 checkpoint matched Drive SHA-256 and all seven merged captures replayed.",
-    "main": "a40e5c5a1a3de8c1548a227c204e515dba4a7680",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R35.json",
+    "drive_id": "1EYya2dGnO1psPtMfSBAGxEj0SnLEYQd4",
+    "bytes": 141053,
+    "sha256": "02cb5ef7e7e849bd52fa3179a0f79077be9f3ed1e4a2478c0b3c9fdb0b2ce665",
+    "digest_scope": "Original public R35 machine checkpoint",
+    "main": "5b71f118ad7df27e08b06f89445424f15ff9dab0",
     "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
@@ -244,7 +244,11 @@
         "docs/R34_RUNTIME_QUALIFICATION.md",
         "docs/NUMERICAL_EVOLUTION_DEPENDENCIES.md",
         "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md",
-        "docs/HEAT_ROD_BENCHMARK.md"
+        "docs/HEAT_ROD_BENCHMARK.md",
+        "docs/ASYMMETRIC_ROD_BENCHMARK.md",
+        "docs/HEAT_PLATE_BENCHMARK.md",
+        "docs/DOLFINX_BACKEND_REVIEW.md",
+        "state/dolfinx_review.json"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -255,9 +259,9 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "R35 computes one fixed dimensional rod using sparse Crank–Nicolson time stepping. Six histories and both end heats pass independent continuum, semi-discrete, fully discrete, refinement and interval heat checks.",
+      "progress": "R36 verifies transient conduction with unequal rod ends and two modes, and a rectangular plate with six separately bound space/time refinement runs. Independent verifiers consume the computed fields, each boundary history and interval energy. Native FEM preparation is documented.",
       "remaining": [
-        "Under ASC-WP-005A, enter ASC-SCI-S2 with an asymmetric manufactured 1D rod. Specify nonidentical end conditions, boundary lifting, independent field and end-flux references, and separate time/space convergence before solving.",
+        "Continue ASC-SCI-S2. For a fixed heterogeneous plate, preregister a two-material manufactured interface benchmark, conservative face conductances and checks of temperature and heat-flux continuity. The DOLFINx candidate can proceed separately after its dependency and execution gates.",
         "Independently qualify a booted Debian target when available. Preserve Windows routed evidence and dependency holds.",
         "External model, dataset, rights and formal-proof acceptance continue separately."
       ],
@@ -265,11 +269,11 @@
       "local_receipt": "evidence/research_reuse_002/local.json",
       "next_subtask": {
         "id": "ASC-SCI-S2",
-        "status": "READY_TO_SPECIFY_ASYMMETRIC_1D_FIXTURE",
-        "scope": "Fixed public synthetic PDE benchmark development. General FEM and profile admission remain open.",
+        "status": "READY_TO_SPECIFY_INTERFACE_BENCHMARK",
+        "scope": "Fixed synthetic two-material spatial conduction. FEM backend qualification proceeds independently.",
         "deliverables": [
-          "Preregister the boundary lift and a manufactured field with unequal end gradients.",
-          "Verify each outward face heat, field values and independent spatial and temporal convergence."
+          "Preregister the manufactured field, material interface and independent forcing, flux and energy references.",
+          "Check continuity, independent refinement, control bounds and falsification for incorrect interface conductance."
         ]
       }
     },
@@ -386,18 +390,18 @@
     }
   ],
   "verified_continuation": {
-    "pr": 36,
-    "tested_pr_head": "4ca440470d86993d1b918d0676ed25323d31da6c",
-    "main": "a40e5c5a1a3de8c1548a227c204e515dba4a7680",
-    "tree": "4c51b4abba6688f74311904e5f6b067503c22403",
+    "pr": 37,
+    "tested_pr_head": "96585889cffe5192c65edceb7bb1bd71904ff6a2",
+    "main": "5b71f118ad7df27e08b06f89445424f15ff9dab0",
+    "tree": "272945fe4743f38807d230fbf445def31298af6d",
     "ci_runs": [
-      48115696224,
-      48115696083,
-      48116129267,
-      48116129327
+      48123703035,
+      48123702944,
+      48124297762,
+      48124297863
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "R34 numerical foundations and adaptive decay"
+    "scope": "R35 constant-property rod"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -508,6 +512,6 @@
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#heat_benchmark"
+    "evidence": "state/workspace_construction.json#spatial_heat"
   }
 }

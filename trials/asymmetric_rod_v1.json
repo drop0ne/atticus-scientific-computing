@@ -1,0 +1,18 @@
+{
+  "id": "ASC-S2-ASYMMETRIC-ROD-1",
+  "geometry": {"length_m": 1.0, "cross_section_m2": 0.01},
+  "material": {"density_kg_m3": 2500.0, "specific_heat_J_kg_K": 400.0, "conductivity_W_m_K": 100.0},
+  "boundaries_K": {"left": 293.15, "right": 308.15},
+  "positive_outward_normals_x": {"left": -1, "right": 1},
+  "lateral_boundary": "INSULATED",
+  "volumetric_source_W_m3": 0.0,
+  "field": "absolute_temperature_K",
+  "energy_reference": "left_boundary_temperature",
+  "initial_modes": [{"mode": 1, "amplitude_K": 10.0}, {"mode": 2, "amplitude_K": 2.0}],
+  "observation_times_s": [0.0, 250.0, 500.0, 750.0, 1000.0],
+  "method": "AFFINE_DIRICHLET_LIFT_CENTERED_SECOND_DIFFERENCE_CRANK_NICOLSON_SUPERLU",
+  "space_study": {"interior_nodes": [7, 15, 31], "time_steps": 512, "continuum_error_limits_K": [0.13, 0.033, 0.0083]},
+  "time_study": {"interior_nodes": 31, "time_steps": [32, 64, 128], "semidiscrete_error_limits_K": [0.008, 0.002, 0.0005]},
+  "limits": {"order_interval": [1.8, 2.2], "space_time_error_fraction": 0.01, "initial_K": 2e-13, "fully_discrete_K": 4e-11, "power_W": 5e-9, "face_heat_J": 1e-6, "energy_J": 2e-6, "finest_continuum_power_W": 0.25, "finest_continuum_face_heat_J": 100.0},
+  "controls": {"interior_nodes": 7, "requested_steps": 512, "stop_after_steps": 3}
+}
