@@ -38,3 +38,47 @@ For independent field-only replay, extract the native receipt's `result` object 
 All six locked native runs at producer `14fecd4301f04041e079f9c5ab8f4859f3e4b32f` passed individual receipt replay and the complete independent convergence check. The maximum error on the three spatial grids was 0.103026, 0.0256708 and 0.00640730 K. The observed space orders were 2.00480 and 2.00234. Time refinement against the semi-discrete solution gave 0.00711420, 0.00177543 and 0.000443662 K, with orders 2.00254 and 2.00063. The maximum interval energy imbalance across all six was 4.26 × 10⁻¹⁰ J. The finest spatial grid's normalized per-face continuum discrepancy was 0.7832%.
 
 The six complete fields contain 5,556 values. Each finest-grid case has 10,200 bytes of raw field samples and a total serialized scientific payload of 25,393–25,401 bytes, including geometry, independent per-side measurements, metadata and the fixture. Each native stdout was measured separately under the 65,536-byte ceiling. The local results concern a shared-kernel Debian userland. See the [capture manifest](../evidence/spatial_heat_001/manifest.json) and the cycle replay for the retained construction baseline.
+
+| First supervised partition | Field values | Scientific JSON (bytes) | Total stdout (bytes) | Max continuum error (K) | Max semi-discrete error (K) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| plate_space_1 | 105 | 5,383 | 6,323 | 0.10302565 | 0.00000661 |
+| plate_space_2 | 351 | 9,358 | 10,298 | 0.02567083 | 0.00000687 |
+| plate_space_3 | 1,275 | 25,394 | 26,335 | 0.00640730 | 0.00000693 |
+| plate_time_1 | 1,275 | 25,400 | 26,341 | 0.00069997 | 0.00711420 |
+| plate_time_2 | 1,275 | 25,401 | 26,342 | 0.00463881 | 0.00177543 |
+| plate_time_3 | 1,275 | 25,393 | 26,334 | 0.00597057 | 0.00044366 |
+
+## Restore the separate first plate gate
+
+The [phase-two manifest](../evidence/spatial_heat_001_phase2/manifest.json) records the six first-run originals, per-case readbacks, convergence and the incremental source bundle. Begin in a clone containing the reconstructed [phase-one producer](../evidence/spatial_heat_001_phase1/manifest.json). The bundle is ASCII-armored and contains the three subsequent commits and their tree changes. Git validates its phase-one prerequisite. Keep the evidence directory outside the clean replay worktree.
+
+```sh
+archive_dir=$(realpath evidence/spatial_heat_001_phase2)
+scratch_dir=$(mktemp -d)
+python - "$archive_dir" "$scratch_dir/producer.bundle" <<'PY'
+import base64, hashlib, json, pathlib, sys
+folder, output = map(pathlib.Path, sys.argv[1:])
+manifest = json.loads((folder / "manifest.json").read_bytes())
+def identity(data):
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+for name, expected in manifest["files"].items():
+    assert identity((folder / name).read_bytes()) == expected, name
+data = base64.b64decode(b"".join((folder / "producer.bundle.b64").read_bytes().split()), validate=True)
+assert identity(data) == manifest["incremental_bundle_decoded"]
+output.write_bytes(data)
+PY
+git bundle verify "$scratch_dir/producer.bundle"
+git fetch "$scratch_dir/producer.bundle" HEAD
+git worktree add --detach "$scratch_dir/replay" 14fecd4301f04041e079f9c5ab8f4859f3e4b32f
+(cd "$scratch_dir/replay" && python -B - "$archive_dir" <<'PY'
+from pathlib import Path
+import sys
+from tools.numerical_cycle import verify_operation, verify_plate_study
+from trials.spatial_operations import PLATE_OPERATIONS
+directory = Path(sys.argv[1])
+for op in PLATE_OPERATIONS:
+    verify_operation(directory, op, "14fecd4301f04041e079f9c5ab8f4859f3e4b32f")
+verify_plate_study(directory)
+PY
+)
+```
