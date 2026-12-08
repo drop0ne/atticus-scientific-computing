@@ -1,5 +1,11 @@
 # Developer log
 
+## December 8, 2026 — R36 spatial heat conduction
+
+Construction resumed from PR #37 at `5b71f118ad7df27e08b06f89445424f15ff9dab0`. The first gate checked an asymmetric two-mode rod with a 15 K end-to-end temperature difference. The second gate used a rectangular plate with unequal side lengths, four named edges and six separately bounded requests. Reversal of the rod's right-boundary heat flow and redistribution of heat between individual faces are observable in the retained fields. The plate includes an asymmetric stencil/face probe to distinguish opposite edges that share identical physical power in its manufactured mode. Both gates have original measurements and producer recovery instructions. [Rod](ASYMMETRIC_ROD_BENCHMARK.md) · [Plate](HEAT_PLATE_BENCHMARK.md)
+
+The complete 16-file cycle ran and replayed at published producer `5f32ca3cf7b5c2aa4ed8440b1ec577816cb92582` on Debian 13.7 userland with a shared kernel. All 790 new rod and 5,556 plate temperature values passed their analytic and discrete references. The largest plate stdout stream was 26,342 bytes of the 65,536-byte limit. Tests reject face swaps and balanced alterations, recover both checkpoint formats and check cancellation and subsequent recovery. The fixed DOLFINx calculation awaits a locked dependency closure, verified compiled forms and native process qualification. [Original captures](../evidence/spatial_heat_001/manifest.json) · [Execution and readiness](R34_RUNTIME_QUALIFICATION.md) · [FEM review](DOLFINX_BACKEND_REVIEW.md)
+
 ## December 8, 2026 — R35 fixed transient heat conduction
 
 R35 computes one fixed dimensional rod using sparse Crank–Nicolson time stepping. Six histories and both end heats pass independent continuum, semi-discrete, fully discrete, refinement and interval heat checks. The model and thresholds were registered at `263444d8f1187f9e3991b902525ba139f3d6d978` before the first solve. The retained Debian run covers 790 temperature values and 24 observation intervals. The first setup refused an interpreter-path alias. The first heat receipt omitted a required success field and was rejected. The corrected run used a fresh installation and replayed all eight original captures. [Model and results](HEAT_ROD_BENCHMARK.md) · [Original evidence](../evidence/heat_rod_001/manifest.json)

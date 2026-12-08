@@ -241,7 +241,7 @@ def validate(root=ROOT):
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
             or roadmap.get("simulation_implemented") is not True
-            or d.get("simulation_status") != "FIXED_1D_HEAT_BENCHMARK_ONLY"
+            or d.get("simulation_status") != "FIXED_1D_AND_2D_HEAT_BENCHMARKS_ONLY"
             or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
             or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
             or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
@@ -258,7 +258,8 @@ def validate(root=ROOT):
             or roadmap["stages"][2].get("production_enabled") is not False
             or roadmap["stages"][2].get("ordinary_dispatch") is not False
             or roadmap["stages"][3]["status"] != "VERIFIED_FIXED_ROD_BENCHMARK"
-            or any(s["status"] != "PLANNED" for s in roadmap["stages"][4:])):
+            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_ROD_AND_RECTANGULAR_PLATE"
+            or roadmap["stages"][5]["status"] != "PLANNED"):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
     trial = foundations.get("numerical_dense_trial", {})
@@ -279,7 +280,7 @@ def validate(root=ROOT):
         raise ValueError("Numerical cycle acceptance boundary mismatch")
     heat = construction.get("heat_benchmark", {})
     stage = roadmap["stages"][3]
-    if (heat.get("checkpoint") != construction["checkpoint"] or heat.get("fixture") != "ASC-S1-ROD-1"
+    if (heat.get("checkpoint") != "ASC-CP-20261208-R35" or heat.get("fixture") != "ASC-S1-ROD-1"
             or heat.get("profile_scope") != "FIXED_TRUSTED_LINUX_FIXTURE"
             or heat.get("fixture_sha256") != "9366c6c37a31f9f9e4ac91c5f3ec726fc8983381271fefc546f78b2705870013"
             or heat.get("evidence", {}).get("path") != "evidence/heat_rod_001/manifest.json"
@@ -289,6 +290,25 @@ def validate(root=ROOT):
             or stage.get("empirical_validation") != heat["empirical_validation"]
             or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
         raise ValueError("Physical heat benchmark scope mismatch")
+    spatial = construction.get("spatial_heat", {})
+    stage = roadmap["stages"][4]
+    fem = load("dolfinx_review.json", root)
+    if (spatial.get("checkpoint") != construction["checkpoint"]
+            or spatial.get("stage") != stage["id"]
+            or spatial.get("profile_scope") != "FIXED_TRUSTED_LINUX_FIXTURE"
+            or stage.get("fixtures") != ["ASC-S2-ASYMMETRIC-ROD-1", "ASC-S2-PLATE-1"]
+            or set(spatial.get("fixtures", {})) != set(stage["fixtures"])
+            or spatial.get("plate", {}).get("axis_order") != ["time", "y", "x"]
+            or spatial.get("plate", {}).get("partitions") != 6
+            or spatial.get("evidence", {}).get("path") != "evidence/spatial_heat_001/manifest.json"
+            or any(spatial.get(k) != "NOT_RUN" for k in ("independent_debian_kernel", "empirical_validation", "fem_execution"))
+            or stage.get("fem_execution") != spatial["fem_execution"]
+            or fem.get("applies_to") != "asc-native-dolfinx"
+            or fem.get("benchmark_execution") != stage["fem_execution"]
+            or fem.get("scientific_verification") != "NOT_RUN"
+            or any(spatial.get(k) is not False for k in ("ordinary_dispatch", "production_enabled", "untrusted_execution"))
+            or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
+        raise ValueError("Spatial heat benchmark scope mismatch")
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:

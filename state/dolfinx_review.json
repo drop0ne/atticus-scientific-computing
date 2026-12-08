@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "id": "ASC-S2-FEM-REVIEW-1",
   "reviewed": "2026-12-08",
   "applies_to": "asc-native-dolfinx",

@@ -45,7 +45,7 @@ Acceptance: Actual computed time histories and independent error evidence on a s
 
 Acceptance: Applicable mathematical prerequisites and simulation profile accepted; reproducible solved fields and convergence evidence.
 
-### 5. Spatial PDE and finite element modeling — planned
+### 5. Spatial PDE and finite element modeling — fixed 1D and 2D transient benchmarks
 
 - Evaluate existing asc-native-dolfinx and full native solver/mesh dependency closure. Reuse appropriate finite element, finite volume or other mature methods.
 - Support geometry, mesh/topology, material laws, boundary/initial conditions, discretization and diagnostics in 1D, 2D and 3D; add stationary, transient and frequency-domain models with applicable evidence.
@@ -74,7 +74,7 @@ Use the existing numerical, symbolic, Julia dynamics and DOLFINx candidate profi
 
 ## Current routing
 
-**Default next: ASC-WP-005A, trusted Linux scientific foundations.** R34 provides scaled dense and sparse operator checks and scalar/vector adaptive decay in a fixed native fixture profile. R35 verifies the fixed constant-property rod with independent spatial, temporal and heat-budget checks. The next bounded spatial PDE study uses asymmetric fields and distinguishable end fluxes. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
+**Default next: ASC-WP-005A, trusted Linux scientific foundations.** R34 provides scaled dense and sparse operator checks and scalar/vector adaptive decay in a fixed native fixture profile. R35 verifies the fixed constant-property rod with independent spatial, temporal and heat-budget checks. R36 verifies a multimode rod with distinct end fluxes and a rectangular plate with independent spatial and temporal refinements. Continue S2 with a manufactured two-material interface and independent continuity and flux checks. The [FEM profile review](DOLFINX_BACKEND_REVIEW.md) records the separate Debian, PETSc, MPI and form-compilation requirements. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
 
 Read the [machine-readable roadmap](../state/scientific_roadmap.json), live [resumption](../state/resumption.json), [construction state](../state/workspace_construction.json), [backend profiles](../state/backend_profiles.json), [scientific verification](SCIENTIFIC_VERIFICATION.md), [research benchmark](RESEARCH_REUSE_BENCHMARK.md) and [runtime compatibility](RUNTIME_COMPATIBILITY.md). Update actual phase evidence as work progresses. This document supplies direction, not execution permission, provisioning authority or completion evidence.
 

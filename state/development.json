@@ -87,7 +87,8 @@
   "scientific_platform_priority": "LINUX_FIRST",
   "preferred_linux_distribution": "Debian",
   "debian_compatibility": "SCOPED_DEBIAN_13_7_CONTAINER",
-  "simulation_status": "FIXED_1D_HEAT_BENCHMARK_ONLY",
+  "simulation_status": "FIXED_1D_AND_2D_HEAT_BENCHMARKS_ONLY",
   "numerical_cycle": "state/workspace_construction.json#numerical_cycle",
-  "heat_benchmark": "state/workspace_construction.json#heat_benchmark"
+  "heat_benchmark": "state/workspace_construction.json#heat_benchmark",
+  "spatial_heat": "state/workspace_construction.json#spatial_heat"
 }

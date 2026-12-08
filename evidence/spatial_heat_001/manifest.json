@@ -1,0 +1,71 @@
+{
+  "architecture": "x86_64",
+  "captures": {
+    "asymmetric.json": {
+      "bytes": 30295,
+      "sha256": "7746854eb9af3776ab4eb1de63868c1ad588cf05794acaa0bf07d443412361b1"
+    },
+    "controls.json": {
+      "bytes": 20119,
+      "sha256": "8974a4c2e190d2993a6715eb06cf24d7168e1e3d8027be2e3d49bdf38d609f05"
+    },
+    "dense.json": {
+      "bytes": 33009,
+      "sha256": "258074677b2f8f0ffab83837f68cd1a1bda58ef0c3eca884c98c943a20fb265a"
+    },
+    "evolution.json": {
+      "bytes": 53929,
+      "sha256": "5de71b03922c8840601e533c0785b9a6d1edda450d40bcab76e25c65b7b3c5bb"
+    },
+    "heat.json": {
+      "bytes": 26052,
+      "sha256": "e41a5f8e45b16e948d8d7364c29608600a4204af5b6827f163559d28e3a04977"
+    },
+    "plate_space_1.json": {
+      "bytes": 10967,
+      "sha256": "592246a99221bfc1828ad8743b980aa56259c07e0714d8d6906fc806645e1827"
+    },
+    "plate_space_2.json": {
+      "bytes": 14955,
+      "sha256": "a948db3330e54b4114e0ba496092695fd61e02996aa644d647ac8291504577a2"
+    },
+    "plate_space_3.json": {
+      "bytes": 30990,
+      "sha256": "08df9c470181e6529c169d721c886c443b2e63b4ded5a90fec9687b54188a877"
+    },
+    "plate_time_1.json": {
+      "bytes": 30994,
+      "sha256": "1eced2e289849a16fcade4ebad9b014b4f74b0b91eafc927895fe42096375f2a"
+    },
+    "plate_time_2.json": {
+      "bytes": 30997,
+      "sha256": "554d5f5ecbbca150feee69d743105d9ae01b0d22d04a1142076f56f601643766"
+    },
+    "plate_time_3.json": {
+      "bytes": 30977,
+      "sha256": "467ffa95559b535fdc978e1f68f30cdc4bc60d3243d64e1900655a2c67eef69e"
+    },
+    "preparation.json": {
+      "bytes": 3462,
+      "sha256": "07e3091f4e9123c5b439bd962ff63da35bd77167d5341479a8df41a644feaa65"
+    },
+    "sparse.json": {
+      "bytes": 14838,
+      "sha256": "5f49051adfc04bc4518d40135cefcc1662de54946e4c3ac889a96166f135ff7b"
+    },
+    "spatial_controls.json": {
+      "bytes": 6710,
+      "sha256": "2d1b959221ac8168ebe5cef645193ccd4860ee13eeb28ea8474b428f657087b7"
+    },
+    "startup.json": {
+      "bytes": 24653,
+      "sha256": "e6c3750a2e2b7a2fa47685c844a9cd1d049a8c5104f8db1bbabdef5559f2aa01"
+    }
+  },
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "ordinary_dispatch": false,
+  "revision": "5f32ca3cf7b5c2aa4ed8440b1ec577816cb92582",
+  "schema": "ASC-NUMERICAL-CYCLE-3",
+  "system": "Linux",
+  "tree": "5a4984946fd56cf5cf9a1252cb08d77c7b71e953"
+}

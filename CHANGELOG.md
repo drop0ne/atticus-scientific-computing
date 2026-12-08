@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- R36 adds fixed transient heat benchmarks for a boundary-lifted multimode rod and a rectangular plate. The scientific cycle verifies every returned field, directional and integrated heat flows, energy balance, independent refinements and cancellation during an actual rod step. Six bounded requests carry the complete plate study. A separate Debian DOLFINx assessment records the prerequisites for a first finite element benchmark.
+
 - R35 adds fixed dimensional heat conduction. Six Crank–Nicolson histories preserve the temperature field and the heat leaving each end. Independent replay checks three analytic solutions, spatial and temporal convergence, and interval heat balance. Numerical preparation accepts a PATH alias to the same verified base interpreter.
 - R34 adds dimensionless binary64 arrays, scaled dense solves, fixed CSR matrix-vector products and three-level scalar/vector RK45 trajectories. The Linux native profile measures and verifies the fixed requests, controls and cleanup. The two-wheel lock, independently checked numerical references, full trial receipts and R33 recovery erratum accompany the new scientific CI job.
 

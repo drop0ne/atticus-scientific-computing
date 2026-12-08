@@ -236,6 +236,23 @@ class FoundationTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.mutate("workspace_construction.json", lambda d: d["heat_benchmark"].update(change))
 
+    def test_spatial_evidence_scope(self):
+        for change in ({"ordinary_dispatch": True}, {"production_enabled": True}, {"fem_execution": "PASS"},
+                       {"independent_debian_kernel": "PASS"}, {"empirical_validation": "PASS"}):
+            with self.subTest(change=change):
+                self.mutate("workspace_construction.json", lambda d: d["spatial_heat"].update(change))
+        self.mutate("dolfinx_review.json", lambda d: d.update(benchmark_execution="PASS"))
+        self.mutate("scientific_roadmap.json", lambda d: d["stages"][4].update(ordinary_dispatch=True))
+
+    def test_spatial_checkpoint_capture_bytes(self):
+        directory = ROOT / "evidence/spatial_heat_001"
+        source = json.loads((ROOT / "state/workspace_construction.json").read_bytes())["spatial_heat"]["evidence"]
+        manifest = json.loads((directory / "manifest.json").read_bytes())
+        self.assertEqual((manifest["revision"], manifest["tree"]), (source["producer_revision"], source["tree"]))
+        for name, item in {**manifest["captures"], "manifest.json": source}.items():
+            data = (directory / name).read_bytes()
+            self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (item["bytes"], item["sha256"]))
+
     def test_numerical_trial_requires_fixed_fixtures(self):
         self.mutate("workspace_construction.json",
                     lambda d: d["scientific_foundations"]["numerical_dense_trial"].update(fixed_fixture_only=False))
