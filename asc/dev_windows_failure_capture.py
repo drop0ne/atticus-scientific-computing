@@ -12,6 +12,7 @@ https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditcomputee
 from contextlib import contextmanager
 import ctypes as ct
 import os
+import threading
 from uuid import UUID
 
 from .dev_windows_drop_capture import _CaptureError, _hosted
@@ -21,6 +22,22 @@ from .dev_windows_wfp import _P, _U8, _U32
 
 class AuditRestoreError(_CaptureError):
     """The raw or effective rollback could not be established on the disposable VM."""
+
+
+class _Luid(ct.Structure):
+    _fields_ = [("low", _U32), ("high", ct.c_int32)]
+
+
+class _Privilege(ct.Structure):
+    _fields_ = [("luid", _Luid), ("attributes", _U32)]
+
+
+class _TokenPrivileges(ct.Structure):
+    _fields_ = [("count", _U32), ("item", _Privilege)]
+
+
+class _PrivilegeSet(ct.Structure):
+    _fields_ = [("count", _U32), ("control", _U32), ("item", _Privilege)]
 
 
 class _Audit:
@@ -38,6 +55,19 @@ class _Audit:
         self.api.OpenProcessToken.argtypes, self.api.OpenProcessToken.restype = [_P, _U32, ct.POINTER(_P)], ct.c_int32
         self.kernel.GetCurrentProcess.argtypes, self.kernel.GetCurrentProcess.restype = [], _P
         self.kernel.CloseHandle.argtypes, self.kernel.CloseHandle.restype = [_P], ct.c_int32
+
+        self.kernel.GetCurrentThread.argtypes, self.kernel.GetCurrentThread.restype = [], _P
+        bool32 = ct.c_int32
+        security_calls = {
+            "OpenThreadToken": [_P, _U32, bool32, ct.POINTER(_P)],
+            "ImpersonateSelf": [_U32], "RevertToSelf": [],
+            "LookupPrivilegeValueW": [ct.c_wchar_p, ct.c_wchar_p, ct.POINTER(_Luid)],
+            "AdjustTokenPrivileges": [_P, bool32, ct.POINTER(_TokenPrivileges), _U32, _P, _P],
+            "PrivilegeCheck": [_P, ct.POINTER(_PrivilegeSet), ct.POINTER(bool32)],
+        }
+        for name, args in security_calls.items():
+            fn = getattr(self.api, name)
+            fn.argtypes, fn.restype = args, bool32
 
     def _query(self, api, *args):
         result = _P()
@@ -66,13 +96,84 @@ class _Audit:
             if not self.kernel.CloseHandle(token):
                 raise _CaptureError("AUDIT_TOKEN_CLOSE", ct.get_last_error())
 
+    def _thread_has_no_token(self):
+        token = _P()
+        if not self.api.OpenThreadToken(self.kernel.GetCurrentThread(), 8, True, ct.byref(token)):
+            code = ct.get_last_error()
+            if code == 1008:  # ERROR_NO_TOKEN
+                return True
+            raise _CaptureError("AUDIT_THREAD_PROBE", code)
+        if not self.kernel.CloseHandle(token):
+            raise _CaptureError("AUDIT_THREAD_PROBE_CLOSE", ct.get_last_error())
+        return False
+
+    def _enable_and_set(self, flags, row):
+        # Copy only this thread's own process identity. AdjustTokenPrivileges
+        # cannot grant an unassigned privilege. Never modify the primary token.
+        # https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokenprivileges
+        row["original_thread_token_absent"] = self._thread_has_no_token()
+        if not row["original_thread_token_absent"]:
+            raise _CaptureError("AUDIT_EXISTING_THREAD_TOKEN")
+        if not self.api.ImpersonateSelf(2):  # SecurityImpersonation
+            raise _CaptureError("AUDIT_IMPERSONATE_SELF", ct.get_last_error())
+        try:
+            token = _P()
+            if not self.api.OpenThreadToken(self.kernel.GetCurrentThread(), 0x28, True, ct.byref(token)):
+                raise _CaptureError("AUDIT_OPEN_THREAD_TOKEN", ct.get_last_error())
+            try:
+                luid = _Luid()
+                if not self.api.LookupPrivilegeValueW(None, "SeSecurityPrivilege", ct.byref(luid)):
+                    raise _CaptureError("AUDIT_SECURITY_LUID", ct.get_last_error())
+                enable = _TokenPrivileges(1, _Privilege(luid, 2))  # SE_PRIVILEGE_ENABLED
+                ct.set_last_error(0)
+                ok = self.api.AdjustTokenPrivileges(token, False, ct.byref(enable), 0, None, None)
+                # ERROR_NOT_ALL_ASSIGNED is returned even when the BOOL is TRUE.
+                code = ct.get_last_error()
+                if not ok or code:
+                    raise _CaptureError("AUDIT_ENABLE_ASSIGNED_PRIVILEGE", code)
+                check = _PrivilegeSet(1, 1, _Privilege(luid, 2))
+                enabled = ct.c_int32()
+                if not self.api.PrivilegeCheck(token, ct.byref(check), ct.byref(enabled)):
+                    raise _CaptureError("AUDIT_PRIVILEGE_CHECK", ct.get_last_error())
+                if not enabled.value:
+                    raise _CaptureError("AUDIT_PRIVILEGE_NOT_ENABLED")
+                row["enabled_verified"] = True
+                # Exactly one subcategory setter is called under impersonation.
+                policy = _AuditPolicy(self.guid, flags)
+                row["setter_called"] = True
+                if not self.api.AuditSetSystemPolicy(ct.byref(policy), 1):
+                    raise _CaptureError("AUDIT_SET", ct.get_last_error())
+            finally:
+                if not self.kernel.CloseHandle(token):
+                    raise _CaptureError("AUDIT_THREAD_HANDLE_CLOSE", ct.get_last_error())
+        finally:
+            if not self.api.RevertToSelf():
+                raise _CaptureError("AUDIT_REVERT_THREAD", ct.get_last_error())
+            row["thread_token_restored"] = self._thread_has_no_token()
+            if not row["thread_token_restored"]:
+                raise _CaptureError("AUDIT_THREAD_STILL_IMPERSONATING")
+
     def set(self, flags):
-        # Only the fixed subcategory; category is ignored by AuditSetSystemPolicy.
         if flags not in (1, 2, 3, 4):
             raise _CaptureError("AUDIT_INVALID_SET_FLAGS")
-        policy = _AuditPolicy(self.guid, flags)
-        if not self.api.AuditSetSystemPolicy(ct.byref(policy), 1):
-            raise _CaptureError("AUDIT_SET", ct.get_last_error())
+        row = {"requested_flags": flags, "original_thread_token_absent": False, "enabled_verified": False,
+               "setter_called": False, "thread_token_restored": False, "thread_finished": False}
+        self.privilege_windows.append(row)
+        errors = []
+
+        def perform_set():
+            try:
+                self._enable_and_set(flags, row)
+            except BaseException as exc:
+                # The calling broker must see every failure from the one-shot thread.
+                errors.append(exc)
+
+        helper = threading.Thread(target=perform_set, name="asc-single-audit-set")
+        helper.start()
+        helper.join()
+        row["thread_finished"] = True
+        if errors:
+            raise errors[0]
 
 
 def _known(flags):
@@ -105,6 +206,7 @@ def _rollback(api, row):
             current = api.system()
         except _CaptureError:
             current = None
+        row["pre_rollback_flags"] = current
         if current is None or not _known(current) or current != baseline:
             # Retain a concurrent change to the unrelated success bit; the final
             # comparison reports interference instead of silently overwriting it.
@@ -136,15 +238,16 @@ def failure_audit_capture(*, hosted_audit=False, evidence):
         raise ValueError("An empty failure-audit record is required")
     evidence.update(status="UNAVAILABLE", code=None, native_error=None, cleanup_verified=False,
                     subcategory=str(UUID(bytes_le=_CONNECTION)), baseline_flags=None, requested_flags=None,
-                    active_flags=None, rollback_flags=None, restored_flags=None, raw_restored=None,
+                    active_flags=None, rollback_flags=None, pre_rollback_flags=None, restored_flags=None, raw_restored=None,
                     baseline_effective_flags=None, active_effective_flags=None, restored_effective_flags=None,
-                    effective_restored=None, write_attempted=False, change_applied=False)
+                    effective_restored=None, write_attempted=False, change_applied=False, privilege_windows=[])
     if hosted_audit is not True or not _hosted("ASC_DISPOSABLE_HOSTED_AUDIT") or os.environ.get("GITHUB_JOB") != "windows-failure-audit":
         evidence["code"] = "HOSTED_AUDIT_NOT_SELECTED" if hosted_audit is not True else "DEDICATED_HOSTED_JOB_REQUIRED"
         yield False
         return
     try:
         api = _Audit()
+        api.privilege_windows = evidence["privilege_windows"]
     except (OSError, AttributeError) as error:
         evidence.update(code="AUDIT_API_UNAVAILABLE", native_error=getattr(error, "winerror", None))
         yield False

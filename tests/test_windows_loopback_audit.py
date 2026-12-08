@@ -1,6 +1,6 @@
 """Exercise query scoping and fail-closed interpretation without a real Security log."""
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from xml.etree import ElementTree
 
 from asc import dev_windows_loopback_audit as audit
@@ -104,6 +104,19 @@ class LoopbackAuditTests(unittest.TestCase):
                 with patch.object(audit, "_has_match") as read:
                     self.assertEqual(audit.observe_worker_flow_5157(*invalid)["status"], "UNAVAILABLE")
                     read.assert_not_called()
+
+    def test_busy_native_cursor_is_resumed_and_timeout_is_not_an_empty_log(self):
+        event, count = audit.ctypes.c_void_p(), audit.ctypes.c_uint32()
+        for outcomes, errors, expected in (([0, 1], [1460], True), ([0, 0], [1460, 259], False)):
+            next_event = Mock(side_effect=outcomes)
+            with patch.object(audit.ctypes, "get_last_error", side_effect=errors, create=True):
+                self.assertIs(audit._next_match(next_event, 456, event, count), expected)
+            self.assertEqual([c.args[0] for c in next_event.call_args_list], [456, 456])
+            self.assertEqual([c.args[3] for c in next_event.call_args_list], [750, 1500])
+        with (patch.object(audit.ctypes, "get_last_error", return_value=1460, create=True),
+              patch.object(audit.ctypes, "WinError", return_value=OSError(1460, "timeout"), create=True),
+              self.assertRaises(OSError)):
+            audit._next_match(Mock(return_value=0), 456, event, count)
 
     def test_non_windows_access_returns_without_opening_log(self):
         with patch.object(audit.sys, "platform", "linux"), patch.object(audit, "_has_match") as probe:

@@ -10,20 +10,26 @@ def _flags(value):
     return _integer(value, 0, 4)
 
 
+def _restored_values(sensor):
+    before, after = sensor.get("baseline_flags"), sensor.get("restored_flags")
+    effective_before, effective_after = sensor.get("baseline_effective_flags"), sensor.get("restored_effective_flags")
+    raw_known = _flags(before) and _flags(after)
+    effective_known = _flags(effective_before) and _flags(effective_after)
+    return {"raw_system_flags_equal": before == after if raw_known else None,
+            "system_audit_bits_restored": (before & 3) == (after & 3) if raw_known else None,
+            "broker_effective_audit_bits_restored": (effective_before & 3) == (effective_after & 3) if effective_known else None}
+
+
 def _restoration(sensor, errors):
-    before, requested, active, rollback, after = (sensor.get(k) for k in (
-        "baseline_flags", "requested_flags", "active_flags", "rollback_flags", "restored_flags"))
-    effective_before, effective_active, effective_after = (sensor.get(k) for k in (
-        "baseline_effective_flags", "active_effective_flags", "restored_effective_flags"))
-    row = {"raw_system_flags_equal": None, "system_audit_bits_restored": None,
-           "broker_effective_audit_bits_restored": None}
-    if not all(_flags(v) for v in (before, requested, active, after, effective_before, effective_active, effective_after)):
+    before, requested, active, rollback = (sensor.get(k) for k in (
+        "baseline_flags", "requested_flags", "active_flags", "rollback_flags"))
+    effective_before, effective_active = sensor.get("baseline_effective_flags"), sensor.get("active_effective_flags")
+    row = _restored_values(sensor)
+    raw_equal, system_equal, effective_equal = (row[k] for k in (
+        "raw_system_flags_equal", "system_audit_bits_restored", "broker_effective_audit_bits_restored"))
+    if None in row.values() or not all(_flags(v) for v in (requested, active, effective_active)):
         errors.append("missing or invalid subcategory flags")
         return row
-    raw_equal, system_equal = before == after, (before & 3) == (after & 3)
-    effective_equal = (effective_before & 3) == (effective_after & 3)
-    row.update(raw_system_flags_equal=raw_equal, system_audit_bits_restored=system_equal,
-               broker_effective_audit_bits_restored=effective_equal)
     changed = before not in (2, 3)
     if (sensor.get("subcategory") != _SUBCATEGORY or sensor.get("code") is not None
             or sensor.get("native_error") is not None or requested != ((before & 1) | 2)
@@ -33,8 +39,23 @@ def _restoration(sensor, errors):
             or not system_equal or not effective_equal or sensor.get("cleanup_verified") is not True
             or sensor.get("raw_restored") is not raw_equal or sensor.get("effective_restored") is not True):
         errors.append("failure-audit acquisition or restoration")
-    if changed and (not _flags(rollback) or rollback != (before or 4)):
+    closing = sensor.get("pre_rollback_flags")
+    if changed and (not _flags(closing) or closing != active):
+        errors.append("failure-audit policy changed during the capture interval")
+    if (changed and (not _flags(rollback) or rollback != (before or 4))) or (not changed and rollback is not None):
         errors.append("single-subcategory rollback setting")
+    windows = sensor.get("privilege_windows")
+    settings = [requested, rollback] if changed else []
+    if type(windows) is not list or len(windows) != len(settings):
+        errors.append("single-setter privilege windows")
+    else:
+        required = ("original_thread_token_absent", "enabled_verified", "setter_called",
+                    "thread_token_restored", "thread_finished")
+        for window, flags in zip(windows, settings):
+            if (type(window) is not dict or not _flags(window.get("requested_flags"))
+                    or window["requested_flags"] != flags or any(window.get(k) is not True for k in required)):
+                errors.append("setter thread privilege restoration")
+                break
     return row
 
 
@@ -130,6 +151,8 @@ def assess_audit_capture(record):
         errors.append("failure-audit capture final setting status")
     elif sensor["status"] == "UNAVAILABLE":
         result["status"] = "UNAVAILABLE"
+        if sensor.get("write_attempted") is True:
+            result["restoration"] = _restored_values(sensor)
         if (any(v is not None for v in (cal, worker, window, record.get("calibration_assessment")))
                 or not sensor.get("code") or sensor.get("write_attempted") is True):
             errors.append("unavailable failure-audit capture")

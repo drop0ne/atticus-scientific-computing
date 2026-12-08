@@ -1,0 +1,45 @@
+{
+  "commit": "3289c3720ea97ca2ef7e7e279664047364c6cca8",
+  "workflow": 47988824546,
+  "job": 147215784144,
+  "criterion_status": "FAIL",
+  "raw": {
+    "acceptance_changed": false,
+    "arithmetic_worker": null,
+    "assessment": {
+      "errors": [
+        "unavailable failure-audit capture"
+      ],
+      "flows": {},
+      "general_network_enforcement": "HOLD",
+      "restoration": null,
+      "status": "INVALID"
+    },
+    "calibration": null,
+    "calibration_assessment": null,
+    "manager_error": null,
+    "requested": true,
+    "scope": "HOSTED_FILTERING_FAILURE_AUDIT",
+    "sensor": {
+      "active_effective_flags": null,
+      "active_flags": null,
+      "baseline_effective_flags": 0,
+      "baseline_flags": 0,
+      "change_applied": false,
+      "cleanup_verified": true,
+      "code": "AUDIT_SET",
+      "effective_restored": true,
+      "native_error": 1314,
+      "raw_restored": true,
+      "requested_flags": 2,
+      "restored_effective_flags": 0,
+      "restored_flags": 0,
+      "rollback_flags": 4,
+      "status": "UNAVAILABLE",
+      "subcategory": "0cce9226-69ae-11d9-bed3-505054503030",
+      "write_attempted": true
+    },
+    "window_utc_ns": null,
+    "worker_errors": []
+  }
+}

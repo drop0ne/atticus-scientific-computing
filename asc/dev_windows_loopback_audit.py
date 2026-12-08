@@ -65,16 +65,18 @@ def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, 
     images = " or ".join(f"Data[@Name='Application']='{value}'" for value in dict.fromkeys((image.lower(), image)))
     document = ElementTree.Element("QueryList")
     query = ElementTree.SubElement(document, "Query", Id="0", Path="Security")
-    for value in pid_values:
-        selector = (
-            "*[System[Provider[@Name='Microsoft-Windows-Security-Auditing'] and EventID=5157 and "
-            f"TimeCreated[@SystemTime >= '{_stamp(start_ns + 99)}' and @SystemTime <= '{_stamp(end_ns)}']] and "
-            f"EventData[Data[@Name='ProcessID']={value} and Data[@Name='Protocol']={protocol} and "
-            f"({images}) and Data[@Name='Direction']='%%14593' and "
-            "Data[@Name='SourceAddress']='127.0.0.1' and Data[@Name='DestAddress']='127.0.0.1' and "
-            f"Data[@Name='DestPort']={port}{source}{guard}]]"
-        )
-        ElementTree.SubElement(query, "Select", Path="Security").text = selector
+    # Use one native selection for the PID alternatives. Multiple identical
+    # selections make Windows walk the same Security records repeatedly.
+    process = " or ".join(f"Data[@Name='ProcessID']={value}" for value in pid_values)
+    selector = (
+        "*[System[Provider[@Name='Microsoft-Windows-Security-Auditing'] and EventID=5157 and "
+        f"TimeCreated[@SystemTime >= '{_stamp(start_ns + 99)}' and @SystemTime <= '{_stamp(end_ns)}']] and "
+        f"EventData[({process}) and Data[@Name='Protocol']={protocol} and "
+        f"({images}) and Data[@Name='Direction']='%%14593' and "
+        "Data[@Name='SourceAddress']='127.0.0.1' and Data[@Name='DestAddress']='127.0.0.1' and "
+        f"Data[@Name='DestPort']={port}{source}{guard}]]"
+    )
+    ElementTree.SubElement(query, "Select", Path="Security").text = selector
     return ElementTree.tostring(document, encoding="unicode")
 
 
@@ -97,6 +99,19 @@ def _device_image(executable):
     return device.value.rstrip("\\") + "\\" + "\\".join(image.parts[1:])
 
 
+def _next_match(next_event, results, event, returned):
+    """Continue a temporarily busy result cursor without resetting the query."""
+    for wait_ms in (750, 1500):
+        if next_event(results, 1, ctypes.byref(event), wait_ms, 0, ctypes.byref(returned)):
+            return True
+        error = ctypes.get_last_error()
+        if error == 259:  # ERROR_NO_MORE_ITEMS
+            return False
+        if error != 1460:  # ERROR_TIMEOUT
+            raise ctypes.WinError(error)
+    raise ctypes.WinError(1460)
+
+
 def _has_match(query):
     """Return an existence check. EvtNext gets at most one matching handle."""
     api = ctypes.WinDLL("wevtapi", use_last_error=True, winmode=0x800)
@@ -113,11 +128,8 @@ def _has_match(query):
     event = handle()
     returned = dword()
     try:
-        if not api.EvtNext(results, 1, ctypes.byref(event), 250, 0, ctypes.byref(returned)):
-            error = ctypes.get_last_error()
-            if error == 259:  # ERROR_NO_MORE_ITEMS
-                return False
-            raise ctypes.WinError(error)
+        if not _next_match(api.EvtNext, results, event, returned):
+            return False
         if not event or returned.value != 1:
             raise ValueError("Unexpected event query result")
         return True

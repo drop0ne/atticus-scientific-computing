@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from asc.contracts import ContractError
-from asc.dev_windows_network import classify_flow, tcp_observation, udp_observation, validate_probe
+from asc.dev_windows_network import classify_flow, measure, tcp_observation, udp_observation, validate_probe
 from asc.dev_windows_python_child import _loopback, _udp_loopback
 
 
@@ -111,6 +111,37 @@ class EvidenceInputTests(unittest.TestCase):
             validate_probe(self.report | {"netiso_probe": diag})
             self.assertEqual(classify_flow("WAIT_EXPIRED", None, False, True, True, diag),
                              "HOLD_PENDING_EXPLICIT_DENIAL")
+
+    def test_audit_reader_receives_the_attempted_workers_exact_lifetime_and_endpoints(self):
+        obs = {"network_probe": {"udp_positive_before": True}, "restricted_loopback_accepted": False,
+               "positive_before": True, "positive_after": True, "loopback_policy": {"status": "NOT_EXEMPT"},
+               "resume_utc_ns": 100_000, "reaped_utc_ns": 150_000}
+        row = {"usage": {"worker_pid": 3528}, "observations": obs}
+        endpoint = Mock()
+        endpoint.getsockname.return_value = ("127.0.0.1", 50552)
+        with (patch("asc.dev_windows_network.udp_positive", return_value=True),
+              patch("asc.dev_windows_network.udp_observation", return_value=False),
+              patch("asc.dev_windows_network.observe_wfp_drop", return_value=None),
+              patch("asc.dev_windows_loopback_audit.observe_worker_flow_5157", return_value={"status": "NOT_OBSERVED"}) as read):
+            measure(row, self.report, "staged-image", "package", 50551, endpoint)
+            read.assert_not_called()
+            self.assertNotIn("audit_flows", obs)
+            measure(row, self.report, "staged-image", "package", 50551, endpoint, audit_flows=True)
+            self.assertEqual(read.call_count, 2)
+            for index, (name, protocol, source, dest) in enumerate((
+                    ("tcp", 6, 50001, 50551), ("udp", 17, 50002, 50552))):
+                self.assertEqual(read.call_args_list[index].args, (3528, protocol, source, dest,
+                                                                   "staged-image", 100_000, 150_000))
+                record = obs["audit_flows"][name]
+                self.assertEqual(record["query"], {"pid": 3528, "protocol": protocol, "source_port": source,
+                                                  "dest_port": dest, "start_utc_ns": 100_000, "end_utc_ns": 150_000})
+                self.assertEqual(record["event"], {"status": "NOT_OBSERVED"})
+            read.reset_mock()
+            obs["restricted_loopback_accepted"] = True
+            control = self.report | {"udp_probe": self.report["udp_probe"] | {"source_port": None}}
+            measure(row, control, "staged-image", "package", 50551, endpoint, audit_flows=True)
+            read.assert_not_called()
+            self.assertTrue(all(obs["audit_flows"][name]["event"] is None for name in ("tcp", "udp")))
 
     def test_socket_phase_count_and_source_are_validated(self):
         udp = self.report["udp_probe"]
