@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R16",
+  "checkpoint_id": "ASC-CP-20261207-R17",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R15.json",
-    "sha256": "c7ecd00aeb75146f8de4bbd66aac8dce92d2465b0ea1cd4d9fb05faa9e003ddf"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R16.json",
+    "sha256": "f92c936137dac906fc52ab6dc32a03ef602b91650e6f50e86e14201527126424"
   },
   "bootstrap": [
     "README.md",
@@ -80,7 +80,8 @@
     "state/reference_acceptance.json",
     "state/reference_artifact_trial.json",
     "state/reference_artifact_receipts.json",
-    "state/workspace_construction.json"
+    "state/workspace_construction.json",
+    "state/developer_acceptance.json"
   ],
   "next_packet": "ASC-WP-006A",
   "parallel_ready": [
@@ -123,7 +124,7 @@
         "Only authorized, reviewed release promotion; otherwise report blockers."
       ],
       "effort": "BOUNDED_REVIEW",
-      "progress": "Bounded release review complete; HOLD_PRODUCTION recorded in state/release_acceptance.json.",
+      "progress": "C001-D rechecked exact wheels, advisory records and pinned source, verified the SymPy publish signature and retained the combined production hold.",
       "blockers": [
         "Artifact provenance gaps",
         "Official runtime-support uncertainty",
@@ -148,7 +149,10 @@
         "docs/WORKSPACE_CONSTRUCTION_001.md",
         "state/workspace_construction.json",
         "docs/REPRODUCIBILITY.md",
-        "docs/DEVELOPER_ARITHMETIC.md"
+        "docs/DEVELOPER_ARITHMETIC.md",
+        "docs/DEVELOPER_WORKER.md",
+        "state/developer_acceptance.json",
+        "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -160,9 +164,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Trusted local arithmetic for four revision-1 operations, reproducible examples and independent integer oracles. The public registry stays empty.",
+      "progress": "C001-A/B merged and independently checked. C001-C/D deliver a Linux x86-64 developer worker with measured OS controls, per-run integer verification, receipts and explicit Windows refusal. Public execution remains held.",
       "remaining": [
-        "Verify arithmetic on the exact PR revision and complete C001-C developer worker controls.",
+        "Review the latest exact-revision CI and Drive receipts. Continue ASC-WP-006A with a separately verified Windows worker if Windows isolation is needed. Reopen production acceptance only with evidence for its intended input and capability scope.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -313,17 +317,19 @@
     }
   ],
   "verified_continuation": {
-    "main": "9c22eb97ac311cfce50844a9f42dc8a1f7c9e659",
-    "pr": 16,
+    "main": "e935e9348979564114496aadbfec6a27334e6270",
+    "pr": 17,
     "ci_runs": [
-      47954866885,
-      47954866829
+      47964212812,
+      47964212680,
+      47964366705,
+      47964366708
     ],
     "status": "MERGED_VERIFIED"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
     "path": "state/workspace_construction.json",
-    "status": "IN_CONSTRUCTION"
+    "status": "DEVELOPER_MILESTONE_IMPLEMENTED"
   }
 }

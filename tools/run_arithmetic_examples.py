@@ -28,6 +28,17 @@ EXAMPLES = (
 )
 
 
+def example_payload(capability, a, b, *, wall_time_ms=1000):
+    """Encode a fixed-example request with the harness's wall-time budget."""
+    request = {
+        "schema_version": "0.1", "request_id": "example-" + capability.split(".")[-1],
+        "capability_id": capability, "capability_revision": "1",
+        "arguments": {"a": a, "b": b}, "precision": {"mode": "exact"},
+        "assumptions": [], "limits": {"wall_time_ms": wall_time_ms, "memory_bytes": 134217728},
+    }
+    return json.dumps(request, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
 def main():
     """Emit one UTF-8 JSON report and fail if any analytic example disagrees."""
     if len(sys.argv) != 1:
@@ -36,13 +47,7 @@ def main():
     verify_runtime(runtime, load("runtime.json"))
     examples = []
     for capability, a, b, expected in EXAMPLES:
-        request = {
-            "schema_version": "0.1", "request_id": "example-" + capability.split(".")[-1],
-            "capability_id": capability, "capability_revision": "1",
-            "arguments": {"a": a, "b": b}, "precision": {"mode": "exact"},
-            "assumptions": [], "limits": {"wall_time_ms": 1000, "memory_bytes": 134217728},
-        }
-        payload = json.dumps(request, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        payload = example_payload(capability, a, b)
         observed = compute_trusted(payload)
         examples.append({
             "capability_id": capability,

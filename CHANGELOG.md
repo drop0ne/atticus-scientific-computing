@@ -28,3 +28,4 @@
 - Preserve observed reference artifact identities and compare subsequent acquisition trials to those pins.
 - Add academic reproducibility guide and first executable-kernel workspace construction packet; preserve production holds.
 - Implement four trusted developer-only exact arithmetic operations, independent arithmetic oracles and reproducible analytic examples. Bind foundation and symbolic PR checks to the submitted revision.
+- Add a measured Linux x86-64 worker for trusted exact arithmetic, platform-specific refusal, control probes and versioned developer acceptance. Refresh the symbolic dependency review and preserve its production hold.

@@ -2,7 +2,7 @@
 
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, physical consistency testing, formal verification and reproducible theoretical research.
 
-**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. Public dispatch and production acceptance remain on hold.
+**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. A supervised Linux x86-64 worker records real resource use and independently checks each result. Windows supports the direct developer examples. Public dispatch and production acceptance remain on hold.
 
 ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
 
@@ -55,3 +55,5 @@ Apache License 2.0. See [LICENSE](LICENSE). Third-party components retain their 
 ## First workspace construction
 
 See [ASC-CONSTRUCT-001](docs/WORKSPACE_CONSTRUCTION_001.md), [machine-readable construction packet](state/workspace_construction.json) and [academic reproducibility guide](docs/REPRODUCIBILITY.md). Run the [developer arithmetic examples](docs/DEVELOPER_ARITHMETIC.md) with the pinned interpreter. The construction packet tracks the worker boundary and production holds.
+
+To reproduce the [worker measurements](docs/DEVELOPER_WORKER.md), run `python tools/run_worker_examples.py` from the repository root. The same command on Windows verifies that the worker refuses to launch.

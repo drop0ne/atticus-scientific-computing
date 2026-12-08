@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "ASC-DEV-EXACT-001",
+  "revision": "1",
+  "decision": "TRUSTED_SYNTHETIC_DEVELOPMENT_ONLY",
+  "public_execution": false,
+  "untrusted_execution": false,
+  "production_enabled": false,
+  "runtime": "CPython 3.14.10 x64 standard GIL",
+  "backend": "Python standard library: fractions.Fraction and math.gcd",
+  "operations": {
+    "math.rational.add": "1",
+    "math.rational.multiply": "1",
+    "math.rational.divide": "1",
+    "math.integer.gcd": "1"
+  },
+  "platforms": {
+    "linux_x86_64": {"direct": "TRUSTED_ONLY", "worker": "REQUIRES_ALL_CONTROLS"},
+    "windows_x64": {"direct": "TRUSTED_ONLY", "worker": "UNAVAILABLE"},
+    "other": {"direct": "UNVERIFIED", "worker": "UNAVAILABLE"}
+  },
+  "required_worker_controls": [
+    "monotonic_deadline", "process_tree_containment", "hard_memory_limit",
+    "bounded_output", "restricted_filesystem", "network_denial", "environment_allowlist"
+  ],
+  "evidence": {
+    "direct_entry_point": "asc.dev_arithmetic.compute_trusted",
+    "worker_entry_point": "asc.dev_worker.run_trusted",
+    "direct_tested_head": "45e143f51b0f816599a3ea9148715c486b5b4440",
+    "direct_foundation_run": "47964212812",
+    "direct_foundation_jobs": {"linux_x86_64": "147133939362", "windows_x64": "147133938978"},
+    "examples_command": "python tools/run_arithmetic_examples.py",
+    "arithmetic_tests": "python -m unittest discover -s tests -p test_dev_arithmetic.py -v",
+    "worker_tests": "python -m unittest discover -s tests -p test_dev_worker.py -v",
+    "worker_ci_gate": "Both exact-head foundation jobs; Linux runs enforcement probes, Windows verifies refusal"
+  },
+  "production_promotion_requires": [
+    "independent_per_capability_verification",
+    "platform_and_resource_acceptance_for_intended_inputs",
+    "approved_backend_and_artifact_provenance",
+    "maintainer_scope_decision_and_reviewed_registry_revision"
+  ]
+}

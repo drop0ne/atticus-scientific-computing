@@ -3,7 +3,7 @@
 The internal function `asc.dev_arithmetic.compute_trusted(payload: bytes) -> dict`
 evaluates a single dimensionless operation on two exact scalars. Call it from a
 local test with reviewed synthetic inputs. The in-process function provides
-operand and result-size bounds. Worker isolation is tracked separately in the [construction packet](WORKSPACE_CONSTRUCTION_001.md). The production registry is empty.
+operand and result-size bounds. The [supervised Linux worker](DEVELOPER_WORKER.md) applies OS limits and returns a measured record. The production registry is empty.
 
 ## Input and output
 
