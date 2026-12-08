@@ -289,6 +289,12 @@ def validate(root=ROOT):
             or network.get("acceptance") != "READ_PER_FLOW_VERDICT"
             or any(network.get(k) is not False for k in ("general_windows_dispatch", "production_enabled"))):
         raise ValueError("Invalid Windows network verification scope")
+    calibration = construction.get("windows_network_calibration", {})
+    if (calibration.get("scope") != "ISOLATED_WINDOWS_IPV4_LOOPBACK_CALIBRATION"
+            or calibration["scope"] != d.get("windows_network_calibration")
+            or calibration.get("target_address") != "127.0.0.1" or calibration.get("controls") != ["TCP", "UDP"]
+            or any(calibration.get(k) is not False for k in ("production_enabled", "general_windows_dispatch"))):
+        raise ValueError("Invalid Windows calibration scope")
     expanded = construction.get("exact_kernel_expansion", {})
     if (expanded.get("scope") != "TRUSTED_LOCAL_DEVELOPMENT"
             or expanded.get("production_enabled") is not False

@@ -25,11 +25,15 @@ def _stamp(ns):
     return f"{stamp}.{remainder // 100:07d}Z"
 
 
-def _query(pid, port, image, start_ns, end_ns, source_port=None):
+def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, filter_id=None):
     """Build only a bounded provider/flow/image/time/origin query."""
     if (type(pid) is not int or not 0 < pid <= 0xffffffff
             or type(port) is not int or not 0 < port <= 65535
             or (source_port is not None and (type(source_port) is not int or not 0 < source_port <= 65535))
+            or type(protocol) is not int or protocol not in (6, 17)
+            or (filter_id is None and protocol != 6)
+            or (filter_id is not None and (source_port is None or type(filter_id) is not int
+                                           or not 0 < filter_id < 2**53))
             or type(start_ns) is not int or type(end_ns) is not int
             or not 0 < start_ns <= end_ns <= 2**63 - 1 or end_ns - start_ns > _MAX_WINDOW_NS
             or type(image) is not str or not image.lower().startswith("\\device\\")
@@ -39,13 +43,17 @@ def _query(pid, port, image, start_ns, end_ns, source_port=None):
     # The native Security provider normally emits the lower-case NT image path.
     # Match only this staged image. No basename or suffix search is permitted.
     source_clause = "" if source_port is None else f"Data[@Name='SourcePort']={source_port} and "
+    # Event XPath numeric comparison is exact for integers below 2**53. Larger
+    # native filter IDs remain verifiable through the WFP UINT64 comparison.
+    filter_clause = (f"Data[@Name='FilterOrigin']='{_ORIGIN}'" if filter_id is None
+                     else f"Data[@Name='FilterRTID']={filter_id}")
     selector = (
         "*[System[Provider[@Name='Microsoft-Windows-Security-Auditing'] and EventID=5157 and "
         f"TimeCreated[@SystemTime >= '{_stamp(start_ns + 99)}' and @SystemTime <= '{_stamp(end_ns)}']] and "
-        f"EventData[Data[@Name='ProcessID']={pid} and Data[@Name='Protocol']=6 and "
+        f"EventData[Data[@Name='ProcessID']={pid} and Data[@Name='Protocol']={protocol} and "
         f"Data[@Name='Application']='{image.lower()}' and Data[@Name='Direction']='%%14593' and "
         "Data[@Name='SourceAddress']='127.0.0.1' and Data[@Name='DestAddress']='127.0.0.1' and "
-        f"{source_clause}Data[@Name='DestPort']={port} and Data[@Name='FilterOrigin']='{_ORIGIN}']]"
+        f"{source_clause}Data[@Name='DestPort']={port} and {filter_clause}]]"
     )
     document = ElementTree.Element("QueryList")
     query = ElementTree.SubElement(document, "Query", Id="0", Path="Security")

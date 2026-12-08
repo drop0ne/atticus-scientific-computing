@@ -105,3 +105,7 @@ At PR #25 head `728d8cf389a54c34c56fdb59d5599be6c174c748`, the Windows job passe
 Added `math.polynomial.integrate` revision 1 for rational polynomials. The primitive has zero constant term. The verifier compares integer cross-products and rejects a false constant even when the derivative agrees. A separate deterministic benchmark checks 3,206 polynomials at 16,384 exact evaluation points and rejects 12,824 falsified or noncanonical outputs. The degree-31 boundary can produce a degree-32 output. A nonzero degree-32 input exceeds the result limit. The developer SDK now lists 18 operations. [Specification](POLYNOMIALS.md) · [Independent benchmark](../tests/test_polynomial_integral_benchmark.py)
 
 The repository receipt comes from a clean checkout at `2236eb21b0c4a6e580bce459edb1fe96d06170c0`. The CLI verified the original primitive and rejected a constant changed to 1/7. PR head 2236eb2 passed the direct examples on Windows and Linux. Supervised Linux execution passed all 18 local cases. Windows returned the documented refusal for this profile. [Integration receipt](../evidence/construction_001/normalized_polynomial_integral.json) · [Usage](LOCAL_INTERFACE.md)
+
+## 2026-12-07 — R26 Windows loopback calibration
+
+Restored R25 main `9fe5f8157a56c0d4646b669a7515ecdffde0203f` and its verified public checkpoint. R25 lacked a blocking event for both restricted flows. R26 tests the telemetry with a temporary filter against a separate, known local flow before interpreting the arithmetic worker. [Operational guide](WINDOWS_NETWORK_CALIBRATION.md)

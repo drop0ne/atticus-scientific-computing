@@ -154,7 +154,7 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R25",
+  "checkpoint": "ASC-CP-20261207-R26",
   "next_action": "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
@@ -348,5 +348,18 @@
       "tcp": "HOLD_PENDING_EXPLICIT_DENIAL",
       "udp": "HOLD_PENDING_EXPLICIT_DENIAL"
     }
+  },
+  "windows_network_calibration": {
+    "scope": "ISOLATED_WINDOWS_IPV4_LOOPBACK_CALIBRATION",
+    "command": "python tools/run_windows_calibrated_probe.py --disposable-runner",
+    "hardware_target": "Disposable Windows x64 runner with pinned CPython",
+    "controls": [
+      "TCP",
+      "UDP"
+    ],
+    "target_address": "127.0.0.1",
+    "guide": "docs/WINDOWS_NETWORK_CALIBRATION.md",
+    "production_enabled": false,
+    "general_windows_dispatch": false
   }
 }

@@ -51,6 +51,9 @@ jobs:
       - name: Record fixed Windows TCP and UDP loopback observations
         if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
         run: python tools/run_windows_network_probe.py
+      - name: Calibrate Windows loopback drop observations
+        if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
+        run: python tools/run_windows_calibrated_probe.py --disposable-runner
       - name: Verify direct polynomial and matrix examples
         run: python tools/run_exact_kernel_examples.py
       - name: Verify the developer interface catalog on this platform

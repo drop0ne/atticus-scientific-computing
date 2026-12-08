@@ -53,7 +53,7 @@ class WfpTests(TestCase):
                 (event, "type", 5), (event.header, "protocol", 17),
                 (event.header, "local_port", 50128), (event.header, "remote_port", 50228),
                 (event.header, "flags", 0x013f), (event.header, "package_sid", 150),
-                (event.header, "family", 1), (event.header.local, "v4", 0x7f000002),
+                (event.header, "version", 1), (event.header.local, "v4", 0x7f000002),
                 (event.header.time, "low", 1501), (detail, "filter", 0), (detail, "loopback", 0),
             ]:
                 with self.subTest(kind=kind,name=name):

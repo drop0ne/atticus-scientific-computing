@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R25",
+  "checkpoint_id": "ASC-CP-20261207-R26",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R24.json",
-    "sha256": "66e2e27042e86cd67c422e98629b8fe44debf5f9051007f5d6cdf75532351afb",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R25.json",
+    "sha256": "1ef6bf8867454ed466079658ba1b27a0e7add5642ce5061b997bb77e6616f9e8",
     "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
@@ -164,7 +164,8 @@
         "docs/MATRICES.md",
         "docs/SYMBOLIC_CALCULUS_TRIAL.md",
         "docs/LOCAL_INTERFACE.md",
-        "docs/WINDOWS_NETWORK_VERIFICATION.md"
+        "docs/WINDOWS_NETWORK_VERIFICATION.md",
+        "docs/WINDOWS_NETWORK_CALIBRATION.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -176,7 +177,7 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R24 preserved the separate Windows fixed-flow holds and verified Linux cancellation recovery. R25 adds normalized integration of bounded rational polynomials and independent result replay. The local developer catalog now contains 18 operations.",
+      "progress": "R26 adds known-block controls for the Windows loopback diagnostic on a disposable runner. Inspect deliberate control and unforced worker receipts individually.",
       "remaining": [
         "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
@@ -329,13 +330,13 @@
     }
   ],
   "verified_continuation": {
-    "main": "710c7ec37d7e3387101e30646d48a6a41eedc438",
-    "pr": 25,
+    "main": "9fe5f8157a56c0d4646b669a7515ecdffde0203f",
+    "pr": 26,
     "ci_runs": [
-      47985015909,
-      47985015951,
-      47985263394,
-      47985263410
+      47985812904,
+      47985812992,
+      47986004165,
+      47986004106
     ],
     "status": "MERGED_VERIFIED"
   },
