@@ -114,5 +114,20 @@
         "untrusted_execution": false
       }
     }
+  ],
+  "combined_trial_failures": [
+    {
+      "tested_head": "3209cccbf119297f234390ff628b669d558c917b",
+      "workflow_run": 47971982599,
+      "job": 147160054358,
+      "code": "LIVE_JOB_MEMORY_UNVERIFIED",
+      "status": "UNAVAILABLE",
+      "observed": null,
+      "mathematical": "NOT_RUN",
+      "memory_limit_bytes": 134217728,
+      "peak_job_memory_bytes": 134246400,
+      "peak_process_memory_bytes": 133038080,
+      "job_pid_equal_to_token_pid": true
+    }
   ]
 }

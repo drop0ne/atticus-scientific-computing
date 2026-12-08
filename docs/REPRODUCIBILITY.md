@@ -34,3 +34,5 @@ Run `python tools/run_windows_job_trial.py` from the repository root. Retrieve t
 ## Windows access checks
 
 Run `python -m asc.dev_windows_appcontainer` on the pinned Windows host. Read the token, file, loopback and cleanup observations independently. The [AppContainer guide](WINDOWS_APPCONTAINER_TRIAL.md) describes the supported status values and historical failures.
+
+The [fixed Windows GCD example](WINDOWS_COMBINED_GCD.md) runs with `python -m asc.dev_windows_combined` on pinned Windows x64. The source, executable identities, native measurements and independent mathematical verdict are in its JSON output.

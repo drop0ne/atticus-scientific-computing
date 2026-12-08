@@ -119,3 +119,26 @@ class WindowsCombinedTests(unittest.TestCase):
         self.assertEqual(row["checks"]["mathematical"], "NOT_RUN")
         if row["usage"]["worker_pid"] is not None:
             assert_worker_exited(self, row["usage"]["worker_pid"])
+
+    def test_tagged_exit_alone_cannot_certify_execution(self):
+        # Simulate an accidental early return from the launcher before callbacks.
+        with patch.object(appcontainer, "_run_restricted", return_value=0x47430006):
+            row = combined.run_combined_trial()
+        self.assertEqual((row["status"], row["code"]), ("UNAVAILABLE", "COMBINED_EVIDENCE_INCOMPLETE"), row)
+        self.assertIsNone(row["observed"])
+        self.assertEqual(row["checks"]["mathematical"], "NOT_RUN")
+        assert_scope(self, row)
+
+    def test_wrong_result_preserves_math_failure(self):
+        actual_run = appcontainer._run_restricted
+
+        def change_output(*args, **kwargs):
+            code = actual_run(*args, **kwargs)
+            self.assertEqual(code, 0x47430006)
+            return 0x47430007
+
+        with patch.object(appcontainer, "_run_restricted", side_effect=change_output):
+            row = combined.run_combined_trial()
+        self.assertEqual((row["status"], row["code"]), ("FAIL", "GCD_MISMATCH"), row)
+        self.assertEqual((row["observed"], row["checks"]["mathematical"]), (7, "FAIL"))
+        assert_scope(self, row)

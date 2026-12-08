@@ -224,9 +224,7 @@ def _stop_process(api, handle):
 _GCD_SCRIPT = r"""
 $ErrorActionPreference = 'Stop'
 try {
-    Add-Type -AssemblyName System.Numerics -ErrorAction Stop
-    $g = [System.Numerics.BigInteger]::GreatestCommonDivisor(
-        [System.Numerics.BigInteger]84, [System.Numerics.BigInteger]30)
+    $g = [bigint]::GreatestCommonDivisor([bigint]84, [bigint]30)
     if ($g -lt 0 -or $g -gt 127) { exit 78 }
     exit (0x47430000 + [int]$g)
 } catch { exit 79 }

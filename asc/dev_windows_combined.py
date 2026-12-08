@@ -57,10 +57,33 @@ def _wait_measured(api, proc, native, job, deadline_ns, usage):
         time.sleep(0.005)
     else:
         raise container._Unavailable("COMBINED_DEADLINE")
-    usage.update(peak_process_memory_bytes=peak_process, peak_job_memory_bytes=peak_job)
-    if (not 0 < peak_process <= jobs.MEMORY_LIMIT_BYTES
-            or not 0 < peak_job <= jobs.MEMORY_LIMIT_BYTES):
+    if not (0 < peak_process <= jobs.MEMORY_LIMIT_BYTES and 0 < peak_job <= jobs.MEMORY_LIMIT_BYTES):
         raise container._Unavailable("LIVE_JOB_MEMORY_UNVERIFIED")
+    # Include the terminal high waters, catching a maximum reached after our
+    # last live sample. Some kernels report a zero current-job value at exit.
+    terminal = jobs._query(native, job, 9, jobs._ExtendedLimits)
+    usage.update(live_peak_process_memory_bytes=peak_process, live_peak_job_memory_bytes=peak_job,
+                 peak_process_memory_bytes=max(peak_process, terminal.PeakProcessMemoryUsed),
+                 peak_job_memory_bytes=max(peak_job, terminal.PeakJobMemoryUsed))
+
+
+def _verify_evidence(result):
+    """An arithmetic reply is admissible only with complete same-process evidence."""
+    obs, usage, identity = result["observations"], result["usage"], result["identity"]
+    pid = usage["worker_pid"]
+    expected_job = {"assignment_verified": True, "kill_on_job_close": True, "active_process_limit": 1,
+                    "process_memory_limit_bytes": jobs.MEMORY_LIMIT_BYTES,
+                    "job_memory_limit_bytes": jobs.MEMORY_LIMIT_BYTES, "breakaway_allowed": False}
+    token = {"is_appcontainer": True, "package_sid_matches": True, "capability_count": 0}
+    peaks = ("peak_process_memory_bytes", "peak_job_memory_bytes",
+             "live_peak_process_memory_bytes", "live_peak_job_memory_bytes")
+    if (type(pid) is not int or pid <= 0 or obs.get("token_pid") != pid or obs.get("job_pid") != pid
+            or obs.get("token") != token or obs.get("job_controls") != expected_job
+            or obs.get("active_processes") != 1 or usage["worker_reaped"] is not True
+            or not all(type(usage.get(key)) is int and 0 < usage[key] <= jobs.MEMORY_LIMIT_BYTES for key in peaks)
+            or len(identity.get("program_sha256", "")) != 64 or len(identity.get("source_sha256", {})) != 3
+            or len(identity.get("script_sha256", "")) != 64):
+        raise container._Unavailable("COMBINED_EVIDENCE_INCOMPLETE")
 
 
 def run_combined_trial():
@@ -130,6 +153,7 @@ def run_combined_trial():
             jobs._checked(native.CloseHandle(job))
         usage["exit_code"] = exit_code
         observations["cleanup_completed"] = True
+        _verify_evidence(result)
         if not 0x47430000 <= exit_code <= 0x4743007F:
             raise container._Unavailable("GCD_BACKEND_OR_EXIT_PROTOCOL")
         value = exit_code - 0x47430000
