@@ -54,5 +54,6 @@
   "bounded_exact_kernel": "DEVELOPER_ONLY_POLYNOMIAL_AND_MATRIX",
   "local_sdk": "ASC-LOCAL-1_TRUSTED_DEVELOPER",
   "local_capability_registry": "state/local_capabilities.json",
-  "windows_network_trial": "FIXED_ARITHMETIC_WORKER_IPV4_LOOPBACK"
+  "windows_network_trial": "FIXED_ARITHMETIC_WORKER_IPV4_LOOPBACK",
+  "normalized_polynomial_antiderivative": "LOCAL_TRUSTED_DEVELOPER_ONLY"
 }

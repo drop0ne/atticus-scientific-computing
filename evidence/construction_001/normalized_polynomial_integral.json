@@ -1,0 +1,159 @@
+{
+  "changed_constant": {
+    "denominator": "7",
+    "numerator": "1",
+    "type": "rational"
+  },
+  "changed_constant_offline_check": {
+    "byte_binding": "MATCH",
+    "execution_authenticity": "UNKNOWN",
+    "mathematical": "FAIL",
+    "request_sha256": "9e4298626194b34901c09ee9ef374ccc8356747b1ea3b6f68a31e23a84f68732"
+  },
+  "checked_out_revision": "2236eb21b0c4a6e580bce459edb1fe96d06170c0",
+  "independent_expected": {
+    "coefficients": [
+      {
+        "denominator": "1",
+        "numerator": "0",
+        "type": "rational"
+      },
+      {
+        "denominator": "2",
+        "numerator": "1",
+        "type": "rational"
+      },
+      {
+        "denominator": "3",
+        "numerator": "-1",
+        "type": "rational"
+      },
+      {
+        "denominator": "1",
+        "numerator": "0",
+        "type": "rational"
+      },
+      {
+        "denominator": "20",
+        "numerator": "3",
+        "type": "rational"
+      }
+    ],
+    "type": "polynomial"
+  },
+  "offline_mathematical_check": {
+    "byte_binding": "MATCH",
+    "execution_authenticity": "UNKNOWN",
+    "mathematical": "PASS",
+    "request_sha256": "9e4298626194b34901c09ee9ef374ccc8356747b1ea3b6f68a31e23a84f68732"
+  },
+  "receipt": {
+    "capability_id": "math.polynomial.integrate",
+    "capability_revision": "1",
+    "checks": {
+      "empirical": "NOT_APPLICABLE",
+      "mathematical": "PASS",
+      "numerical": "NOT_APPLICABLE",
+      "physical": "NOT_APPLICABLE"
+    },
+    "code": null,
+    "controls": {
+      "environment_keys": [],
+      "filesystem": "DENIED",
+      "memory_bytes": 134217728,
+      "network": "DENIED",
+      "no_new_privs": true,
+      "parent_death_signal": "SIGKILL",
+      "process_creation": "DENIED",
+      "seccomp": "x86_64-allowlist-v1"
+    },
+    "identity": {
+      "dependencies": [
+        "Python standard library"
+      ],
+      "kernel_release": "6.18.64",
+      "launcher_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+      "libpython": {},
+      "python_build": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+      "python_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+      "python_version": "3.14.10",
+      "sources": {
+        ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
+        "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+        "asc/contracts.py": "2aee1485f5d2f436d507e38e0b6dd3f5a40b1692daf217f69b1a3c184138d937",
+        "asc/dev_arithmetic.py": "22eb3da5965f81af4561a8ea988bd0040c1d0faeef004089213cbb699cde2cd2",
+        "asc/dev_matrix.py": "fc3e17c37414c61f307c3933fc29163be5339efa432e551f5c723619a44944b7",
+        "asc/dev_matrix_check.py": "b59470e152613d976f5f5a1d3fcf53453970103c81a3b45f670832004a12752a",
+        "asc/dev_polynomial.py": "5a4ca38ca3d3e4b377a9db9b17425288dcc2dc09b0e50c0c99dedf5bb0a5dc27",
+        "asc/dev_worker.py": "1f70bd202bed6775af03eab8c0116cd2005856eaa0dc6f82165fc0bfb7e69df4",
+        "asc/dev_worker_child.py": "bd4af1eee2dba74476d1bec20442f8dc0700bdcc27f760473a86aa4ad26fc7be",
+        "asc/evidence.py": "ee3924c97015e4670e58b5abd0c56924d13215b66d324d63d189bed98e37edfc",
+        "asc/local_kernel.py": "597ca9c330ff3d813ad44c7a16efffdc55c2e19c21d2e7db7a82f4f3d59213c7",
+        "asc/registry.py": "40766be4f09e7acf9fd1e2bad9c33aef59d18914ed0dd2714072f023102e0b66",
+        "asc/resources.py": "884bd1a4111a9987fdab38ccc24aefbe7c6c4807c9c623ca7a15215604fda06a",
+        "state/local_capabilities.json": "bc43f1c9fd4ef06216f8086b27cf85a509b81a5c72fa65488f33ee2ccc6493dc",
+        "state/resource_policy.json": "70be6e10de6e293c3f2faf466a69a225bbecd20d8b80d3f207b137595d5eefcc"
+      },
+      "stdlib": {
+        "fractions": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+        "math": "BUILT_IN"
+      }
+    },
+    "interface_profile": "supervised",
+    "kind": "LOCAL_MATH",
+    "limits": {
+      "memory_bytes": 134217728,
+      "result_bytes": 65536,
+      "wall_time_ms": 5000
+    },
+    "observations": {},
+    "output": {
+      "coefficients": [
+        {
+          "denominator": "1",
+          "numerator": "0",
+          "type": "rational"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1",
+          "type": "rational"
+        },
+        {
+          "denominator": "3",
+          "numerator": "-1",
+          "type": "rational"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0",
+          "type": "rational"
+        },
+        {
+          "denominator": "20",
+          "numerator": "3",
+          "type": "rational"
+        }
+      ],
+      "type": "polynomial"
+    },
+    "probe": null,
+    "request_id": "normalized-antiderivative",
+    "request_sha256": "9e4298626194b34901c09ee9ef374ccc8356747b1ea3b6f68a31e23a84f68732",
+    "schema_version": "ASC-DEV-WORKER-1",
+    "scope": "TRUSTED_DEVELOPMENT",
+    "status": "SUCCESS",
+    "usage": {
+      "exit_code": 0,
+      "peak_rss_bytes": 18415616,
+      "stderr_bytes": 0,
+      "stdout_bytes": 2486,
+      "system_cpu_s": 0.019767999999999997,
+      "user_cpu_s": 0.046192,
+      "wall_ns": 66789174,
+      "worker_pid": 7
+    },
+    "worker_request_sha256": "9e4298626194b34901c09ee9ef374ccc8356747b1ea3b6f68a31e23a84f68732"
+  },
+  "request_utf8": "{\"arguments\":{\"a\":{\"coefficients\":[{\"denominator\":\"2\",\"numerator\":\"1\",\"type\":\"rational\"},{\"denominator\":\"3\",\"numerator\":\"-2\",\"type\":\"rational\"},{\"denominator\":\"1\",\"numerator\":\"0\",\"type\":\"rational\"},{\"denominator\":\"5\",\"numerator\":\"3\",\"type\":\"rational\"}],\"type\":\"polynomial\"}},\"assumptions\":[],\"capability_id\":\"math.polynomial.integrate\",\"capability_revision\":\"1\",\"limits\":{\"memory_bytes\":134217728,\"wall_time_ms\":5000},\"precision\":{\"mode\":\"exact\"},\"request_id\":\"normalized-antiderivative\",\"schema_version\":\"ASC-LOCAL-1\"}"
+}

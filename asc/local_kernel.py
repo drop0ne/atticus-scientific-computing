@@ -17,6 +17,7 @@ SIGNATURES = {
     "math.polynomial.multiply": (("polynomial", "polynomial"), "polynomial"),
     "math.polynomial.evaluate": (("polynomial", "scalar"), "rational"),
     "math.polynomial.differentiate": (("polynomial",), "polynomial"),
+    "math.polynomial.integrate": (("polynomial",), "polynomial"),
     "math.matrix.add": (("matrix", "matrix"), "matrix"),
     "math.matrix.subtract": (("matrix", "matrix"), "matrix"),
     "math.matrix.multiply": (("matrix", "matrix"), "matrix"),

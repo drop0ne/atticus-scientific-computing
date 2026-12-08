@@ -2,7 +2,7 @@
 
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, physical consistency testing, formal verification and reproducible theoretical research.
 
-**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. A supervised Linux x86-64 worker records real resource use and independently checks each result. Windows supports the direct developer examples and a reviewed scalar worker profile. The local SDK exposes 17 supervised exact operations on Linux x86-64. Public dispatch and production acceptance remain on hold.
+**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. A supervised Linux x86-64 worker records real resource use and independently checks each result. Windows supports the direct developer examples and a reviewed scalar worker profile. The local SDK exposes 18 supervised exact operations on Linux x86-64. Public dispatch and production acceptance remain on hold.
 
 ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
 

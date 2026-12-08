@@ -51,4 +51,4 @@ python -m unittest discover -s tests -p test_dev_matrix.py -v
 
 [Kernel](../asc/dev_matrix.py) · [Independent verifier](../asc/dev_matrix_check.py) · [Executable fixtures](../tests/test_dev_matrix.py)
 
-The [exact example runner](../tools/run_exact_kernel_examples.py) emits one JSON record for all 13 polynomial and matrix operations with inputs, expected values, observed values and independent verdicts.
+The [exact example runner](../tools/run_exact_kernel_examples.py) emits one JSON record for all 14 polynomial and matrix operations with inputs, expected values, observed values and independent verdicts.

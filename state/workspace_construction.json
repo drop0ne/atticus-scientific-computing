@@ -154,7 +154,7 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R24",
+  "checkpoint": "ASC-CP-20261207-R25",
   "next_action": "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
@@ -267,7 +267,8 @@
       "subtract",
       "multiply",
       "differentiate",
-      "evaluate"
+      "evaluate",
+      "integrate"
     ],
     "matrix_operations": [
       "add",
@@ -294,6 +295,22 @@
       "head": "1a4379481240bbedcb3a6d65718bce822dca5fae",
       "sha256_lf": "be0d86b6e0a4aa7007b0a7fe96a267446035309532b8934b36d4ab4abedafc59",
       "platform": "Linux x86-64"
+    },
+    "normalized_antiderivative": {
+      "capability_id": "math.polynomial.integrate",
+      "revision": "1",
+      "domain": "Q[x]",
+      "normalization": "F(0)=0",
+      "maximum_output_degree": 32,
+      "component_digits_after_reduction": 128,
+      "verification": "Exact integer cross-products for each derivative coefficient and a zero constant",
+      "benchmark": "tests/test_polynomial_integral_benchmark.py",
+      "production_enabled": false,
+      "verified_example": {
+        "head": "2236eb21b0c4a6e580bce459edb1fe96d06170c0",
+        "path": "evidence/construction_001/normalized_polynomial_integral.json",
+        "sha256_lf": "1cfce42cfa3162abbae2ac894f495265a4b7081a1a68914f7b161673dd135c81"
+      }
     }
   },
   "local_interface": {
@@ -304,7 +321,7 @@
     "examples": "python tools/run_local_math_examples.py",
     "reviewed_scalar_profile": "Seven explicitly selected v0.1 fixtures on Windows and Linux x64",
     "supervised_platform": "Linux x86-64 with verified controls",
-    "capabilities": 17,
+    "capabilities": 18,
     "production_enabled": false,
     "untrusted_execution": false,
     "verified_example": {

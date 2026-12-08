@@ -40,3 +40,4 @@
 
 - The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification.
 - Measure fixed TCP and UDP loopback attempts from the Windows arithmetic process and record Linux cancellation readiness, cleanup and follow-up execution.
+- Add exact normalized integration of bounded rational polynomials, a coefficient-level verifier, Linux CLI/SDK execution and an independent deterministic benchmark.

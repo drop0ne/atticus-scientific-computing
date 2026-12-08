@@ -9,7 +9,7 @@ from .dev_arithmetic import OutputLimitError
 
 MAX_DEGREE = 32
 _COMPONENT_LIMIT = 10 ** MAX_DIGITS
-_OPERATIONS = ("add", "subtract", "multiply", "differentiate", "evaluate")
+_OPERATIONS = ("add", "subtract", "multiply", "differentiate", "evaluate", "integrate")
 
 
 def _pair(value, rational_only=False):
@@ -35,8 +35,8 @@ def _coefficients(polynomial, rational_only=False):
 def _operands(operation, a, b):
     require(type(operation) is str and operation in _OPERATIONS, "Unknown polynomial operation")
     left = _coefficients(a)
-    if operation == "differentiate":
-        require(b is None, "Derivative takes one operand")
+    if operation in ("differentiate", "integrate"):
+        require(b is None, f"{operation} takes one operand")
         return left, None
     if operation == "evaluate":
         return left, _pair(b)
@@ -52,7 +52,8 @@ def _encode(value):
 def compute_polynomial(operation, a, b=None):
     """Apply a reviewed operation in Q[x] to trusted ASC values, with maximum degree 32.
 
-    Coefficients ascend in degree. A derivative takes only a; evaluation takes
+    Coefficients ascend in degree. Differentiation and normalized integration take only a.
+    Integration returns the unique primitive with zero constant term. Evaluation takes
     a rational point b. Binary operations take two polynomials. Malformed inputs
     raise ContractError; unrepresentable reduced results raise OutputLimitError.
     """
@@ -64,7 +65,11 @@ def compute_polynomial(operation, a, b=None):
         for coefficient in reversed(left):
             result = result * point + coefficient
         return _encode(result)
-    if operation == "differentiate":
+    if operation == "integrate":
+        if len(left) > MAX_DEGREE:
+            raise OutputLimitError(OutputLimitError.code)
+        coefficients = [Fraction(0)] + [value / power for power, value in enumerate(left, start=1)]
+    elif operation == "differentiate":
         coefficients = [degree * left[degree] for degree in range(1, len(left))]
     else:
         right = [Fraction(*term) for term in right_pairs]
@@ -108,7 +113,8 @@ def verify_polynomial(operation, a, b, output):
     """Return whether the canonical result satisfies the bounded exact identity.
 
     The verifier uses only integer arithmetic after validating the encodings.
-    For polynomial outputs it tests d+1 distinct points under a checked degree
+    For integration check the constant and derivative coefficient identities directly.
+    For other polynomial outputs it tests d+1 distinct points under a checked degree
     bound d. Evaluation uses a homogeneous power sum, independently of Horner's rule.
     """
     try:
@@ -119,6 +125,16 @@ def verify_polynomial(operation, a, b, output):
             output_pairs = _coefficients(output, rational_only=True)
     except ContractError:
         return False
+    if operation == "integrate":
+        if output_pairs[0][0] != 0:
+            return False
+        # Missing powers represent zero, including the derivative of the zero polynomial.
+        terms = zip_longest(left_pairs, output_pairs[1:], fillvalue=(0, 1))
+        for power, ((p_num, p_den), (f_num, f_den)) in enumerate(terms, start=1):
+            if power * f_num * p_den != p_num * f_den:
+                return False
+        return True
+
     left, left_scale = _integer_form(left_pairs)
     if operation == "evaluate":
         p, q = right_pairs
