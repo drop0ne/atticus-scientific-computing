@@ -18,3 +18,7 @@ These commands validate the foundation and synthetic fixtures. The separate lock
 For every future result, record exact input bytes and hash, mathematical domain, assumptions, units, precision, algorithm, actual backend/toolchain and locked artifact versions, seed if applicable, platform, resource controls and measured usage, reference edition and source identities, independent benchmark expected values and tolerances, actual check results and limitations. Preserve the negative and inconclusive results. Store raw private inputs and any restricted reference artifacts only in separately authorized locations. Verification of software, mathematical statements, physical consistency and empirical confirmation remain separate. Distinguish exact reproduction, independent implementation and independent scientific replication.
 
 The first workspace packet [ASC-CONSTRUCT-001](WORKSPACE_CONSTRUCTION_001.md) defines the next reproducible executable milestone. Continue updating this guide and actual function documentation as implementation is delivered. No publication or package release is authorized by this guide.
+
+## Exact development arithmetic
+
+From the repository root, run `python tools/run_arithmetic_examples.py` and `python -m unittest discover -s tests -p test_dev_arithmetic.py -v`. The examples capture reviewed inputs and analytic answers. The tests also compare rational outputs by integer cross-products and GCD by a repeated-remainder implementation. [Function reference](DEVELOPER_ARITHMETIC.md).

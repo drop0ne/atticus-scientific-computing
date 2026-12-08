@@ -2,7 +2,7 @@
 
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, physical consistency testing, formal verification and reproducible theoretical research.
 
-**Status: pre-alpha / foundation.** No scientific solver or physics validation capability is certified or implemented at this stage.
+**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. Public dispatch and production acceptance remain on hold.
 
 ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
 
@@ -54,4 +54,4 @@ Apache License 2.0. See [LICENSE](LICENSE). Third-party components retain their 
 
 ## First workspace construction
 
-See [ASC-CONSTRUCT-001](docs/WORKSPACE_CONSTRUCTION_001.md), [machine-readable construction packet](state/workspace_construction.json) and [academic reproducibility guide](docs/REPRODUCIBILITY.md). This is the next proposed authorized implementation scope, not a release or an execution authorization.
+See [ASC-CONSTRUCT-001](docs/WORKSPACE_CONSTRUCTION_001.md), [machine-readable construction packet](state/workspace_construction.json) and [academic reproducibility guide](docs/REPRODUCIBILITY.md). Run the [developer arithmetic examples](docs/DEVELOPER_ARITHMETIC.md) with the pinned interpreter. The construction packet tracks the worker boundary and production holds.

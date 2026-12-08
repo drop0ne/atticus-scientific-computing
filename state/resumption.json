@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R15",
+  "checkpoint_id": "ASC-CP-20261207-R16",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R14.json",
-    "sha256": "9eedbcd813a4d70b8538cd95668f7c0b6197900fd6dae36c8aee59672ff9547a"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R15.json",
+    "sha256": "c7ecd00aeb75146f8de4bbd66aac8dce92d2465b0ea1cd4d9fb05faa9e003ddf"
   },
   "bootstrap": [
     "README.md",
@@ -147,7 +147,8 @@
         "state/resource_policy.json",
         "docs/WORKSPACE_CONSTRUCTION_001.md",
         "state/workspace_construction.json",
-        "docs/REPRODUCIBILITY.md"
+        "docs/REPRODUCIBILITY.md",
+        "docs/DEVELOPER_ARITHMETIC.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -159,9 +160,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Foundation contracts verified through PR #15. First workspace construction packet prepared: actual standard-library exact arithmetic in trusted development harness, then platform worker boundary and real-result path.",
+      "progress": "Trusted local arithmetic for four revision-1 operations, reproducible examples and independent integer oracles. The public registry stays empty.",
       "remaining": [
-        "Execute ASC-CONSTRUCT-001 in staged PRs with actual code and tests, no untrusted/public dispatch before applicable controls.",
+        "Verify arithmetic on the exact PR revision and complete C001-C developer worker controls.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -195,9 +196,9 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "PR #15 acquisition trial verified: both official responses retrieved and hashed, three reviewed CODATA observations matched, PDG header/date/data presence only. First-observed pins recorded in reference_artifact_receipts.json; repeat comparison requires exact-head CI readback. No data approval.",
+      "progress": "PR #16 recheck matched both observed pins (run 47954686931); CODATA three rows and PDG header/date/data presence only.",
       "remaining": [
-        "Check repeated pin matches and preserve evidence; resolve full usage rights, independent source authentication, transformation, uncertainty and model applicability.",
+        "Independently authenticate sources and resolve rights, transformations, uncertainty and applicability.",
         "External Lean/Z3 receipts and actual model-specific verification remain open."
       ]
     },
@@ -312,18 +313,17 @@
     }
   ],
   "verified_continuation": {
-    "main": "317855da887ab3633848cd7a75910cb3aa693156",
-    "pr": 15,
+    "main": "9c22eb97ac311cfce50844a9f42dc8a1f7c9e659",
+    "pr": 16,
     "ci_runs": [
-      47952532992,
-      47952533126,
-      47952371107
+      47954866885,
+      47954866829
     ],
     "status": "MERGED_VERIFIED"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
     "path": "state/workspace_construction.json",
-    "status": "READY_FOR_AUTHORIZED_WORKSPACE"
+    "status": "IN_CONSTRUCTION"
   }
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "ASC",
-  "stage": "foundation",
+  "stage": "construction",
   "target_version": "0.1.0-alpha.1",
   "release_status": "unreleased",
-  "implementation_status": "FOUNDATION_CONTRACT_PROTOTYPES",
+  "implementation_status": "TRUSTED_DEVELOPER_ARITHMETIC",
   "scientific_runtime": false,
   "public_boundary": "public-approved-only",
   "required_merge_gates": [
@@ -44,5 +44,6 @@
   "reference_artifact_trial_registry": "state/reference_artifact_trial.json",
   "reference_artifact_trial_status": "ACQUISITION_TRIAL_ONLY",
   "reference_receipt_registry": "state/reference_artifact_receipts.json",
-  "workspace_construction_registry": "state/workspace_construction.json"
+  "workspace_construction_registry": "state/workspace_construction.json",
+  "developer_arithmetic_status": "IN_PROCESS_FIXED_OPERATIONS"
 }
