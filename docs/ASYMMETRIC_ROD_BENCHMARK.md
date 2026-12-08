@@ -12,7 +12,7 @@ The discrete face gradients use adjacent interior and prescribed endpoint temper
 
 ## Independent reference and registration
 
-Registration commit `58e0f453b9582995b20c31a1d5c665baa4d56f41` fixes all methods, thresholds and five observation times (0, 250, 500, 750 and 1,000 s). Spatial refinement uses 7, 15 and 31 interior nodes with 512 timesteps. Temporal refinement holds 31 interior nodes and uses 32, 64 and 128 timesteps. The first comparison uses continuum fields, the second uses exact continuous-time evolution of the space-discretized modes. For each mode the semi-discrete rate μₘ is 4α sin²(mπ/[2(n+1)])/h². The time-stepped mode independently has multiplier gₘ = (1−μₘΔt/2)/(1+μₘΔt/2).
+The [published registration](https://github.com/drop0ne/atticus-scientific-computing/commit/f9c67ca7b93a42f99b13e8ebcb650c97ba5cf77b), corresponding to original local commit `58e0f453b9582995b20c31a1d5c665baa4d56f41`, fixes all methods, thresholds and five observation times (0, 250, 500, 750 and 1,000 s). Spatial refinement uses 7, 15 and 31 interior nodes with 512 timesteps. Temporal refinement holds 31 interior nodes and uses 32, 64 and 128 timesteps. The first comparison uses continuum fields, the second uses exact continuous-time evolution of the space-discretized modes. For each mode the semi-discrete rate μₘ is 4α sin²(mπ/[2(n+1)])/h². The time-stepped mode independently has multiplier gₘ = (1−μₘΔt/2)/(1+μₘΔt/2).
 
 The standard-library verifier reconstructs analytical references at each reported node, time and resolution. It independently predicts single-face discrete powers using sin(mπ/[n+1])/h and integrates each modal power sequence with the finite geometric sum Δt(1+gₘ)(1−gₘˢ)/(2(1−gₘ)) over s steps. The steady contribution integrates separately with its own sign. It checks each face's cumulative heat against these values, recomputes stored energy from the emitted absolute temperatures, and checks every interval. On the finest spatial grid an additional tolerance applies to the continuum fluxes and their continuum time integrals. The fixed case uses binary64 NumPy/SciPy arithmetic and independent binary64 scalar math for replay. These differ by bounded roundoff. All tolerances are fixed in the fixture.
 
@@ -39,3 +39,61 @@ At producer `448306e8a7f7b1098fa3f2ce38358f6e6cbb2556` on Debian 13.7 userland, 
 | Right outward power at 1,000 s (W) | −3.54457 | −3.53352 |
 
 The largest absolute temperature error on this grid over all five times was 0.0036393 K. Across those observations and both faces, the maximum continuum boundary-power error was 0.13104 W and the maximum continuum integrated-heat error was 36.250 J. The independent fully discrete face integrals matched that grid's original records within 6 × 10⁻¹¹ J.
+
+## Recover the original phase 1 gate
+
+The [manifest](../evidence/spatial_heat_001_phase1/manifest.json) binds the original rod and cancellation receipts and their [five Git commit objects](../evidence/spatial_heat_001_phase1/producer_objects.json). Both initial supervised attempts passed. The step budget stopped the numerical run after three solves, and the separate cancellation case observed the first computed step, cancelled the child and completed a fresh traits probe. The later full-cycle receipts are a separate observation.
+
+Git publication created different commit metadata for the same file trees. The [published producer-equivalent commit](https://github.com/drop0ne/atticus-scientific-computing/commit/d2510129b245e18e799e44a2aa084c8b1646a5d5) and its ancestors supply the trees and blobs. The following recipe reconstructs the five original producer IDs in a disposable clone, checks their parent chain and tree equality, and replays both envelopes and the mathematical verifier at the original producer. The recovery requires Git and a standard Python interpreter. It does not require NumPy, SciPy or a native worker launch. The procedure was exercised in an independent clone where Git initially had none of the original five commit IDs.
+
+Start in a checkout containing the phase 1 evidence and make a fresh clone. Fetching the named published revision also covers a later checkout made after squash merge.
+
+```sh
+archive="$(git rev-parse --show-toplevel)/evidence/spatial_heat_001_phase1"
+scratch=$(mktemp -d)
+git clone --no-checkout https://github.com/drop0ne/atticus-scientific-computing.git "$scratch/replay"
+git -C "$scratch/replay" fetch origin d2510129b245e18e799e44a2aa084c8b1646a5d5
+python -I -B - "$archive" "$scratch/replay" <<'PYTHON'
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+archive, checkout = map(Path, sys.argv[1:])
+manifest_bytes = (archive / "manifest.json").read_bytes()
+if hashlib.sha256(manifest_bytes).hexdigest() != "21e4266883950180696659de1b06a64937db3664b15f00fd1b2919803553d8c1":
+    raise ValueError("phase-1 manifest digest")
+manifest = json.loads(manifest_bytes)
+for name, expected in manifest["files"].items():
+    data = (archive / name).read_bytes()
+    if (len(data), hashlib.sha256(data).hexdigest()) != (expected["bytes"], expected["sha256"]):
+        raise ValueError(name)
+
+def git(*args, raw=None):
+    return subprocess.check_output(["git", "-C", checkout, *args], input=raw).decode().strip()
+
+objects = json.loads((archive / "producer_objects.json").read_bytes())
+parent = published_parent = manifest["base"]
+for item in objects["commit_objects"]:
+    published = item["published_equivalent_tree_commit"]
+    raw = item["raw_commit_utf8"].encode("utf-8")
+    tree = git("rev-parse", published + "^{tree}")
+    if (git("rev-parse", published + "^") != published_parent
+            or not raw.startswith(f"tree {tree}\nparent {parent}\n".encode("ascii"))
+            or git("hash-object", "-t", "commit", "-w", "--stdin", raw=raw) != item["sha"]):
+        raise ValueError("commit tree, parent or ID")
+    parent, published_parent = item["sha"], published
+if (parent != manifest["producer"] or published_parent != manifest["published_equivalent_tree_commit"]
+        or git("rev-parse", parent + "^{tree}") != manifest["tree"]):
+    raise ValueError("producer identity")
+git("checkout", "--detach", parent)
+for operation in ("asymmetric", "spatial_controls"):
+    subprocess.run([sys.executable, "-I", "-B", "tools/run_native_science.py", "--verify",
+                    (archive / (operation + ".json")).resolve(), "--revision", parent], cwd=checkout, check=True)
+sys.path.insert(0, str(checkout.resolve()))
+from tools.verify_asymmetric_rod import verify
+checked = verify(json.loads((archive / "asymmetric.json").read_bytes())["result"])
+print(checked["status"], checked["field_values"], checked["orders"])
+PYTHON
+```

@@ -1,0 +1,55 @@
+{
+  "schema": "ASC-SPATIAL-PHASE1-EVIDENCE-1",
+  "base": "5b71f118ad7df27e08b06f89445424f15ff9dab0",
+  "producer": "448306e8a7f7b1098fa3f2ce38358f6e6cbb2556",
+  "tree": "afb917ed5f80c4b572e7aaf9be3e4b1668e9b1bc",
+  "published_equivalent_tree_commit": "d2510129b245e18e799e44a2aa084c8b1646a5d5",
+  "purpose": "Original supervised phase-1 gate before the first plate run",
+  "files": {
+    "asymmetric.json": {
+      "bytes": 30296,
+      "sha256": "94eb709aba4f03810e9aca860b30f47aed9062225cb86b8aa4d4edb597d9bf06"
+    },
+    "spatial_controls.json": {
+      "bytes": 6709,
+      "sha256": "4587a96258278115d334c7db77327c5c32624ad9cf3b3cde7e670a8197055e78"
+    },
+    "producer_objects.json": {
+      "bytes": 2499,
+      "sha256": "3a2ace5287c93b648c56158a9e8d898a2ede89ccef617b08a067b9e821337c11"
+    }
+  },
+  "attempts": [
+    {
+      "operation": "asymmetric",
+      "attempt": 1,
+      "disposition": "PASS",
+      "worker_code": "OK",
+      "interruption_control": {
+        "accepted_field": null,
+        "completed_steps": 3,
+        "status": "STEP_BUDGET_EXCEEDED"
+      }
+    },
+    {
+      "operation": "spatial_controls",
+      "attempt": 1,
+      "disposition": "PASS",
+      "cases": [
+        {
+          "operation": "cancel_asymmetric",
+          "code": "CANCELLED"
+        },
+        {
+          "operation": "traits",
+          "code": "OK"
+        }
+      ]
+    }
+  ],
+  "mathematical_replay": "PASS",
+  "portable_regression_count": 9,
+  "portable_regressions": "PASS",
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "independently_booted_Debian": "NOT_RUN"
+}
