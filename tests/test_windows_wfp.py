@@ -81,10 +81,12 @@ class WfpTests(TestCase):
                     invalid[3] = bad
                     self.assertEqual(wfp.observe_wfp_drop(*invalid)["status"], "UNAVAILABLE")
                 read.assert_not_called()
-            with patch.object(wfp, "_read", return_value=None) as read:
+            with patch.object(wfp, "_read", return_value=None) as read, patch.object(wfp.time, "sleep") as sleep:
                 row = wfp.observe_wfp_drop(*args)
                 self.assertEqual((row["status"], row["loopback"]), ("NOT_OBSERVED", False))
-                read.assert_called_once()
+                self.assertEqual(read.call_count, 2)
+                self.assertEqual(read.call_args_list[0], read.call_args_list[1])
+                sleep.assert_called_once_with(0.35)
             with patch.object(wfp, "_read", side_effect=wfp._NativeError(5)):
                 row = wfp.observe_wfp_drop(*args)
                 self.assertEqual((row["status"], row["native_error"], row["policy_modified"]),

@@ -63,3 +63,30 @@ jobs:
         run: python tools/run_local_math_examples.py
       - name: Resume report
         run: python tools/resume.py
+
+  windows-failure-audit:
+    name: Windows failure-audit calibration
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Record tested revision
+        run: git rev-parse HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: .python-version
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+      - name: Verify pinned runtime
+        run: python tools/check_runtime.py
+      - name: Calibrate filtering-failure events on the dedicated VM
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+        run: python tools/run_windows_calibrated_probe.py --disposable-runner --capture-filtering-failures

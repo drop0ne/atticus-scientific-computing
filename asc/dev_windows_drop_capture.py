@@ -71,14 +71,14 @@ def _record():
             "write_attempted": False, "change_applied": False}
 
 
-def _hosted():
+def _hosted(marker="ASC_DISPOSABLE_HOSTED_CAPTURE"):
     return (sys.platform == "win32" and ct.sizeof(_P) == 8
             and platform.machine().lower() in ("amd64", "x86_64")
             and os.environ.get("GITHUB_ACTIONS") == "true"
             and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
             and os.environ.get("RUNNER_OS") == "Windows"
             and os.environ.get("GITHUB_REPOSITORY") == "drop0ne/atticus-scientific-computing"
-            and os.environ.get("ASC_DISPOSABLE_HOSTED_CAPTURE") == "1"
+            and os.environ.get(marker) == "1"
             and _pinned_runtime())
 
 

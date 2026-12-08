@@ -6,17 +6,23 @@ not enable auditing, change firewall policy or open network connections.
 
 Event meaning and supported filter origins:
 https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/filter-origin-documentation
-https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtquery
+https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5157
+https://learn.microsoft.com/windows/win32/wes/consuming-events
 """
 import ctypes
 from datetime import datetime, timezone
-from pathlib import PureWindowsPath
+from pathlib import Path, PureWindowsPath
 import sys
+import time
 from xml.etree import ElementTree
 
 
 _MAX_WINDOW_NS = 30_000_000_000
 _ORIGIN = "AppContainer Loopback"
+# Named default filters documented for newer Windows event versions. Localized,
+# missing, rule-specific or unfamiliar values have no AppContainer attribution.
+_OTHER_ORIGINS = ("Boot Time Default", "Quarantine Default", "Query User Default",
+                  "Stealth", "UWP Default", "WSH Default")
 
 
 def _stamp(ns):
@@ -25,13 +31,15 @@ def _stamp(ns):
     return f"{stamp}.{remainder // 100:07d}Z"
 
 
-def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, filter_id=None):
+def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, filter_id=None, origin="APPCONTAINER_LOOPBACK"):
     """Build only a bounded provider/flow/image/time/origin query."""
     if (type(pid) is not int or not 0 < pid <= 0xffffffff
             or type(port) is not int or not 0 < port <= 65535
             or (source_port is not None and (type(source_port) is not int or not 0 < source_port <= 65535))
             or type(protocol) is not int or protocol not in (6, 17)
-            or (filter_id is None and protocol != 6)
+            or origin not in ("APPCONTAINER_LOOPBACK", "OTHER_DOCUMENTED_BLOCK", "EXACT_FLOW")
+            or (source_port is None and (protocol != 6 or origin != "APPCONTAINER_LOOPBACK"))
+            or (filter_id is not None and origin != "APPCONTAINER_LOOPBACK")
             or (filter_id is not None and (source_port is None or type(filter_id) is not int
                                            or not 0 < filter_id < 2**53))
             or type(start_ns) is not int or type(end_ns) is not int
@@ -40,24 +48,33 @@ def _query(pid, port, image, start_ns, end_ns, source_port=None, *, protocol=6, 
             or not image.lower().endswith("\\python.exe") or len(image) > 32767
             or any(ch in image for ch in ("'", '"')) or any(ord(ch) < 32 for ch in image)):
         raise ValueError("Incomplete scope for loopback audit")
-    # The native Security provider normally emits the lower-case NT image path.
-    # Match only this staged image. No basename or suffix search is permitted.
-    source_clause = "" if source_port is None else f"Data[@Name='SourcePort']={source_port} and "
-    # Event XPath numeric comparison is exact for integers below 2**53. Larger
-    # native filter IDs remain verifiable through the WFP UINT64 comparison.
-    filter_clause = (f"Data[@Name='FilterOrigin']='{_ORIGIN}'" if filter_id is None
-                     else f"Data[@Name='FilterRTID']={filter_id}")
-    selector = (
-        "*[System[Provider[@Name='Microsoft-Windows-Security-Auditing'] and EventID=5157 and "
-        f"TimeCreated[@SystemTime >= '{_stamp(start_ns + 99)}' and @SystemTime <= '{_stamp(end_ns)}']] and "
-        f"EventData[Data[@Name='ProcessID']={pid} and Data[@Name='Protocol']={protocol} and "
-        f"Data[@Name='Application']='{image.lower()}' and Data[@Name='Direction']='%%14593' and "
-        "Data[@Name='SourceAddress']='127.0.0.1' and Data[@Name='DestAddress']='127.0.0.1' and "
-        f"{source_clause}Data[@Name='DestPort']={port} and {filter_clause}]]"
-    )
+    # The XML example gives decimal ProcessID, while the event description
+    # describes a hexadecimal Pointer. Keep each supported spelling bound to
+    # the identical PID; no fallback drops that predicate or broadens time.
+    pid_values = [str(pid)] + [repr(value) for value in dict.fromkeys(
+        f"0x{pid:0{width}{case}}" for width in (1, 8, 16) for case in ("x", "X"))]
+    guard = ""
+    if filter_id is not None:
+        # A numeric XPath comparison is exact up to this validated 53-bit bound.
+        guard = f" and Data[@Name='FilterRTID']={filter_id}"
+    elif origin == "APPCONTAINER_LOOPBACK":
+        guard = f" and Data[@Name='FilterOrigin']='{_ORIGIN}'"
+    elif origin == "OTHER_DOCUMENTED_BLOCK":
+        guard = " and (" + " or ".join(f"Data[@Name='FilterOrigin']='{item}'" for item in _OTHER_ORIGINS) + ")"
+    source = "" if source_port is None else f" and Data[@Name='SourcePort']={source_port}"
+    images = " or ".join(f"Data[@Name='Application']='{value}'" for value in dict.fromkeys((image.lower(), image)))
     document = ElementTree.Element("QueryList")
     query = ElementTree.SubElement(document, "Query", Id="0", Path="Security")
-    ElementTree.SubElement(query, "Select", Path="Security").text = selector
+    for value in pid_values:
+        selector = (
+            "*[System[Provider[@Name='Microsoft-Windows-Security-Auditing'] and EventID=5157 and "
+            f"TimeCreated[@SystemTime >= '{_stamp(start_ns + 99)}' and @SystemTime <= '{_stamp(end_ns)}']] and "
+            f"EventData[Data[@Name='ProcessID']={value} and Data[@Name='Protocol']={protocol} and "
+            f"({images}) and Data[@Name='Direction']='%%14593' and "
+            "Data[@Name='SourceAddress']='127.0.0.1' and Data[@Name='DestAddress']='127.0.0.1' and "
+            f"Data[@Name='DestPort']={port}{source}{guard}]]"
+        )
+        ElementTree.SubElement(query, "Select", Path="Security").text = selector
     return ElementTree.tostring(document, encoding="unicode")
 
 
@@ -66,6 +83,10 @@ def _device_image(executable):
     if (not image.is_absolute() or len(image.drive) != 2 or image.drive[1] != ":"
             or image.name.lower() != "python.exe" or ".." in image.parts):
         raise ValueError("Expected staged local interpreter")
+    # TEMP can contain a DOS 8.3 ancestor alias; the event provider normally
+    # records the canonical NT path. Existing ancestors can still be resolved
+    # after the disposable leaf has been removed.
+    image = PureWindowsPath(Path(executable).resolve(strict=False))
     kernel = ctypes.WinDLL("kernel32", use_last_error=True, winmode=0x800)
     convert = kernel.QueryDosDeviceW
     convert.argtypes = (ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32)
@@ -129,4 +150,40 @@ def observe_loopback_block(pid, port, executable, start_ns, end_ns, *, source_po
         result.update(status="MATCHED", filter_origin=_ORIGIN)
     else:
         result["status"] = "NOT_OBSERVED"
+    return result
+
+
+def observe_worker_flow_5157(pid, protocol, source_port, dest_port, executable, start_ns, end_ns):
+    """Look for this worker's TCP or UDP block, then classify its documented origin.
+
+    All selectors require the complete outbound IPv4 loopback flow, image, PID
+    and UTC window. Delayed delivery only causes re-reading of that same window.
+    A matching 5157 establishes a WFP block on the flow; origin attribution
+    requires a separate matching origin predicate. No raw rule text is read.
+    """
+    result = {"status": "UNAVAILABLE", "origin_class": None, "native_error": None,
+              "event_id": 5157, "policy_modified": False}
+    if sys.platform != "win32":
+        return result
+    try:
+        exe = PureWindowsPath(executable)
+        if not exe.parent.name.startswith("asc-cpython-") or source_port is None:
+            return result
+        image = _device_image(executable)
+        def query(origin):
+            return _query(pid, dest_port, image, start_ns, end_ns, source_port, protocol=protocol, origin=origin)
+        exact = query("EXACT_FLOW")
+        for delay in (0, 0.35, 0.85):
+            if delay:
+                time.sleep(delay)
+            if _has_match(exact):
+                for origin in ("APPCONTAINER_LOOPBACK", "OTHER_DOCUMENTED_BLOCK"):
+                    if _has_match(query(origin)):
+                        result.update(status="MATCHED", origin_class=origin)
+                        return result
+                result.update(status="MATCHED", origin_class="UNATTRIBUTED")
+                return result
+        result["status"] = "NOT_OBSERVED"
+    except (OSError, ValueError, TypeError, OverflowError, AttributeError) as error:
+        result["native_error"] = getattr(error, "winerror", None)
     return result

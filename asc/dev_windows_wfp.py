@@ -185,8 +185,9 @@ def observe_wfp_drop(executable, sid, protocol, local_port, remote_port, start_n
     """Match a WFP drop to one probe; missing source ports or data yield no positive claim.
 
     The broker passes its live temporary profile SID, staged app, both exact
-    flow ports and the UTC launch/exit window in Unix nanoseconds. Two queries
-    can each return at most four events; only aggregate evidence is emitted.
+    flow ports and the UTC launch/exit window in Unix nanoseconds. Each of two
+    event kinds returns up to four rows. One delayed read repeats the same
+    closed window if neither kind was immediately visible.
     """
     row = {"status": "UNAVAILABLE", "event_type": None, "package_sid_matched": False,
            "app_id_matched": False, "flow_time_matched": False, "loopback": False,
@@ -202,8 +203,12 @@ def observe_wfp_drop(executable, sid, protocol, local_port, remote_port, start_n
                 or type(start_ns) is not int or type(end_ns) is not int or not 0 < start_ns <= end_ns <= 2**63-1
                 or end_ns - start_ns > 30_000_000_000):
             return row
-        result = _read(exe, sid, protocol, local_port, remote_port, _EPOCH + (start_ns + 99) // 100,
-                       _EPOCH + end_ns // 100)
+        args = (exe, sid, protocol, local_port, remote_port, _EPOCH + (start_ns + 99) // 100,
+                _EPOCH + end_ns // 100)
+        result = _read(*args)
+        if result is None:
+            time.sleep(0.35)
+            result = _read(*args)
     except _NativeError as error:
         row["native_error"] = error.args[0]
         return row

@@ -360,6 +360,25 @@
     "target_address": "127.0.0.1",
     "guide": "docs/WINDOWS_NETWORK_CALIBRATION.md",
     "production_enabled": false,
-    "general_windows_dispatch": false
+    "general_windows_dispatch": false,
+    "initial_receipts": [
+      "evidence/construction_001/windows_calibration_initial.json",
+      "evidence/construction_001/windows_calibration_stage_trial.json"
+    ],
+    "known_block_trial": {
+      "head": "f493061516e37e59a11c486ba16f198e1cfafed7",
+      "windows_job": 147213184158,
+      "path": "evidence/construction_001/windows_calibration_known_block.json",
+      "sha256_lf": "be8783ba9fe30640498fdb7e4ea61ca168ec2f61cc649b49802c66c34bb1fde7",
+      "controlled_tcp": "WINSOCK_ACCESS_DENIED",
+      "controlled_udp": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "default_provider_matches": 0,
+      "capability_keyword_mask": [
+        0,
+        4,
+        0
+      ],
+      "production_enabled": false
+    }
   }
 }

@@ -104,10 +104,13 @@ def classify_flow(outcome, winerror, observed, positive_controls, not_exempt, wf
     return "HOLD_PENDING_EXPLICIT_DENIAL"
 
 
-def measure(row, control, executable, sid, tcp_port, udp):
+def measure(row, control, executable, sid, tcp_port, udp, *, audit_flows=False):
     """Correlate native evidence while the recorded stage and package still exist."""
     obs = row["observations"]
     probe = obs["network_probe"]
+    if audit_flows:
+        from .dev_windows_loopback_audit import observe_worker_flow_5157
+        obs["audit_flows"] = {}
     udp_result = control["udp_probe"]
     probe["udp_received"] = udp_observation(udp, udp_result["source_port"])
     probe["udp_positive_after"] = udp_positive(udp)
@@ -121,8 +124,15 @@ def measure(row, control, executable, sid, tcp_port, udp):
         evidence = None
         attempted = (outcome in ("WAIT_EXPIRED", "SENT")
                      or outcome == "WINSOCK_ERROR" and type(error) is int and error in (10013, 10060))
-        if attempted and positive and not_exempt and observed is False and _port(source):
+        eligible = attempted and positive and not_exempt and observed is False and _port(source)
+        if eligible:
             evidence = observe_wfp_drop(executable, sid, protocol, source, target,
                                         obs["resume_utc_ns"], obs["reaped_utc_ns"])
         probe[name + "_wfp"] = evidence
         probe[name] = classify_flow(outcome, error, observed, positive, not_exempt, evidence)
+        if audit_flows:
+            pid, start, end = row["usage"]["worker_pid"], obs["resume_utc_ns"], obs["reaped_utc_ns"]
+            query = {"pid": pid, "protocol": protocol, "source_port": source, "dest_port": target,
+                     "start_utc_ns": start, "end_utc_ns": end}
+            event = observe_worker_flow_5157(pid, protocol, source, target, executable, start, end) if eligible else None
+            obs["audit_flows"][name] = {"query": query, "event": event}
