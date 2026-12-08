@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R20",
+  "checkpoint_id": "ASC-CP-20261207-R21",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,9 +57,9 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R19.json",
-    "sha256": "8c7b2c31e45bbaf1283b3cb880244f14a1ad50dec844ecacca5904f82513f7a0",
-    "digest_scope": "Canonical UTF-8 checkpoint text read back from the native Google document"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R20.json",
+    "sha256": "8577346687d23d9939fd5c58a49612d0620e026a56e0c6dfda45c17545b3c7b0",
+    "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
     "README.md",
@@ -157,7 +157,8 @@
         "docs/WINDOWS_WORKER_CONSTRUCTION.md",
         "docs/WINDOWS_APPCONTAINER_TRIAL.md",
         "docs/WINDOWS_COMBINED_GCD.md",
-        "docs/WINDOWS_PYTHON_ARITHMETIC.md"
+        "docs/WINDOWS_PYTHON_ARITHMETIC.md",
+        "docs/WINDOWS_STRUCTURED_WORKER.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -169,9 +170,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R20 Windows job 147172581598 returned four independently checked exact scalars from ASC’s own pinned kernel under Job and AppContainer controls. Reproduce the typed values and resource readings from the Windows CPython guide and construction receipt.",
+      "progress": "R21 replaces the native exit word in the new Windows trial with bounded request/result frames, worker byte digests and same-process I/O checks.",
       "remaining": [
-        "Build and verify a bounded request and result channel for fixed Windows CPython cases, including a child-computed request digest. Exercise cancellation and confirm reaping. Verify file and network access for the same worker before considering a general Windows developer dispatch decision.",
+        "Keep general Windows dispatch held until direct per-worker I/O evidence supports its scope. Continue verified mathematical work on the supported Linux worker.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -322,13 +323,13 @@
     }
   ],
   "verified_continuation": {
-    "main": "4554d3da64b945b0f19a8ccad2816289f178b687",
-    "pr": 20,
+    "main": "469700fbf888f732d3ea64dfdc1d41398a590cc1",
+    "pr": 21,
     "ci_runs": [
-      47972430920,
-      47972430931,
-      47972533978,
-      47972533926
+      47975996106,
+      47975996036,
+      47976143000,
+      47976142817
     ],
     "status": "MERGED_VERIFIED"
   },

@@ -65,3 +65,5 @@ The [Windows Job Object trial](docs/WINDOWS_WORKER_CONSTRUCTION.md) measures nat
 [Combined Windows GCD trial](docs/WINDOWS_COMBINED_GCD.md) runs one fixed integer calculation with both the resource and identity controls applied to the same process.
 
 The [Windows CPython arithmetic trial](docs/WINDOWS_PYTHON_ARITHMETIC.md) exercises ASC’s exact arithmetic kernel in a fixed developer workload with native Windows resource controls.
+
+The [Windows structured worker](docs/WINDOWS_STRUCTURED_WORKER.md) transports typed requests and results for reviewed developer cases.

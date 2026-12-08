@@ -8,7 +8,7 @@ https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationget
 """
 import ctypes as C
 from ctypes import wintypes as W
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 import json
 from pathlib import Path
 import platform
@@ -232,8 +232,10 @@ try {
 
 
 def _fixed_command(system_directory, *, workload="isolation", staged=None, case=None):
-    if workload == "python":
-        if staged is None or case not in ("add", "multiply", "divide", "gcd"):
+    if workload in ("python", "transport"):
+        cases = (("add", "multiply", "divide", "gcd") if workload == "python" else
+                 ("structured", "structured-wait", "structured-flood"))
+        if staged is None or case not in cases:
             raise ValueError("unknown staged Python fixture")
         return [str(staged.executable), "-I", "-S", "-B", "-X", "utf8", str(staged.child), case]
     scripts = {"isolation": _SCRIPT, "gcd": _GCD_SCRIPT}
@@ -288,17 +290,20 @@ def _run_restricted(api, env, cwd, observations, *, workload="isolation",
 
 
 def _launch_confined(api, env, cwd, observations, sid, name, *, workload,
-                     before_resume=None, wait_for_exit=None, staged=None, case=None):
-    """Launch a closed-set workload without inherited handles; read back its token."""
-    if workload in ("gcd", "python") and (before_resume is None or wait_for_exit is None):
+                     before_resume=None, wait_for_exit=None, staged=None, case=None, pipes=None):
+    """Launch a fixed workload suspended. Only structured transport receives pipes."""
+    if (workload == "transport") != (pipes is not None):
+        raise ValueError("invalid diagnostic handle configuration")
+    attribute_count = 2 if pipes is not None else 1
+    if workload in ("gcd", "python", "transport") and (before_resume is None or wait_for_exit is None):
         raise ValueError("combined arithmetic requires a verified job and resource measurements")
     with ExitStack() as owned:
         length = C.c_size_t()
-        api.InitializeProcThreadAttributeList(None, 1, 0, C.byref(length))
+        api.InitializeProcThreadAttributeList(None, attribute_count, 0, C.byref(length))
         if C.get_last_error() != 122 or not 0 < length.value <= 65536:
             raise _Unavailable("ATTRIBUTE_LENGTH", C.get_last_error())
         attrs = C.create_string_buffer(length.value)
-        _checked(api.InitializeProcThreadAttributeList(attrs, 1, 0, C.byref(length)), "ATTRIBUTE_INIT")
+        _checked(api.InitializeProcThreadAttributeList(attrs, attribute_count, 0, C.byref(length)), "ATTRIBUTE_INIT")
         owned.callback(api.DeleteProcThreadAttributeList, attrs)
         caps = _Capabilities(sid, None, 0, 0)
         _checked(api.UpdateProcThreadAttribute(attrs, 0, 0x00020009, C.byref(caps), C.sizeof(caps),
@@ -307,7 +312,7 @@ def _launch_confined(api, env, cwd, observations, sid, name, *, workload,
         startup.basic.cb = C.sizeof(startup)
         startup.attributes = C.cast(attrs, C.c_void_p)
         # EXTENDED_STARTUPINFO_PRESENT | CREATE_UNICODE_ENVIRONMENT |
-        # CREATE_SUSPENDED | CREATE_NO_WINDOW. No inherited handles.
+        # CREATE_SUSPENDED | CREATE_NO_WINDOW.
         flags = 0x00080000 | 0x400 | 0x4 | 0x08000000
         env = _launch_environment(api, env, name)
         keys = sorted(env, key=str.casefold)
@@ -316,16 +321,23 @@ def _launch_confined(api, env, cwd, observations, sid, name, *, workload,
         command = _fixed_command(cwd, workload=workload, staged=staged, case=case)
         line = C.create_unicode_buffer(subprocess.list2cmdline(command))
         proc = _Process()
-        _checked(api.CreateProcessW(command[0], line, None, None, False, flags, block, str(cwd),
-                                    C.byref(startup), C.byref(proc)), "PROCESS_CREATE")
-        owned.callback(_close, api, proc.handle)
-        owned.callback(_close, api, proc.thread)
-        owned.callback(_stop_process, api, proc.handle)
+        with (pipes.child_handles() if pipes is not None else nullcontext(None)) as handles:
+            if handles is not None:
+                allowed = (W.HANDLE * 3)(*handles)
+                _checked(api.UpdateProcThreadAttribute(attrs, 0, 0x00020002, allowed, C.sizeof(allowed),
+                                                      None, None), "PIPE_HANDLE_LIST")
+                startup.basic.flags = 0x100  # STARTF_USESTDHANDLES
+                startup.basic.stdin, startup.basic.stdout, startup.basic.stderr = handles
+            _checked(api.CreateProcessW(command[0], line, None, None, handles is not None, flags,
+                                        block, str(cwd), C.byref(startup), C.byref(proc)), "PROCESS_CREATE")
+            owned.callback(_close, api, proc.handle)
+            owned.callback(_close, api, proc.thread)
+            owned.callback(_stop_process, api, proc.handle)
         observed = _token_observations(api, proc.handle, sid)
         observations["token"] = observed
         if observed != {"is_appcontainer": True, "package_sid_matches": True, "capability_count": 0}:
             raise _Unavailable("TOKEN_IDENTITY_MISMATCH")
-        if workload == "isolation":
+        if workload in ("isolation", "transport"):
             observations["loopback_policy"] = _loopback_policy(api, sid)
         if before_resume is not None:
             before_resume(api, proc)

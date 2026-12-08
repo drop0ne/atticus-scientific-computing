@@ -1,0 +1,56 @@
+[
+  {
+    "head": "20c82237b23fc522b70497b642c2b1566f6f39da",
+    "run": 47979811196,
+    "job": 147186091437,
+    "criterion_status": "FAIL",
+    "failed_cases": [
+      "math.rational.add",
+      "math.rational.multiply",
+      "math.rational.divide",
+      "math.integer.gcd",
+      "math.rational.add.newline",
+      "wide",
+      "division by zero",
+      "overflow",
+      "deadline",
+      "output flood",
+      "in-flight cancellation"
+    ],
+    "add": {
+      "code": "INVALID_WORKER_RECORD",
+      "exit_code": 125,
+      "worker_reaped": true,
+      "output_bytes": 101,
+      "startup_messages": []
+    }
+  },
+  {
+    "head": "98119d6a85b73fcd08b5109bbbe965c8bc44e33e",
+    "run": 47980143618,
+    "job": 147187188174,
+    "criterion_status": "FAIL",
+    "failed_cases": [
+      "math.rational.add",
+      "math.rational.multiply",
+      "math.rational.divide",
+      "math.integer.gcd",
+      "math.rational.add.newline",
+      "wide",
+      "division by zero",
+      "overflow",
+      "deadline",
+      "output flood",
+      "in-flight cancellation"
+    ],
+    "add": {
+      "code": "INVALID_WORKER_RECORD",
+      "exit_code": 0,
+      "worker_reaped": true,
+      "output_bytes": 390,
+      "startup_messages": [
+        "READY_PRESENT_AFTER_DIAGNOSTIC"
+      ]
+    }
+  }
+]

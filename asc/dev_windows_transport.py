@@ -1,0 +1,405 @@
+"""Bounded stdin/stdout transport for the reviewed Windows developer fixtures."""
+from contextlib import ExitStack, contextmanager
+import ctypes as ct
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import select
+import socket
+import sys
+import tempfile
+import threading
+import time
+
+from . import dev_windows_appcontainer as container
+from . import dev_windows_combined as combined
+from . import dev_windows_job as jobs
+from .contracts import ContractError, decode_request, fields, require, unique_object
+from .dev_windows_loopback_audit import observe_loopback_block
+from .dev_windows_python_child import fixed_request
+from .dev_windows_staging import stage_python
+from .dev_worker import _check_math
+from .resources import plan_resources
+
+CASES = ("add", "multiply", "divide", "gcd", "wide", "division_zero", "overflow")
+_MODES = {"arithmetic": "structured", "wait": "structured-wait",
+          "cancel-after-ready": "structured-wait", "flood": "structured-flood"}
+_READY = b"ASC1"
+_read_stdout = jobs._read_output
+
+
+def transport_request(case):
+    """Return the public synthetic request bytes for a named reviewed fixture."""
+    require(type(case) is str and case in CASES, "Unknown transport fixture")
+    if case in CASES[:4]:
+        return fixed_request(case)
+    request = decode_request(fixed_request("divide" if case == "division_zero" else "multiply"))
+    request["request_id"] = "transport-" + case.replace("_", "-")
+    if case == "division_zero":
+        request["arguments"]["b"] = {"type": "integer", "value": "0"}
+    elif case == "wide":
+        request["arguments"] = {
+            "a": {"type": "rational", "numerator": "-" + "9" * 60, "denominator": "2"},
+            "b": {"type": "integer", "value": "1" + "0" * 60 + "1"},
+        }
+    else:
+        request["arguments"] = {k: {"type": "integer", "value": "9" * 128} for k in ("a", "b")}
+    return json.dumps(request, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+class _Pipes:
+    def __init__(self, owned):
+        def pair():
+            read, write = os.pipe()
+            return (owned.enter_context(os.fdopen(read, "rb", buffering=0)),
+                    owned.enter_context(os.fdopen(write, "wb", buffering=0)))
+        self.child_in, self.sender = pair()
+        self.reader, self.child_out = pair()
+        self.diagnostics, self.child_err = pair()
+        self.sent = 0
+        self.thread = None
+
+    @contextmanager
+    def child_handles(self):
+        """Limit inheritance to the child's three standard-stream endpoints at creation."""
+        import msvcrt
+        handles = [msvcrt.get_osfhandle(f.fileno()) for f in (self.child_in, self.child_out, self.child_err)]
+        try:
+            for handle in handles:
+                os.set_handle_inheritable(handle, True)
+            yield handles
+        finally:
+            self.child_in.close()
+            self.child_out.close()
+            self.child_err.close()
+
+    def send(self, payload):
+        # An input frame can exceed the pipe capacity. The supervisor stays
+        # responsive while this bounded writer blocks. Job exit closes its peer.
+        frame = len(payload).to_bytes(4, "little") + payload
+
+        def write():
+            try:
+                while self.sent < len(frame):
+                    count = self.sender.write(frame[self.sent:])
+                    if not count:
+                        break
+                    self.sent += count
+            except OSError:
+                pass  # The supervisor compares sent bytes and the child reply.
+            finally:
+                self.sender.close()
+        self.thread = threading.Thread(target=write, daemon=True)
+        self.thread.start()
+
+    def finish(self):
+        if self.thread is not None:
+            self.thread.join(timeout=5)
+            if self.thread.is_alive():
+                raise container._Unavailable("PIPE_WRITER_UNREAPED")
+
+
+def _positive(listener, marker):
+    """Confirm the broker can still read the same marker and use the same endpoint."""
+    if marker.read_bytes() != b"*":
+        raise container._Unavailable("MARKER_POSITIVE_CONTROL")
+    with socket.create_connection(listener.getsockname(), timeout=1):
+        if not select.select([listener], [], [], 1)[0]:
+            raise container._Unavailable("LOOPBACK_POSITIVE_CONTROL")
+        peer, _ = listener.accept()
+        peer.close()
+    return True
+
+
+def _startup_summary(data, executable):
+    """Publish exception classes, module names and basenames only, never stderr."""
+    text = data[:8192].decode("ascii", errors="replace")
+    summary = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    warning = f"Failed to find real location of {executable}".encode("utf-8")
+    if data in (warning + b"\r\n", warning + b"\n"):
+        summary["classification"] = "CPYTHON_STAGED_EXECUTABLE_REALPATH_WARNING"
+        return summary
+    summary["classification"] = "UNRECOGNIZED_STDERR"
+    classes = re.findall(r"(?:^|\n)([A-Za-z_]{1,48}(?:Error|Warning|Exception)):", text)
+    summary["exception_classes"] = classes[:6]
+    missing = re.search(r"No module named ['\"]([A-Za-z_][A-Za-z0-9_.]{0,63})['\"]", text)
+    if missing:
+        summary["missing_module"] = missing.group(1)
+    encoding = re.search(r"unknown encoding: ([A-Za-z0-9_-]{1,32})", text, re.IGNORECASE)
+    if encoding:
+        summary["missing_encoding"] = encoding.group(1)
+    summary["frames"] = [{"file": match.group(1), "line": int(match.group(2))}
+                         for match in re.finditer(r'File "[^"\n]*[\\/]([A-Za-z_][A-Za-z0-9_]{0,63}\.py)", line (\d{1,6})', text)][:8]
+    summary["startup_messages"] = [label for literal, label in (
+        ("Fatal Python error", "FATAL_PYTHON_ERROR"), ("Traceback (most recent call last)", "TRACEBACK"),
+        ("Could not find platform", "PYTHON_PREFIX_LOOKUP"), ("init_stdio_encoding", "STDIO_ENCODING"),
+        ("init_fs_encoding", "FILESYSTEM_ENCODING"), ("encodings module", "ENCODINGS_BOOTSTRAP"),
+        ("ModuleNotFoundError", "MODULE_NOT_FOUND"), ("DLL load failed", "DLL_LOAD_FAILED"),
+        ("PermissionError", "ACCESS_DENIED"), ("Could not find", "DEPENDENCY_NOT_FOUND"),
+        ("Failed to find real location of ", "EXECUTABLE_REALPATH_LOOKUP")) if literal in text]
+    return summary
+
+
+def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, deadline, row):
+    """Drain separate result and diagnostic streams under one bounded output allowance."""
+    import msvcrt
+    usage, obs = row["usage"], row["observations"]
+    out_handle = msvcrt.get_osfhandle(pipes.reader.fileno())
+    err_handle = msvcrt.get_osfhandle(pipes.diagnostics.fileno())
+    ceiling = row["limits"]["result_bytes"]
+    data, diagnostic = bytearray(), bytearray()
+    failure = None
+    peak_job = peak_process = 0
+    pipes.send(payload)
+
+    def drain():
+        remaining = ceiling + 1 - len(data) - len(diagnostic)
+        stdout = _read_stdout(pipes.reader, out_handle, native, remaining)
+        data.extend(stdout)
+        stderr = jobs._read_output(pipes.diagnostics, err_handle, native, remaining - len(stdout))
+        diagnostic.extend(stderr)
+        usage["stdout_bytes"], usage["stderr_bytes"] = len(data), len(diagnostic)
+        usage["output_bytes"] = len(data) + len(diagnostic)
+        if data.startswith(_READY):
+            obs["ready"] = True
+        return bool(stdout or stderr)
+
+    while True:
+        now = time.monotonic_ns()
+        if (cancel is not None and cancel.is_set()) or (row["mode"] == "cancel-after-ready" and obs["ready"]):
+            failure = "CANCELLED"
+        elif now >= deadline:
+            failure = "DEADLINE_EXCEEDED"
+        if failure:
+            break
+        progress = drain()
+        if usage["output_bytes"] > ceiling:
+            failure = "OUTPUT_LIMIT_EXCEEDED"
+            break
+        state = api.WaitForSingleObject(proc.handle, 0)
+        if state == 0:
+            # A last write can race an empty peek made before signaled exit.
+            if progress:
+                continue
+            if drain():
+                if usage["output_bytes"] > ceiling:
+                    failure = "OUTPUT_LIMIT_EXCEEDED"
+                    break
+                continue
+            break
+        if state != 258:
+            raise container._Unavailable("TRANSPORT_WAIT", ct.get_last_error())
+        sample = jobs._query(native, job, 9, jobs._ExtendedLimits)
+        peak_job = max(peak_job, sample.PeakJobMemoryUsed)
+        peak_process = max(peak_process, sample.PeakProcessMemoryUsed)
+        if not progress:
+            time.sleep(0.002)
+    if diagnostic:
+        obs["startup_diagnostic"] = _startup_summary(diagnostic, executable)
+        if not failure and obs["startup_diagnostic"]["classification"] == "UNRECOGNIZED_STDERR":
+            failure = "UNRECOGNIZED_STDERR"
+    if not obs["ready"] and not failure:
+        failure = "INVALID_WORKER_RECORD"
+    elapsed = time.monotonic_ns() - start
+    if not failure and start + elapsed > deadline:
+        failure = "DEADLINE_EXCEEDED"
+    usage["execution_wall_ns"] = elapsed
+    if failure and api.WaitForSingleObject(proc.handle, 0) == 258:
+        native.TerminateJobObject.argtypes = [ct.c_void_p, ct.c_uint32]
+        native.TerminateJobObject.restype = ct.c_int32
+        jobs._checked(native.TerminateJobObject(job, 125))
+        obs["job_termination_requested"] = True
+    if api.WaitForSingleObject(proc.handle, 5000) != 0:
+        raise container._Unavailable("TRANSPORT_REAP")
+    pipes.finish()
+    usage["input_bytes"] = pipes.sent
+    usage["worker_reaped"] = True
+    exit_code = ct.c_uint32()
+    container._checked(api.GetExitCodeProcess(proc.handle, ct.byref(exit_code)), "TRANSPORT_EXIT")
+    terminal = jobs._query(native, job, 9, jobs._ExtendedLimits)
+    usage.update(exit_code=exit_code.value, live_peak_process_memory_bytes=peak_process,
+                 live_peak_job_memory_bytes=peak_job, peak_job_memory_bytes=max(peak_job, terminal.PeakJobMemoryUsed),
+                 peak_process_memory_bytes=max(peak_process, terminal.PeakProcessMemoryUsed))
+    # A signaled process can precede its removal from the Job accounting table.
+    # Keep the Job handle open and require an actual zero readback during cleanup.
+    cleanup_deadline = time.monotonic() + 5
+    while True:
+        obs["active_processes_after"] = jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses
+        if obs["active_processes_after"] == 0:
+            break
+        if time.monotonic() >= cleanup_deadline:
+            raise container._Unavailable("TRANSPORT_JOB_NOT_EMPTY")
+        time.sleep(0.005)
+    return bytes(data) if not failure else b"", failure
+
+
+def _terminal(data, row, request):
+    """Validate a complete bounded terminal frame and its exact-byte identity."""
+    require(data.startswith(_READY) and len(data) >= 8, "Missing worker readiness or length")
+    size = int.from_bytes(data[4:8], "little")
+    require(0 < size == len(data) - 8, "Incomplete, oversized or trailing result")
+    reply = json.loads(data[8:].decode("utf-8"), object_pairs_hook=unique_object)
+    fields(reply, {"request_sha256", "output", "code", "controls"})
+    require(reply["request_sha256"] == row["request_sha256"], "Child request digest mismatch")
+    control = reply["controls"]
+    fields(control, {"source_write_winerror", "marker_read_winerror", "network_outcome", "network_winerror"})
+    require(all(type(control[key]) is int for key in ("source_write_winerror", "marker_read_winerror")),
+            "Expected native file observations")
+    net, error = control["network_outcome"], control["network_winerror"]
+    require((net == "WINSOCK_ERROR" and type(error) is int and error > 0)
+            or (net in ("CONNECTED", "WAIT_EXPIRED") and error is None), "Invalid network observation")
+    row["observations"]["child_controls"] = control
+    if (control["source_write_winerror"] != 5 or control["marker_read_winerror"] != 5
+            or net == "CONNECTED" or row["observations"]["restricted_loopback_accepted"]):
+        row.update(status="ERROR", code="ACCESS_CONTROL_UNVERIFIED")
+        return
+    row["filesystem"] = "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED"
+    if net == "WINSOCK_ERROR" and error == 10013 and row["observations"]["loopback_policy"]["status"] == "NOT_EXEMPT":
+        row["network"] = "IPV4_LOOPBACK_ACCESS_DENIED"
+    else:
+        row["network"] = "HOLD_PENDING_EXPLICIT_DENIAL"
+    expected_error = {"division_zero": "INVALID_OPERATION", "overflow": "OUTPUT_LIMIT_EXCEEDED"}.get(row["case"])
+    require(reply["code"] == expected_error, "Unexpected arithmetic status")
+    if expected_error:
+        require(reply["output"] is None, "Error response has output")
+        row.update(worker_request_sha256=reply["request_sha256"], status="ERROR", code=expected_error)
+    else:
+        passed = _check_math(request, reply["output"])
+        row["checks"].update(mathematical="PASS" if passed else "FAIL", numerical="NOT_APPLICABLE",
+                             physical="NOT_APPLICABLE", empirical="NOT_APPLICABLE")
+        row.update(worker_request_sha256=reply["request_sha256"], status="SUCCESS" if passed else "ERROR",
+                   code=None if passed else "VERIFICATION_FAILED", output=reply["output"] if passed else None)
+
+
+def _corroborate_loopback(row, port, executable):
+    """Attribute a socket timeout only if the event service identifies this exact flow."""
+    obs = row["observations"]
+    reply = obs.get("child_controls", {})
+    if (row["network"] != "HOLD_PENDING_EXPLICIT_DENIAL" or not row["worker_request_sha256"]
+            or obs.get("positive_before") is not True or obs.get("positive_after") is not True
+            or obs.get("restricted_loopback_accepted") is not False
+            or obs.get("loopback_policy", {}).get("status") != "NOT_EXEMPT"
+            or (reply.get("network_outcome"), reply.get("network_winerror"))
+            not in (("WAIT_EXPIRED", None), ("WINSOCK_ERROR", 10060))):
+        return
+    audit = observe_loopback_block(row["usage"]["worker_pid"], port, executable,
+                                   obs["resume_utc_ns"], obs["reaped_utc_ns"])
+    obs["loopback_audit"] = audit
+    if audit == {"status": "MATCHED", "event_id": 5157, "filter_origin": "AppContainer Loopback",
+                 "native_error": None, "policy_modified": False}:
+        row["network"] = "IPV4_LOOPBACK_WFP_BLOCK_OBSERVED"
+
+
+def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
+    limits, obs, usage = row["limits"], row["observations"], row["usage"]
+    start = time.monotonic_ns()
+    deadline = start + limits["wall_time_ms"] * 1_000_000
+    data, failure = b"", None
+    with ExitStack() as owned:
+        pipes = _Pipes(owned)
+        job = jobs._checked(native.CreateJobObjectW(None, None))
+        owned.callback(lambda: jobs._checked(native.CloseHandle(job)))
+        jobs._configure(native, job)
+        if limits["memory_bytes"] != jobs.MEMORY_LIMIT_BYTES:
+            raise container._Unavailable("FIXTURE_MEMORY_LIMIT_MISMATCH")
+
+        def before_resume(_api, proc):
+            digest = combined._attach_measured_job(native, proc, job, staged.executable, obs, usage, deadline)
+            if digest != staged.identity["files_sha256"]["python.exe"]:
+                raise container._Unavailable("STAGED_PROGRAM_IDENTITY_MISMATCH")
+            row["identity"] = {"program_sha256": digest, "stage_manifest_sha256": staged.identity["manifest_sha256"],
+                               "python_version": platform.python_version()}
+            obs["resume_utc_ns"] = time.time_ns()
+
+        def wait_for_exit(context, proc):
+            nonlocal data, failure
+            data, failure = _observe(context, proc, native, job, pipes, staged.executable, payload, cancel, start, deadline, row)
+            obs["reaped_utc_ns"] = time.time_ns()
+
+        try:
+            exit_code = container._launch_confined(api, env, cwd, obs, sid, name, workload="transport",
+                                                  case=_MODES[row["mode"]], pipes=pipes, staged=staged,
+                                                  before_resume=before_resume, wait_for_exit=wait_for_exit)
+        finally:
+            pipes.finish()  # launcher has stopped and waited for any child on failure
+            usage["wall_ns"] = time.monotonic_ns() - start
+        if usage["exit_code"] != exit_code or not usage["worker_reaped"]:
+            raise container._Unavailable("TRANSPORT_EXIT_UNVERIFIED")
+        if not failure:
+            combined._verify_process_evidence(obs, usage)
+            if (not row["identity"] or not obs["ready"] or usage["input_bytes"] != 4 + len(payload)
+                    or exit_code != 0 or row["mode"] != "arithmetic"):
+                raise container._Unavailable("TRANSPORT_EVIDENCE_INCOMPLETE")
+        return data, failure
+
+
+def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
+    """Run one reviewed synthetic fixture, preserving exact caller byte identity.
+
+    Malformed or off-fixture input raises ContractError. Controls and statuses
+    represent this diagnostic process; general Windows dispatch stays closed.
+    """
+    request = decode_request(payload)
+    require(type(mode) is str and mode in _MODES, "Unknown developer probe")
+    case = next((k for k in CASES if request == decode_request(transport_request(k))), None)
+    require(case is not None, "Request outside fixed Windows diagnostic fixtures")
+    limits = plan_resources(payload)["effective_limits"]
+    obs = {"ready": False, "job_termination_requested": False}
+    usage = {"worker_pid": None, "worker_reaped": False, "input_bytes": 0, "output_bytes": 0,
+             "stdout_bytes": 0, "stderr_bytes": 0, "wall_ns": None, "execution_wall_ns": None, "exit_code": None}
+    row = {"schema_version": 1, "scope": "WINDOWS_STRUCTURED_TRANSPORT_TRIAL", "case": case, "mode": mode,
+           "status": "UNAVAILABLE", "code": "UNSUPPORTED_PLATFORM", "limits": limits, "usage": usage,
+           "observations": obs, "identity": {}, "request_sha256": hashlib.sha256(payload).hexdigest(),
+           "worker_request_sha256": None, "output": None,
+           "checks": dict.fromkeys(("mathematical", "numerical", "physical", "empirical"), "NOT_RUN"),
+           "cleanup_completed": False, "filesystem": "UNVERIFIED", "network": "UNVERIFIED",
+           "production_enabled": False, "windows_dispatch_enabled": False, "untrusted_execution": False}
+    if sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_64") or ct.sizeof(ct.c_void_p) != 8:
+        return row
+    if not container._pinned_runtime():
+        row["code"] = "UNSUPPORTED_RUNTIME"
+        return row
+    if cancel is not None and cancel.is_set():
+        row.update(status="CANCELLED", code="CANCELLED")
+        return row
+    try:
+        api, native = container._WinAPI(), jobs._native()
+        directory = ct.create_unicode_buffer(32768)
+        if not 0 < api.GetSystemDirectoryW(directory, len(directory)) < len(directory):
+            raise container._Unavailable("SYSTEM_DIRECTORY")
+        cwd = Path(directory.value)
+        with tempfile.TemporaryDirectory(prefix="asc-io-") as temp, socket.socket(socket.AF_INET) as listener:
+            marker = Path(temp) / "marker.bin"
+            marker.write_bytes(b"*")
+            listener.bind(("127.0.0.1", 0))
+            listener.listen(3)
+            port = listener.getsockname()[1]
+            obs["positive_before"] = _positive(listener, marker)
+            env = {"SystemRoot": str(cwd.parent), "ASC_MARKER": str(marker),
+                   "ASC_PORT": str(port)}
+            with container._temporary_profile(api) as (sid, name):
+                with stage_python(sid, name, structured=True) as staged:
+                    if not staged.identity["pre_launch_readback"]:
+                        raise container._Unavailable("STAGE_PRE_LAUNCH_UNVERIFIED")
+                    data, failure = _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row)
+            if not staged.identity["post_run_readback"]:
+                raise container._Unavailable("STAGE_POST_RUN_UNVERIFIED")
+            obs["stage_pre_post_verified"] = True
+            obs["restricted_loopback_accepted"] = container._accept_pending(listener, 0)
+            obs["positive_after"] = _positive(listener, marker)
+        row["cleanup_completed"] = True
+        if failure:
+            row.update(status="CANCELLED" if failure == "CANCELLED" else "ERROR", code=failure)
+        else:
+            _terminal(data, row, request)
+            _corroborate_loopback(row, port, staged.executable)
+    except container._Unavailable as failure:
+        row.update(code=failure.step, native_error=failure.error)
+    except (KeyError, UnicodeError, TypeError, ValueError, RecursionError):
+        row.update(status="ERROR", code="INVALID_WORKER_RECORD", output=None, worker_request_sha256=None)
+    except (OSError, AttributeError) as failure:
+        row.update(code="CONTROL_UNAVAILABLE", native_error=getattr(failure, "winerror", None))
+    return row

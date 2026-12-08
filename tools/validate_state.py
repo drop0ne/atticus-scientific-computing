@@ -276,6 +276,12 @@ def validate(root=ROOT):
             or any(python_trial.get(key) is not False for key in
                    ("general_windows_dispatch", "public_execution", "untrusted_execution", "production_enabled"))):
         raise ValueError("Invalid Windows CPython arithmetic trial scope")
+    structured = construction.get("windows_structured_transport", {})
+    if (structured.get("scope") != "REVIEWED_DEVELOPER_FIXTURES"
+            or structured.get("scope") != d.get("windows_structured_transport")
+            or any(structured.get(key) is not False for key in
+                   ("general_dispatch", "production_enabled", "untrusted_execution"))):
+        raise ValueError("Invalid Windows structured transport acceptance")
     resumption = load("resumption.json", root)
     if (construction.get("checkpoint") != resumption.get("checkpoint_id")
             or resumption["workspace_construction"].get("status") != construction["status"]):

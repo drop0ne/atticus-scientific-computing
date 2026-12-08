@@ -44,5 +44,8 @@ jobs:
       - name: Reproduce the fixed Windows CPython arithmetic trial
         if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
         run: python tools/run_windows_python_trial.py
+      - name: Verify structured Windows developer worker
+        if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
+        run: python tools/run_windows_structured_worker.py
       - name: Resume report
         run: python tools/resume.py
