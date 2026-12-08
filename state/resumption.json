@@ -173,7 +173,8 @@
         "evidence/construction_001/windows_filtered_arithmetic.json",
         "docs/WINDOWS_DEFAULT_DENY_WORK_PACKET.md",
         "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
-        "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md"
+        "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+        "evidence/construction_001/windows_default_profile_hosted.json"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -185,7 +186,7 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R28 measured the confined arithmetic worker under deliberately installed IPv4 loopback filters. PR 30 merged the default-deny design. PR 31 implements a named, held candidate with disposable Windows diagnostics, ordinary no-launch refusal and independent receipt checks. The R29 coverage tracker records the scope of native measurements.",
+      "progress": "R28 attributed deliberately installed IPv4 loopback filters. R29 measures a separate held default-deny candidate. Eight Windows build 26100 arithmetic runs passed the filesystem and localhost criteria, including mapped loopback. All eight lifecycle controls passed. Every routed peer cell was NOT_RUN. A separate admission decision remains required.",
       "remaining": [
         "Read the candidate tracker. Reproduce the two dedicated arithmetic/lifecycle sections and replay each returned result, filter identity, resource and cleanup measurement. Inspect the exact submitted-head and main CI records separately.",
         "Run the six routed TCP/UDP cells, including mapped IPv4, on an independently verified disposable internal Hyper-V peer. Verify the peer identity and fixed route on both systems. Retain per-cell NOT_RUN or UNKNOWN until measured.",
@@ -412,6 +413,26 @@
       "lifecycle_pass": 8,
       "lifecycle_total": 8,
       "evidence": "evidence/construction_001/windows_default_profile_handle_trial.json"
+    },
+    "hosted_verified": {
+      "commit": "1d328bb4c4cbfcf12c173c19f9246c66b3278d4f",
+      "pr": 31,
+      "foundation_run": 48070141412,
+      "symbolic_run": 48070141287,
+      "windows_job": 147490484521,
+      "disposition": "HOSTED_MEASUREMENTS_PASSED_ADMISSION_HELD",
+      "host_build": 26100,
+      "filesystem_cells_passed_per_case": 37,
+      "required_loopback_passed_per_case": 4,
+      "additional_mapped_loopback_passed_per_case": 2,
+      "required_routed_not_run_per_case": 6,
+      "arithmetic_rows": 8,
+      "lifecycle_pass": 8,
+      "lifecycle_total": 8,
+      "aggregate": "evidence/construction_001/windows_default_profile_hosted.json",
+      "aggregate_sha256": "6346e07dde7eec32de95036082bf72e2f95576d1ffa1063e8feb0d1996e40f08",
+      "padded_add": "evidence/construction_001/windows_default_profile_hosted_padded_add.json",
+      "padded_add_sha256": "88b4796d797e897cb3caf2d1a94006100d6354ea1ecd1a0969cee518831dc101"
     }
   }
 }

@@ -72,6 +72,8 @@
     "ordinary_execution": "PROFILE_NOT_ADMITTED",
     "admission": "HOLD",
     "production_enabled": false,
-    "tracker": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md"
+    "tracker": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
+    "hosted_evidence": "evidence/construction_001/windows_default_profile_hosted.json",
+    "routed_coverage": "SIX_REQUIRED_CELLS_NOT_RUN"
   }
 }

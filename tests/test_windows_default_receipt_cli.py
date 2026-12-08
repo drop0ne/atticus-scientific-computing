@@ -141,3 +141,21 @@ class ReceiptReplayTests(unittest.TestCase):
                     code, result = self.run_cli(changed)
                     self.assertEqual(code, 1)
                     self.assertIn("held result differs from the observed control disposition", result["errors"])
+
+
+class ArchivedEvidenceTests(unittest.TestCase):
+    def test_referenced_native_evidence_preserves_its_canonical_bytes(self):
+        root = Path(__file__).resolve().parents[1]
+        state = json.loads((root / "state/workspace_construction.json").read_bytes())
+        evidence = state["windows_default_deny_profile"]["native_evidence"]
+        files = (("initial_evidence", "initial_sha256_lf"),
+                 ("filter_readback_evidence", "filter_readback_sha256_lf"),
+                 ("first_execution_evidence", "first_execution_sha256_lf"),
+                 ("first_padded_add_receipt", "first_padded_add_sha256_lf"),
+                 ("mandatory_integrity_evidence", "mandatory_integrity_sha256_lf"),
+                 ("hosted_evidence", "hosted_sha256_lf"),
+                 ("hosted_padded_add_receipt", "hosted_padded_add_sha256_lf"))
+        for name, digest in files:
+            with self.subTest(name=name):
+                data = (root / evidence[name]).read_bytes().replace(b"\r\n", b"\n")
+                self.assertEqual(hashlib.sha256(data).hexdigest(), evidence[digest])

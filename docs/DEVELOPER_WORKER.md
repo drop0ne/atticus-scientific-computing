@@ -30,6 +30,8 @@ assert record["output"] == {"type": "rational", "numerator": "5", "denominator":
 
 A local `threading.Event` supplied as `cancel` stops the worker when set. Malformed or oversized requests raise `ContractError` before launch. A schema-valid request to an unsupported operation or revision, an invalid argument domain or a reduced scalar exceeding the wire bound produces an error record with no output. Windows and other unsupported platforms return `UNAVAILABLE / UNSUPPORTED_PLATFORM`. A mismatched Linux interpreter returns `UNAVAILABLE / UNSUPPORTED_RUNTIME`. Missing OS controls or a memory ceiling too small for startup deny arithmetic.
 
+A Linux address-space budget smaller than one system page returns `UNAVAILABLE / CONTROL_UNAVAILABLE` before launch. The receipt records a null worker PID.
+
 ## Control boundaries
 
 The supervisor intersects the request's limits with ASC's checked-in ceiling. The default ceiling is 5 seconds, 128 MiB of virtual address space, and 65,536 bytes for combined worker output. The limits cover one worker. Supervisor validation, source measurement and independent verification run in the trusted parent.
@@ -58,3 +60,5 @@ The supervisor checks each completed arithmetic output against integer cross-pro
 `run_probe(kind, payload, *, cancel=None, started=None)` accepts one of six fixed local workload names, `timeout`, `memory`, `flood`, `io`, `descendant` or `environment`. The names select reviewed test code only in this local test function. Protocol requests cannot select a diagnostic workload. The same supervisor, hard limits and startup checks apply. For the timeout probe, a fresh local `threading.Event` passed as `started` signals when the confined child acknowledges the SHA-256 of its input just before its fixed wait. A caller may then set a separate cancellation event. An interrupted probe has no terminal reply. Its `worker_request_sha256` stays null. Probe success reports observations and makes no mathematical claim.
 
 `measure_identity()` reads only the fixed execution prerequisites and returns their SHA-256 identities and runtime facts. Source hashing cost is linear in the size of those files. A mid-run source change that alters an identity invalidates the receipt. Keep a trusted, stable checkout for the duration of a run.
+
+The cancellation fixture starts its caller thread after the supervisor checks both the child's ready frame and its exact-input acknowledgement. If that probe reaches its deadline with zero stdout, `usage.pre_ready_readback` records the available task state, seccomp and I/O counters, syscall number and wait class from the live PID before reaping. Missing fields indicate unavailable procfs observations. The original deadline outcome remains `DEADLINE_EXCEEDED`.

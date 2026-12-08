@@ -31,7 +31,7 @@
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
       "status": "PARTIAL",
-      "progress": "The 19-operation Linux developer catalog and existing reviewed-scalar fixtures retain their scopes. R28 measured an explicitly filtered Windows worker. R29 implements a separate default-deny candidate and disposable checks. Ordinary requests return PROFILE_NOT_ADMITTED. Native and isolated-peer evidence and a separate admission decision remain open."
+      "progress": "The 19-operation Linux developer catalog and existing reviewed-scalar fixtures retain their scopes. R29 measured the separate default-deny candidate on Windows build 26100. Eight requests passed 37 filesystem/handle cells and six localhost cells each. All eight lifecycle checks passed. Six required routed cells and explicit admission remain open. Normal execution returns PROFILE_NOT_ADMITTED."
     },
     {
       "id": "ASC-DEV-007",

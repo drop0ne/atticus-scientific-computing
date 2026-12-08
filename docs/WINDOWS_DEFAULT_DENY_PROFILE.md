@@ -20,6 +20,12 @@ In the prepared lab, select `ASC_DISPOSABLE_OFFLINE_DEFAULT_NETWORK=1` and appen
 Each arithmetic measurement includes the request digest, worker digest, native observations, measured commit charge, stream bytes, elapsed time and independently checked result. A successful mathematical check may coexist with a withheld external result. Neither the hosted diagnostic nor offline replay changes the admission state. Raw sockets, inbound listening, multicast and service-mediated networking stay outside this work packet. General Windows dispatch and production acceptance remain on hold.
 
 
+## Hosted candidate result
+
+At tested PR #31 revision `1d328bb4c4cbfcf12c173c19f9246c66b3278d4f`, both hosted Windows sections passed on Windows Server Datacenter build 26100. All eight structured requests completed with 37 passing filesystem, environment and handle checks. The four required localhost cells and the two supplemental mapped-loopback cells passed on every request. All six required isolated-peer cells were unexecuted. No candidate result was released. The lifecycle section passed all eight checks, including cleanup after cancellation and after loss of the supervisor. [Native measurements](../evidence/construction_001/windows_default_profile_hosted.json) · [Dedicated Windows job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/48070141412/job/147490484521)
+
+The remaining admission work is the strict, two-system TCP/UDP trial on the intended supported build. Run the arithmetic section with `--require-isolated-peer` using the peer instructions above. Retain original integer timestamps, exact worker/broker input digests and per-cell results, and confirm a repeat on independently prepared state. General Windows dispatch, untrusted workloads and production remain on hold.
+
 ## Offline arithmetic replay
 
 Run `tools/verify_windows_default_receipt.py` with the pinned CPython on either platform. It accepts one complete `ARITHMETIC` JSON object or its bare `receipt`. Use the trusted source checkout at the exact producer SHA. The verifier checks the runner hash, reconstructs a wrapped case's exact bytes including padding, compares the worker request digest, re-evaluates the recorded math, resource, filesystem and network observations, and compares its assessment to the saved one. The program prints `VERIFIED` or `INVALID` and returns zero only for a verified record. Profile admission remains `HOLD` in either case.
@@ -59,11 +65,20 @@ python tools/verify_windows_default_receipt.py evidence/construction_001/windows
 
 The expected replay is `VERIFIED` for request SHA-256 `c843e995ea50e8b908bde7cf2332d9ed88b00363aa6be4479fdbe64ab736e38a`, with 16,384 request bytes, mathematical `PASS`, filesystem `FAIL`, network `UNKNOWN` and admission `HOLD`. This means the reader reproduced the held outcome from the recorded evidence. [Original padded addition](../evidence/construction_001/windows_default_profile_first_padded_add.json)
 
+Replay the hosted row at its own producer revision:
+
+```shell
+git worktree add --detach ../asc-replay-hosted 1d328bb4c4cbfcf12c173c19f9246c66b3278d4f
+python tools/verify_windows_default_receipt.py evidence/construction_001/windows_default_profile_hosted_padded_add.json --checkout ../asc-replay-hosted
+```
+
+The hosted record's SHA-256 is `88b4796d797e897cb3caf2d1a94006100d6354ea1ecd1a0969cee518831dc101` including the final LF. Replay returns `VERIFIED`, mathematical and filesystem `PASS`, network `UNKNOWN`, and admission `HOLD`. The confined worker produced exactly 1/6, with its output withheld by the broker. [Intact hosted sample](../evidence/construction_001/windows_default_profile_hosted_padded_add.json)
+
 ## R29 coverage tracker
 
 Profile admission is **HOLD**. The grid covers ten required network cells on each identified build. Capture the actual per-cell verdicts from a pinned native receipt. The two mapped-loopback probes in the diagnostic are supplemental.
 
-The fourth native trial completed eight arithmetic requests on Windows Server Datacenter build 26100. All eight reported the same network matrix. The first worker trial previously observed these loopback matches on multiplication and the padded addition.
+The verified hosted candidate completed eight arithmetic requests on Windows Server Datacenter build 26100. All eight reported the same network matrix. Earlier native trials and their failures are preserved below.
 
 | Destination | TCP | UDP |
 | --- | --- | --- |
