@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R24",
+  "checkpoint_id": "ASC-CP-20261207-R25",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R23.json",
-    "sha256": "523680bf890ec0c11f6c138c35ea836caad48cbadc2197961a2a7a50994a0a1a",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R24.json",
+    "sha256": "66e2e27042e86cd67c422e98629b8fe44debf5f9051007f5d6cdf75532351afb",
     "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
@@ -176,7 +176,7 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "A fixed Windows arithmetic worker and its broker measure separate IPv4 loopback TCP and UDP attempts. Linux tests synchronize cancellation with a child readiness signal and verify recovery.",
+      "progress": "R24 preserved the separate Windows fixed-flow holds and verified Linux cancellation recovery. R25 adds normalized integration of bounded rational polynomials and independent result replay. The local developer catalog now contains 18 operations.",
       "remaining": [
         "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
@@ -329,17 +329,15 @@
     }
   ],
   "verified_continuation": {
-    "main": "cb72c792b308b6ad3ef267f8ae8385c0c6c4bde6",
-    "pr": 24,
+    "main": "710c7ec37d7e3387101e30646d48a6a41eedc438",
+    "pr": 25,
     "ci_runs": [
-      47981970833,
-      47981970798,
-      47982197422,
-      47982197551
+      47985015909,
+      47985015951,
+      47985263394,
+      47985263410
     ],
-    "status": "MERGED_VERIFIED",
-    "failed_first_postmerge_job": 147193931497,
-    "successful_same_sha_retry_job": 147194503551
+    "status": "MERGED_VERIFIED"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",

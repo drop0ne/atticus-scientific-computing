@@ -68,3 +68,17 @@ Use byte-preserving redirection or write the SDK bytes with `Path.write_bytes`. 
 ## Replaying the archived solve
 
 The [matrix solve receipt](../evidence/construction_001/local_matrix_solve.json) contains the original UTF-8 request, the full Linux worker receipt and an independently derived answer. With A = [[1, 2], [0, 1]] and B = [[2, 0], [1, 3]], the solution of AX = B is [[0, −6], [1, 3]]. The verifier checks that A is nonsingular and multiplies A by the candidate to recover both columns of B. Run `python -m unittest discover -s tests -p test_local_interface.py -v` on either platform to replay that check.
+
+## Replaying normalized polynomial integration
+
+The [archived CLI run](../evidence/construction_001/normalized_polynomial_integral.json) contains the original 519-byte request and the measured Linux worker receipt. It integrates `1/2 − 2x/3 + 3x³/5` to `x/2 − x²/3 + 3x⁴/20`. The independent checker rejects a changed constant of 1/7. Run the following from the repository root to check the saved result on either platform without launching a worker.
+
+```python
+import json
+from pathlib import Path
+from asc.local import verify_result
+
+sample = json.loads(Path("evidence/construction_001/normalized_polynomial_integral.json").read_bytes())
+request = sample["request_utf8"].encode("utf-8")
+print(verify_result(request, sample["receipt"]))
+```

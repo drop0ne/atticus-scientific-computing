@@ -23,6 +23,9 @@ class LocalInterfaceTests(unittest.TestCase):
     def test_discovery_policies(self):
         catalog = discover()
         self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 18)
+        integral = next(op for op in catalog["capabilities"] if op["id"] == "math.polynomial.integrate")
+        self.assertEqual((integral["normalization"], integral["max_output_degree"]), ("F(0)=0", 32))
+        self.assertEqual(integral["arguments"], {"a": "polynomial"})
         self.assertFalse(catalog["production_enabled"])
         for key, policy in catalog["policies"].items():
             payload = make_request("math.polynomial.evaluate", ARGS, policy=key)
@@ -55,20 +58,27 @@ class LocalInterfaceTests(unittest.TestCase):
             with self.subTest(update=update), self.assertRaises(ContractError):
                 validate_local_acceptance({**registry, **update})
 
-    def test_archived_solve_replays_without_a_worker(self):
-        root = ROOT / "evidence/construction_001/local_matrix_solve.json"
-        raw = root.read_text(encoding="utf-8")
-        sample = json.loads(raw)
+    def test_archived_results_replay_without_a_worker(self):
         state = json.loads((ROOT / "state/workspace_construction.json").read_text(encoding="utf-8"))
-        pin = state["local_interface"]["verified_example"]
-        self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), pin["sha256_lf"])
-        self.assertEqual(sample["checked_out_revision"], pin["head"])
-        payload = sample["request_utf8"].encode()
-        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
-            audit = verify_result(payload, sample["receipt"])
-        self.assertEqual(audit, sample["offline_mathematical_check"])
-        self.assertEqual(audit["mathematical"], "PASS")
-        self.assertEqual(sample["receipt"]["output"], sample["independent_expected"])
+        integral = state["exact_kernel_expansion"]["normalized_antiderivative"]["verified_example"]
+        for pin in (state["local_interface"]["verified_example"], integral):
+            with self.subTest(path=pin["path"]):
+                raw = (ROOT / pin["path"]).read_text(encoding="utf-8")
+                self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), pin["sha256_lf"])
+                sample = json.loads(raw)
+                self.assertEqual(sample["checked_out_revision"], pin["head"])
+                payload = sample["request_utf8"].encode()
+                with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
+                    audit = verify_result(payload, sample["receipt"])
+                    if pin == integral:
+                        altered = copy.deepcopy(sample["receipt"])
+                        altered["output"]["coefficients"][0] = sample["changed_constant"]
+                        failed = verify_result(payload, altered)
+                        self.assertEqual(failed, sample["changed_constant_offline_check"])
+                        self.assertEqual((failed["byte_binding"], failed["mathematical"]), ("MATCH", "FAIL"))
+                self.assertEqual(audit, sample["offline_mathematical_check"])
+                self.assertEqual(audit["mathematical"], "PASS")
+                self.assertEqual(sample["receipt"]["output"], sample["independent_expected"])
 
     def test_cli_json_failure(self):
         r = subprocess.run([sys.executable,"-m","asc.local","run"], cwd=ROOT, input=b"{}", capture_output=True,

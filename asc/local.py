@@ -47,9 +47,15 @@ def discover():
     for name, (arguments, output) in SIGNATURES.items():
         family = name.split(".")[1]
         domain, method, guide = _FAMILIES[family]
-        capabilities.append({"id": name, "revision": "1", "domain": domain,
-                             "arguments": dict(zip(("a", "b"), arguments)), "output": output,
-                             "precision": "exact", "reference_method": method, "guide": guide})
+        descriptor = {"id": name, "revision": "1", "domain": domain,
+                      "arguments": dict(zip(("a", "b"), arguments)), "output": output,
+                      "precision": "exact", "reference_method": method, "guide": guide}
+        if name == "math.polynomial.integrate":
+            descriptor.update(description="Return the unique polynomial F with F′ = a and F(0) = 0.",
+                              normalization="F(0)=0", max_output_degree=32,
+                              reference_method="Zero constant plus integer derivative coefficient cross-products",
+                              output_limit_error="OUTPUT_LIMIT_EXCEEDED")
+        capabilities.append(descriptor)
     return {"schema_version": VERSION, "scope": "TRUSTED_LOCAL_DEVELOPER", "acceptance": "DEVELOPER_ONLY",
             "profiles": {"supervised": f"All {len(capabilities)} operations on verified Linux x86-64",
                          "reviewed-scalar": {"scope": "Seven fixed v0.1 request values on Linux and Windows x64",
