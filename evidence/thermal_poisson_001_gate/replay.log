@@ -1,0 +1,9 @@
+{"status":"VERIFIED","execution_authenticity":"UNKNOWN"}
+test_closed_form_source_and_signed_poisson_heat (tests.test_thermal_descriptor.ThermalDescriptorTests.test_closed_form_source_and_signed_poisson_heat) ... ok
+test_two_registered_instances_and_layout_guards (tests.test_thermal_descriptor.ThermalDescriptorTests.test_two_registered_instances_and_layout_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+OK
+{"cases": [{"cells_xy": [8, 4], "contact_left_to_right_W": -8.030245746691834, "continuum_error_K": 0.18903591682425258, "discrete_error_K": 5.684341886080802e-14, "left_out_W": 9.391304347826372, "max_cell_residual_W": 6.766809335090329e-14, "right_out_W": 1.0434782608696422, "total_source_W": 10.434782608695654}, {"cells_xy": [16, 4], "contact_left_to_right_W": -8.030245746691945, "continuum_error_K": 0.04725897920616262, "discrete_error_K": 5.684341886080802e-14, "left_out_W": 9.391304347826372, "max_cell_residual_W": 1.366962099069724e-13, "right_out_W": 1.043478260869506, "total_source_W": 10.434782608695654}, {"cells_xy": [32, 4], "contact_left_to_right_W": -8.030245746691508, "continuum_error_K": 0.011814744801483812, "discrete_error_K": 1.7053025658242404e-13, "left_out_W": 9.391304347826372, "max_cell_residual_W": 2.3141211169530607e-13, "right_out_W": 1.043478260869233, "total_source_W": 10.434782608695654}], "empirical_validation": "NOT_RUN", "orders": [1.9999999999969633, 2.000000000006941], "result_bytes": 12475, "status": "PASS"}
