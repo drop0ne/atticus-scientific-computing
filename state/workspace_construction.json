@@ -715,6 +715,28 @@
       "manifest": "evidence/debian_foundation_001/index.json"
     },
     "production_enabled": false,
-    "untrusted_execution": false
+    "untrusted_execution": false,
+    "premerge_failures": [
+      {
+        "revision": "89faf5347bb000ffb11282b7dc37c7c4974de687",
+        "foundation_run": 48107717813,
+        "linux_job": 147623920287,
+        "windows_job": 147623919464,
+        "criterion": "SDK_CATALOG_EXAMPLE_COVERAGE",
+        "observed": "Both platforms exercised 19 example IDs. The extended catalog contained 20.",
+        "correction": "Exercise all 20 IDs and 21 (ID, revision) pairs and compare them with discovery."
+      },
+      {
+        "revision": "71c9eae7950de29ddcbce971547f806faedb7aeb",
+        "foundation_run": 48107808196,
+        "linux_job": 147624229543,
+        "windows_foundation_job": 147624230130,
+        "windows_dedicated_job": 147624230087,
+        "linux_observation": "Child in a read wait before readiness; 3000 ms deadline exceeded.",
+        "windows_observation": "The catalog gate failed; the separate dedicated padded add exceeded 1000 ms, and the lifecycle section passed. Windows admission HOLD.",
+        "root_cause_of_deadlines": "UNKNOWN",
+        "production_enabled": false
+      }
+    ]
   }
 }

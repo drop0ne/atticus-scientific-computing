@@ -25,6 +25,11 @@ LAUNCHER = "/usr/bin/prlimit"
 PROBES = ("timeout", "memory", "flood", "io", "descendant", "environment")
 
 
+_BASE_SOURCES = ("asc/__init__.py", "asc/contracts.py", "asc/dev_arithmetic.py",
+                 "asc/dev_worker_child.py", "asc/dev_worker.py", "asc/evidence.py",
+                 "asc/registry.py", "asc/resources.py", "state/resource_policy.json", ".python-version")
+
+
 def _digest(path):
     with open(path, "rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -33,9 +38,7 @@ def _digest(path):
 def measure_identity(*, local_math=False, scalar_chain=False):
     """Hash the fixed local source closure, Python runtime, arithmetic modules and launcher."""
     root = CHILD.parents[1]
-    sources = ("asc/__init__.py", "asc/contracts.py", "asc/dev_arithmetic.py",
-               "asc/dev_worker_child.py", "asc/dev_worker.py", "asc/evidence.py",
-               "asc/registry.py", "asc/resources.py", "state/resource_policy.json", ".python-version")
+    sources = _BASE_SOURCES
     if local_math:
         sources += ("asc/local_kernel.py", "asc/dev_matrix.py", "asc/dev_matrix_check.py",
                     "asc/dev_polynomial.py", "asc/dev_definite_integral.py", "state/local_capabilities.json")
@@ -226,6 +229,43 @@ def _collect(proc, usage):
         pipe.close()
 
 
+def _read_fd(syscall):
+    """Extract only read(2)'s descriptor from the x86-64 procfs snapshot."""
+    words = syscall.split(maxsplit=2)
+    if len(words) < 2 or words[0] != "0" or len(words[1]) > 18:
+        return None
+    try:
+        fd = int(words[1], 0)
+    except ValueError:
+        return None
+    return fd if 3 <= fd <= 0x7fffffff else None
+
+
+def _read_target_label(directory, fd):
+    """Match only known public files; never open the file behind the procfs link."""
+    try:
+        target = os.readlink(directory / "fd" / str(fd))
+        if target == os.readlink("/proc/self/exe"):
+            return "CPYTHON_EXECUTABLE"
+    except OSError:
+        return "UNKNOWN"
+    if target == LAUNCHER:
+        return "RESOURCE_LAUNCHER"
+    for module in (math, fractions):
+        if target == getattr(module, "__file__", None):
+            return "STDLIB_" + module.__name__.upper()
+    libdir = sysconfig.get_config_var("LIBDIR")
+    if libdir:
+        for key in ("LDLIBRARY", "INSTSONAME"):
+            lib = sysconfig.get_config_var(key)
+            if lib and lib.startswith("libpython") and os.path.basename(lib) == lib and target == os.path.join(libdir, lib):
+                return "CPYTHON_SHARED_LIBRARY"
+    for name in _BASE_SOURCES:
+        if target == str(CHILD.parents[1] / name):
+            return "SOURCE_" + name.lstrip(".").upper().replace(".", "_").replace("/", "_").replace("-", "_")
+    return "UNKNOWN"
+
+
 def _bootstrap_readback(pid):
     """Snapshot the unreaped fixed diagnostic child, exporting no paths or syscall arguments."""
     directory = Path("/proc") / str(pid)
@@ -246,9 +286,17 @@ def _bootstrap_readback(pid):
                     values[key] = int(value.strip())
             elif key == "State" and value.split() and value.split()[0] in ("R", "S", "D", "T", "t", "Z", "X", "I"):
                 values["State"] = value.split()[0]
-    call = read("syscall").split(maxsplit=1)
+    syscall = read("syscall")
+    call = syscall.split(maxsplit=1)
     if call and (call[0] == "-1" or call[0].isascii() and call[0].isdecimal()):
         values["syscall_number"] = int(call[0])
+        if values["syscall_number"] == 0:
+            values["read_target"] = "UNKNOWN"
+            fd = _read_fd(syscall)
+            if fd is not None:
+                label = _read_target_label(directory, fd)
+                if label != "UNKNOWN" and _read_fd(read("syscall")) == fd:
+                    values["read_target"] = label
     wait = read("wchan").strip()
     for label in ("pipe", "futex", "nanosleep", "ep_poll", "filemap", "page", "wait", "schedule"):
         if label in wait:

@@ -6,6 +6,8 @@ R32 main was `fb98f1dcdd652e9f887226a6aa0af4991edd4270`. The R33 [exact changes]
 
 The [F1 trial](NUMERICAL_F1_TRIAL.md) installed a single pinned NumPy wheel into a temporary environment, verified its publication evidence, and checked six successful numerical results, 15 expected rejections and a changed vector. Debian userland regression and worker-control measurements are preserved separately from Ubuntu CI. The earlier Ubuntu deadline hit a pre-readiness read wait; its underlying cause is unknown. Deadlines and fail-closed behavior are retained. [Readiness and deployment evidence](DEBIAN_FOUNDATION.md)
 
+In early PR #35 CI the catalog advertised the definite integral but the all-operations example runner still exercised 19 IDs. Both Linux and Windows rejected incomplete coverage. The corrected runner checks one hand-derived case for every advertised (ID, revision) pair, including both general-solver revisions and the degree-32 integral. A subsequent Ubuntu attempt also hit the original cancellation deadline before readiness; the separate hosted Windows padded-add diagnostic missed its deadline while the lifecycle section passed. Neither failure accepted an output. [PR verification history](https://github.com/drop0ne/atticus-scientific-computing/pull/35)
+
 The next scientific work is bounded conditioning and scaling coverage and native execution-profile review. The analytic F2 entry case is defined in the roadmap. The Windows peer lab, production, reference-data and untrusted-execution holds remain active. Exact PR/merged revision evidence and the public checkpoint are recorded on the merged work packet.
 
 ## 2026-12-07 — ASC-DEV-001 / foundation proposal
