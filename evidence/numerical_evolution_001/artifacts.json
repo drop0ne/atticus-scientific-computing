@@ -1,0 +1,172 @@
+{
+  "numpy": {
+    "abi_tags": [
+      "cp314-cp314-manylinux_2_27_x86_64",
+      "cp314-cp314-manylinux_2_28_x86_64"
+    ],
+    "bundled_native_libraries": {
+      "numpy.libs/libscipy_openblas64_-4b78795a.so": {
+        "needed": [
+          "ld-linux-x86-64.so.2",
+          "libc.so.6",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "sha256": "ad494a874a8241624183202c0313c67605d648c3b3d6807d899bd6b350347472"
+      }
+    },
+    "bytes": 15718051,
+    "direct_elf_needed_union": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0",
+      "libscipy_openblas64_-4b78795a.so",
+      "libstdc++.so.6"
+    ],
+    "elf_objects": 20,
+    "filename": "numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "installed_inventory": {
+      "bytes": 52679992,
+      "files": 923,
+      "sha256": "05f6a55b278081084b212770dd07f21e7f5bb1a6280cc1b3ea7144f388f3c50d"
+    },
+    "name": "numpy",
+    "provenance_bytes": 10293,
+    "provenance_file": "evidence/numerical_f1_001/pypi_provenance.json",
+    "provenance_sha256": "aa32f4377b8fbd127376e04a23c79b84e405a35e13083868da13f89ba9dc646b",
+    "publisher": {
+      "environment": "pypi",
+      "kind": "GitHub",
+      "repository": "numpy/numpy-release",
+      "workflow": "wheels.yml"
+    },
+    "python_requires": ">=3.12",
+    "requires_dist_without_extras": [],
+    "sha256": "c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe",
+    "source_revision_reported_by_wheel": "afcbc6d21a88a7b59c5bfe115198e24ed51b3dae",
+    "url": "https://files.pythonhosted.org/packages/a4/1f/fcdce1061fba2bfb2e9bfda01fbd8132d5f7522a4f7c8e2b2f629d54ee38/numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "2.5.5",
+    "wheel_metadata_sha256": "b184c8d5951f32a8b8b080ff80744e0b80523783061402446a5dcaf52dc40bff",
+    "wheel_notice_sha256": {
+      "numpy-2.5.5.dist-info/licenses/LICENSE.txt": "8c3433f4b8b93e30a2b54a376ef8d0576a3e1e8d14b14eb288da0a75e0c99627",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9",
+      "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+      "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55",
+      "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9"
+    }
+  },
+  "scipy": {
+    "abi_tags": [
+      "cp314-cp314-manylinux_2_27_x86_64",
+      "cp314-cp314-manylinux_2_28_x86_64"
+    ],
+    "bundled_native_libraries": {
+      "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+        "needed": [
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libquadmath-96973f99-934c22de.so.0.0.0",
+          "libz.so.1"
+        ],
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+      },
+      "scipy.libs/libgfortran-83c28eba.so.5.0.0": {
+        "needed": [
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libquadmath-2284e583.so.0.0.0",
+          "libz.so.1"
+        ],
+        "sha256": "468e71e59e1d784821a76702e5ecd1e0dbcfc024499f74a552d1bea4b26f27ad"
+      },
+      "scipy.libs/libquadmath-2284e583.so.0.0.0": {
+        "needed": [
+          "libc.so.6",
+          "libm.so.6"
+        ],
+        "sha256": "a9307bbaa353623fa014e8b682d50c4629f5e5c7d61daa9a8652f7d165cd421a"
+      },
+      "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+        "needed": [
+          "libc.so.6",
+          "libm.so.6"
+        ],
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+      },
+      "scipy.libs/libscipy_openblas-5f890258.so": {
+        "needed": [
+          "ld-linux-x86-64.so.2",
+          "libc.so.6",
+          "libgfortran-040039e1-0352e75f.so.5.0.0",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "sha256": "2a5b4c1a6311873c59132b2ceaaf3c26258a17350b7cd27ea8782a47e3322981"
+      }
+    },
+    "bytes": 35329183,
+    "direct_elf_needed_union": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libgfortran-040039e1-0352e75f.so.5.0.0",
+      "libgfortran-83c28eba.so.5.0.0",
+      "libm.so.6",
+      "libpthread.so.0",
+      "libquadmath-2284e583.so.0.0.0",
+      "libquadmath-96973f99-934c22de.so.0.0.0",
+      "libscipy_openblas-5f890258.so",
+      "libstdc++.so.6",
+      "libz.so.1"
+    ],
+    "elf_objects": 111,
+    "filename": "scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "installed_inventory": {
+      "bytes": 111739384,
+      "files": 1431,
+      "sha256": "db188a30cec8b30622b09d4553b640b1ef64c8c1a6fd64fbc04dc3591a746f5f"
+    },
+    "name": "scipy",
+    "provenance_bytes": 10100,
+    "provenance_file": "evidence/numerical_evolution_001/scipy_pypi_provenance.json",
+    "provenance_sha256": "22e39838b244a83cdeb968357f5c2455264564f3c86bb49dc6a3aded1f4a9dac",
+    "publisher": {
+      "environment": "pypi",
+      "kind": "GitHub",
+      "repository": "scipy/scipy-release",
+      "workflow": "wheels.yml"
+    },
+    "python_requires": ">=3.12",
+    "requires_dist_without_extras": [
+      "numpy<2.8,>=2.0.0"
+    ],
+    "sha256": "ac0333bdf38309aa3dcbe7e3fa7ea29e7a2c37c6ea306a757b700ded8e4596ad",
+    "source_revision_reported_by_wheel": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+    "url": "https://files.pythonhosted.org/packages/6b/89/2a844506d49651e9aa1af6ef95b6bd8031cb1d5a4375edec6155037e04cf/scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "1.18.1",
+    "wheel_metadata_sha256": "6d1ebfbce110009e25e8249fea05e21c0449735144e9bd8df1a52931f957c1ea",
+    "wheel_notice_sha256": {
+      "scipy-1.18.1.dist-info/LICENSE.txt": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea",
+      "scipy/_lib/_uarray/LICENSE": "c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4",
+      "scipy/fft/_duccfft/LICENSE.md": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789",
+      "scipy/integrate/LICENSE_DOP": "ed9bf58c6d74d3fad9d92d1d67d9bff8141d8ab60de784516b0711364fd43357",
+      "scipy/spatial/qhull_src/COPYING_QHULL.txt": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d"
+    }
+  }
+}

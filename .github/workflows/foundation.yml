@@ -96,6 +96,34 @@ jobs:
       - name: Resume report
         run: python tools/resume.py
 
+  numerical-foundations:
+    name: Fixed Linux numerical foundations and time evolution
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Record tested revision
+        run: git rev-parse HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: .python-version
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+      - name: Create the locked numerical environment
+        run: python -I -B tools/prepare_numerical_evolution.py --venv "$RUNNER_TEMP/numerical-venv" --output "$RUNNER_TEMP/science-prep.json"
+      - name: Execute fixed scientific and control fixtures
+        run: |
+          python -I -B tools/numerical_cycle.py run --directory "$RUNNER_TEMP/science" --python "$RUNNER_TEMP/numerical-venv/bin/python" --preparation "$RUNNER_TEMP/science-prep.json"
+          python -I -B tools/numerical_cycle.py verify --directory "$RUNNER_TEMP/science" --revision "$(git rev-parse HEAD)"
+      - name: Preserve available numerical receipts
+        if: ${{ !cancelled() }}
+        run: python -I -B tools/numerical_cycle.py emit --directory "$RUNNER_TEMP/science"
+
   windows-failure-audit:
     name: Windows failure-audit calibration
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository

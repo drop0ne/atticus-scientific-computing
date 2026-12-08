@@ -1,0 +1,162 @@
+"""Run or replay the fixed R34 Linux numerical fixtures in a reviewed source checkout."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+OPERATIONS = ("controls", "dense", "evolution", "sparse")
+FILES = ("preparation.json", "controls.json", "dense.json", "evolution.json", "sparse.json", "startup.json")
+MAX_CAPTURE_BYTES = 2 * 1024 * 1024
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def identity(path):
+    size = path.stat().st_size
+    if not 0 < size <= MAX_CAPTURE_BYTES:
+        raise ValueError(f"capture size out of bounds: {path.name}")
+    return {"bytes": size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def read(path):
+    identity(path)
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("duplicate capture field")
+        return obj
+
+    def nonfinite(number):
+        raise ValueError("nonfinite capture field")
+
+    return json.loads(path.read_bytes(), object_pairs_hook=unique, parse_constant=nonfinite)
+
+
+def run_tool(name, *args, python=sys.executable):
+    subprocess.run([python, "-I", "-B", ROOT / "tools" / name, *args], cwd=ROOT, check=True)
+
+
+def verify_operation(directory, op, revision):
+    """Bind the expected operation and verify native evidence before replaying its mathematics."""
+    path = directory / (op + ".json")
+    receipt = read(path)
+    if (receipt.get("status") != "PASS" or receipt.get("operation") != op or
+            receipt.get("source", {}).get("revision") != revision):
+        raise ValueError(f"wrong disposition, operation or producer: {op}")
+    run_tool("run_native_science.py", "--verify", path, "--revision", revision)
+    if op == "controls":
+        return
+    verifier = {"dense": "verify_dense_scaled.py", "evolution": "verify_time_evolution.py",
+                "sparse": "verify_sparse_stencil.py"}[op]
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp) / "result.json"
+        raw.write_text(json.dumps(receipt["result"], allow_nan=False), encoding="utf-8")
+        run_tool(verifier, raw)
+
+
+def verify(directory, revision):
+    """Check original bytes, producer tree and all scientific and control verifiers."""
+    if not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("expected a full producer commit")
+    manifest = read(directory / "manifest.json")
+    tree = git("rev-parse", revision + "^{tree}")
+    # Verifier programs are taken from the independently obtained producer checkout.
+    if (git("rev-parse", "HEAD^{tree}") != tree or git("status", "--porcelain", "--untracked-files=normal",
+            "--", "asc", "tools", "trials", "requirements") or
+            set(manifest) != {"schema", "revision", "tree", "system", "architecture", "captures",
+                              "ordinary_dispatch", "execution_authenticity_on_replay"} or
+            (manifest["system"], manifest["architecture"]) != ("Linux", "x86_64") or
+            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-1" or manifest.get("revision") != revision or
+            manifest.get("tree") != tree or manifest.get("ordinary_dispatch") is not False or
+            manifest.get("execution_authenticity_on_replay") != "UNKNOWN" or
+            manifest.get("captures") != {name: identity(directory / name) for name in FILES}):
+        raise ValueError("producer, source checkout, capture or admission mismatch")
+    run_tool("prepare_numerical_evolution.py", "--verify", directory / FILES[0], "--revision", revision)
+    for op in OPERATIONS:
+        verify_operation(directory, op, revision)
+    startup = read(directory / "startup.json")
+    if startup.get("checkout_revision") != revision or startup.get("source_paths_clean") is not True:
+        raise ValueError("startup observation producer mismatch")
+    run_tool("measure_runtime_startup.py", "--verify", directory / "startup.json", "--revision", revision)
+    return manifest
+
+
+def run(directory, python, prep):
+    """Run the fixed sequence and preserve partial captures on any failed gate."""
+    if git("status", "--porcelain", "--untracked-files=normal"):
+        raise ValueError("a clean producer checkout is required")
+    directory.mkdir(parents=True, exist_ok=False)
+    revision = git("rev-parse", "HEAD")
+    shutil.copyfile(prep, directory / "preparation.json")
+    run_tool("prepare_numerical_evolution.py", "--verify", directory / "preparation.json", "--revision", revision,
+             "--check-environment", python)
+    for op in OPERATIONS:
+        path = directory / (op + ".json")
+        run_tool("run_native_science.py", "--python", python, "--operation", op, "--output", path)
+        verify_operation(directory, op, revision)
+    run_tool("measure_runtime_startup.py", "--output", directory / "startup.json", python=python)
+    manifest = {
+        "schema": "ASC-NUMERICAL-CYCLE-1", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
+        "system": platform.system(), "architecture": platform.machine(),
+        "captures": {name: identity(directory / name) for name in FILES},
+        "ordinary_dispatch": False, "execution_authenticity_on_replay": "UNKNOWN",
+    }
+    with (directory / "manifest.json").open("x", encoding="ascii") as stream:
+        json.dump(manifest, stream, sort_keys=True, indent=2)
+        stream.write("\n")
+    return manifest
+
+
+def emit(directory):
+    """Publish lossless bounded fragments for independent recovery from CI job logs."""
+    for name in (*FILES, "manifest.json"):
+        path = directory / name
+        if not path.exists():
+            continue
+        info = identity(path)
+        packed = gzip.compress(path.read_bytes(), mtime=0)
+        print("ASC_R34_FILE", name, info["bytes"], info["sha256"], len(packed))
+        for offset in range(0, len(packed), 3072):
+            print("ASC_R34_PART", name, offset // 3072,
+                  base64.b64encode(packed[offset:offset + 3072]).decode("ascii"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for command in ("run", "verify", "emit"):
+        sub = commands.add_parser(command, allow_abbrev=False)
+        sub.add_argument("--directory", type=Path, required=True)
+        if command == "run":
+            sub.add_argument("--python", type=Path, required=True, help="prepared interpreter; preserve venv symlink")
+            sub.add_argument("--preparation", type=Path, required=True)
+        if command == "verify":
+            sub.add_argument("--revision", required=True)
+    args = parser.parse_args()
+    directory = args.directory.resolve()
+    if args.command == "emit":
+        emit(directory)
+        return
+    start = time.perf_counter_ns()
+    if args.command == "run":
+        manifest = run(directory, args.python.absolute(), args.preparation)
+    else:
+        manifest = verify(directory, args.revision)
+    print(json.dumps({"command": args.command, "status": "PASS", "elapsed_ns": time.perf_counter_ns() - start,
+                      "revision": manifest["revision"], "captures": manifest["captures"]}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

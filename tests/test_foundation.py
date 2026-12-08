@@ -236,6 +236,23 @@ class FoundationTests(unittest.TestCase):
         self.mutate("workspace_construction.json",
                     lambda d: d["scientific_foundations"]["numerical_dense_trial"].update(fixed_fixture_only=False))
 
+    def test_numerical_cycle_preserves_dispatch_and_physical_holds(self):
+        for changed in ({"profile_admission": "ACCEPTED"}, {"ordinary_dispatch": True},
+                        {"physical_heat_simulation": True}, {"debian_booted_kernel": "PASS"}):
+            with self.subTest(changed=changed):
+                self.mutate("workspace_construction.json", lambda d: d["numerical_cycle"].update(changed))
+
+    def test_numerical_cycle_original_capture_bytes(self):
+        root = ROOT / "evidence/numerical_cycle_001"
+        construction = json.loads((ROOT / "state/workspace_construction.json").read_bytes())
+        pin = construction["numerical_cycle"]["evidence"]
+        manifest = json.loads((root / "manifest.json").read_bytes())
+        self.assertEqual(manifest["revision"], pin["producer_revision"])
+        for name, item in {**manifest["captures"], "manifest.json": pin}.items():
+            data = (root / name).read_bytes()
+            self.assertEqual(len(data), item["bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), item["sha256"])
+
     def test_hand_derived_examples_cover_every_advertised_revision(self):
         from asc.local import discover
         from run_local_math_examples import examples

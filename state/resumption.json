@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R33",
+  "checkpoint_id": "ASC-CP-20261208-R34",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,13 +57,14 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R32.json",
-    "drive_id": "1MZIX7CzoWxnf8_u6N1c0ZEK6dO_mb61C",
-    "bytes": 5964,
-    "sha256": "abde38ec6dc862d1d39813a6152f810bb9aa388b6c494287079d0a8675c4b73f",
-    "digest_scope": "SHA-256 of original downloaded public machine record",
-    "main": "fb98f1dcdd652e9f887226a6aa0af4991edd4270",
-    "disposition": "MERGED_VERIFIED"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R33.json",
+    "drive_id": "15d3DYEKhkKHquITUDyKjHsOO5a1-Svbc",
+    "bytes": 97828,
+    "sha256": "886a3bb2a53470e51983faefda0d51659a10cafe83598fc30f3f5a6c40bdeec3",
+    "digest_scope": "SHA-256 of downloaded original machine checkpoint",
+    "main": "c331f6646be66d9dfba2971770dc938659e58d76",
+    "disposition": "MERGED_VERIFIED",
+    "recovery_erratum": "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md"
   },
   "bootstrap": [
     "README.md",
@@ -236,7 +237,14 @@
         "state/scientific_roadmap.json",
         "docs/NUMERICAL_F1_TRIAL.md",
         "docs/SCALAR_CHAIN_TRIAL.md",
-        "docs/DEBIAN_FOUNDATION.md"
+        "docs/DEBIAN_FOUNDATION.md",
+        "docs/NUMERICAL_CYCLE.md",
+        "docs/SCALED_DENSE_TRIAL.md",
+        "docs/TIME_EVOLUTION_TRIAL.md",
+        "docs/SPARSE_STENCIL_TRIAL.md",
+        "docs/R34_RUNTIME_QUALIFICATION.md",
+        "docs/NUMERICAL_EVOLUTION_DEPENDENCIES.md",
+        "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -247,23 +255,23 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "R33 exposes the normalized inconsistency witness at solve_general revision 2 and a scalar exact definite integral through ASC-LOCAL-1. Revision 1 remains available. Continue F1 numerical profile evaluation.",
+      "progress": "R34 runs scaled dense and sparse numerical fixtures and scalar/vector adaptive time evolution using independently replayed synthetic references. The native numerical profile remains restricted to fixed trusted fixtures.",
       "remaining": [
-        "Extend tested numerical trial coverage for dense and sparse representation, conditioning/error and resource controls before general numerical dispatch.",
-        "Prepare the F2 bounded initial-value benchmark after its applicable F1 precision, verification and execution gates.",
-        "Independently authenticate sources and resolve rights, transformations, uncertainty and applicability.",
-        "External Lean/Z3 receipts and actual model-specific verification remain open."
+        "Prepare the constant-property one-dimensional heat fixture from the specified sine mode and independently refine time and space.",
+        "Evaluate a bounded physical-state execution profile, units, deterministic failure, storage, conditioning and scientific applicability for S1.",
+        "Independently qualify a booted Debian target when available. Preserve Windows routed evidence and dependency holds.",
+        "External model, dataset, rights and formal-proof acceptance continue separately."
       ],
       "parallel_developer_benchmark": "R31 archive retained. Replay that report at its producer; R33 extends the same benchmark to the new contracts.",
       "local_receipt": "evidence/research_reuse_002/local.json",
       "next_subtask": {
-        "id": "ASC-SCI-F1",
-        "status": "IN_PROGRESS",
+        "id": "ASC-SCI-S1",
+        "status": "READY_TO_CONSTRUCT_FIXED_BENCHMARK",
         "deliverables": [
-          "Independently repeat the fixed dense binary64 trial; review numerical resource and native dependency admission before accepting user inputs.",
-          "Compare forward error, backward error and condition estimates across a bounded family of scaled systems; document deterministic singular and ill-conditioned outcomes."
+          "Bounded dimensional 1D diffusion fixture with explicit initial/boundary conditions.",
+          "Independent semi-discrete and continuum comparisons, spatial/temporal refinement and balance evidence."
         ],
-        "scope": "Fixed synthetic numerical trial. Numerical backend dispatch and production remain held."
+        "scope": "Fixed synthetic benchmark development. Physical calculation and acceptance still outstanding."
       }
     },
     {
@@ -499,8 +507,8 @@
     "guide": "docs/SCIENTIFIC_ROADMAP.md",
     "priority": "LINUX_FIRST",
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
-    "next_stage": "ASC-SCI-F1",
+    "next_stage": "ASC-SCI-S1",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#scientific_foundations"
+    "evidence": "state/workspace_construction.json#numerical_cycle"
   }
 }
