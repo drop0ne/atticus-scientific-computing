@@ -46,6 +46,18 @@ class InterfaceReplayTests(unittest.TestCase):
             with self.subTest(defect=defect), self.assertRaises(ValueError):
                 verify(bad)
 
+    def test_swapped_physical_materials_with_authentic_metadata_and_end_powers(self):
+        bad = copy.deepcopy(self.results["interface_space_1"])
+        # Reversing both equal-length layers preserves total resistance, the end
+        # temperatures and both end powers. Reflect the steady profile about
+        # its mean end temperature to obtain precisely the swapped-material field.
+        field = bad["steady_temperature"]
+        ny, nx = field["shape"]
+        original = field["values"]
+        field["values"] = [293.15 + 308.15 - original[j*nx + (nx-1-i)] for j in range(ny) for i in range(nx)]
+        with self.assertRaisesRegex(ValueError, "steady cell temperatures"):
+            verify(bad)
+
     def test_contact_discontinuity_and_balanced_field_changes(self):
         for key in ("temperature","contact_temperature","steady_temperature","interval_mean_temperature"):
             bad = copy.deepcopy(self.results["interface_space_1"])
