@@ -47,6 +47,8 @@ def report():
             "numerical_cycle": construction["numerical_cycle"],
             "heat_benchmark": construction["heat_benchmark"],
             "spatial_heat": construction["spatial_heat"],
+            "nonseparable_copula": construction["nonseparable_copula"],
+            "verified_predecessor": resumption["verified_continuation"],
             "interface_statistics": construction["interface_statistics"],
             "accepted_synthetic_slices": resumption["accepted_slices"],
             "statistical_direction": resumption["supplementary_roadmap"],

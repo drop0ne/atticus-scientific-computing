@@ -1,5 +1,15 @@
 # Developer log
 
+## December 8, 2026 — R38 nonseparable conduction and Gaussian dependence
+
+R38 resumed from verified PR #41 main `1e9254bc742764a75a9e5d6b942a87bd65aa891a`. Debian 13.7 userland on a shared kernel produced the 37-file scientific cycle at `7012cc263ebfdecca0b1b8062a742dfff79f2d69`. Independent replay checked 3,312 cell temperatures across six partitions. The finest spatial error was 0.0390849 K, and final power on the individual contact strips ranged from −0.382953 to +0.927913 W on that grid. The maximum fully discrete temperature difference over the study was 1.71 × 10⁻¹³ K. [R38 archive](../evidence/nonseparable_copula_001/manifest.json) · [Heat model and verification](NONSEPARABLE_HEAT.md)
+
+Each of the three Gaussian cases retained 512 paired draws. The observed joint median quadrant fractions were 0.11328, 0.21094 and 0.40039 against analytic references of 0.11503, 0.25000 and 0.38497. All twelve simultaneous checks passed the registered family budget, as did the fixed stream restart checks. The original R37 synthetic scoring and four-tick simulation retain their separate acceptance. [Copula results and restart](GAUSSIAN_COPULA.md) · [R37 evidence](../evidence/interface_statistics_001/manifest.json)
+
+The local platform survey found no available VM monitor, guest kernel or reusable guest media. The system had MPI but lacked DOLFINx, PETSc Python bindings and the form stack. Independently booted Debian, native FEM and offline Windows peer qualification remain open. [Platform inventory](../evidence/r38_platform_availability/local.json)
+
+The same R38 producer built identical 190,063-byte wheels. Its first qualification attempt through an interpreter alias failed in ensurepip before installation. The resolved standard-GIL 3.14.10 interpreter completed offline install, all 21 contracts and uninstall. [Package attempts](../evidence/r38_linux_devkit_001/attempts.json) · [Qualification](../evidence/r38_linux_devkit_001/qualification.json)
+
 ## December 8, 2026 — R37 material interfaces, statistical foundations and Linux installation
 
 Construction resumed from main `391c278942d9d762ea395c3501d2ee81ab6ad929`. The interface benchmark preregistered material conductivities, capacities, forcing, contact and boundary data, refinement and refusal cases. The computed cell-centered histories support separate material and specimen energy balances. The two observed spatial orders were 1.84 and 1.96, and both temporal orders were 2.00. After the interface gate passed, the second fixed problem used the versioned descriptor to solve steady conduction with unequal material sources. Its finest grid generated 10.43 W, carried 9.39 W outward on the left and 1.04 W outward on the right. [Interface entry gate](../evidence/interface_gate_001/verification.json) · [Poisson calculation](THERMAL_POISSON.md)

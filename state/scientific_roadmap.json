@@ -144,7 +144,7 @@
     {
       "id": "ASC-SCI-S2",
       "title": "Spatial PDE and finite element modeling",
-      "status": "VERIFIED_FIXED_LAYERED_TRANSIENT_AND_POISSON",
+      "status": "VERIFIED_FIXED_NONSEPARABLE_LAYERED_TRANSIENT",
       "depends_on": [
         "ASC-SCI-S1"
       ],
@@ -168,8 +168,10 @@
         "ASC-S2-THERMAL-INTERFACE-1",
         "ASC-S2-RESISTANCE-POISSON-1"
       ],
-      "latest_evidence": "state/workspace_construction.json#interface_statistics",
-      "next_work": "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion."
+      "latest_evidence": "state/workspace_construction.json#nonseparable_copula",
+      "next_work": "Preregister a face-aligned two-material transient with unequal thermal diffusivities. Derive independent coupled interface and time-evolution references before implementing the fixed solve.",
+      "previous_evidence": "state/workspace_construction.json#interface_statistics",
+      "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1"
     },
     {
       "id": "ASC-SCI-S3",
