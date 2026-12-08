@@ -17,6 +17,7 @@ def report():
     state = load("development.json")
     tasks = load("tasks.json")["tasks"]
     resumption = load("resumption.json")
+    construction = load("workspace_construction.json")
     next_packet = next(p for p in resumption["packets"] if p["id"] == resumption["next_packet"])
     return {"revision": git(["rev-parse", "HEAD"]), "branch": git(["rev-parse", "--abbrev-ref", "HEAD"]),
             "worktree": git(["status", "--porcelain"]), "counts": counts,
@@ -34,9 +35,10 @@ def report():
             "windows_appcontainer_scope": state["windows_appcontainer_scope"],
             "windows_python_arithmetic_scope": state["windows_python_arithmetic_scope"],
             "windows_control_trial": state["windows_control_trial"],
-            "windows_network_calibration": load("workspace_construction.json")["windows_network_calibration"],
-            "windows_network_verification": load("workspace_construction.json")["windows_network_verification"],
-            "local_interface": load("workspace_construction.json")["local_interface"],
+            "windows_network_calibration": construction["windows_network_calibration"],
+            "windows_network_verification": construction["windows_network_verification"],
+            "windows_default_deny_profile": construction["windows_default_deny_profile"],
+            "local_interface": construction["local_interface"],
             "local_capability_registry": state["local_capability_registry"],
             "developer_arithmetic_status": state["developer_arithmetic_status"],
             "result_contract_status": state["result_contract_status"],
@@ -44,7 +46,7 @@ def report():
             "reference_data_status": state["reference_data_status"],
             "reference_acceptance_status": load("reference_acceptance.json")["status"],
             "reference_artifact_trial_status": state["reference_artifact_trial_status"],
-            "workspace_construction": {"id": load("workspace_construction.json")["id"], "status": load("workspace_construction.json")["status"], "path": state["workspace_construction_registry"]},
+            "workspace_construction": {"id": construction["id"], "status": construction["status"], "path": state["workspace_construction_registry"]},
             "next_proposed_task": state["next_task"], "next_work_packet": next_packet,
             "checkpoint_id": resumption["checkpoint_id"], "baseline_evidence": resumption["baseline"],
             "work_packets": resumption["packets"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],

@@ -233,6 +233,7 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(result["authority"], "NOT_INFERRED")
         self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
         self.assertTrue(result["outstanding_tasks"])
+        self.assertEqual(result["windows_default_deny_profile"]["admission"], "HOLD")
         self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-006A")
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)

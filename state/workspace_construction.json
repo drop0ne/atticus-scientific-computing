@@ -521,6 +521,8 @@
       "first_execution_sha256_lf": "96775edec67234a4be1d27f6d84d8d88a4d1d9b753c0b61cc1016bbb16f0339b",
       "first_padded_add_receipt": "evidence/construction_001/windows_default_profile_first_padded_add.json",
       "first_padded_add_sha256_lf": "c043c43717ce14eaeda14a8e8b5043cbb3aeb908e024ad4c2c09449b1cd9e69a",
+      "mandatory_integrity_evidence": "evidence/construction_001/windows_default_profile_handle_trial.json",
+      "mandatory_integrity_sha256_lf": "4bc81784b34f1d5dfebab8471d8dea8a468a1812e388d6a272ab11cb6c5e777e",
       "routed_measurements": "NOT_RUN"
     }
   }

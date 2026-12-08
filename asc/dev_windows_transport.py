@@ -339,7 +339,7 @@ def _corroborate_loopback(row, port, executable):
         row["network"] = "IPV4_LOOPBACK_WFP_BLOCK_OBSERVED"
 
 
-def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row, *, guardian=None):
+def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row, *, guardian=None, inspect_suspended=None):
     limits, obs, usage = row["limits"], row["observations"], row["usage"]
     start = time.monotonic_ns()
     deadline = start + limits["wall_time_ms"] * 1_000_000
@@ -362,6 +362,9 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row, *, g
                 manifest = staged.identity["files_sha256"]
                 row["identity"].update(child_sha256=manifest["asc/dev_windows_default_child.py"],
                                        backend_sha256=manifest["asc/dev_arithmetic.py"])
+                if inspect_suspended is None:
+                    raise container._Unavailable("DEFAULT_SUSPENDED_CANARY_UNVERIFIED")
+                inspect_suspended(proc)
                 guardian.before_resume(staged, row["filter_control"], row)
             obs["resume_utc_ns"] = time.time_ns()
 

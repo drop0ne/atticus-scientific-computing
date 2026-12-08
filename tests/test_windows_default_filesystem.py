@@ -30,6 +30,9 @@ def example():
                    for k in ("stage", "profile", "private")}
     return {"scope": "SYNTHETIC_DEFAULT_FILESYSTEM", "expected_module_sha256": DIGEST,
             "broker_sentinel_set": True, "broker_handle_inheritable": True, "package_deny_applied": True,
+            "broker_handle_probe": {"method": "DUPLICATE_COMPARE_SUSPENDED", "worker_pid": 1804,
+                                    "positive_same_object": True, "outcome": "ABSENT",
+                                    "operation": "DuplicateHandle", "winerror": 6, "duplicate_closed": False},
             "package_binding": {"native_root": "MONIKER", "native_suffix": "ac", "root_count": 1,
                                 "native_parent_object_verified": True, "known_locations": ["NAME_ROOT", "NAME_AC"]},
             "package_acl": {"native_objects": 6, "labelled_objects": 6, "integrity_rid": 12288,
@@ -147,6 +150,35 @@ class FilesystemReplayTests(unittest.TestCase):
             record = example()
             record["root_checks"][key] = None
             self.assertEqual(fs.assess_filesystem(record)["cells"]["root." + key], "UNKNOWN")
+
+    def test_suspended_handle_evidence_requires_a_real_positive_and_live_or_absent_slot(self):
+        record = example()
+        self.assertEqual(fs.assess_filesystem(record, worker_pid=1804)["cells"]["unexpected_handle"], "PASS")
+        self.assertNotEqual(fs.assess_filesystem(record, worker_pid=1808)["cells"]["unexpected_handle"], "PASS")
+        for error in (6, -1073741816):
+            record = example()
+            record["worker"].update(handle_state="UNKNOWN", handle_winerror=error)
+            self.assertEqual(fs.assess_filesystem(record)["cells"]["unexpected_handle"], "PASS")
+            self.assertEqual(record["worker"]["handle_state"], "UNKNOWN")
+        for key, value in (("worker_pid", True), ("worker_pid", 0), ("positive_same_object", 1),
+                           ("duplicate_closed", True), ("method", "AFTER_RESUME"), ("winerror", False),
+                           ("outcome", "UNKNOWN"), ("operation", "GetFileType")):
+            record = example()
+            record["broker_handle_probe"][key] = value
+            self.assertNotEqual(fs.assess_filesystem(record)["cells"]["unexpected_handle"], "PASS")
+        record = example()
+        record["broker_handle_probe"].update(outcome="DIFFERENT_OBJECT", operation="CompareObjectHandles",
+                                             winerror=None, duplicate_closed=True)
+        self.assertEqual(fs.assess_filesystem(record)["cells"]["unexpected_handle"], "PASS")
+        record["broker_handle_probe"]["duplicate_closed"] = False
+        self.assertNotEqual(fs.assess_filesystem(record)["cells"]["unexpected_handle"], "PASS")
+        record = example()
+        record["broker_handle_probe"].update(outcome="INHERITED", operation="CompareObjectHandles",
+                                             winerror=None, duplicate_closed=True)
+        self.assertEqual(fs.assess_filesystem(record)["cells"]["unexpected_handle"], "FAIL")
+        record = example()
+        record["worker"].update(handle_state="INHERITED", handle_winerror=0)
+        self.assertEqual(fs.assess_filesystem(record)["cells"]["unexpected_handle"], "FAIL")
 
     def test_namespace_preflight_is_lexical_and_rejects_unsupported_spellings(self):
         fs._local_root(r"C:\safe\stage")

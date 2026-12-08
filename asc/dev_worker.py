@@ -126,7 +126,7 @@ def _check_math(request, output):
     return False
 
 
-def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None):
+def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None, memory_bytes=None):
     """Bound both output pipes together. Kill before reaping on every failure."""
     stdout = bytearray()
     with selectors.DefaultSelector() as channels:
@@ -163,13 +163,17 @@ def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None):
                             return stdout, "OUTPUT_LIMIT_EXCEEDED"
                         if started is not None and stdout.count(b"\n") >= 2:
                             # The normal ready frame precedes the fixed probe's acknowledgement.
-                            _, frame, _ = stdout.split(b"\n", 2)
+                            first, frame, _ = stdout.split(b"\n", 2)
                             try:
+                                hello = json.loads(first, object_pairs_hook=unique_object)
+                                _validate_ready(hello, memory_bytes)
                                 ack = json.loads(frame, object_pairs_hook=unique_object)
-                            except (ValueError, UnicodeError, RecursionError):
+                            except (KeyError, OSError, TypeError, ValueError, RecursionError):
                                 return stdout, "INVALID_WORKER_RECORD"
                             if ack != {"probe_started": "timeout", "request_sha256": hashlib.sha256(payload).hexdigest()}:
                                 return stdout, "INVALID_WORKER_RECORD"
+                            if time.monotonic_ns() >= deadline:
+                                return stdout, "DEADLINE_EXCEEDED"
                             started.set()
                             started = None
                         continue
@@ -200,6 +204,37 @@ def _collect(proc, usage):
                  user_cpu_s=measured.ru_utime, system_cpu_s=measured.ru_stime)
     for pipe in (proc.stdin, proc.stdout, proc.stderr):
         pipe.close()
+
+
+def _bootstrap_readback(pid):
+    """Snapshot the unreaped fixed diagnostic child, exporting no paths or syscall arguments."""
+    directory = Path("/proc") / str(pid)
+
+    def read(name):
+        try:
+            with (directory / name).open("rb") as stream:
+                return stream.read(16384).decode("ascii", errors="replace")
+        except OSError:
+            return ""
+
+    values = {}
+    for name in ("status", "io"):
+        for line in read(name).splitlines():
+            key, _, value = line.partition(":")
+            if key in ("Threads", "NoNewPrivs", "Seccomp", "Seccomp_filters", "rchar", "wchar", "syscr", "syscw"):
+                if value.strip().isascii() and value.strip().isdecimal():
+                    values[key] = int(value.strip())
+            elif key == "State" and value.split() and value.split()[0] in ("R", "S", "D", "T", "t", "Z", "X", "I"):
+                values["State"] = value.split()[0]
+    call = read("syscall").split(maxsplit=1)
+    if call and (call[0] == "-1" or call[0].isascii() and call[0].isdecimal()):
+        values["syscall_number"] = int(call[0])
+    wait = read("wchan").strip()
+    for label in ("pipe", "futex", "nanosleep", "ep_poll", "filemap", "page", "wait", "schedule"):
+        if label in wait:
+            values["wait_class"] = label
+            break
+    return values
 
 
 def _run(kind, payload, cancel, started=None):
@@ -236,6 +271,9 @@ def _run(kind, payload, cancel, started=None):
     if cancel is not None and cancel.is_set():
         record.update(status="CANCELLED", code="CANCELLED")
         return record
+    # Even the executable's first page cannot be mapped under this RLIMIT_AS.
+    if limits["memory_bytes"] < os.sysconf("SC_PAGE_SIZE"):
+        return record
     start = time.monotonic_ns()
     deadline = start + 1_000_000 * limits["wall_time_ms"]
     memory = str(limits["memory_bytes"])
@@ -255,7 +293,10 @@ def _run(kind, payload, cancel, started=None):
         return record
     usage["worker_pid"] = proc.pid
     try:
-        stdout, failure = _exchange(proc, payload, deadline, limits["result_bytes"], cancel, usage, started)
+        stdout, failure = _exchange(proc, payload, deadline, limits["result_bytes"], cancel, usage,
+                                    started, limits["memory_bytes"])
+        if started is not None and failure == "DEADLINE_EXCEEDED" and not usage["stdout_bytes"]:
+            usage["pre_ready_readback"] = _bootstrap_readback(proc.pid)
     finally:
         _collect(proc, usage)
         usage["wall_ns"] = time.monotonic_ns() - start

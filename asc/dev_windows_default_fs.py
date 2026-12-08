@@ -433,7 +433,79 @@ def _verdict(value):
     return "FAIL" if value is False else "UNKNOWN"
 
 
-def assess_filesystem(record, *, module_sha256=None):
+def _suspended_canary(proc, canary, evidence):
+    """Inspect the one synthetic handle slot before the actual worker can execute."""
+    kernel = ct.WinDLL("kernel32", use_last_error=True, winmode=0x800)
+    compare = ct.WinDLL("kernelbase", use_last_error=True, winmode=0x800).CompareObjectHandles
+    h, dword = ct.c_void_p, ct.c_uint32
+    compare.argtypes, compare.restype = [h, h], ct.c_int32
+    kernel.GetCurrentProcess.argtypes, kernel.GetCurrentProcess.restype = [], h
+    kernel.GetProcessId.argtypes, kernel.GetProcessId.restype = [h], dword
+    kernel.CloseHandle.argtypes, kernel.CloseHandle.restype = [h], ct.c_int32
+    duplicate = kernel.DuplicateHandle
+    duplicate.argtypes, duplicate.restype = [h, h, h, ct.POINTER(h), dword, ct.c_int32, dword], ct.c_int32
+    current = kernel.GetCurrentProcess()
+    pid = kernel.GetProcessId(proc.handle)
+    if not pid or pid != proc.pid:
+        raise container._Unavailable("FILESYSTEM_SUSPENDED_PID_UNVERIFIED")
+    evidence.update(method="DUPLICATE_COMPARE_SUSPENDED", worker_pid=pid, positive_same_object=False,
+                    operation="DuplicateHandle", outcome="UNKNOWN", winerror=None, duplicate_closed=False)
+    # The reference is the live, inheritable broker disk canary. CompareObjectHandles
+    # requires no object-specific rights, so neither copy requests any access.
+    positive = h()
+    if not duplicate(current, canary, current, ct.byref(positive), 0, False, 0):
+        raise container._Unavailable("FILESYSTEM_CANARY_POSITIVE_DUPLICATION", ct.get_last_error())
+    try:
+        same = bool(compare(canary, positive))
+    finally:
+        container._checked(kernel.CloseHandle(positive), "FILESYSTEM_CANARY_POSITIVE_CLOSE")
+    evidence["positive_same_object"] = same
+    if not same:
+        raise container._Unavailable("FILESYSTEM_CANARY_POSITIVE_COMPARISON")
+    copy = h()
+    if not duplicate(proc.handle, canary, current, ct.byref(copy), 0, False, 0):
+        error = ct.get_last_error()
+        evidence.update(winerror=error, outcome="ABSENT" if error == 6 else "UNKNOWN")
+    else:
+        evidence["operation"] = "CompareObjectHandles"
+        try:
+            # Both objects are held live. This documented Boolean comparison
+            # works for files, events and other types, without calling GetFileType.
+            evidence["outcome"] = "INHERITED" if compare(canary, copy) else "DIFFERENT_OBJECT"
+        finally:
+            container._checked(kernel.CloseHandle(copy), "FILESYSTEM_CANARY_DUPLICATE_CLOSE")
+            evidence["duplicate_closed"] = True
+    if evidence["outcome"] not in ("ABSENT", "DIFFERENT_OBJECT"):
+        raise container._Unavailable("FILESYSTEM_UNEXPECTED_HANDLE_" + evidence["outcome"], evidence["winerror"])
+
+
+def _canary_verdict(record, raw, worker_pid):
+    probe = record.get("broker_handle_probe")
+    handle, error = raw.get("handle_state"), raw.get("handle_winerror")
+    if handle == "INHERITED":
+        return "FAIL"
+    if not isinstance(probe, dict) or set(probe) != {
+            "method", "worker_pid", "positive_same_object", "outcome", "operation", "winerror", "duplicate_closed"}:
+        return "UNKNOWN"
+    pid = probe["worker_pid"]
+    if (probe["method"] != "DUPLICATE_COMPARE_SUSPENDED" or type(pid) is not int or not 0 < pid < 2**32
+            or worker_pid is not None and (type(worker_pid) is not int or pid != worker_pid)
+            or probe["positive_same_object"] is not True or record.get("broker_handle_inheritable") is not True):
+        return "UNKNOWN"
+    if probe["outcome"] == "INHERITED":
+        return "FAIL"
+    valid_absence = (probe["outcome"] == "ABSENT" and probe["operation"] == "DuplicateHandle"
+                     and type(probe["winerror"]) is int and probe["winerror"] == 6 and probe["duplicate_closed"] is False)
+    valid_difference = (probe["outcome"] == "DIFFERENT_OBJECT" and probe["operation"] == "CompareObjectHandles"
+                        and probe["winerror"] is None and probe["duplicate_closed"] is True)
+    # Numeric slots can be reused after resume. Preserve the worker's observed
+    # error separately from the actual broker-side measurement at inheritance.
+    valid_child = ((handle == "UNKNOWN" and (error is None or type(error) is int))
+                   or type(error) is int and (handle, error) in (("INVALID_HANDLE", 6), ("DIFFERENT_OBJECT", 0)))
+    return "PASS" if (valid_absence or valid_difference) and valid_child else "UNKNOWN"
+
+
+def assess_filesystem(record, *, module_sha256=None, worker_pid=None):
     """Recompute cells from broker controls and raw same-process observations."""
     if not isinstance(record, dict) or record.get("scope") != "SYNTHETIC_DEFAULT_FILESYSTEM":
         return {"status": "UNKNOWN", "cells": {}}
@@ -486,14 +558,7 @@ def assess_filesystem(record, *, module_sha256=None):
     cells["environment"] = _verdict(env.get("keys") == keys and type(env.get("unexpected_count")) is int
                                     and env["unexpected_count"] == 0 and env.get("sentinel_absent") is True
                                     and record.get("broker_sentinel_set") is True)
-    handle, error = raw.get("handle_state"), raw.get("handle_winerror")
-    observed = None
-    if handle == "INHERITED":
-        observed = False
-    elif type(error) is int and ((handle, error) in (("INVALID_HANDLE", 6), ("DIFFERENT_OBJECT", 0))
-                                and record.get("broker_handle_inheritable") is True):
-        observed = True
-    cells["unexpected_handle"] = _verdict(observed)
+    cells["unexpected_handle"] = _canary_verdict(record, raw, worker_pid)
     for name in ("unc", "device", "extended", "parent", "ads", "hardlink", "reparse"):
         cells["root." + name] = _verdict(record.get("root_checks", {}).get(name))
     binding = record.get("package_binding", {})
@@ -552,6 +617,10 @@ class _Filesystem:
         self.profile_roots = profile_roots
         self.environment = environment
         self.evidence = evidence
+
+    def check_suspended_canary(self, proc):
+        probe = self.evidence["broker_handle_probe"] = {}
+        _suspended_canary(proc, int(self.environment["ASC_FS_CANARY_HANDLE"]), probe)
 
     def inventories(self):
         profiles = []

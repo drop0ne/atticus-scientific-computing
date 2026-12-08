@@ -210,7 +210,8 @@ def _run_guarded_default(payload, workload, guardian):
                         env = {"SystemRoot": str(Path(system.value).parent), **endpoints.environment, **fs.environment}
                         owned.enter_context(_required_policy(staged, row["filter_control"]))
                     data, failure = transport._launch(api, native, fs.cwd, staged, sid, name, env,
-                                                      payload, guardian, row, guardian=guardian)
+                                                      payload, guardian, row, guardian=guardian,
+                                                      inspect_suspended=fs.check_suspended_canary)
                     if not failure:
                         with _timed(usage, "evidence_collection_wall_ns"):
                             reply = _checked_reply(data, row, request)

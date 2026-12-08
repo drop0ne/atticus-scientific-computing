@@ -95,7 +95,8 @@ def assess_worker(row, payload, *, require_supervisor_replay=True):
                                               start_ns=obs["resume_utc_ns"], end_ns=obs["reaped_utc_ns"],
                                               filters=policy["filters"]))
         from .dev_windows_default_fs import assess_filesystem
-        fs_check = assess_filesystem(fs, module_sha256=policy["target"]["child_sha256"])
+        fs_check = assess_filesystem(fs, module_sha256=policy["target"]["child_sha256"],
+                                     worker_pid=row["usage"]["worker_pid"])
         if fs_check["status"] != fs.get("status") or fs_check["cells"] != fs.get("cells"):
             errors.append("filesystem observations disagree with verdicts")
         if fs.get("cleanup_completed") is not True or fs.get("profile_roots_removed") is not True:

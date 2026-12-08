@@ -401,6 +401,17 @@
       "aggregate": "evidence/construction_001/windows_default_profile_first_execution.json",
       "replayable_row": "evidence/construction_001/windows_default_profile_first_padded_add.json",
       "replayable_sha256": "c043c43717ce14eaeda14a8e8b5043cbb3aeb908e024ad4c2c09449b1cd9e69a"
+    },
+    "inherited_handle_trial": {
+      "commit": "a6a6af921393cec3573d57e150f8b7a41f1934b7",
+      "run": 48069229735,
+      "job": 147487303796,
+      "disposition": "ARITHMETIC_GATE_FAILED_LIFECYCLE_GATE_PASSED",
+      "filesystem_remaining": "unexpected_handle UNKNOWN",
+      "routed_cells": "NOT_RUN",
+      "lifecycle_pass": 8,
+      "lifecycle_total": 8,
+      "evidence": "evidence/construction_001/windows_default_profile_handle_trial.json"
     }
   }
 }

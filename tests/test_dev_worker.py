@@ -267,9 +267,12 @@ class LinuxWorkerTests(unittest.TestCase):
 
     def test_budget_too_small_for_worker_bootstrap_fails_closed(self):
         # Below even a single Linux page, the fixed worker cannot install its controls.
-        row = run_trusted(encode(request(memory_bytes=1)))
+        with patch.object(dev_worker.subprocess, "Popen") as launch:
+            row = run_trusted(encode(request(memory_bytes=1)))
+        launch.assert_not_called()
         self.assert_failure(row, "UNAVAILABLE", "CONTROL_UNAVAILABLE")
         self.assertFalse(row["controls"])
+        self.assertIsNone(row["usage"]["worker_pid"])
 
     def test_memory_pressure_is_reported(self):
         row = run_probe("memory", encode(request(memory_bytes=64 * 1024 * 1024)))
@@ -299,3 +302,25 @@ class LinuxWorkerTests(unittest.TestCase):
         self.assertEqual(followup["worker_request_sha256"], hashlib.sha256(data).hexdigest(), details)
         self.assertEqual(followup["checks"]["mathematical"], "PASS", details)
         self.assert_process_group_reaped(followup)
+
+    def test_failed_ready_verification_does_not_notify_the_cancellation_controller(self):
+        with patch.object(dev_worker, "_validate_ready", side_effect=ContractError("invalid control")):
+            row, acknowledged, requested = cancel_wait_probe(encode(request()))
+        self.assert_failure(row, "ERROR", "INVALID_WORKER_RECORD")
+        self.assertFalse(acknowledged)
+        self.assertFalse(requested)
+        self.assert_process_group_reaped(row)
+
+    def test_pre_ready_deadline_keeps_controls_unverified_and_readback_typed(self):
+        # Reproduce the zero-output deadline at the supervisor boundary. The
+        # PID, bounded procfs readback, kill and reap use the actual worker.
+        with patch.object(dev_worker, "_exchange", return_value=(bytearray(), "DEADLINE_EXCEEDED")):
+            row, acknowledged, requested = cancel_wait_probe(encode(request()))
+        self.assert_failure(row, "ERROR", "DEADLINE_EXCEEDED")
+        self.assertFalse(acknowledged or requested or row["controls"])
+        sample = row["usage"]["pre_ready_readback"]
+        self.assertGreaterEqual(sample["Threads"], 1)
+        self.assertIn(sample["State"], ("R", "S", "D", "T", "t", "Z", "X", "I"))
+        self.assertLessEqual(sample.keys(), {"State", "Threads", "NoNewPrivs", "Seccomp", "Seccomp_filters",
+                                            "rchar", "wchar", "syscr", "syscw", "syscall_number", "wait_class"})
+        self.assert_process_group_reaped(row)
