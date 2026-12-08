@@ -43,3 +43,26 @@ The six R35 hosted startup diagnostics provide a comparison for the mapped CPyth
 | `check_samples(rows, launched, ack_elapsed)` and `verify(report, revision)` | Check source bindings, original request bytes, process controls, monotonic observations, the bounded post-launch acknowledgement interval, domain of every exported metric and the fresh exact result. Offline replay leaves execution authenticity and the historical delay cause unknown. |
 
 The initial Debian trial could not enumerate a child through the kernel's per-thread `children` file. The corrected diagnostic receives the exact PID directly from the parent after the fixed launch. This works on kernels that omit that procfs entry. For a failed repeat the producer writes the available records with FAIL and stops the cycle. The parent decodes results at their matching source revision.
+
+### Recover the initial sampling failure
+
+The [original failed measurement](../evidence/exact_readiness_001_attempts/missing_children.json) keeps all three cancellation and recovery pairs. The sampling arrays are empty. The [attempt manifest](../evidence/exact_readiness_001_attempts/manifest.json) binds the exact bytes and gives the raw Git commit objects needed to recover the local producer from the public history. Public commit `41a65c5e0b57a74f49e5435e3df9ae46a99cc31a` has the identical original source tree. In a disposable clone with the full PR branch, run the following from the repository root. It checks the capture hash and reconstructs each local commit without checking out or executing its code.
+
+```python
+import hashlib, json, subprocess
+from pathlib import Path
+
+directory = Path("evidence/exact_readiness_001_attempts")
+record = json.loads((directory / "manifest.json").read_bytes())
+capture = record["capture"]
+data = (directory / capture["name"]).read_bytes()
+assert len(data) == capture["bytes"] and hashlib.sha256(data).hexdigest() == capture["sha256"]
+for item in record["commit_objects"]:
+    public = item["published_equivalent_tree_commit"] + "^{tree}"
+    tree = subprocess.check_output(["git", "rev-parse", public], text=True).strip()
+    raw = item["raw_commit_utf8"].encode("utf-8")
+    assert raw.startswith(("tree " + tree + "\n").encode("ascii"))
+    actual = subprocess.check_output(["git", "hash-object", "-w", "-t", "commit", "--stdin"], input=raw)
+    assert actual.decode().strip() == item["sha"]
+assert json.loads(data)["revision"] == record["producer"]
+```

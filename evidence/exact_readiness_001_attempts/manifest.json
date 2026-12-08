@@ -1,0 +1,48 @@
+{
+  "schema": "ASC-READINESS-ATTEMPT-1",
+  "base": "391c278942d9d762ea395c3501d2ee81ab6ad929",
+  "producer": "cab433ab2bc02056818490aaae9bd3df00d48e67",
+  "published_equivalent_tree_commit": "41a65c5e0b57a74f49e5435e3df9ae46a99cc31a",
+  "tree": "4feb4338e11fcf68f22b6b6abb66fd92e32133a7",
+  "commit_objects": [
+    {
+      "sha": "6683fdd61e7ae3afeb2159d7f06b3cbdc2811f9f",
+      "published_equivalent_tree_commit": "249039f3e8c40395ae37df0ff17fc4b9f963cf67",
+      "raw_commit_utf8": "tree 7656c0dd91dc57fbaf1ae971b65ac30cb3cd49a0\nparent 391c278942d9d762ea395c3501d2ee81ab6ad929\nauthor Codex <codex@openai.com> 1796756502 +0000\ncommitter Codex <codex@openai.com> 1796756502 +0000\n\nPreregister bounded statistics, fixed streams and family-wise acceptance\n"
+    },
+    {
+      "sha": "c890f7968da5dea3f52d6d1e4d726293726f7658",
+      "published_equivalent_tree_commit": "ecaa81135e90aa33d08031df1e42568b2e172673",
+      "raw_commit_utf8": "tree dfcdc9047c0560429daf09b574880ccb9f693308\nparent 6683fdd61e7ae3afeb2159d7f06b3cbdc2811f9f\nauthor Codex <codex@openai.com> 1796756544 +0000\ncommitter Codex <codex@openai.com> 1796756544 +0000\n\nPreregister conservative two-material transient, homogeneous and resistance reference trials\n"
+    },
+    {
+      "sha": "f980cd753827aac3300f0c03c518342fd252ddbc",
+      "published_equivalent_tree_commit": "7e09a80902968366c19951a979c005f9eaf752c9",
+      "raw_commit_utf8": "tree 3c89894a8192302ed07c4ec9075073cfc771cd4c\nparent c890f7968da5dea3f52d6d1e4d726293726f7658\nauthor Codex <codex@openai.com> 1796756628 +0000\ncommitter Codex <codex@openai.com> 1796756628 +0000\n\nAdvance two-material cell fields and integrate signed face, cell and source heats\n"
+    },
+    {
+      "sha": "8a7a0c50b3e4eda8797b2d8775142f801b14be60",
+      "published_equivalent_tree_commit": "54455ec8f04450ea450e527f104b756079515dc8",
+      "raw_commit_utf8": "tree 1a06290beafffca0989738785c848509dbf5a338\nparent f980cd753827aac3300f0c03c518342fd252ddbc\nauthor Codex <codex@openai.com> 1796756630 +0000\ncommitter Codex <codex@openai.com> 1796756630 +0000\n\nReplay each interface cell, both material budgets and one-sided contact traces\n"
+    },
+    {
+      "sha": "d265b41422aa12d550cbcbd9df634e85dcaf114a",
+      "published_equivalent_tree_commit": "8bf00838b822a778e41a2feffff5658f8807704f",
+      "raw_commit_utf8": "tree fe695b4d8695975637cca4d701faf4eaa374bb36\nparent 8a7a0c50b3e4eda8797b2d8775142f801b14be60\nauthor Codex <codex@openai.com> 1796756658 +0000\ncommitter Codex <codex@openai.com> 1796756658 +0000\n\nRegister bounded synthetic scoring, latent projection and directed adapter checks\n"
+    },
+    {
+      "sha": "cab433ab2bc02056818490aaae9bd3df00d48e67",
+      "published_equivalent_tree_commit": "41a65c5e0b57a74f49e5435e3df9ae46a99cc31a",
+      "raw_commit_utf8": "tree 4feb4338e11fcf68f22b6b6abb66fd92e32133a7\nparent d265b41422aa12d550cbcbd9df634e85dcaf114a\nauthor Codex <codex@openai.com> 1796756677 +0000\ncommitter Codex <codex@openai.com> 1796756677 +0000\n\nBind fixed interface and stochastic partitions and replay exact readiness at three seconds\n"
+    }
+  ],
+  "capture": {
+    "name": "missing_children.json",
+    "bytes": 17241,
+    "sha256": "8839d1ec02d669509975193a37833b8476d3ec7fd495bd52841095229b88c9e3"
+  },
+  "disposition": "FAIL",
+  "reason": "No pre-ack samples: per-task procfs children file unavailable.",
+  "subsequent_fix": "Observe the exact PID passed by the parent immediately after process launch.",
+  "historical_timeout_cause": "UNKNOWN"
+}

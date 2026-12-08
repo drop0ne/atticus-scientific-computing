@@ -14,3 +14,4 @@ evidence/spatial_heat_001_phase2/* -text
 trials/asymmetric_rod_v1.json text eol=lf
 trials/heat_plate_v1.json text eol=lf
 evidence/linux_exact_devkit_001/* -text
+evidence/exact_readiness_001_attempts/* -text

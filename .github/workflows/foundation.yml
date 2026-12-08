@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - name: Record tested revision
         run: git rev-parse HEAD
@@ -37,7 +38,9 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Qualify the offline exact Linux development wheel
         if: runner.os == 'Linux'
-        run: python -I -B tools/qualify_linux_devkit.py --revision "$(git rev-parse HEAD)" --directory "$RUNNER_TEMP/asc-exact-qualification"
+        run: |
+          python -I -B tools/qualify_linux_devkit.py --revision "$(git rev-parse HEAD)" --directory "$RUNNER_TEMP/asc-exact-qualification"
+          python -I -B tools/verify_linux_devkit.py "$RUNNER_TEMP/asc-exact-qualification/qualification.json" --revision "$(git rev-parse HEAD)"
       - name: Preserve the measured Linux package receipt
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         run: python -I -B tools/numerical_cycle.py emit-devkit --directory "$RUNNER_TEMP/asc-exact-qualification"
