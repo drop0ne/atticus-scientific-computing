@@ -11,9 +11,24 @@ python -I -B tools/prepare_numerical_evolution.py --venv /tmp/asc-science --outp
 # Alternative for a new installation with the two already-downloaded wheels
 python -I -B tools/prepare_numerical_evolution.py --venv /tmp/asc-offline --wheel-dir /path/to/wheels --output preparation-offline.json
 python -I -B tools/prepare_numerical_evolution.py --verify preparation.json --revision "$(git rev-parse HEAD)"
+# Pre-execution check of the specific environment passed to the numerical cycle
+python -I -B tools/prepare_numerical_evolution.py --verify preparation.json --revision "$(git rev-parse HEAD)" --check-environment /tmp/asc-science/bin/python
 ```
 
-The installation is a trusted provisioning step outside the computation worker. It starts a fresh venv without system-site-packages, checks the dependency graph with pip, imports NumPy and SciPy's solve_ivp, checks both runtime source revisions, and records one Linux task after import with both bundled OpenBLAS libraries loaded. The receipt includes end-to-end preparation nanoseconds. A prepared venv must remain under trusted control. A replay checks the two artifact records, the archived attestations, observed values and the producer's source blobs. It cannot authenticate a prior native execution or establish continued integrity of an editable installed environment.
+The installation is a trusted provisioning step outside the computation worker. It starts a fresh venv without system-site-packages, checks the dependency graph with pip, imports NumPy and SciPy's solve_ivp, checks both runtime source revisions, and records one Linux task after import with both bundled OpenBLAS libraries loaded. The receipt includes end-to-end preparation nanoseconds. A replay checks the two artifact records, the archived attestations, observed values and the producer's source blobs. It cannot authenticate a prior native execution or establish continued integrity of an editable installed environment.
+
+### Verify the environment selected for execution
+
+The preparation-2 receipt binds two file inventories and the observed base CPython executable and mapped libpython hashes. Before launching the fixed workloads, the cycle compares the actual selected interpreter and installed scientific bytes with the preparation receipt and the pinned wheels. The check runs in the trusted supervisor and reads the proposed environment before running the science interpreter. The selected venv/bin/python must link to the same pinned interpreter used by the supervisor. An equivalent freshly prepared environment with the same verified bytes can be used.
+
+| Wheel payload | Files checked | Uncompressed bytes checked | SHA-256 of canonical member inventory |
+|---|---:|---:|---|
+| NumPy | 923 | 52,679,992 | `05f6a55b278081084b212770dd07f21e7f5bb1a6280cc1b3ea7144f388f3c50d` |
+| SciPy | 1,431 | 111,739,384 | `db188a30cec8b30622b09d4553b640b1ef64c8c1a6fd64fbc04dc3591a746f5f` |
+
+For each wheel the preparer measures original member bytes directly from the frozen wheel and constructs a canonical ASCII JSON object mapping relative POSIX names to SHA-256 digests, sorted by key with no extra whitespace. The installed check independently builds the same mapping for the scientific package, its vendor-library directory and its original dist-info files. Pip rewrites RECORD and adds its own INSTALLER and REQUESTED metadata. These generated files are excluded from the original wheel mapping. Scientific files are identified from their actual content independently of the installed RECORD. Pip entry-point launchers in venv/bin are outside the numerical import path. Pip itself is trusted bootstrap software and is never the computation backend.
+
+The preparation installs scientific wheels without bytecode compilation and numerical invocations use isolated Python with bytecode writes disabled. The comparison rejects additional or replaced scientific source, extensions, cached bytecode, vendor libraries, or import files. It checks pyvenv.cfg, isolated site layout, unexpected site entries such as .pth hooks, and the interpreter link. Native workers use their controlled loader environment. The operating system, standard library, approved source checkout, provisioner and filesystem must remain trusted. A live match is a point-in-time observation. It cannot establish continued integrity against concurrent modifications. Keep a qualified environment private to the fixed trial. A previously qualified venv in which an ordinary invocation wrote bytecode will need a fresh preparation.
 
 ## Wheel, dependency and source identity
 
@@ -59,6 +74,7 @@ These functions operate on exact byte identities or integer counts and dimension
 | reviewed_artifacts | Reads the frozen package manifest, two requirements and two signed publisher records. Returns the named artifact definitions. | Checks manifest digest, exact lock lines, attested wheel subject, digest and publisher. |
 | inspect | Takes a wheel path and reviewed artifact definition. Returns normally only when the original bytes and embedded notice/metadata hashes agree. | Checks complete file size, SHA-256 and the reviewed zip members before starting pip. |
 | prepare | Takes a new venv path and optional exact-wheel cache. Returns a preparation receipt with elapsed nanoseconds, runtime and actual imported distributions. | Releases a failed new venv, runs pip check and a fixed isolated import probe, and verifies the resulting report. |
+| installed_inventory / check_environment | Take a trusted layout and a candidate environment path. Measure file and byte counts and SHA-256 identities without importing candidate scientific code. | Rebuild installed wheel inventories and compare to frozen membership and runtime identity. Reject substituted or additional scientific code. |
 | verify / replay_file | Take a decoded preparation report or a file and an optional exact producer revision. Return status, two package versions and UNKNOWN execution authenticity. | File replay limits input to 65,536 bytes and rejects duplicate keys. Exact-revision replay requires clean producer sources. |
 
 SciPy exposes sparse matrices and implicit solvers through this same versioned distribution. A heat benchmark using them needs fixed mesh and boundary semantics, a reviewed sparse structure such as CSR with bounded indices and nonzero count, and independent spatial and temporal convergence checks. The available wheel alone grants no sparse capability admission.

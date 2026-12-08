@@ -27,6 +27,11 @@
     ],
     "elf_objects": 20,
     "filename": "numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "installed_inventory": {
+      "bytes": 52679992,
+      "files": 923,
+      "sha256": "05f6a55b278081084b212770dd07f21e7f5bb1a6280cc1b3ea7144f388f3c50d"
+    },
     "name": "numpy",
     "provenance_bytes": 10293,
     "provenance_file": "evidence/numerical_f1_001/pypi_provenance.json",
@@ -132,6 +137,11 @@
     ],
     "elf_objects": 111,
     "filename": "scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "installed_inventory": {
+      "bytes": 111739384,
+      "files": 1431,
+      "sha256": "db188a30cec8b30622b09d4553b640b1ef64c8c1a6fd64fbc04dc3591a746f5f"
+    },
     "name": "scipy",
     "provenance_bytes": 10100,
     "provenance_file": "evidence/numerical_evolution_001/scipy_pypi_provenance.json",
