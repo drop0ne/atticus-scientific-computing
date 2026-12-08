@@ -40,9 +40,11 @@ The broker accepts bounded UTF-8 request bytes for reviewed fixtures. Trailing J
 
 Matched fixtures can use different legal JSON formatting. A completed arithmetic-error reply still carries the digest of the bytes the child read. Operands outside the reviewed fixtures have no execution entry point here.
 
-The wire input consists of a four-byte little-endian length followed by the original bytes. The child signals readiness and returns a length-prefixed JSON reply containing its observed request digest, typed scalar or error, and control observations. The broker verifies both the reply and the mathematical result. A cancelled, timed-out or oversized response cannot supply a verified terminal digest.
+The wire input consists of a four-byte little-endian length followed by the original bytes. After validating the complete frame and EOF, the child writes the four ASCII bytes `ASC1` to signal readiness, followed by a length-prefixed JSON reply containing its observed request digest, typed scalar or error, and control observations. The broker verifies both the reply and the mathematical result. A cancelled, timed-out or oversized response cannot supply a verified terminal digest.
 
-Each attempted calculation uses a pinned interpreter, an AppContainer and a one-member Windows Job. Inspect the per-run PID, token, Job limits, measured usage, process exit state and source identities. The standard inputs request a 1,000 ms execution deadline and a 128 MiB memory limit. The trial enforces an output bound. Time spent provisioning or cleaning up belongs to the scope recorded in each receipt.
+Each attempted calculation uses a pinned interpreter, an AppContainer and a one-member Windows Job. Inspect the per-run PID, token, Job limits, measured usage, process exit state and source identities. The standard inputs request a 1,000 ms execution deadline and a 128 MiB memory limit. The broker caps collected output at 65,536 bytes, recording one additional byte to prove overflow. The child caps its own ordinary JSON reply at 4,092 bytes. Time spent provisioning or cleaning up belongs to the scope recorded in each receipt.
+
+For a caller-controlled cancellation, pass a local `threading.Event` as `cancel` and call its `set()` method from the controlling thread. A preset event denies launch. For active workers the broker terminates the Job, waits for the process, and records the empty Job. To reproduce deadlines and output limits, the runner also invokes the fixed `wait`, `flood` and `cancel-after-ready` development probes. The latter cancels after the worker’s readiness signal. The native regression suite separately verifies an independently signaled caller event after observing those real pipe bytes.
 
 ## Interpretation
 
@@ -50,8 +52,8 @@ Each attempted calculation uses a pinned interpreter, an AppContainer and a one-
 | --- | --- |
 | Broker and worker digests match | The child reported the exact tested request bytes in a verified reply. |
 | Mathematical check passes | The typed scalar agrees with the independent expectation for that request. |
-| Read or write access denial | Covers the particular path, access operation and process measured in the receipt. |
-| Loopback observation | Covers the recorded local listener, address family, direction and attempt. A timeout alone leaves the network conclusion unresolved. |
+| `source_write_winerror=5`, `marker_read_winerror=5` | The child was refused write access to its staged source and read access to the broker’s marker. The broker independently checks access to its marker and reachability of its loopback listener before and after the run. |
+| Loopback observation | `IPV4_LOOPBACK_ACCESS_DENIED` requires Winsock error 10013, a verified non-exempt package and no accepted connection. A bounded wait that expires preserves `HOLD_PENDING_EXPLICIT_DENIAL`. This experiment covers one outbound IPv4 loopback TCP attempt. |
 | Missing prerequisite or inconclusive result | Follow the reported status, code and observations. Preserve the failing CI run beside subsequent evidence. |
 
 This entry point is limited to trusted development. Production registration and untrusted execution remain held. Reuse the [fixed Windows arithmetic guide](WINDOWS_PYTHON_ARITHMETIC.md) to compare its exit-word fixture trials, and the [request contract](REQUEST_CONTRACT.md) for scalar encodings and validation.

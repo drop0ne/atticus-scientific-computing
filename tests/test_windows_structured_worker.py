@@ -9,7 +9,8 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from asc.contracts import ContractError, MAX_REQUEST_BYTES
+from asc import dev_windows_transport as transport
+from asc.contracts import ContractError, MAX_REQUEST_BYTES, decode_request
 from asc.dev_windows_python_child import _read_request, _structured_reply
 from asc.dev_windows_transport import run_structured_trial, transport_request
 
@@ -61,6 +62,24 @@ class TransportProtocolTests(unittest.TestCase):
                 reply = _structured_reply(data, controls | change)
                 self.assertEqual(reply["request_sha256"], hashlib.sha256(data).hexdigest())
                 self.assertEqual((reply["output"], reply["code"]), (None, reason))
+
+    def test_broker_rejects_changed_digest_trailing_bytes_and_incorrect_result(self):
+        data = transport_request("add")
+        child = _structured_reply(data, {"source_write_winerror": 5, "marker_read_winerror": 5,
+                                        "network_outcome": "WAIT_EXPIRED", "network_winerror": None})
+        def frame(reply):
+            encoded = json.dumps(reply).encode("utf-8")
+            return b"ASC1" + len(encoded).to_bytes(4, "little") + encoded
+        with patch.object(sys, "platform", "unsupported"):
+            row = run_structured_trial(data)
+        row["observations"].update(restricted_loopback_accepted=False, loopback_policy={"status": "NOT_EXEMPT"})
+        request = decode_request(data)
+        for invalid in (frame(child | {"request_sha256": "0" * 64}), frame(child) + b"x"):
+            with self.assertRaises(ContractError):
+                transport._terminal(invalid, row, request)
+        transport._terminal(frame(child | {"output": {"type": "rational", "numerator": "-1", "denominator": "6"}}), row, request)
+        self.assertEqual((row["status"], row["code"], row["output"]), ("ERROR", "VERIFICATION_FAILED", None))
+        self.assertEqual(row["checks"]["mathematical"], "FAIL")
 
     def test_no_request_selected_workload(self):
         data = json.loads(transport_request("add"))
@@ -133,6 +152,39 @@ class WindowsTransportTests(unittest.TestCase):
                 self.assertEqual(row["request_sha256"], hashlib.sha256(data).hexdigest())
                 self.assertEqual(row["checks"]["mathematical"], "NOT_RUN")
                 assert_worker_exited(self, row["usage"]["worker_pid"])
+
+    def test_external_event_cancels_after_real_readiness_bytes(self):
+        cancel = threading.Event()
+        readiness = threading.Event()
+        prefix = bytearray()
+        original = transport.jobs._read_output
+
+        def observe_pipe(*args):
+            fragment = original(*args)
+            prefix.extend(fragment[:4 - len(prefix)])
+            if prefix == b"ASC1":
+                readiness.set()
+            return fragment
+
+        def caller():
+            if readiness.wait(timeout=15):
+                cancel.set()
+
+        controller = threading.Thread(target=caller)
+        controller.start()
+        try:
+            with patch.object(transport.jobs, "_read_output", side_effect=observe_pipe):
+                row = run_structured_trial(transport_request("add"), mode="wait", cancel=cancel)
+        finally:
+            readiness.set()
+            controller.join(timeout=2)
+        self.assertFalse(controller.is_alive())
+        self.assertEqual(prefix, b"ASC1", row)
+        self.assertTrue(cancel.is_set(), row)
+        self.assertEqual((row["status"], row["code"]), ("CANCELLED", "CANCELLED"), row)
+        self.assertTrue(row["observations"]["ready"])
+        self.assertIsNone(row["worker_request_sha256"])
+        assert_worker_exited(self, row["usage"]["worker_pid"])
 
     def test_callers_pre_set_cancellation_event_creates_no_process(self):
         cancel = threading.Event()

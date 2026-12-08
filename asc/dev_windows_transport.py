@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import select
 import socket
 import sys
@@ -109,6 +110,30 @@ def _positive(listener, marker):
     return True
 
 
+def _startup_summary(data):
+    """Publish exception classes, module names and basenames only, never stderr."""
+    text = data[:8192].decode("ascii", errors="replace")
+    summary = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    classes = re.findall(r"(?:^|\n)([A-Za-z_]{1,48}(?:Error|Warning|Exception)):", text)
+    summary["exception_classes"] = classes[:6]
+    missing = re.search(r"No module named ['\"]([A-Za-z_][A-Za-z0-9_.]{0,63})['\"]", text)
+    if missing:
+        summary["missing_module"] = missing.group(1)
+    encoding = re.search(r"unknown encoding: ([A-Za-z0-9_-]{1,32})", text, re.IGNORECASE)
+    if encoding:
+        summary["missing_encoding"] = encoding.group(1)
+    summary["frames"] = [{"file": match.group(1), "line": int(match.group(2))}
+                         for match in re.finditer(r'File "[^"\n]*[\\/]([A-Za-z_][A-Za-z0-9_]{0,63}\.py)", line (\d{1,6})', text)][:8]
+    summary["startup_messages"] = [label for literal, label in (
+        ("Fatal Python error", "FATAL_PYTHON_ERROR"), ("Traceback (most recent call last)", "TRACEBACK"),
+        ("Could not find platform", "PYTHON_PREFIX_LOOKUP"), ("init_stdio_encoding", "STDIO_ENCODING"),
+        ("init_fs_encoding", "FILESYSTEM_ENCODING"), ("encodings module", "ENCODINGS_BOOTSTRAP"),
+        ("ModuleNotFoundError", "MODULE_NOT_FOUND"), ("DLL load failed", "DLL_LOAD_FAILED"),
+        ("PermissionError", "ACCESS_DENIED"), ("Could not find", "DEPENDENCY_NOT_FOUND"),
+        ("ASC1", "READY_PRESENT_AFTER_DIAGNOSTIC")) if literal in text]
+    return summary
+
+
 def _observe(api, proc, native, job, pipes, payload, cancel, start, deadline, row):
     """Watch the process and both byte directions; stop and reap the job on failure."""
     import msvcrt
@@ -130,10 +155,7 @@ def _observe(api, proc, native, job, pipes, payload, cancel, start, deadline, ro
         chunk = jobs._read_output(pipes.reader, read_handle, native, ceiling + 1 - len(data))
         data.extend(chunk)
         usage["output_bytes"] = len(data)
-        if not obs["ready"] and len(data) >= len(_READY):
-            if not data.startswith(_READY):
-                failure = "INVALID_WORKER_RECORD"
-                break
+        if not obs["ready"] and data.startswith(_READY):
             obs["ready"] = True
         if len(data) > ceiling:
             failure = "OUTPUT_LIMIT_EXCEEDED"
@@ -159,11 +181,15 @@ def _observe(api, proc, native, job, pipes, payload, cancel, start, deadline, ro
         peak_process = max(peak_process, sample.PeakProcessMemoryUsed)
         if not chunk:
             time.sleep(0.002)
+    if not obs["ready"] and data:
+        obs["startup_diagnostic"] = _startup_summary(data)
+        if not failure:
+            failure = "INVALID_WORKER_RECORD"
     elapsed = time.monotonic_ns() - start
     if not failure and start + elapsed > deadline:
         failure = "DEADLINE_EXCEEDED"
     usage["execution_wall_ns"] = elapsed
-    if failure:
+    if failure and api.WaitForSingleObject(proc.handle, 0) == 258:
         native.TerminateJobObject.argtypes = [ct.c_void_p, ct.c_uint32]
         native.TerminateJobObject.restype = ct.c_int32
         jobs._checked(native.TerminateJobObject(job, 125))

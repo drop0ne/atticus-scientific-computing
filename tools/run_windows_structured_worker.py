@@ -12,8 +12,52 @@ from asc.dev_windows_transport import run_structured_trial, transport_request
 from check_runtime import observed_runtime, verify_runtime
 from resume import git
 from run_arithmetic_examples import EXAMPLES, example_payload
-from run_windows_job_trial import process_exit_readback, sha256
+from run_windows_job_trial import EXPECTED_CONTROLS, process_exit_readback, sha256
 from validate_state import load
+
+
+def control_errors(row, payload_size):
+    """Check measured evidence independently of the worker's stated status."""
+    obs, usage, mode = row["observations"], row["usage"], row["mode"]
+    errors = []
+    if not (row["cleanup_completed"] is True and obs.get("ready") is True
+            and obs.get("active_processes_after") == 0 and usage["worker_reaped"] is True
+            and obs.get("stage_pre_post_verified") is True):
+        errors.append("worker or staging cleanup")
+    pid = usage["worker_pid"]
+    if (type(pid) is not int or pid <= 0 or obs.get("active_processes") != 1
+            or obs.get("token_pid") != pid or obs.get("job_pid") != pid or obs.get("job_controls") != EXPECTED_CONTROLS
+            or obs.get("token") != {"is_appcontainer": True, "package_sid_matches": True, "capability_count": 0}):
+        errors.append("specific process token or job controls")
+    for key in ("peak_process_memory_bytes", "peak_job_memory_bytes"):
+        if not 0 < (usage.get(key) or 0) <= row["limits"]["memory_bytes"]:
+            errors.append(key)
+    if usage["input_bytes"] != payload_size + 4:
+        errors.append("framed input byte count")
+    if not (obs.get("positive_before") is True and obs.get("positive_after") is True
+            and obs.get("restricted_loopback_accepted") is False):
+        errors.append("marker or loopback control")
+    budget = row["limits"]["wall_time_ms"] * 1_000_000
+    elapsed = usage.get("execution_wall_ns") or 0
+    if mode == "arithmetic":
+        if not 0 < elapsed <= budget or not 8 < usage["output_bytes"] <= row["limits"]["result_bytes"]:
+            errors.append("completed execution budget or frame")
+        child = obs.get("child_controls", {})
+        if child.get("source_write_winerror") != 5 or child.get("marker_read_winerror") != 5:
+            errors.append("explicit file access denial")
+        network = (child.get("network_outcome"), child.get("network_winerror"))
+        policy = obs.get("loopback_policy", {}).get("status")
+        expected = "IPV4_LOOPBACK_ACCESS_DENIED" if network == ("WINSOCK_ERROR", 10013) and policy == "NOT_EXEMPT" else "HOLD_PENDING_EXPLICIT_DENIAL"
+        if network not in (("WINSOCK_ERROR", 10013), ("WAIT_EXPIRED", None)) or row["network"] != expected:
+            errors.append("unclassified native loopback observation")
+    else:
+        if obs.get("job_termination_requested") is not True:
+            errors.append("job termination")
+        if mode == "flood" and usage["output_bytes"] != row["limits"]["result_bytes"] + 1:
+            errors.append("first excessive output byte")
+        if mode == "wait" and elapsed < budget:
+            errors.append("measured deadline")
+    return errors
 
 
 def main():
@@ -53,10 +97,13 @@ def main():
         digest = hashlib.sha256(payload).hexdigest()
         pid = raw["usage"].get("worker_pid")
         checks = []
+        if any(raw[key] is not False for key in ("production_enabled", "windows_dispatch_enabled", "untrusted_execution")):
+            checks.append("scope was promoted")
         if raw["request_sha256"] != digest:
             checks.append("broker digest mismatch")
         process_state = None
         if windows:
+            checks.extend(control_errors(raw, len(payload)))
             process_state = process_exit_readback(pid)
             if process_state not in ("PID_ABSENT", "PROCESS_SIGNALED"):
                 checks.append("process cleanup unverified")
