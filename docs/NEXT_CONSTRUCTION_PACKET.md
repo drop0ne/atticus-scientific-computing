@@ -1,6 +1,6 @@
 # ASC next construction cycle after R38
 
-R38's complete 37-file archive (36 scientific and control captures plus their manifest) replayed at producer `7012cc263ebfdecca0b1b8062a742dfff79f2d69`. The previous merged checkpoint preserves the R37 synthetic statistics and dependent measurement receipts. The current authorization ends with R38. Resolve live state, obtain the applicable maintainer authority and preregister each selected successor before execution. [R38 manifest](../evidence/nonseparable_copula_001/manifest.json) · [R37 checkpoint](https://drive.google.com/open?id=1bQr-icCmvp_tTIfT5fYqw2Dn6le5tFQ8) · [Work packets](../state/resumption.json)
+R38's complete 37-file archive (36 scientific and control captures plus their manifest) replayed at producer `7012cc263ebfdecca0b1b8062a742dfff79f2d69`. The previous merged checkpoint preserves the R37 synthetic statistics and dependent measurement receipts. Resolve live state, apply the maintainer's existing instructions and preregister each selected successor before execution. [R38 manifest](../evidence/nonseparable_copula_001/manifest.json) · [R37 checkpoint](https://drive.google.com/open?id=1bQr-icCmvp_tTIfT5fYqw2Dn6le5tFQ8) · [Work packets](../state/resumption.json)
 
 ## Primary physical packet
 
