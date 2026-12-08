@@ -30,7 +30,7 @@ def _digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def measure_identity(*, local_math=False):
+def measure_identity(*, local_math=False, scalar_chain=False):
     """Hash the fixed local source closure, Python runtime, arithmetic modules and launcher."""
     root = CHILD.parents[1]
     sources = ("asc/__init__.py", "asc/contracts.py", "asc/dev_arithmetic.py",
@@ -39,6 +39,8 @@ def measure_identity(*, local_math=False):
     if local_math:
         sources += ("asc/local_kernel.py", "asc/dev_matrix.py", "asc/dev_matrix_check.py",
                     "asc/dev_polynomial.py", "asc/dev_definite_integral.py", "state/local_capabilities.json")
+    if scalar_chain:
+        sources += ("asc/dev_scalar_chain.py",)
     stdlib = {}
     for module in (math, fractions):
         path = getattr(module, "__file__", None)
@@ -60,7 +62,7 @@ def measure_identity(*, local_math=False):
     }
 
 
-def _validate_ready(hello, memory, *, local_math=False):
+def _validate_ready(hello, memory, *, local_math=False, scalar_chain=False):
     fields(hello, {"ready", "controls", "identity"})
     expected = {"memory_bytes": memory, "parent_death_signal": "SIGKILL", "no_new_privs": True,
                 "seccomp": "x86_64-allowlist-v1", "process_creation": "DENIED",
@@ -68,14 +70,21 @@ def _validate_ready(hello, memory, *, local_math=False):
     require(hello["ready"] is True and hello["controls"] == expected
             and hello["controls"]["no_new_privs"] is True
             and type(hello["controls"]["memory_bytes"]) is int, "Invalid worker control handshake")
-    require(hello["identity"] == measure_identity(local_math=local_math), "Worker identity mismatch")
+    require(hello["identity"] == measure_identity(local_math=local_math, scalar_chain=scalar_chain), "Worker identity mismatch")
 
 
 def _validate_reply(reply, digest, kind):
     fields(reply, {"request_sha256", "output", "code", "observations"})
     require(reply["request_sha256"] == digest, "Worker input mismatch")
     code = reply["code"]
-    if kind in ("arithmetic", "local_math"):
+    if kind == "scalar_chain":
+        require(code in (None, "INVALID_OPERATION", "OUTPUT_LIMIT_EXCEEDED", "MEMORY_LIMIT")
+                and ((reply["output"] is None) == (code is not None)), "Invalid composition outcome")
+        if code == "MEMORY_LIMIT":
+            require(reply["observations"] == {}, "Unverified memory-limit trace")
+        else:
+            fields(reply["observations"], {"steps"})
+    elif kind in ("arithmetic", "local_math"):
         require(code in (None, "INVALID_OPERATION", "OUTPUT_LIMIT_EXCEEDED", "MEMORY_LIMIT")
                 and ((reply["output"] is None) == (code is not None))
                 and reply["observations"] == {}, "Invalid arithmetic reply")
@@ -126,7 +135,7 @@ def _check_math(request, output):
     return False
 
 
-def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None, memory_bytes=None):
+def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None, memory_bytes=None, *, chain_clock=None):
     """Bound both output pipes together. Kill before reaping on every failure."""
     stdout = bytearray()
     with selectors.DefaultSelector() as channels:
@@ -134,7 +143,8 @@ def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None, mem
                             (proc.stdout, selectors.EVENT_READ),
                             (proc.stderr, selectors.EVENT_READ)):
             os.set_blocking(pipe.fileno(), False)
-            channels.register(pipe, event)
+            if pipe is not proc.stdin or chain_clock is None:
+                channels.register(pipe, event)
         pending = memoryview(payload)
         while channels.get_map():
             if cancel is not None and cancel.is_set():
@@ -161,6 +171,16 @@ def _exchange(proc, payload, deadline, ceiling, cancel, usage, started=None, mem
                             stdout.extend(chunk[:ceiling - len(stdout)])
                         if total + len(chunk) > ceiling:
                             return stdout, "OUTPUT_LIMIT_EXCEEDED"
+                        if chain_clock is not None and "ready" not in chain_clock and b"\n" in stdout:
+                            # A composition receives its only input after the real OS
+                            # handshake. No other worker protocol changes its timing.
+                            try:
+                                hello = json.loads(stdout.partition(b"\n")[0], object_pairs_hook=unique_object)
+                                _validate_ready(hello, memory_bytes, scalar_chain=True)
+                            except (KeyError, OSError, TypeError, ValueError, RecursionError):
+                                return stdout, "INVALID_WORKER_RECORD"
+                            chain_clock["ready"] = time.monotonic_ns()
+                            channels.register(proc.stdin, selectors.EVENT_WRITE)
                         if started is not None and stdout.count(b"\n") >= 2:
                             # The normal ready frame precedes the fixed probe's acknowledgement.
                             first, frame, _ = stdout.split(b"\n", 2)
@@ -242,6 +262,9 @@ def _run(kind, payload, cancel, started=None):
     if local_math:
         from .local_kernel import decode_local, verify
         request = decode_local(payload)
+    elif kind == "scalar_chain":
+        from .dev_scalar_chain import decode, verify_chain
+        request = decode(payload)
     else:
         request = decode_request(payload)
     limits = _plan_validated(request)["effective_limits"]
@@ -249,7 +272,7 @@ def _run(kind, payload, cancel, started=None):
              "stdout_bytes": 0, "stderr_bytes": 0, "user_cpu_s": None, "system_cpu_s": None}
     record = {
         "schema_version": "ASC-DEV-WORKER-1", "scope": "TRUSTED_DEVELOPMENT",
-        "kind": {"arithmetic": "ARITHMETIC", "local_math": "LOCAL_MATH"}.get(kind, "CONTROL_PROBE"),
+        "kind": {"arithmetic": "ARITHMETIC", "local_math": "LOCAL_MATH", "scalar_chain": "SCALAR_CHAIN_TRIAL"}.get(kind, "CONTROL_PROBE"),
         "probe": kind if kind in PROBES else None,
         "request_id": request["request_id"], "request_sha256": hashlib.sha256(payload).hexdigest(),
         "worker_request_sha256": None,
@@ -292,30 +315,45 @@ def _run(kind, payload, cancel, started=None):
         usage["wall_ns"] = time.monotonic_ns() - start
         return record
     usage["worker_pid"] = proc.pid
+    chain_clock = {} if kind == "scalar_chain" else None
     try:
+        kwargs = {"chain_clock": chain_clock} if chain_clock is not None else {}
         stdout, failure = _exchange(proc, payload, deadline, limits["result_bytes"], cancel, usage,
-                                    started, limits["memory_bytes"])
+                                    started, limits["memory_bytes"], **kwargs)
         if started is not None and failure == "DEADLINE_EXCEEDED" and not usage["stdout_bytes"]:
             usage["pre_ready_readback"] = _bootstrap_readback(proc.pid)
     finally:
+        before_reap = time.monotonic_ns()
         _collect(proc, usage)
-        usage["wall_ns"] = time.monotonic_ns() - start
+        reaped = time.monotonic_ns()
+        usage["wall_ns"] = reaped - start
+        if chain_clock is not None:
+            ready = chain_clock.get("ready")
+            record["worker_phases_ns"] = {"launch_to_verified_ready": ready - start if ready is not None else None,
+                                          "ready_to_exchange_end": before_reap - ready if ready is not None else None,
+                                          "reap_and_close": reaped - before_reap}
 
     first, separator, remainder = stdout.partition(b"\n")
     try:
         if separator:
             hello = json.loads(first, object_pairs_hook=unique_object)
-            _validate_ready(hello, limits["memory_bytes"], local_math=local_math)
+            _validate_ready(hello, limits["memory_bytes"], local_math=local_math, scalar_chain=kind == "scalar_chain")
             record.update(identity=hello["identity"], controls=hello["controls"])
         if failure:
             record.update(status="CANCELLED" if failure == "CANCELLED" else "ERROR", code=failure)
         elif record["controls"] and proc.returncode == 0 and usage["stderr_bytes"] == 0:
             received = json.loads(remainder, object_pairs_hook=unique_object)
             _validate_reply(received, record["request_sha256"], kind)
-            record["worker_request_sha256"] = received["request_sha256"]
             code = received["code"]
+            if kind == "scalar_chain" and code != "MEMORY_LIMIT":
+                verify_chain(payload, received["output"], code, received["observations"])
+            record["worker_request_sha256"] = received["request_sha256"]
             if code is not None:
                 record.update(status="ERROR", code=code, observations=received["observations"])
+            elif kind == "scalar_chain":
+                record.update(status="SUCCESS", code=None, output=received["output"], observations=received["observations"])
+                record["checks"] = dict.fromkeys(DIMENSIONS, "NOT_APPLICABLE")
+                record["checks"]["mathematical"] = "PASS"
             elif kind in ("arithmetic", "local_math"):
                 check = verify if local_math else _check_math
                 passed = check(request, received["output"])
