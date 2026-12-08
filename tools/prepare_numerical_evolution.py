@@ -307,7 +307,10 @@ def prepare(venv, wheel_dir):
         # Reserve the output exclusively. A failed install may remove only this new environment.
         venv.mkdir()
         try:
-            subprocess.run([sys.executable, "-I", "-m", "venv", str(venv)], env=env, check=True, timeout=120)
+            # CPython derives pyvenv.cfg's home from the launcher directory. A PATH
+            # symlink there can name a different directory from the verified base binary.
+            base_python = Path(sys._base_executable).resolve(strict=True)
+            subprocess.run([base_python, "-I", "-m", "venv", str(venv)], env=env, check=True, timeout=120)
             python = str(venv / "bin/python")
             pip = [python, "-I", "-m", "pip", "--isolated", "--disable-pip-version-check"]
             subprocess.run([*pip, "install", "--quiet", "--no-compile", "--no-index", "--no-deps", "--only-binary=:all:",

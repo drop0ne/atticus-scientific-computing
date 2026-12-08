@@ -14,19 +14,28 @@ SIZES = (8, 32, 64)
 REPEATS = 5
 
 
+def dirichlet_operator(n):
+    """Return the positive dimensionless second-difference operator on 2 to 64 interior nodes."""
+    if type(n) is not int or not 2 <= n <= 64:
+        raise ValueError("unsupported Dirichlet grid")
+    import numpy as np
+    from scipy.sparse import diags_array
+
+    return diags_array([-np.ones(n - 1), np.full(n, 2.0), -np.ones(n - 1)],
+                       offsets=[-1, 0, 1], shape=(n, n), format="csr")
+
+
 def run():
     """Apply the unscaled Dirichlet second difference to three manufactured fields."""
     import numpy as np
     import scipy
-    from scipy.sparse import diags_array
 
     if (np.__version__, scipy.__version__) != ("2.5.5", "1.18.1"):
         raise ValueError("wrong numerical libraries")
     cases = []
     for n in SIZES:
         start = perf_counter_ns()
-        operator = diags_array([-np.ones(n - 1), np.full(n, 2.0), -np.ones(n - 1)],
-                               offsets=[-1, 0, 1], shape=(n, n), format="csr")
+        operator = dirichlet_operator(n)
         operator.sort_indices()
         csr_build = perf_counter_ns() - start
         start = perf_counter_ns()

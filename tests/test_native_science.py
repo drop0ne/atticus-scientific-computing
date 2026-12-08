@@ -70,6 +70,6 @@ class NativeScienceTests(unittest.TestCase):
         self.assertNotIn(profile.decode(profile.request("unsupported"))["operation"], profile.OPERATIONS)
 
     def test_exposed_dispatch_is_finite(self):
-        self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse"})
+        self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse", "heat"})
         with self.assertRaisesRegex(ValueError, "UNSUPPORTED_PROFILE"):
             profile.run("/unused", "arbitrary")

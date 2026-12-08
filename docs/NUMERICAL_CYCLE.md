@@ -1,12 +1,14 @@
 # Bounded Linux numerical foundations and time evolution
 
-ASC-WP-005A links three fixed numerical workloads to a separately measured Linux native profile. The original NumPy one-to-four-dimensional trial and all 20 trusted exact developer operations remain available under their original contracts. Neither NumPy nor SciPy enters the exact worker.
+ASC-WP-005A links the fixed numerical and physical workloads to a separately measured Linux native profile. The original NumPy one-to-four-dimensional trial and all 20 trusted exact developer operations remain available under their original contracts. Neither NumPy nor SciPy enters the exact worker.
 
 | Fixed workload | Independent success criterion |
 | --- | --- |
 | Dense solve, dimensions 8 through 64 | Returned values meet both forward-error and backward-error criteria against manufactured references and actual binary64 coefficients. Expectations include singularity, overflow and underflow. [Dense functions](SCALED_DENSE_TRIAL.md) |
 | Scalar and two-component adaptive decay | Actual RK45 trajectories satisfy independent absolute and relative global bounds at every requested time. Positivity, monotonicity, refinement and two negative controls are checked. [Time-evolution functions](TIME_EVOLUTION_TRIAL.md) |
 | Sparse matrix-vector multiplication | Every entry in the fixed CSR operator and all nine returned products match an independently reconstructed integer stencil. [Sparse fixture](SPARSE_STENCIL_TRIAL.md) |
+
+The R35 cycle also runs the fixed heat-conduction benchmark and preserves a separate heat receipt. Its eight files include the manifest. Older R34 archives retain the original seven-file format and replay at their own producer. [Heat benchmark](HEAT_ROD_BENCHMARK.md)
 
 ## Reproduce
 
@@ -23,7 +25,7 @@ Pass `--wheel-dir /path/to/verified/wheels` to the first command for network-fre
 
 ## Replay an archived run
 
-The `revision` field in the manifest identifies the immutable producer. Obtain that commit in a clean checkout and supply the archived results directory separately. The verifier checks the producer tree and the six individual files. It replays resource and error dispositions as recorded, independently recomputes the mathematical checks and reconstructs startup-source bindings. Execution authenticity remains UNKNOWN in offline replay.
+The `revision` field in the manifest identifies the immutable producer. Obtain that commit in a clean checkout and supply the archived results directory separately. The verifier checks the producer tree and each individual capture. It replays resource and error dispositions as recorded, independently recomputes the mathematical checks and reconstructs startup-source bindings. Execution authenticity remains UNKNOWN in offline replay.
 
 ```sh
 repo=$(git rev-parse --show-toplevel)
@@ -40,7 +42,7 @@ The public R34 machine checkpoint indexes the submitted- and merged-revision CI 
 
 The candidate accepts only the fixed trusted fixture selectors. Each successful science receipt contains a typed result, a process receipt, and setup, computation, serialization and cleanup measurements. The Linux control qualification also covers a cancelled SciPy derivative evaluation followed by verified fresh execution. General native file reads during computation and native library loading before confinement remain open. Production dependencies, arbitrary inputs, remote/untrusted execution, Windows admission and reference-data approvals retain their separate gates.
 
-The scalar/vector problems are dimensionless. The spatial stencil has no temperature units or time integration. S1 must add a physical model, independently refined solutions, and energy or flux checks to support a heat-diffusion claim. [S1 entry criteria](SCIENTIFIC_ROADMAP.md)
+In the R34 evidence below the scalar/vector problems are dimensionless. The spatial stencil has no temperature units or time integration. S1 must add a physical model, independently refined solutions, and energy or flux checks to support a heat-diffusion claim. [S1 entry criteria](SCIENTIFIC_ROADMAP.md)
 
 ## Measured Debian cycle
 

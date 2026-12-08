@@ -1,4 +1,4 @@
-"""Dimensionless rectangular binary64 data for the fixed native scientific trials."""
+"""Bounded rectangular binary64 arrays for the fixed native scientific trials."""
 import hashlib
 import json
 import math
@@ -53,6 +53,26 @@ def unpack(obj, axes):
         if type(x) is not float or not math.isfinite(x) or (x == 0.0 and math.copysign(1.0, x) < 0):
             raise ValueError("ARRAY_VALUE")
     return shape.copy(), values.copy()
+
+
+QUANTITY_SCHEMA = "ASC-SI-ARRAY-1"
+SI_UNITS = {"m", "s", "K", "J", "W"}
+
+
+def quantity_array(shape, axes, values, unit):
+    """Encode an SI quantity on ordered axes with the bounded row-major binary64 layout."""
+    if type(unit) is not str or unit not in SI_UNITS:
+        raise ValueError("QUANTITY_UNIT")
+    result = array(shape, axes, values)
+    return {**result, "schema": QUANTITY_SCHEMA, "units": unit}
+
+
+def unpack_quantity(obj, axes, unit):
+    """Validate the declared SI unit and return the shape and finite canonical values."""
+    if (type(obj) is not dict or obj.get("schema") != QUANTITY_SCHEMA or
+            type(unit) is not str or unit not in SI_UNITS or obj.get("units") != unit):
+        raise ValueError("QUANTITY_CONTRACT")
+    return unpack({**obj, "schema": SCHEMA, "units": "1"}, axes)
 
 
 def _dot_enclosure(row, vector, offset):

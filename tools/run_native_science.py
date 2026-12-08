@@ -60,6 +60,7 @@ INPUTS = (
     "asc/dev_worker_child.py", "asc/registry.py", "asc/resources.py", "asc/evidence.py",
     "asc/numerical_arrays.py", "asc/dev_time_evolution.py", "trials/native_profile.py",
     "trials/dense_scaled.py", "trials/dense_scaled_cases.py", "trials/time_evolution.py",
+    "trials/heat_rod.py", "trials/heat_rod_v1.json", "tools/verify_heat_rod.py", "tools/numerical_cycle.py",
     "trials/sparse_stencil.py", "tools/run_native_science.py", "tools/prepare_numerical_evolution.py",
     "tools/check_runtime.py", "tools/validate_state.py", "evidence/numerical_evolution_001/artifacts.json",
     "evidence/numerical_f1_001/pypi_provenance.json", "evidence/numerical_evolution_001/scipy_pypi_provenance.json",
@@ -90,7 +91,7 @@ def check_ready(frame, role, caps):
          "fork_errno": errno.EPERM, "ipv4_socket_errno": errno.EPERM, "ipv6_socket_errno": errno.EPERM,
          "Threads": 1, "Seccomp": 2, "NoNewPrivs": 1}), "worker control readback")
     expected = {"numpy": "2.5.5"}
-    if role in {"evolution", "sparse", "cancel_evolution"}:
+    if role in {"evolution", "sparse", "heat", "cancel_evolution"}:
         expected["scipy"] = "1.18.1"
     need(frame["versions"] == expected and type(frame["native_import_ns"]) is int
          and 0 < frame["native_import_ns"] <= frame["bootstrap_ns"], "native identity or clock")

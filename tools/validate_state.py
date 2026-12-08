@@ -240,7 +240,8 @@ def validate(root=ROOT):
             or roadmap.get("status") != "FOUNDATION_DEVELOPMENT"
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
-            or roadmap.get("simulation_implemented") is not False
+            or roadmap.get("simulation_implemented") is not True
+            or d.get("simulation_status") != "FIXED_1D_HEAT_BENCHMARK_ONLY"
             or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
             or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
             or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
@@ -256,7 +257,8 @@ def validate(root=ROOT):
             or roadmap["stages"][2]["status"] != "FIXED_SCALAR_VECTOR_DECAY_TRIAL"
             or roadmap["stages"][2].get("production_enabled") is not False
             or roadmap["stages"][2].get("ordinary_dispatch") is not False
-            or any(s["status"] != "PLANNED" for s in roadmap["stages"][3:])):
+            or roadmap["stages"][3]["status"] != "VERIFIED_FIXED_ROD_BENCHMARK"
+            or any(s["status"] != "PLANNED" for s in roadmap["stages"][4:])):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
     trial = foundations.get("numerical_dense_trial", {})
@@ -267,7 +269,7 @@ def validate(root=ROOT):
             or roadmap["stages"][1].get("trial", {}).get("standard_input_dispatch") is not False):
         raise ValueError("Invalid scientific trial admission scope")
     cycle = construction.get("numerical_cycle", {})
-    if (cycle.get("checkpoint") != construction["checkpoint"] or
+    if (cycle.get("checkpoint") != "ASC-CP-20261208-R34" or
             cycle.get("profile_admission") != "HOLD" or cycle.get("fixed_trusted_execution") is not True or
             any(cycle.get(k) is not False for k in ("production_enabled", "ordinary_dispatch", "untrusted_execution",
                                                      "physical_heat_simulation")) or
@@ -275,6 +277,18 @@ def validate(root=ROOT):
             cycle.get("evidence", {}).get("path") != "evidence/numerical_cycle_001/manifest.json" or
             cycle.get("execution_authenticity_on_replay") != "UNKNOWN"):
         raise ValueError("Numerical cycle acceptance boundary mismatch")
+    heat = construction.get("heat_benchmark", {})
+    stage = roadmap["stages"][3]
+    if (heat.get("checkpoint") != construction["checkpoint"] or heat.get("fixture") != "ASC-S1-ROD-1"
+            or heat.get("profile_scope") != "FIXED_TRUSTED_LINUX_FIXTURE"
+            or heat.get("fixture_sha256") != "9366c6c37a31f9f9e4ac91c5f3ec726fc8983381271fefc546f78b2705870013"
+            or heat.get("evidence", {}).get("path") != "evidence/heat_rod_001/manifest.json"
+            or heat.get("empirical_validation") != "NOT_RUN" or heat.get("independent_debian_kernel") != "NOT_RUN"
+            or any(heat.get(k) is not False for k in ("ordinary_dispatch", "production_enabled", "untrusted_execution"))
+            or stage.get("scope") != heat["profile_scope"] or stage.get("fixture") != heat["fixture"]
+            or stage.get("empirical_validation") != heat["empirical_validation"]
+            or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
+        raise ValueError("Physical heat benchmark scope mismatch")
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:

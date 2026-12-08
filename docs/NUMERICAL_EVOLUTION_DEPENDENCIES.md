@@ -80,3 +80,8 @@ These functions operate on exact byte identities or integer counts and dimension
 | verify / replay_file | Take a decoded preparation report or a file and an optional exact producer revision. Return status, two package versions and UNKNOWN execution authenticity. | File replay limits input to 65,536 bytes and rejects duplicate keys. Exact-revision replay requires clean producer sources. |
 
 SciPy exposes sparse matrices and implicit solvers through this same versioned distribution. A heat benchmark using them needs fixed mesh and boundary semantics, a reviewed sparse structure such as CSR with bounded indices and nonzero count, and independent spatial and temporal convergence checks. The available wheel alone grants no sparse capability admission.
+
+
+## Sparse factorization in the fixed rod
+
+R35 uses CSC factorization and repeated SuperLU solves from the existing pinned SciPy wheel. The rod requires no additional wheel. Environment preparation resolves the verified base executable before creating the venv so CPython records the actual installation directory even when invoked via a PATH symlink. The full installed-file inventory and binary checks still apply. [SciPy sparse LU API](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.splu.html) · [Heat fixture](HEAT_ROD_BENCHMARK.md)

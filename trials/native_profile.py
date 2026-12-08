@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT))
 from asc.contracts import unique_object
 from asc.dev_worker_child import Filter, Instruction, checked_prctl
 
-TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution", "sparse": "trials.sparse_stencil"}
+TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution", "sparse": "trials.sparse_stencil",
+           "heat": "trials.heat_rod"}
 PROBES = ("traits", "memory", "cpu", "file", "stdout", "stderr", "wait", "cancel", "malformed", "unsupported", "oversized", "cancel_evolution")
 MEMORY = 512 * 1024 * 1024
 FILE = 65536
@@ -182,9 +183,11 @@ def child():
     import numpy as np
     versions = {"numpy": np.__version__}
     packages = [(np, "scipy_openblas_get_num_threads64_")]
-    if role in {"evolution", "sparse", "cancel_evolution"}:
+    if role in {"evolution", "sparse", "heat", "cancel_evolution"}:
         import scipy
-        if role == "sparse":
+        if role == "heat":
+            import scipy.sparse.linalg
+        elif role == "sparse":
             import scipy.sparse
         else:
             import scipy.integrate
@@ -201,7 +204,7 @@ def child():
     def threads():
         return {name: fun() for name, fun in readers.items()}
     expected = {"numpy": "2.5.5"}
-    if role in {"evolution", "sparse", "cancel_evolution"}:
+    if role in {"evolution", "sparse", "heat", "cancel_evolution"}:
         expected["scipy"] = "1.18.1"
     if (versions != expected or any(v != 1 for v in threads().values()) or not controls["read_canary"] or
             not all(controls[k] == errno.EPERM for k in ("create_errno", "ipv4_socket_errno", "ipv6_socket_errno", "fork_errno")) or

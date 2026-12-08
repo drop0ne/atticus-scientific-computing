@@ -1,0 +1,91 @@
+{
+  "acquisition": "EXACT_LOCAL_WHEELS",
+  "artifacts": {
+    "numpy": {
+      "bytes": 15718051,
+      "filename": "numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "provenance_sha256": "aa32f4377b8fbd127376e04a23c79b84e405a35e13083868da13f89ba9dc646b",
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "numpy/numpy-release",
+        "workflow": "wheels.yml"
+      },
+      "sha256": "c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe"
+    },
+    "scipy": {
+      "bytes": 35329183,
+      "filename": "scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "provenance_sha256": "22e39838b244a83cdeb968357f5c2455264564f3c86bb49dc6a3aded1f4a9dac",
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "scipy/scipy-release",
+        "workflow": "wheels.yml"
+      },
+      "sha256": "ac0333bdf38309aa3dcbe7e3fa7ea29e7a2c37c6ea306a757b700ded8e4596ad"
+    }
+  },
+  "glibc": "2.41",
+  "installation": {
+    "packages": {
+      "numpy": {
+        "bytes": 52679992,
+        "files": 923,
+        "sha256": "05f6a55b278081084b212770dd07f21e7f5bb1a6280cc1b3ea7144f388f3c50d"
+      },
+      "scipy": {
+        "bytes": 111739384,
+        "files": 1431,
+        "sha256": "db188a30cec8b30622b09d4553b640b1ef64c8c1a6fd64fbc04dc3591a746f5f"
+      }
+    },
+    "runtime_binaries": {
+      "executable_sha256": "32b6777d62aba66726091c65e4a4631073a49b069e4267cc83d4a5df14009f91",
+      "libpython_sha256": {}
+    }
+  },
+  "manifest_sha256": "e8b6d9fef640990426c2d9d742e85d12bde4b83ae3b4eb9176804123e57d5f7f",
+  "observed": {
+    "loaded_blas": [
+      "libscipy_openblas-5f890258.so",
+      "libscipy_openblas64_-4b78795a.so"
+    ],
+    "solve_ivp_import": true,
+    "source_revisions": {
+      "numpy": "afcbc6d21a88a7b59c5bfe115198e24ed51b3dae",
+      "scipy": "e4e854eaa8f18d807cd3496028e257e36caa93cc"
+    },
+    "threads_after_import": 1,
+    "versions": {
+      "numpy": "2.5.5",
+      "pip": "26.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "preparation_ns": 6538633796,
+  "revision": "6ecaf8f6d632bf51a19aa5c93cde6066a5bb0ac3",
+  "runtime": {
+    "architecture": "x64",
+    "dependency_compatibility": "NOT_VERIFIED",
+    "free_threaded": false,
+    "implementation": "CPython",
+    "release_level": "final",
+    "status": "PASS",
+    "version": "3.14.10"
+  },
+  "schema": "ASC-NATIVE-SCIENCE-PREPARATION-2",
+  "sources": {
+    "evidence/numerical_evolution_001/artifacts.json": "e8b6d9fef640990426c2d9d742e85d12bde4b83ae3b4eb9176804123e57d5f7f",
+    "evidence/numerical_evolution_001/scipy_pypi_provenance.json": "22e39838b244a83cdeb968357f5c2455264564f3c86bb49dc6a3aded1f4a9dac",
+    "evidence/numerical_f1_001/pypi_provenance.json": "aa32f4377b8fbd127376e04a23c79b84e405a35e13083868da13f89ba9dc646b",
+    "requirements/numerical-evolution-linux-x86_64.txt": "83f6effd8f827b346e38f1d4fe26dc1a55e2f3614583af36833b1159e089c3d7",
+    "state/runtime.json": "19e26d6555d472bc91fe4bb49ff2eb9783bfe68add065f0a3448d694cc93d682",
+    "tools/check_runtime.py": "4995178e4b8a7bde980dd3a12a320e66a6ebbabfb2561d380f9d23d54a1e98a6",
+    "tools/prepare_numerical_evolution.py": "16baa67df6ff6b55045c0dd9c187eae8b8ef26ad5266ae68c63487a7fef5e7d2",
+    "tools/validate_state.py": "7f32ff8bce215f9a0d6872595454e74f420c2018d64e12e267002435f3d789f4"
+  },
+  "sources_clean": true,
+  "status": "PASS",
+  "system": "Linux"
+}

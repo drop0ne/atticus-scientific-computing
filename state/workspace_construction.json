@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R34",
-  "next_action": "Under ASC-WP-005A, construct the first fixed constant-property 1D heat-diffusion benchmark with independent semi-discrete and continuum references. Record space/time refinement and the field energy or flux balance before making a physical claim.",
+  "checkpoint": "ASC-CP-20261208-R35",
+  "next_action": "Under ASC-WP-005A, enter ASC-SCI-S2 with an asymmetric manufactured 1D rod. Specify nonidentical end conditions, boundary lifting, independent field and end-flux references, and separate time/space convergence before solving.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -823,5 +823,54 @@
       ]
     },
     "next_stage": "ASC-SCI-S1"
+  },
+  "heat_benchmark": {
+    "checkpoint": "ASC-CP-20261208-R35",
+    "packet": "ASC-WP-005A",
+    "fixture": "ASC-S1-ROD-1",
+    "specification_commit": "263444d8f1187f9e3991b902525ba139f3d6d978",
+    "fixture_sha256": "9366c6c37a31f9f9e4ac91c5f3ec726fc8983381271fefc546f78b2705870013",
+    "profile_scope": "FIXED_TRUSTED_LINUX_FIXTURE",
+    "ordinary_dispatch": false,
+    "untrusted_execution": false,
+    "production_enabled": false,
+    "empirical_validation": "NOT_RUN",
+    "independent_debian_kernel": "NOT_RUN",
+    "guide": "docs/HEAT_ROD_BENCHMARK.md",
+    "evidence": {
+      "path": "evidence/heat_rod_001/manifest.json",
+      "bytes": 1238,
+      "sha256": "9027043b264c623a4d126f6626a26d7ca088fd0828f2a060c01142e83dbdb6ab",
+      "producer_revision": "6ecaf8f6d632bf51a19aa5c93cde6066a5bb0ac3",
+      "tree": "a587e911776466fd7dc23c8d30194d89ce4eb26c"
+    },
+    "field_values": 790,
+    "orders": {
+      "space": [
+        2.0016833625808284,
+        2.0019930681995266
+      ],
+      "time": [
+        2.0017937264336974,
+        2.0004478648119686
+      ]
+    },
+    "maximum_interval_balance_residual_J": 5.551809567627686e-10,
+    "prior_attempts": [
+      {
+        "stage": "environment preparation",
+        "reason": "PATH launcher directory differed from the verified base interpreter directory in the venv configuration. Setup rejected the environment before science execution.",
+        "correction": "Create the venv using the resolved verified base executable and repeat all checks."
+      },
+      {
+        "revision": "d4938c2e5e784885847bcd6a76a6aabb91c26365",
+        "outcome": "FAIL",
+        "reason": "The physical result omitted the required native success field. Supervision rejected the envelope.",
+        "artifact": "evidence/heat_rod_001_attempts/initial_heat.json",
+        "bytes": 25873,
+        "sha256": "61fd5b2c8bc5b2ea4454160d86080b1b22590a2ba8923ab9ef0520ecaf3b39ef"
+      }
+    ],
+    "next_stage": "ASC-SCI-S2"
   }
 }
