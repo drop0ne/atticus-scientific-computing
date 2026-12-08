@@ -80,6 +80,15 @@ class NativeScienceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wire size"):
             profile.check_case(row, "heat", receipt["result"])
 
+    def test_r38_selectors_require_the_new_envelope_and_reviewed_scipy(self):
+        for role in ("copula_negative", "nonsep_space_1"):
+            with self.subTest(role=role):
+                with self.assertRaisesRegex(ValueError, "envelope"):
+                    profile.verify({"operation": role, "schema": profile.INTERFACE_ENVELOPE})
+                readiness = self.sample(role)["ready"]
+                with self.assertRaisesRegex(ValueError, "native identity"):
+                    profile.check_ready(readiness, role, profile.ceilings(role))
+
     def test_exposed_dispatch_is_finite(self):
         self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse", "heat",
                          "asymmetric", "spatial_controls", "plate_space_1", "plate_space_2", "plate_space_3",
