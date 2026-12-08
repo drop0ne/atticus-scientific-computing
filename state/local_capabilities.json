@@ -24,7 +24,8 @@
     "math.matrix.determinant": "1",
     "math.matrix.rank": "1",
     "math.matrix.inverse": "1",
-    "math.matrix.solve": "1"
+    "math.matrix.solve": "1",
+    "math.matrix.solve_general": "1"
   },
   "examples": "tools/run_local_math_examples.py",
   "function_reference": "docs/LOCAL_INTERFACE.md",

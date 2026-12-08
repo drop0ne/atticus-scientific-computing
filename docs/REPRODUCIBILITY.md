@@ -41,4 +41,4 @@ Reproduce the [Windows CPython arithmetic trial](WINDOWS_PYTHON_ARITHMETIC.md) f
 
 Run `python -m unittest discover -s tests -p test_dev_polynomial.py -v` and `python -m unittest discover -s tests -p test_dev_matrix.py -v` from the pinned checkout. Run `python tools/run_symbolic_trial.py` for the original 11 and four further fixed calculus cases.
 
-Run `python tools/run_local_math_examples.py` to reproduce all 18 exact examples with the interface and platform semantics from the [SDK guide](LOCAL_INTERFACE.md).
+Run `python tools/run_local_math_examples.py` to reproduce all 19 exact examples with the interface and platform semantics from the [SDK guide](LOCAL_INTERFACE.md).

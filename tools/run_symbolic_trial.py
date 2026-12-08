@@ -99,6 +99,7 @@ def main():
         run(python, "-I", "-m", "pip", "--isolated", "--disable-pip-version-check", "check")
         run(python, "-I", str(ROOT / "trials/symbolic_benchmarks.py"), timeout=120)
         run(python, "-I", str(ROOT / "trials/symbolic_calculus.py"), timeout=120)
+        run(python, "-I", str(ROOT / "trials/matrix_general_reference.py"), timeout=120)
         print(json.dumps({"trial": trial["id"], "status": "PASS", "runtime": observed_runtime(), "scope": "fixed synthetic fixtures only", "production_enabled": False}, sort_keys=True), flush=True)
 
 if __name__ == "__main__":

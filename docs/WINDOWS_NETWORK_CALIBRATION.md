@@ -33,3 +33,11 @@ The unforced AppContainer arithmetic process then returned exactly 1/6 and was r
 The next packet applies explicit, stage-specific outbound filtering to the actual arithmetic worker, checks both flow IDs and repeats the mathematical and cleanup checks. The broader Windows execution profile remains unavailable.
 
 The dedicated hosted CI gate requires an exact Security 5157 match for each deliberate control. Missing or unavailable telemetry leaves the underlying observation visible and fails this calibration gate.
+
+### R26 post-merge observations and integer precision
+
+The first merged-revision Windows job and its independent retry both recorded native TCP access denial and the exact UDP 5157 event. Both missed the TCP 5157 event for the installed filter, so the post-merge calibration gate failed twice. Both workers returned 1/6 and the temporary settings were restored. The public record preserves each observed result. [Post-merge receipts](../evidence/construction_001/windows_r26_postmerge_calibration.json)
+
+Comparison with five original hosted report lines found 20 UTC nanosecond fields in three archived files rounded by up to 200 ns during export. Exact decimal replacements, original hashes and corrected hashes permit integer-preserving reconstruction. Replay of the corrected audit yields the same per-flow verdicts. [Integer readback and source hashes](../evidence/construction_001/windows_native_integer_readback.json) · [Executable replay](../tests/test_native_integer_readback.py)
+
+The dedicated failure-audit job now queries the same closed Security event interval up to five times per known blocked flow, with at most six seconds of scheduled waiting. Its receipt records the actual query count. A matched record or provider error ends further reads from that provider. The original PID, image, direction, ports, protocol, filter ID and UTC bounds apply to every query. Both flow-specific matches remain required. Delayed ingestion is one possible explanation for the two TCP misses, and the previous observations do not establish the cause.

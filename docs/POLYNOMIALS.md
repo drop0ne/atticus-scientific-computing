@@ -67,4 +67,4 @@ python -m unittest discover -s tests -p test_dev_polynomial.py -v
 
 The tests cover worked fractions, cancellation, degree and coefficient limits, malformed structures, evaluation, the product rule and a false cubic answer that agrees at three points.
 
-Run `python tools/run_exact_kernel_examples.py` to reproduce all six polynomial and eight matrix examples with typed observed and expected outputs.
+Run `python tools/run_exact_kernel_examples.py` to reproduce all six polynomial and nine matrix examples with typed observed and expected outputs.

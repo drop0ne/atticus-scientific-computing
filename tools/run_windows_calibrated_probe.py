@@ -70,7 +70,7 @@ def measure_failure_audit(requested, payload):
             if active is True:
                 start_ns = time.time_ns()
                 try:
-                    calibration = row["calibration"] = run_block_control(disposable_runner=True)
+                    calibration = row["calibration"] = run_block_control(disposable_runner=True, wait_for_audit=True)
                     if calibration["cleanup_completed"] is True:
                         row["arithmetic_worker"] = run_structured_trial(payload, mode="network", audit_flows=True)
                     else:

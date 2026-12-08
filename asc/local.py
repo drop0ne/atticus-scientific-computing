@@ -55,6 +55,11 @@ def discover():
                               normalization="F(0)=0", max_output_degree=32,
                               reference_method="Zero constant plus integer derivative coefficient cross-products",
                               output_limit_error="OUTPUT_LIMIT_EXCEEDED")
+        elif name == "math.matrix.solve_general":
+            descriptor.update(description="Classify A x = b and return its exact solution set.",
+                              argument_shapes={"a": "m by n", "b": "m by 1"},
+                              reference_method="Minor ranks of A and [A|b], exact substitution and canonical free coordinates",
+                              output_limit_error="OUTPUT_LIMIT_EXCEEDED")
         capabilities.append(descriptor)
     return {"schema_version": VERSION, "scope": "TRUSTED_LOCAL_DEVELOPER", "acceptance": "DEVELOPER_ONLY",
             "profiles": {"supervised": f"All {len(capabilities)} operations on verified Linux x86-64",
@@ -70,6 +75,13 @@ def discover():
                 "rational": {"type": "rational", "numerator": "signed decimal string",
                              "denominator": "positive decimal string coprime to numerator"},
                 "scalar": ["integer", "rational"],
+                "linear_solution": {
+                    "type": "linear_solution", "classification": ["UNIQUE", "AFFINE", "INCONSISTENT"],
+                    "rank": "rank of A", "augmented_rank": "rank of [A|b]",
+                    "free_columns": "ascending zero-based column indices for an affine family",
+                    "particular": "n by 1 rational matrix or null for an inconsistent system",
+                    "nullspace_basis": "one n by 1 rational matrix per free column for an affine family",
+                },
                 "polynomial": {"type": "polynomial", "coefficients": "1..33 scalars, constant first"},
                 "matrix": {"type": "matrix", "rows": "1..4", "columns": "1..4",
                            "values": "rectangular row-major arrays of scalars"},

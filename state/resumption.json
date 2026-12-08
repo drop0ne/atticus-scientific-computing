@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R26",
+  "checkpoint_id": "ASC-CP-20261207-R27",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R25.json",
-    "sha256": "1ef6bf8867454ed466079658ba1b27a0e7add5642ce5061b997bb77e6616f9e8",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R26.json",
+    "sha256": "3d4080921b98235524d82af4dc6032235a1d4c2f9ba41ec71d435241c49f6757",
     "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
@@ -177,7 +177,7 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Dedicated Windows verification matched Security event 5157 to both deliberately installed filter IDs. The separate unforced arithmetic process returned 1/6 with no corresponding drop for either protocol.",
+      "progress": "Dedicated Windows verification matched Security event 5157 to both deliberately installed filter IDs. The separate unforced arithmetic process returned 1/6 with no corresponding drop for either protocol. The general rational solver is available to trusted developers with independent solution-set verification.",
       "remaining": [
         "Apply the reviewed, temporary, executable-specific TCP/UDP block to an actual staged arithmetic worker in a separately labeled controlled trial. Verify its mathematical result, filter-specific 5157 evidence for each flow and cleanup. Keep unforced AppContainer and broader Windows admission separate.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
@@ -330,15 +330,20 @@
     }
   ],
   "verified_continuation": {
-    "main": "9fe5f8157a56c0d4646b669a7515ecdffde0203f",
-    "pr": 26,
+    "main": "354d32073bc005cb2f11111182b908de019149f3",
+    "pr": 27,
     "ci_runs": [
-      47985812904,
-      47985812992,
-      47986004165,
-      47986004106
+      47990000779,
+      47990000734,
+      47990214694,
+      47990214768
     ],
-    "status": "MERGED_VERIFIED"
+    "status": "MERGED_POST_MERGE_HOLD",
+    "failed_main_jobs": [
+      147220380044,
+      147221184050
+    ],
+    "hold_reason": "Two same-revision dedicated Windows audit runs matched the UDP control but did not observe the required TCP 5157 record. Preserve both attempts and require independent evidence before promotion."
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",

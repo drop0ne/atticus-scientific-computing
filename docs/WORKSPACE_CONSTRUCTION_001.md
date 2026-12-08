@@ -88,3 +88,5 @@ R24 measures TCP and UDP attempts by the fixed Windows arithmetic process. Repro
 R25 extends the local catalog to 18 operations. Six rational polynomial and eight matrix operations support direct execution. The new polynomial antiderivative fixes F(0)=0 and verifies the derivative coefficient by coefficient. Run `python tools/run_exact_kernel_examples.py` for the direct examples and `python tools/run_local_math_examples.py` for the host-specific supervised checks. [Polynomial specification](POLYNOMIALS.md)
 
 R26 calibrates the Windows blocking telemetry with a scoped temporary filter and a separate unforced arithmetic run. Read the [operational guide](WINDOWS_NETWORK_CALIBRATION.md) and verify cleanup in the native foundation job.
+
+R27 adds exact general linear systems, bringing the developer catalog to 19 operations. The direct runner covers nine matrix and six polynomial operations. The locked symbolic runner separately compares 128 general-solve cases to SymPy across all supported shapes. [Matrix domains and examples](MATRICES.md)

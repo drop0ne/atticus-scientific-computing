@@ -1,6 +1,6 @@
 # Local mathematical interface, revision 1
 
-Authorized developers can discover 18 exact operations, send a UTF-8 request, retain the returned JSON receipt and independently check its answer. This interface runs from a trusted checkout with the pinned CPython 3.14.10 x64 standard-GIL interpreter. Its supervised backend currently requires Linux x86-64, procfs, prlimit and the worker's complete per-run controls. Windows developers can use the separate direct kernel functions and reproduce the scoped Windows transport tests. The local CLI opens no network listener.
+Authorized developers can discover 19 exact operations, send a UTF-8 request, retain the returned JSON receipt and independently check its answer. This interface runs from a trusted checkout with the pinned CPython 3.14.10 x64 standard-GIL interpreter. Its supervised backend currently requires Linux x86-64, procfs, prlimit and the worker's complete per-run controls. Windows developers can use the separate direct kernel functions and reproduce the scoped Windows transport tests. The local CLI opens no network listener.
 
 ## Example
 
@@ -82,3 +82,9 @@ sample = json.loads(Path("evidence/construction_001/normalized_polynomial_integr
 request = sample["request_utf8"].encode("utf-8")
 print(verify_result(request, sample["receipt"]))
 ```
+
+## General linear systems
+
+Use `math.matrix.solve_general` with a rectangular or square matrix A and one right-hand-side column b. Discovery describes the `linear_solution` result type. A result can report UNIQUE, AFFINE or INCONSISTENT, with independently checked ranks. For a consistent system, read the particular solution and add arbitrary rational multiples of the supplied nullspace basis. For an invertible square matrix and multiple right-hand sides, use `math.matrix.solve`. [Exact matrix domains and examples](MATRICES.md)
+
+The [general linear-system receipt](../evidence/construction_001/rectangular_linear_solve.json) contains the exact request bytes, supervised Linux output and independent replay. Its altered result omits a basis vector and fails the mathematical check with the original input digest intact.

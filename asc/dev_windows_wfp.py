@@ -223,20 +223,22 @@ def observe_wfp_drop(executable, sid, protocol, local_port, remote_port, start_n
     return row
 
 
-def observe_calibration_drop(executable, pid, protocol, local_port, remote_port, start_ns, end_ns, filter_id):
+def observe_calibration_drop(executable, pid, protocol, local_port, remote_port, start_ns, end_ns, filter_id,
+                             *, wait_for_audit=False):
     """Check for a disposable filter's outbound drop in two read-only providers.
 
     WFP must match the unique staged image, exact installed filter ID, IPv4
     loopback five-tuple and UTC child lifetime. Event 5157 additionally binds
-    the child PID. Only the latter provider contains a PID. Read both for the
-    same closed time interval, and allow one bounded retry for delayed records.
-    Neither reader changes collection settings or returns image paths or logs.
+    the child PID. Retry both for the same closed interval after 350 ms. The
+    dedicated failure-audit run polls the identical Security selector for up to
+    six seconds of additional scheduled wait in total. Provider errors stop
+    that reader. Neither reader changes settings or returns image paths or logs.
     """
     from . import dev_windows_loopback_audit as audit
 
     wfp = {"status": "UNAVAILABLE", "matched_filter_id": None, "event_type": None, "native_error": None}
     security = {"status": "UNAVAILABLE", "matched_filter_id": None, "native_error": None}
-    row = {"wfp": wfp, "security_5157": security, "read_only": True}
+    row = {"wfp": wfp, "security_5157": security, "security_query_attempts": 0, "read_only": True}
     if sys.platform != "win32" or ct.sizeof(_P) != 8:
         return row
     try:
@@ -256,12 +258,16 @@ def observe_calibration_drop(executable, pid, protocol, local_port, remote_port,
     end_tick = _EPOCH + end_ns // 100
     if start_tick > end_tick:
         return row
-    for attempt in range(2):
-        if attempt:
-            if all(provider["status"] != "NOT_OBSERVED" for provider in (wfp, security)):
-                break
-            time.sleep(0.35)
-        if not attempt or wfp["status"] == "NOT_OBSERVED":
+    delays = (0, 0.35, 0.85, 1.8, 3.0) if wait_for_audit is True else (0, 0.35)
+    query = None
+    for attempt, delay in enumerate(delays):
+        read_wfp = attempt == 0 or (attempt == 1 and wfp["status"] == "NOT_OBSERVED")
+        read_security = attempt == 0 or security["status"] == "NOT_OBSERVED"
+        if not (read_wfp or read_security):
+            break
+        if delay:
+            time.sleep(delay)
+        if read_wfp:
             try:
                 event = _read(exe, None, protocol, local_port, remote_port, start_tick, end_tick, filter_id)
             except _NativeError as error:
@@ -273,10 +279,12 @@ def observe_calibration_drop(executable, pid, protocol, local_port, remote_port,
                     wfp.update(status="MATCHED", matched_filter_id=filter_id, event_type=event)
                 else:
                     wfp["status"] = "NOT_OBSERVED"
-        if not attempt or security["status"] == "NOT_OBSERVED":
+        if read_security:
             try:
-                query = audit._query(pid, remote_port, audit._device_image(exe), start_ns, end_ns, local_port,
-                                     protocol=protocol, filter_id=filter_id)
+                if query is None:
+                    query = audit._query(pid, remote_port, audit._device_image(exe), start_ns, end_ns, local_port,
+                                         protocol=protocol, filter_id=filter_id)
+                row["security_query_attempts"] += 1
                 matched = audit._has_match(query)
             except (OSError, ValueError, TypeError, OverflowError, AttributeError) as error:
                 security.update(status="UNAVAILABLE", native_error=getattr(error, "winerror", None))
