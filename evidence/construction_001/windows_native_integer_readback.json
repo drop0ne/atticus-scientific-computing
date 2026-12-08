@@ -1,0 +1,267 @@
+{
+  "description": "Exact decimal integers from the hosted JSON at the identified job. Apply path replacements to the original JSON in order. The corrected digest covers UTF-8, sorted keys, compact JSON, no trailing newline. The hosted line SHA-256 excludes the timestamp prefix and line ending.",
+  "rows": [
+    {
+      "canonical_corrected_sha256": "abe7de067ff289c9a2c351c42a3442a56477d533b8611918327a0ec33c0a5ced",
+      "corrections": [],
+      "file": "windows_calibration_initial.json",
+      "hosted_report_line_sha256": "05770ec6b9561ca3ed64894e602b7a3b7babbd5e86f07c6b27b917b2d8218b62",
+      "job": 147210566801,
+      "original_lf_sha256": "f46660cc315d32e1c330ade81936f7545ced1e22a9175d3a673c2b1d8ae5b09a"
+    },
+    {
+      "canonical_corrected_sha256": "8a907b5d8ece1df6f5a80d2724a8422d9a4b240197176121bebf2172eafa20d3",
+      "corrections": [
+        {
+          "archived_decimal": "1796704579048996600",
+          "native_decimal": "1796704579048996700",
+          "path": [
+            "calibration",
+            "phases",
+            "baseline",
+            "start_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796704579137755400",
+          "native_decimal": "1796704579137755300",
+          "path": [
+            "calibration",
+            "phases",
+            "restored",
+            "start_utc_ns"
+          ]
+        }
+      ],
+      "file": "windows_calibration_stage_trial.json",
+      "hosted_report_line_sha256": "6636bfd3fc8441b90910ad5614fb29857ac428f410a84a6b1be064260d354954",
+      "job": 147212136890,
+      "original_lf_sha256": "959103da014391dd003a2147a67ae77ce31f3deb828d29990c3cad8d6a6e1395"
+    },
+    {
+      "canonical_corrected_sha256": "1a93146ff10c3e0a17841f9f7ad42bd9410d43e348f97c4ac84c28a1c4747ff6",
+      "corrections": [
+        {
+          "archived_decimal": "1796704746697175300",
+          "native_decimal": "1796704746697175400",
+          "path": [
+            "report",
+            "arithmetic_worker",
+            "observations",
+            "resume_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796704743832181200",
+          "native_decimal": "1796704743832181300",
+          "path": [
+            "report",
+            "calibration",
+            "phases",
+            "baseline",
+            "end_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796704743696062200",
+          "native_decimal": "1796704743696062100",
+          "path": [
+            "report",
+            "calibration",
+            "phases",
+            "baseline",
+            "start_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796704743851413000",
+          "native_decimal": "1796704743851413100",
+          "path": [
+            "report",
+            "calibration",
+            "phases",
+            "blocked",
+            "start_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796704748445960700",
+          "native_decimal": "1796704748445960600",
+          "path": [
+            "report",
+            "capability_capture",
+            "arithmetic_worker",
+            "observations",
+            "resume_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796704747633177000",
+          "native_decimal": "1796704747633177100",
+          "path": [
+            "report",
+            "capability_capture",
+            "window_utc_ns",
+            0
+          ]
+        },
+        {
+          "archived_decimal": "1796704749368082400",
+          "native_decimal": "1796704749368082500",
+          "path": [
+            "report",
+            "capability_capture",
+            "window_utc_ns",
+            1
+          ]
+        }
+      ],
+      "file": "windows_calibration_known_block.json",
+      "hosted_report_line_sha256": "e0cdcfc94219b6e247cf61d83067ecaaa2891789d9bd61e46845394b7038a06a",
+      "job": 147213184158,
+      "original_lf_sha256": "be8783ba9fe30640498fdb7e4ea61ca168ec2f61cc649b49802c66c34bb1fde7"
+    },
+    {
+      "canonical_corrected_sha256": "acb7f7ccbb75c29d97e5b2cbbfb2ea901963b04068bdc81be3273ac04dc24db5",
+      "corrections": [],
+      "file": "windows_audit_setup_trial.json",
+      "hosted_report_line_sha256": "3bc53998686e40dded5d690473041f18a7f22bc482db38a01c8562a04a82320b",
+      "job": 147215784144,
+      "original_lf_sha256": "87bf32b5a620a5cadbe49ca38be879b708a54f4945c5dcc7c1f181741f685514"
+    },
+    {
+      "canonical_corrected_sha256": "2fb52f3d2b7766616f60777ab076bfe894864002d7dbcae32c622270e53c2519",
+      "corrections": [
+        {
+          "archived_decimal": "1796705253649263600",
+          "native_decimal": "1796705253649263500",
+          "path": [
+            "failure_audit_capture",
+            "arithmetic_worker",
+            "observations",
+            "audit_flows",
+            "tcp",
+            "query",
+            "end_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705253364480800",
+          "native_decimal": "1796705253364480700",
+          "path": [
+            "failure_audit_capture",
+            "arithmetic_worker",
+            "observations",
+            "audit_flows",
+            "tcp",
+            "query",
+            "start_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705253649263600",
+          "native_decimal": "1796705253649263500",
+          "path": [
+            "failure_audit_capture",
+            "arithmetic_worker",
+            "observations",
+            "audit_flows",
+            "udp",
+            "query",
+            "end_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705253364480800",
+          "native_decimal": "1796705253364480700",
+          "path": [
+            "failure_audit_capture",
+            "arithmetic_worker",
+            "observations",
+            "audit_flows",
+            "udp",
+            "query",
+            "start_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705253649263600",
+          "native_decimal": "1796705253649263500",
+          "path": [
+            "failure_audit_capture",
+            "arithmetic_worker",
+            "observations",
+            "reaped_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705253364480800",
+          "native_decimal": "1796705253364480700",
+          "path": [
+            "failure_audit_capture",
+            "arithmetic_worker",
+            "observations",
+            "resume_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705251418539800",
+          "native_decimal": "1796705251418539700",
+          "path": [
+            "failure_audit_capture",
+            "calibration",
+            "phases",
+            "baseline",
+            "start_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705252724252200",
+          "native_decimal": "1796705252724252100",
+          "path": [
+            "failure_audit_capture",
+            "calibration",
+            "phases",
+            "restored",
+            "end_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705252622330000",
+          "native_decimal": "1796705252622330200",
+          "path": [
+            "failure_audit_capture",
+            "calibration",
+            "phases",
+            "restored",
+            "start_utc_ns"
+          ]
+        },
+        {
+          "archived_decimal": "1796705251031507200",
+          "native_decimal": "1796705251031507300",
+          "path": [
+            "failure_audit_capture",
+            "window_utc_ns",
+            0
+          ]
+        },
+        {
+          "archived_decimal": "1796705258808634600",
+          "native_decimal": "1796705258808634500",
+          "path": [
+            "failure_audit_capture",
+            "window_utc_ns",
+            1
+          ]
+        }
+      ],
+      "file": "windows_audit_calibration.json",
+      "hosted_report_line_sha256": "90b2560c39c52ee3de66cb94e4fe888946fa2d60419b9066b8c621efd5a325d4",
+      "job": 147217041690,
+      "original_lf_sha256": "a854be70268d7ad3f9cfce847c1c3612a576d2975fc61c72878def78f0ca3139"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "R26 historical public evidence"
+}

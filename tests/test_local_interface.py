@@ -22,10 +22,13 @@ ARGS = {"a": P, "b": ONE}
 class LocalInterfaceTests(unittest.TestCase):
     def test_discovery_policies(self):
         catalog = discover()
-        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 18)
+        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 19)
         integral = next(op for op in catalog["capabilities"] if op["id"] == "math.polynomial.integrate")
         self.assertEqual((integral["normalization"], integral["max_output_degree"]), ("F(0)=0", 32))
         self.assertEqual(integral["arguments"], {"a": "polynomial"})
+        general = next(op for op in catalog["capabilities"] if op["id"] == "math.matrix.solve_general")
+        self.assertEqual(general["output"], "linear_solution")
+        self.assertEqual(general["argument_shapes"], {"a": "m by n", "b": "m by 1"})
         self.assertFalse(catalog["production_enabled"])
         for key, policy in catalog["policies"].items():
             payload = make_request("math.polynomial.evaluate", ARGS, policy=key)
@@ -58,10 +61,18 @@ class LocalInterfaceTests(unittest.TestCase):
             with self.subTest(update=update), self.assertRaises(ContractError):
                 validate_local_acceptance({**registry, **update})
 
+    def test_general_solve_requires_a_single_matching_rhs_before_launch(self):
+        a = {"type": "matrix", "rows": 1, "columns": 2, "values": [[ONE, ONE]]}
+        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
+            for bad in (a, {"type": "matrix", "rows": 2, "columns": 1, "values": [[ONE], [ONE]]}):
+                with self.subTest(b=bad), self.assertRaises(ContractError):
+                    make_request("math.matrix.solve_general", {"a": a, "b": bad})
+
     def test_archived_results_replay_without_a_worker(self):
         state = json.loads((ROOT / "state/workspace_construction.json").read_text(encoding="utf-8"))
         integral = state["exact_kernel_expansion"]["normalized_antiderivative"]["verified_example"]
-        for pin in (state["local_interface"]["verified_example"], integral):
+        systems = state["exact_kernel_expansion"]["general_linear_systems"]["verified_example"]
+        for pin in (state["local_interface"]["verified_example"], integral, systems):
             with self.subTest(path=pin["path"]):
                 raw = (ROOT / pin["path"]).read_text(encoding="utf-8")
                 self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), pin["sha256_lf"])
@@ -76,6 +87,11 @@ class LocalInterfaceTests(unittest.TestCase):
                         failed = verify_result(payload, altered)
                         self.assertEqual(failed, sample["changed_constant_offline_check"])
                         self.assertEqual((failed["byte_binding"], failed["mathematical"]), ("MATCH", "FAIL"))
+                    if pin == systems:
+                        altered = copy.deepcopy(sample["receipt"])
+                        altered["output"]["nullspace_basis"] = []
+                        self.assertEqual(verify_result(payload, altered), sample["omitted_basis_check"])
+                        self.assertEqual(sample["omitted_basis_check"]["mathematical"], "FAIL")
                 self.assertEqual(audit, sample["offline_mathematical_check"])
                 self.assertEqual(audit["mathematical"], "PASS")
                 self.assertEqual(sample["receipt"]["output"], sample["independent_expected"])

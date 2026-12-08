@@ -121,3 +121,26 @@ At `3289c3720ea97ca2ef7e7e279664047364c6cca8`, the first dedicated failure-audit
 Dedicated job 147217041690 at `bcc5f054128323a3531c29f399ff24d259e56fad` matched both known controls to their own Security 5157 events, verified removal of both filters, and restored raw and effective audit flags from 2 to 0. Thread-scoped privilege windows covered only the two audit setter calls. The separate unforced arithmetic result was 1/6. Both of its exact-flow queries returned NOT_OBSERVED. [Evidence and next packet](WINDOWS_NETWORK_CALIBRATION.md)
 
 Review of the archived run found that its arithmetic verdict could survive changes to the saved result or memory usage. The live verifier had already checked those fields. Live execution and offline replay now share the fixed arithmetic and resource checks. Thirteen separate receipt mutations exercise the correction while the original archived bytes replay unchanged. The dedicated CI gate now also requires both known filter IDs to be observed through Security 5157.
+
+## 2026-12-07 — R27 general exact linear systems
+
+Extended rational elimination and independent minor checks to rectangular and singular systems with one right-hand side. The exact result returns a canonical affine family, a unique solution or a rank-certified inconsistency. The existing invertible multi-column solve retains its contract. An independent small-system benchmark covers 432 unique, 97 affine and 200 inconsistent cases. A separate 128-case locked SymPy trial covers all 16 supported shapes. [Function reference](MATRICES.md) · [Benchmark](../tests/test_general_solve_benchmark.py)
+
+Two dedicated Windows audit attempts on the R26 merge missed the TCP 5157 record while matching UDP. The dedicated known-control reader now tries the identical selector up to five times within a total six seconds of scheduled waiting. A regression checks fixed time bounds and a persistent miss. A separate readback corrected 20 UTC nanosecond fields in three archived R26 snapshots, each by at most 200 ns. Replaying the corrected integers preserved the existing verdicts. [Calibration evidence and limits](WINDOWS_NETWORK_CALIBRATION.md)
+
+Verified the supervised affine example at code revision `eb5fec2fecb91189bd9d34f0e35677bfe29f74d2`. The offline checker rejected a receipt with its nullspace basis removed while the input digest still matched. [Reproducible receipt](../evidence/construction_001/rectangular_linear_solve.json)
+
+## R28 deliberately filtered arithmetic worker
+
+R28 measured the confined arithmetic worker under temporary loopback filters. TCP recorded FILTER_ID_5157_VERIFIED and UDP recorded FILTER_ID_5157_VERIFIED.
+
+| Protocol | Worker socket outcome | Security 5157 | WFP snapshot | Scoped verdict |
+| --- | --- | --- | --- | --- |
+| TCP | WINSOCK_ERROR (10013) | MATCHED | NOT_OBSERVED | FILTER_ID_5157_VERIFIED |
+| UDP | SENT | MATCHED | NOT_OBSERVED | FILTER_ID_5157_VERIFIED |
+
+The fixed addition returned 1/6 with matching broker and worker request hashes. The broker verified temporary filter removal, worker cleanup and audit restoration. The separate R26 unforced TCP and UDP observations retain their hold. General Windows dispatch and untrusted execution remain on hold pending independent isolation verification. Production release requires the existing dependency, scientific acceptance and release gates. [Native receipt](../evidence/construction_001/windows_filtered_arithmetic.json) · [Windows job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/47990880152/job/147222563618)
+
+### Recorded corrections
+
+- The known-control TCP audit failed. The deliberately filtered arithmetic trial was skipped, so no evidence for its flows existed at this revision. The filtered trial now runs independently after pinned-runtime verification, and the prior calibration gate remains required. Both also use bounded, exact-selector reads for delayed Security events. [Windows job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/47990437916/job/147221118226)

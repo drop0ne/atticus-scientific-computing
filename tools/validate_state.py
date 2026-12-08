@@ -302,7 +302,7 @@ def validate(root=ROOT):
             or expanded.get("max_component_digits") != 128
             or expanded.get("polynomial_operations") != ["add", "subtract", "multiply", "differentiate", "evaluate", "integrate"]
             or expanded.get("matrix_operations") != ["add", "subtract", "multiply", "transpose",
-                                                     "determinant", "rank", "inverse", "solve"]
+                                                     "determinant", "rank", "inverse", "solve", "solve_general"]
             or expanded.get("calculus") != "FOUR_FIXED_TRIAL_CASES_ONLY"):
         raise ValueError("Invalid bounded exact kernel acceptance")
     from asc.local_kernel import validate_local_acceptance

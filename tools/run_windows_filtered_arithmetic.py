@@ -51,12 +51,16 @@ def main():
     runtime = verify_runtime(observed_runtime(), load("runtime.json"))
     row = measure()
     assessment = assess_filtered_trial(row)
+    dedicated = os.environ.get("GITHUB_JOB") == "windows-failure-audit"
+    failed = list(assessment["errors"])
+    if dedicated and assessment["status"] != "VERIFIED_FILTERED_WORKER":
+        failed.append("dedicated trial requires event 5157 for both installed worker filter IDs")
     report = {"schema_version": 1, "checkout_revision": git(["rev-parse", "HEAD"])["value"],
               "runner_sha256": sha256(Path(__file__)), "runtime": runtime,
-              "trial": row, "assessment": assessment}
+              "trial": row, "assessment": assessment, "gate_status": "FAIL" if failed else "PASS",
+              "failed_checks": failed}
     print(json.dumps(report, sort_keys=True, separators=(",", ":")))
-    dedicated = os.environ.get("GITHUB_JOB") == "windows-failure-audit"
-    if assessment["errors"] or dedicated and assessment["status"] not in ("VERIFIED_FILTERED_WORKER", "HOLD"):
+    if failed:
         raise SystemExit("Filtered worker observations failed verification")
 
 

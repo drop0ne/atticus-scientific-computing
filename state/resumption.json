@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R26",
+  "checkpoint_id": "ASC-CP-20261207-R28",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R25.json",
-    "sha256": "1ef6bf8867454ed466079658ba1b27a0e7add5642ce5061b997bb77e6616f9e8",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R27.json",
+    "sha256": "62939f67aa2e69714e6cd10ded631689b9383850cc46eedf9e4d447795fef587",
     "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
@@ -165,7 +165,8 @@
         "docs/SYMBOLIC_CALCULUS_TRIAL.md",
         "docs/LOCAL_INTERFACE.md",
         "docs/WINDOWS_NETWORK_VERIFICATION.md",
-        "docs/WINDOWS_NETWORK_CALIBRATION.md"
+        "docs/WINDOWS_NETWORK_CALIBRATION.md",
+        "evidence/construction_001/windows_filtered_arithmetic.json"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -177,9 +178,10 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Dedicated Windows verification matched Security event 5157 to both deliberately installed filter IDs. The separate unforced arithmetic process returned 1/6 with no corresponding drop for either protocol.",
+      "progress": "Dedicated Windows verification matched Security event 5157 to both deliberately installed filter IDs. The separate unforced arithmetic process returned 1/6 with no corresponding drop for either protocol. The general rational solver is available to trusted developers with independent solution-set verification. R28 measured the confined arithmetic worker under temporary loopback filters. TCP recorded FILTER_ID_5157_VERIFIED and UDP recorded FILTER_ID_5157_VERIFIED.",
       "remaining": [
-        "Apply the reviewed, temporary, executable-specific TCP/UDP block to an actual staged arithmetic worker in a separately labeled controlled trial. Verify its mathematical result, filter-specific 5157 evidence for each flow and cleanup. Keep unforced AppContainer and broader Windows admission separate.",
+        "Independently review a bounded Windows developer worker profile with default-deny outbound network policy. Verify the intended host and OS coverage, IPv4 and IPv6, protocol scope, scoped filesystem access, resource limits, cancellation, cleanup and repeatability before considering a separate admission decision.",
+        "General Windows dispatch and untrusted execution remain on hold pending independent isolation verification. Production release requires the existing dependency, scientific acceptance and release gates.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -330,13 +332,14 @@
     }
   ],
   "verified_continuation": {
-    "main": "9fe5f8157a56c0d4646b669a7515ecdffde0203f",
-    "pr": 26,
+    "main": "84d7c9047da08c4a515fe27d8a57bd97d45e7f20",
+    "tested_pr_head": "68d0d26d85e9b333ee9a510ee21e749c6ec3d61f",
+    "pr": 29,
     "ci_runs": [
-      47985812904,
-      47985812992,
-      47986004165,
-      47986004106
+      47991029755,
+      47991029766,
+      47991202589,
+      47991202593
     ],
     "status": "MERGED_VERIFIED"
   },

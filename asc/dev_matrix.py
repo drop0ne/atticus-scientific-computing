@@ -10,7 +10,7 @@ from .evidence import exact_fraction
 MAX_DIMENSION = 4
 _COMPONENT_LIMIT = 10 ** MAX_DIGITS
 _UNARY = ("transpose", "determinant", "rank", "inverse")
-_BINARY = ("add", "subtract", "multiply", "solve")
+_BINARY = ("add", "subtract", "multiply", "solve", "solve_general")
 
 
 def _matrix(value, *, output=False):
@@ -41,7 +41,9 @@ def _operands(operation, a, b):
         require(b is None, "Unexpected second matrix")
         return left, None
     right = _matrix(b)
-    if operation in ("add", "subtract"):
+    if operation == "solve_general":
+        require(len(right) == m and len(right[0]) == 1, "General solve requires one right-hand side for each row")
+    elif operation in ("add", "subtract"):
         require((len(right), len(right[0])) == (m, n), "Addition and subtraction require equal shapes")
     else:
         require(len(right) == n, "Matrix inner dimensions must agree")
@@ -67,9 +69,10 @@ def _eliminate(left, rhs):
     """Gauss-Jordan reduction with exact row swaps, pivot product and RHS updates."""
     rows = [row[:] for row in left] if rhs is None else [a + b for a, b in zip(left, rhs)]
     m, n = len(left), len(left[0])
-    rank = 0
+    pivots = []
     determinant = Fraction(1)
     for col in range(n):
+        rank = len(pivots)
         pivot_row = next((i for i in range(rank, m) if rows[i][col]), None)
         if pivot_row is None:
             continue
@@ -83,17 +86,66 @@ def _eliminate(left, rhs):
             factor = rows[i][col]
             if i != rank and factor:
                 rows[i] = [v - factor * p for v, p in zip(rows[i], rows[rank])]
-        rank += 1
-        if rank == m:
+        pivots.append(col)
+        if len(pivots) == m:
             break
-    return rows, rank, determinant if rank == n else Fraction(0)
+    return rows, pivots, determinant if len(pivots) == n else Fraction(0)
+
+
+def _solve_general(reduced, pivots, n):
+    """Describe every solution using the free variables of the reduced system."""
+    rank = len(pivots)
+    result = {"type": "linear_solution", "classification": "INCONSISTENT",
+              "rank": rank, "augmented_rank": rank, "free_columns": [],
+              "particular": None, "nullspace_basis": []}
+    # Remaining coefficient rows are zero. One nonzero RHS adds one to rank.
+    if any(row[n] for row in reduced[rank:]):
+        result["augmented_rank"] = rank + 1
+        return result
+    free = [j for j in range(n) if j not in pivots]
+    particular = [[Fraction(0)] for _ in range(n)]
+    for i, pivot in enumerate(pivots):
+        particular[pivot][0] = reduced[i][n]
+    basis = []
+    for j in free:
+        vector = [[Fraction(int(k == j))] for k in range(n)]
+        for i, pivot in enumerate(pivots):
+            vector[pivot][0] = -reduced[i][j]
+        basis.append(_encode(vector))
+    result.update(classification="AFFINE" if free else "UNIQUE", free_columns=free,
+                  particular=_encode(particular), nullspace_basis=basis)
+    return result
+
+
+def _decode_solution(value, n):
+    """Bound wire input and decode only canonical rational column vectors."""
+    fields(value, {"type", "classification", "rank", "augmented_rank", "free_columns",
+                   "particular", "nullspace_basis"})
+    require(value["type"] == "linear_solution", "Expected a linear solution")
+    require(value["classification"] in ("UNIQUE", "AFFINE", "INCONSISTENT"), "Unknown solution classification")
+    for key in ("rank", "augmented_rank"):
+        require(type(value[key]) is int and 0 <= value[key] <= MAX_DIMENSION, "Invalid matrix rank")
+    free = value["free_columns"]
+    require(type(free) is list and len(free) <= n and all(type(j) is int and 0 <= j < n for j in free),
+            "Invalid free columns")
+    basis = value["nullspace_basis"]
+    require(type(basis) is list and len(basis) == len(free), "Invalid nullspace basis length")
+
+    def column(wire):
+        matrix = _matrix(wire, output=True)
+        require(len(matrix) == n and len(matrix[0]) == 1, "Invalid solution vector shape")
+        return matrix
+
+    particular = None if value["particular"] is None else column(value["particular"])
+    return dict(value, particular=particular, nullspace_basis=[column(v) for v in basis])
 
 
 def compute_matrix(operation, a, b=None):
-    """Compute a dimensionless typed scalar or matrix with exact arithmetic.
+    """Compute a dimensionless exact scalar, matrix or general solution set.
 
     Accept explicit 1..4 shapes and canonical typed integer/rational cells.
-    Solve A X = B for square invertible A. Raise ContractError for a domain
+    solve handles square invertible A and multiple RHS columns. solve_general
+    classifies a rectangular A and one RHS column. Raise ContractError for a domain
     or shape failure and OutputLimitError for any oversized reduced result.
     """
     left, right = _operands(operation, a, b)
@@ -108,7 +160,10 @@ def compute_matrix(operation, a, b=None):
         return _encode([[sum(x * y for x, y in zip(row, column)) for column in columns]
                         for row in left])
     rhs = _identity(len(left)) if operation == "inverse" else right
-    reduced, rank, determinant = _eliminate(left, rhs)
+    reduced, pivots, determinant = _eliminate(left, rhs)
+    if operation == "solve_general":
+        return _solve_general(reduced, pivots, len(left[0]))
+    rank = len(pivots)
     if operation == "rank":
         return {"type": "integer", "value": str(rank)}
     if operation == "determinant":
@@ -125,7 +180,9 @@ def verify_matrix(operation, a, b, output):
     """
     try:
         left, right = _operands(operation, a, b)
-        if operation in ("determinant", "rank"):
+        if operation == "solve_general":
+            value = _decode_solution(output, len(left[0]))
+        elif operation in ("determinant", "rank"):
             value = exact_fraction(output)
             if output["type"] != ("integer" if operation == "rank" else "rational"):
                 return False

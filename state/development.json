@@ -56,5 +56,13 @@
   "local_capability_registry": "state/local_capabilities.json",
   "windows_network_trial": "FIXED_ARITHMETIC_WORKER_IPV4_LOOPBACK",
   "normalized_polynomial_antiderivative": "LOCAL_TRUSTED_DEVELOPER_ONLY",
-  "windows_network_calibration": "ISOLATED_WINDOWS_IPV4_LOOPBACK_CALIBRATION"
+  "windows_network_calibration": "ISOLATED_WINDOWS_IPV4_LOOPBACK_CALIBRATION",
+  "general_linear_systems": "LOCAL_TRUSTED_DEVELOPER_ONLY",
+  "windows_filtered_arithmetic_trial": {
+    "scope": "DELIBERATELY_FILTERED_ARITHMETIC_WORKER_IPV4_LOOPBACK",
+    "assessment": "VERIFIED_FILTERED_WORKER",
+    "evidence": "evidence/construction_001/windows_filtered_arithmetic.json",
+    "general_windows_dispatch": false,
+    "production_enabled": false
+  }
 }

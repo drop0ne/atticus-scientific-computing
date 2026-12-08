@@ -1,9 +1,14 @@
 """Falsify attribution and arithmetic claims for the temporary filtered worker."""
+from contextlib import redirect_stdout
 from copy import deepcopy
 import hashlib
+from io import StringIO
 import json
+import os
 from pathlib import Path
+import sys
 import unittest
+from unittest.mock import patch
 
 from asc.dev_windows_filtered_check import assess_filtered_trial
 
@@ -59,6 +64,33 @@ class FilteredArithmeticTests(unittest.TestCase):
                 self.assertEqual((result["errors"], result["status"]), ([], "HOLD"))
                 self.assertEqual(result["flows"][name]["verdict"], "HOLD")
                 self.assertEqual(result["flows"]["udp" if name == "tcp" else "tcp"]["security_5157"], "MATCHED")
+
+    def test_dedicated_command_requires_both_live_security_events_and_prints_the_observations(self):
+        tools = Path(__file__).resolve().parents[1] / "tools"
+        with patch.object(sys, "path", [str(tools), *sys.path]):
+            import run_windows_filtered_arithmetic as runner
+        for missing in (None, "tcp", "udp"):
+            with self.subTest(missing=missing):
+                row = fixture()
+                if missing:
+                    evidence = row["arithmetic_worker"]["observations"]["filtered_flows"][missing]["telemetry"]
+                    evidence["security_5157"].update(status="NOT_OBSERVED", matched_filter_id=None)
+                out = StringIO()
+                with (patch.dict(os.environ, {"GITHUB_JOB": "windows-failure-audit"}),
+                      patch.object(sys, "argv", ["run_windows_filtered_arithmetic.py", "--disposable-filtered-worker"]),
+                      patch.object(runner, "measure", return_value=row), redirect_stdout(out)):
+                    if missing:
+                        with self.assertRaises(SystemExit):
+                            runner.main()
+                    else:
+                        runner.main()
+                report = json.loads(out.getvalue())
+                self.assertEqual(report["gate_status"], "FAIL" if missing else "PASS")
+                self.assertIs(bool(report["failed_checks"]), bool(missing))
+                self.assertEqual(report["assessment"]["status"], "HOLD" if missing else "VERIFIED_FILTERED_WORKER")
+                self.assertEqual(report["assessment"]["general_network_enforcement"], "HOLD")
+                if missing:
+                    self.assertEqual(report["assessment"]["flows"][missing]["security_5157"], "NOT_OBSERVED")
 
     def test_synthetic_other_process_and_wrong_filter_cannot_supply_a_drop(self):
         paths = (
