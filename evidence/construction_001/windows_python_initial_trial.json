@@ -1,0 +1,38 @@
+{
+  "tested_head": "736a57675c92c0f49247ca10ada6c1279de1bd95",
+  "workflow_run": 47975634082,
+  "job": 147172194980,
+  "criterion_status": "FAIL",
+  "trial_code": "INVALID_RESULT_FRAME",
+  "case_observations": [
+    {
+      "case": "add",
+      "exit_code": 1,
+      "worker_reaped": true,
+      "observed": null,
+      "code": "INVALID_RESULT_FRAME"
+    },
+    {
+      "case": "multiply",
+      "exit_code": 1,
+      "worker_reaped": true,
+      "observed": null,
+      "code": "INVALID_RESULT_FRAME"
+    },
+    {
+      "case": "divide",
+      "exit_code": 1,
+      "worker_reaped": true,
+      "observed": null,
+      "code": "INVALID_RESULT_FRAME"
+    },
+    {
+      "case": "gcd",
+      "exit_code": 1,
+      "worker_reaped": true,
+      "observed": null,
+      "code": "INVALID_RESULT_FRAME"
+    }
+  ],
+  "notes": "Each native child returned exit code 1. The verifier rejected all four frames. Source review found the Windows-only codec bootstrap missing from the staged interpreter."
+}

@@ -48,5 +48,6 @@
   "developer_arithmetic_status": "IN_PROCESS_FIXED_OPERATIONS",
   "developer_acceptance_registry": "state/developer_acceptance.json",
   "windows_control_trial": "FIXED_JOB_OBJECT_PROBES_ONLY",
-  "windows_appcontainer_scope": "FIXED_DIAGNOSTIC_ONLY"
+  "windows_appcontainer_scope": "FIXED_DIAGNOSTIC_ONLY",
+  "windows_python_arithmetic_scope": "FIXED_TRUSTED_TRIAL_ONLY"
 }

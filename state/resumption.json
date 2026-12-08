@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R19",
+  "checkpoint_id": "ASC-CP-20261207-R20",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R18.json",
-    "sha256": "65449429f5bfc1d148a02d0a432f4df0617bd9ca0b6ebcdb454cc94744c3676c",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R19.json",
+    "sha256": "8c7b2c31e45bbaf1283b3cb880244f14a1ad50dec844ecacca5904f82513f7a0",
     "digest_scope": "Canonical UTF-8 checkpoint text read back from the native Google document"
   },
   "bootstrap": [
@@ -156,7 +156,8 @@
         "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md",
         "docs/WINDOWS_WORKER_CONSTRUCTION.md",
         "docs/WINDOWS_APPCONTAINER_TRIAL.md",
-        "docs/WINDOWS_COMBINED_GCD.md"
+        "docs/WINDOWS_COMBINED_GCD.md",
+        "docs/WINDOWS_PYTHON_ARITHMETIC.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -168,9 +169,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Six native Windows Job Object controls passed at R18. R19 probes token identity, protected-file access and IPv4 loopback with independent status for each observation. The fixed combined experiment checks a BigInteger GCD under both native controls in the same Windows process.",
+      "progress": "R20 Windows job 147172581598 returned four independently checked exact scalars from ASC’s own pinned kernel under Job and AppContainer controls. Reproduce the typed values and resource readings from the Windows CPython guide and construction receipt.",
       "remaining": [
-        "Read the exact Windows receipts for each control. Keep the Windows supervised arithmetic API unavailable until the pinned arithmetic worker itself meets the complete resource, I/O, cancellation and independent result checks.",
+        "Build and verify a bounded request and result channel for fixed Windows CPython cases, including a child-computed request digest. Exercise cancellation and confirm reaping. Verify file and network access for the same worker before considering a general Windows developer dispatch decision.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -321,13 +322,13 @@
     }
   ],
   "verified_continuation": {
-    "main": "bd0996601fb1aca627222cb9770c1fa1252833c2",
-    "pr": 19,
+    "main": "4554d3da64b945b0f19a8ccad2816289f178b687",
+    "pr": 20,
     "ci_runs": [
-      47970489943,
-      47970489944,
-      47970682248,
-      47970682339
+      47972430920,
+      47972430931,
+      47972533978,
+      47972533926
     ],
     "status": "MERGED_VERIFIED"
   },

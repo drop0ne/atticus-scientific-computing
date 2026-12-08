@@ -111,7 +111,7 @@
         "local_measured_receipt": "evidence/construction_001/linux_worker_examples.json",
         "platforms": {
           "linux_x86_64": "Requires pinned runtime, prlimit, /proc and all tested controls",
-          "windows_x64": "UNAVAILABLE, no child launched"
+          "windows_x64": "General worker UNAVAILABLE without launch. The separate fixed Windows CPython trial has its own receipt."
         },
         "input_scope": "Fixed reviewed developer operations and synthetic probes only",
         "local_receipt_sha256": "54775827c3ed61287ec654ca2eefd25f344d8cfd9732bcf816e5781e32363501"
@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R19",
-  "next_action": "Read the exact Windows receipts for each control. Keep the Windows supervised arithmetic API unavailable until the pinned arithmetic worker itself meets the complete resource, I/O, cancellation and independent result checks.",
+  "checkpoint": "ASC-CP-20261207-R20",
+  "next_action": "Build and verify a bounded request and result channel for fixed Windows CPython cases, including a child-computed request digest. Exercise cancellation and confirm reaping. Verify file and network access for the same worker before considering a general Windows developer dispatch decision.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -223,5 +223,27 @@
       "head": "9e9c8b0fbcdfa90ff80660144d078ee18ad4249a",
       "windows_ci_job": 147160872218
     }
+  },
+  "windows_python_arithmetic_trial": {
+    "id": "ASC-WINDOWS-PYTHON-ARITHMETIC-001",
+    "scope": "FIXED_TRUSTED_TRIAL_ONLY",
+    "entry_point": "asc.dev_windows_python.run_python_trial",
+    "reference": "docs/WINDOWS_PYTHON_ARITHMETIC.md",
+    "runtime": "CPython 3.14.10 standard GIL, Windows x64",
+    "implementation": "asc.dev_arithmetic.compute_trusted",
+    "public_execution": false,
+    "general_windows_dispatch": false,
+    "untrusted_execution": false,
+    "production_enabled": false,
+    "network": "UNVERIFIED",
+    "reproduce": "python tools/run_windows_python_trial.py",
+    "verified_receipt": {
+      "path": "evidence/construction_001/windows_python_arithmetic.json",
+      "canonical_lf_sha256": "e68d8f11edba057a24e62c4fcbfffccb11cc5f2c23beb435bce40de48c676f73",
+      "head": "ce5c6b651950e3978e298d7e0b611e8c5a4ef268",
+      "workflow_run": 47975751213,
+      "job": 147172581598
+    },
+    "initial_failure": "evidence/construction_001/windows_python_initial_trial.json"
   }
 }

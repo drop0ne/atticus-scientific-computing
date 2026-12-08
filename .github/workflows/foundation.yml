@@ -31,6 +31,7 @@ jobs:
       - name: Exact runtime verification
         run: python tools/check_runtime.py
       - name: State validation
+        id: state_validation
         run: python tools/validate_state.py
       - name: Foundation tests
         run: python -m unittest discover -s tests -v
@@ -40,5 +41,8 @@ jobs:
         run: python tools/run_worker_examples.py
       - name: Run fixed Windows Job Object control trial
         run: python tools/run_windows_job_trial.py
+      - name: Reproduce the fixed Windows CPython arithmetic trial
+        if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
+        run: python tools/run_windows_python_trial.py
       - name: Resume report
         run: python tools/resume.py

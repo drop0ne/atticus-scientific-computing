@@ -47,6 +47,7 @@ def _wait_measured(api, proc, native, job, deadline_ns, usage):
     while time.monotonic_ns() < deadline_ns:
         state = api.WaitForSingleObject(proc.handle, 0)
         if state == 0:
+            observed_exit_ns = time.monotonic_ns()
             usage["worker_reaped"] = True
             break
         if state != 258:  # WAIT_TIMEOUT means the worker remains live.
@@ -70,11 +71,13 @@ def _wait_measured(api, proc, native, job, deadline_ns, usage):
             "live_peak_process_memory_bytes", "live_peak_job_memory_bytes",
             "peak_process_memory_bytes", "peak_job_memory_bytes")):
         raise container._Unavailable("LIVE_JOB_MEMORY_UNVERIFIED")
+    if observed_exit_ns > deadline_ns:
+        raise container._Unavailable("COMBINED_DEADLINE")
+    return observed_exit_ns
 
 
-def _verify_evidence(result):
-    """An arithmetic reply is admissible only with complete same-process evidence."""
-    obs, usage, identity = result["observations"], result["usage"], result["identity"]
+def _verify_process_evidence(obs, usage):
+    """Require token, job, same-PID, exit and memory readbacks for one worker."""
     pid = usage["worker_pid"]
     expected_job = {"assignment_verified": True, "kill_on_job_close": True, "active_process_limit": 1,
                     "process_memory_limit_bytes": jobs.MEMORY_LIMIT_BYTES,
@@ -85,10 +88,30 @@ def _verify_evidence(result):
     if (type(pid) is not int or pid <= 0 or obs.get("token_pid") != pid or obs.get("job_pid") != pid
             or obs.get("token") != token or obs.get("job_controls") != expected_job
             or obs.get("active_processes") != 1 or usage["worker_reaped"] is not True
-            or not all(type(usage.get(key)) is int and 0 < usage[key] <= jobs.MEMORY_LIMIT_BYTES for key in peaks)
-            or len(identity.get("program_sha256", "")) != 64 or len(identity.get("source_sha256", {})) != 3
+            or not all(type(usage.get(key)) is int and 0 < usage[key] <= jobs.MEMORY_LIMIT_BYTES for key in peaks)):
+        raise container._Unavailable("COMBINED_EVIDENCE_INCOMPLETE")
+
+
+def _verify_evidence(result):
+    """An arithmetic reply is admissible only with complete same-process evidence."""
+    _verify_process_evidence(result["observations"], result["usage"])
+    identity = result["identity"]
+    if (len(identity.get("program_sha256", "")) != 64 or len(identity.get("source_sha256", {})) != 3
             or len(identity.get("script_sha256", "")) != 64):
         raise container._Unavailable("COMBINED_EVIDENCE_INCOMPLETE")
+
+
+def _attach_measured_job(native, proc, job, executable, observations, usage, deadline):
+    """Attach the suspended, token-verified process before permitting any code to run."""
+    pid, image_digest = _image_identity(native, proc, executable)
+    usage["worker_pid"] = pid
+    observations["token_pid"] = pid
+    controls = jobs._assign(proc, job, native)
+    active = jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses
+    if active != 1 or time.monotonic_ns() >= deadline:
+        raise container._Unavailable("COMBINED_PRESTART_CHECK")
+    observations.update(job_pid=pid, job_controls=controls, active_processes=active)
+    return image_digest
 
 
 def run_combined_trial():
@@ -139,14 +162,8 @@ def run_combined_trial():
             jobs._configure(native, job)
 
             def before_resume(_api, proc):
-                pid, identity["program_sha256"] = _image_identity(native, proc, executable)
-                usage["worker_pid"] = pid
-                observations["token_pid"] = pid
-                controls = jobs._assign(proc, job, native)
-                active = jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses
-                if active != 1 or time.monotonic_ns() >= deadline:
-                    raise container._Unavailable("COMBINED_PRESTART_CHECK")
-                observations.update(job_pid=pid, job_controls=controls, active_processes=active)
+                identity["program_sha256"] = _attach_measured_job(
+                    native, proc, job, executable, observations, usage, deadline)
                 result["identity"] = identity
 
             def wait_for_exit(context, proc):

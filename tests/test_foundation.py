@@ -213,6 +213,13 @@ class FoundationTests(unittest.TestCase):
         self.mutate("workspace_construction.json",
                     lambda d: d["windows_combined_trial"].update(general_windows_dispatch=True))
 
+    def test_fixed_windows_python_trial_preserves_acceptance_holds(self):
+        for change in ({"general_windows_dispatch": True}, {"production_enabled": True},
+                       {"public_execution": True}, {"untrusted_execution": True}, {"network": "PASS"}):
+            with self.subTest(change=change):
+                self.mutate("workspace_construction.json",
+                            lambda d: d["windows_python_arithmetic_trial"].update(change))
+
     def test_workspace_packet_requires_all_phases(self):
         self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
 

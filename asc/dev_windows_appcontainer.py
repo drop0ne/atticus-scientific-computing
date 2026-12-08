@@ -8,7 +8,7 @@ https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationget
 """
 import ctypes as C
 from ctypes import wintypes as W
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import json
 from pathlib import Path
 import platform
@@ -231,7 +231,11 @@ try {
 """
 
 
-def _fixed_command(system_directory, *, workload="isolation"):
+def _fixed_command(system_directory, *, workload="isolation", staged=None, case=None):
+    if workload == "python":
+        if staged is None or case not in ("add", "multiply", "divide", "gcd"):
+            raise ValueError("unknown staged Python fixture")
+        return [str(staged.executable), "-I", "-S", "-B", "-X", "utf8", str(staged.child), case]
     scripts = {"isolation": _SCRIPT, "gcd": _GCD_SCRIPT}
     if workload not in scripts:
         raise ValueError("unknown fixed Windows diagnostic")
@@ -260,11 +264,9 @@ def _launch_environment(api, base, profile_name):
     return {**base, "LOCALAPPDATA": str(local), "TEMP": temp, "TMP": temp}
 
 
-def _run_restricted(api, env, cwd, observations, *, workload="isolation",
-                    before_resume=None, wait_for_exit=None):
-    """Launch only the fixed probe suspended; query its token before resuming."""
-    if workload == "gcd" and (before_resume is None or wait_for_exit is None):
-        raise ValueError("combined GCD requires a verified job and resource measurements")
+@contextmanager
+def _temporary_profile(api):
+    """Create a unique no-capability identity and release it after all children."""
     name = "asc.isolation." + uuid.uuid4().hex
     sid = C.c_void_p()
     with ExitStack() as owned:
@@ -274,7 +276,23 @@ def _run_restricted(api, env, cwd, observations, *, workload="isolation",
             raise _Unavailable("PROFILE_CREATE", hr & 0xffffffff)
         owned.callback(_free_sid, api, sid)
         owned.callback(_delete_profile, api, name)
+        yield sid, name
 
+
+def _run_restricted(api, env, cwd, observations, *, workload="isolation",
+                    before_resume=None, wait_for_exit=None):
+    """Run one fixed system diagnostic in its own disposable profile."""
+    with _temporary_profile(api) as (sid, name):
+        return _launch_confined(api, env, cwd, observations, sid, name, workload=workload,
+                                before_resume=before_resume, wait_for_exit=wait_for_exit)
+
+
+def _launch_confined(api, env, cwd, observations, sid, name, *, workload,
+                     before_resume=None, wait_for_exit=None, staged=None, case=None):
+    """Launch a closed-set workload without inherited handles; read back its token."""
+    if workload in ("gcd", "python") and (before_resume is None or wait_for_exit is None):
+        raise ValueError("combined arithmetic requires a verified job and resource measurements")
+    with ExitStack() as owned:
         length = C.c_size_t()
         api.InitializeProcThreadAttributeList(None, 1, 0, C.byref(length))
         if C.get_last_error() != 122 or not 0 < length.value <= 65536:
@@ -295,7 +313,7 @@ def _run_restricted(api, env, cwd, observations, *, workload="isolation",
         keys = sorted(env, key=str.casefold)
         observations["bootstrap_environment_keys"] = keys
         block = C.create_unicode_buffer("\0".join(k + "=" + env[k] for k in keys) + "\0\0")
-        command = _fixed_command(cwd, workload=workload)
+        command = _fixed_command(cwd, workload=workload, staged=staged, case=case)
         line = C.create_unicode_buffer(subprocess.list2cmdline(command))
         proc = _Process()
         _checked(api.CreateProcessW(command[0], line, None, None, False, flags, block, str(cwd),
