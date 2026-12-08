@@ -32,3 +32,17 @@ Use `python -I -B tools/verify_linux_devkit.py evidence/linux_exact_devkit_001/d
 A fresh installation at the [published producer](https://github.com/drop0ne/atticus-scientific-computing/commit/7eae2163f359e35d7289485b4bd1dbe3a5a01b21) independently passed the same qualification on Debian 13.7 userland. Its [127,400-byte report](../evidence/linux_exact_devkit_001/published_debian_userland.json) has SHA-256 `95d67724899675c0b488714c5f0a8e30d852b6e98576d454546289c453ee0c48`; its 189,799-byte wheel has SHA-256 `177dcc16013a04b2f2f1d14183c9a73eb95a70191e02fdf8211fe26db2f0f612`. Use that report and its public SHA with the same verifier. Changing the producer changes the version suffix and distribution inventory.
 
 The two producers have identical Git tree `42741c39f8cadc7fa8119052e21fd64470552908`. When the original local commit is absent, `source_revision` verifies the [original commit bytes](../evidence/linux_exact_devkit_001/producer.json) against their Git object ID and compares the embedded tree with the published commit. It reads Git blobs from that verified tree and retains the original SHA in the wheel being replayed. The clean-repository regression restores both wheels from the public commit alone, then checks that a changed continuity record fails.
+
+## R38 installation and public recovery
+
+At the R38 scientific producer `7012cc263ebfdecca0b1b8062a742dfff79f2d69`, two builds produced the same 190,063-byte wheel with SHA-256 `2d5d0520f05a208f3b017651e22a2afa1ff95d463aabaaff576d2b0b839c1e6a`. The first qualification stopped before package installation. When launched through the uv command alias, the copied virtual-environment executable looked under `/install/lib/python3.14` and could not import `encodings`. Repeating at the same revision using the resolved interpreter passed installation, 21 revision contracts, five CLI cases and removal. The qualification now links the pinned Linux interpreter into its temporary environment. [Original attempts](../evidence/r38_linux_devkit_001/attempts.json) · [Passing receipt](../evidence/r38_linux_devkit_001/qualification.json)
+
+From a current checkout, recover the hosted package receipt using the downloaded machine checkpoint, its event, and that event's full Git revision. Use fresh directories. Replay the receipt against a detached checkout at the same revision. The example selects the merged event.
+
+```sh
+python -I -B tools/recover_numerical_checkpoint.py "$checkpoint" --event push --revision "$revision" --component devkit --output "$output"
+git worktree add --detach "$source_dir" "$revision"
+(cd "$source_dir" && python -I -B tools/verify_linux_devkit.py "$output/qualification.json" --revision "$revision")
+```
+
+Set `output` to an absolute path so the replay command can find the recovered receipt from the detached checkout. The verifier rebuilds the wheel and rechecks the installed examples recorded for that event.
