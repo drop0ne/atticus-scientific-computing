@@ -9,6 +9,7 @@ from contextlib import contextmanager
 import ctypes as ct
 import hashlib
 from pathlib import Path
+import platform
 import re
 import socket
 import stat
@@ -73,7 +74,7 @@ def _stage_exe(stage):
             or exe.name != "python.exe" or stage.child != directory / "asc" / "dev_windows_python_child.py"
             or stage.identity.get("pre_launch_readback") is not True
             or stage.identity.get("post_run_readback") is not False
-            or not stage.identity.get("package_sid_matched")
+            or stage.identity.get("package_sid_matched") is not True
             or exe.resolve(strict=True) != exe or exe.samefile(sys.executable)
             or any(getattr(p.lstat(), "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
                    for p in (directory, exe)) or exe.stat().st_nlink != 1):
@@ -270,7 +271,8 @@ def controlled_loopback(stage, tcp_listener, udp_receiver, evidence):
     evidence.update(status="UNAVAILABLE", session_closed=False, cleanup_verified=False,
                     filters={k: {"filter_id": None, "readback_verified": False, "removal_verified": False}
                              for k in ("tcp", "udp")})
-    if sys.platform != "win32" or ct.sizeof(_P) != 8 or not staging.container._pinned_runtime():
+    if (sys.platform != "win32" or ct.sizeof(_P) != 8 or platform.machine().lower() not in ("amd64", "x86_64")
+            or not staging.container._pinned_runtime()):
         raise ControlFilterError("UNSUPPORTED_PLATFORM")
     try:
         exe, ports = _stage_exe(stage), _ports(tcp_listener, udp_receiver)

@@ -1,9 +1,9 @@
 """Calibrate Windows loopback observations on a disposable staged application."""
 from contextlib import ExitStack
 import ctypes
-import hashlib
 import json
 import os
+import platform
 import select
 import socket
 import subprocess
@@ -15,54 +15,9 @@ from . import dev_windows_appcontainer as container
 from . import dev_windows_combined as combined
 from . import dev_windows_job as jobs
 from .dev_windows_staging import stage_python
+from .dev_windows_transport import _startup_summary
 
 
-# The script and destinations are fixed by this broker. No module search path,
-# source, address, program, or port is accepted by the public entry point.
-_CHILD = r"""
-import _socket as ws
-from contextlib import closing
-import json
-from select import select
-import sys
-
-if sys.stdin.buffer.read(2) != b'1':
-    raise SystemExit(2)
-tag = {'baseline': b'B', 'blocked': b'F', 'restored': b'R'}[sys.argv[1]]
-def probe(stream, port):
-    phase, source = 'CREATE', None
-    try:
-        with closing(ws.socket(ws.AF_INET, ws.SOCK_STREAM if stream else ws.SOCK_DGRAM)) as s:
-            phase = 'BIND'
-            s.bind(('127.0.0.1', 0))
-            source = s.getsockname()[1]
-            s.setblocking(False)
-            if stream:
-                phase = 'CONNECT'
-                error = s.connect_ex(('127.0.0.1', port))
-                if error in (10035, 10036, 10037):
-                    phase = 'WAIT'
-                    _, write, failed = select([], [s], [s], 0.35)
-                    if not write and not failed:
-                        return [source, 'WAIT_EXPIRED', None, phase]
-                    phase = 'QUERY'
-                    error = s.getsockopt(ws.SOL_SOCKET, ws.SO_ERROR)
-                    phase = 'CONNECT'
-                if error:
-                    return [source, 'WINSOCK_ERROR', error, phase]
-                phase = 'WRITE'
-                if s.send(b'ASC-TCP-' + tag) != 9:
-                    raise SystemExit(3)
-                return [source, 'CONNECTED', None, 'CONNECT']
-            phase = 'SEND'
-            if s.sendto(b'ASC-UDP-' + tag, ('127.0.0.1', port)) != 9:
-                raise SystemExit(4)
-            return [source, 'SENT', None, phase]
-    except OSError as error:
-        outcome = 'WINSOCK_ERROR' if phase in ('CONNECT', 'SEND') else 'SOCKET_API_ERROR'
-        return [source, outcome, error.winerror, phase]
-print(json.dumps([probe(True, int(sys.argv[2])), probe(False, int(sys.argv[3]))]))
-"""
 _TAGS = {"baseline": b"B", "blocked": b"F", "restored": b"R"}
 
 
@@ -116,60 +71,89 @@ def _record_flow(raw, stream, port):
             "phase": phase, "observed": None, "filter_id": None, "telemetry": None}
 
 
-def _phase(stage, name, tcp, udp):
+def _ordinary_token(api, process):
+    token = ctypes.c_void_p()
+    container._checked(api.OpenProcessToken(process, 0x0008, ctypes.byref(token)), "CONTROL_TOKEN_OPEN")
+    try:
+        flag, size = ctypes.c_uint32(), ctypes.c_uint32()
+        container._checked(api.GetTokenInformation(token, 29, ctypes.byref(flag), ctypes.sizeof(flag),
+                                                   ctypes.byref(size)), "CONTROL_TOKEN_READ")
+        if size.value != ctypes.sizeof(flag) or flag.value != 0:
+            raise container._Unavailable("CONTROL_TOKEN_NOT_ORDINARY")
+    finally:
+        container._checked(api.CloseHandle(token), "CONTROL_TOKEN_CLOSE")
+
+
+def _phase(api, stage, name, tcp, udp):
     """Verify job and process image before releasing the fixed child's input gate."""
     import msvcrt
     native = jobs._native()
     ports = [endpoint.getsockname()[1] for endpoint in (tcp, udp)]
     # Stage creation verified that this is the pinned base interpreter.
-    args = [str(stage.executable), "-I", "-S", "-B", "-X", "utf8", "-c", _CHILD, name, *map(str, ports)]
+    script = stage.executable.parent / "asc" / "dev_windows_block_child.py"
+    args = [str(stage.executable), "-I", "-S", "-B", "-X", "utf8", str(script), name, *map(str, ports)]
     with ExitStack() as owned:
         job = jobs._checked(native.CreateJobObjectW(None, None))
         owned.callback(lambda: jobs._checked(native.CloseHandle(job)))
         jobs._configure(native, job)
         child = owned.enter_context(subprocess.Popen(
             args, cwd=stage.executable.parent, env={"SystemRoot": os.environ["SystemRoot"]},
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, close_fds=True,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, close_fds=True,
             creationflags=subprocess.CREATE_NO_WINDOW))
         owned.callback(_finish, child)
         handle = SimpleNamespace(handle=int(child._handle), pid=child.pid)
         pid, image = combined._image_identity(native, handle, stage.executable)
         controls = jobs._assign(child, job, native)
+        _ordinary_token(api, handle.handle)
         if (image != stage.identity["files_sha256"]["python.exe"]
                 or jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses != 1):
             raise container._Unavailable("CALIBRATION_PROCESS_IDENTITY")
         read_handle = msvcrt.get_osfhandle(child.stdout.fileno())
+        err_handle = msvcrt.get_osfhandle(child.stderr.fileno())
         begin = time.time_ns()
         deadline = time.monotonic() + 2
         child.stdin.write(b"1")
         child.stdin.close()
-        data = bytearray()
-        while time.monotonic() < deadline:
-            chunk = jobs._read_output(child.stdout, read_handle, native, 1025 - len(data))
-            data.extend(chunk)
-            if len(data) > 1024:
+        data, diagnostic = bytearray(), bytearray()
+
+        def drain():
+            stdout = jobs._read_output(child.stdout, read_handle, native, 1025 - len(data))
+            stderr = jobs._read_output(child.stderr, err_handle, native, 2049 - len(diagnostic))
+            data.extend(stdout)
+            diagnostic.extend(stderr)
+            if len(data) > 1024 or len(diagnostic) > 2048:
                 raise container._Unavailable("CALIBRATION_OUTPUT_LIMIT")
-            if not chunk and child.poll() is not None:
-                # The final writer can complete between empty peek and process exit.
-                tail = jobs._read_output(child.stdout, read_handle, native, 1025 - len(data))
-                if tail:
-                    data.extend(tail)
-                    if len(data) > 1024:
-                        raise container._Unavailable("CALIBRATION_OUTPUT_LIMIT")
+            return bool(stdout or stderr)
+
+        while time.monotonic() < deadline:
+            progress = drain()
+            if not progress and child.poll() is not None:
+                # Recheck both pipes after observed process exit.
+                if drain():
                     continue
                 break
-            if not chunk:
+            if not progress:
                 time.sleep(0.002)
         else:
             raise container._Unavailable("CALIBRATION_DEADLINE")
         end = time.time_ns()
-        if child.returncode != 0:
-            raise container._Unavailable("CALIBRATION_CHILD_EXIT", child.returncode)
+        summary = _startup_summary(diagnostic, stage.executable) if diagnostic else None
+        if child.returncode != 0 or summary and summary["classification"] == "UNRECOGNIZED_STDERR":
+            failure = container._Unavailable("CALIBRATION_CHILD_EXIT" if child.returncode else "CALIBRATION_STDERR",
+                                              child.returncode)
+            failure.diagnostic = summary
+            raise failure
+        # A signaled process may briefly remain in the job's accounting table.
+        accounting_deadline = time.monotonic() + 2
+        while jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses:
+            if time.monotonic() >= accounting_deadline:
+                raise container._Unavailable("CALIBRATION_JOB_NOT_EMPTY")
+            time.sleep(0.005)
         results = json.loads(data)
         if not isinstance(results, list) or len(results) != 2:
             raise container._Unavailable("CALIBRATION_CHILD_FRAME")
-        row = {"pid": pid, "program_sha256": image, "job_controls": controls, "start_utc_ns": begin,
-               "end_utc_ns": end, "worker_reaped": True, "exit_code": child.returncode}
+        row = {"pid": pid, "is_appcontainer": False, "program_sha256": image, "job_controls": controls, "start_utc_ns": begin,
+               "end_utc_ns": end, "worker_reaped": True, "job_active_after": 0, "exit_code": child.returncode}
         for index, (label, endpoint) in enumerate((("tcp", tcp), ("udp", udp))):
             flow = _record_flow(results[index], label == "tcp", ports[index])
             flow["observed"] = _packet(endpoint, label == "tcp", _TAGS[name], flow["source_port"])
@@ -203,7 +187,8 @@ def run_block_control(*, disposable_runner=False):
     """Measure one known WFP block on an explicitly chosen disposable Windows runner."""
     row = {"scope": "DISPOSABLE_WINDOWS_KNOWN_BLOCK", "status": "UNAVAILABLE", "code": "UNSUPPORTED_PLATFORM",
            "identity": {}, "phases": {}, "filter_control": {}, "cleanup_completed": False}
-    if sys.platform != "win32" or ctypes.sizeof(ctypes.c_void_p) != 8:
+    if (sys.platform != "win32" or ctypes.sizeof(ctypes.c_void_p) != 8
+            or platform.machine().lower() not in ("amd64", "x86_64")):
         return row
     if disposable_runner is not True:
         row["code"] = "DISPOSABLE_CONTROL_NOT_SELECTED"
@@ -218,20 +203,20 @@ def run_block_control(*, disposable_runner=False):
         with (socket.socket(socket.AF_INET, socket.SOCK_STREAM) as tcp,
               socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp,
               container._temporary_profile(api) as (sid, name),
-              stage_python(sid, name, structured=True) as stage):
+              stage_python(sid, name, structured=True, calibration=True) as stage):
             for endpoint in (tcp, udp):
                 endpoint.bind(("127.0.0.1", 0))
             tcp.listen(2)
             row["identity"] = {"program_sha256": stage.identity["files_sha256"]["python.exe"],
                                "stage_manifest_sha256": stage.identity["manifest_sha256"],
-                               "child_sha256": hashlib.sha256(_CHILD.encode("ascii")).hexdigest()}
+                               "child_sha256": stage.identity["files_sha256"]["asc/dev_windows_block_child.py"]}
             phases = row["phases"]
-            phases["baseline"] = _phase(stage, "baseline", tcp, udp)
+            phases["baseline"] = _phase(api, stage, "baseline", tcp, udp)
             if not _delivered(phases["baseline"]):
                 raise container._Unavailable("BASELINE_DELIVERY_UNVERIFIED")
             try:
                 with controlled_loopback(stage, tcp, udp, row["filter_control"]):
-                    blocked = phases["blocked"] = _phase(stage, "blocked", tcp, udp)
+                    blocked = phases["blocked"] = _phase(api, stage, "blocked", tcp, udp)
                     for label, protocol in (("tcp", 6), ("udp", 17)):
                         flow = blocked[label]
                         filter_id = row["filter_control"]["filters"][label]["filter_id"]
@@ -241,9 +226,10 @@ def run_block_control(*, disposable_runner=False):
                                 stage.executable, blocked["pid"], protocol, flow["source_port"], flow["dest_port"],
                                 blocked["start_utc_ns"], blocked["end_utc_ns"], filter_id)
             except ControlFilterError as error:
+                row["filter_error"] = {"operation": error.operation, "native_error": error.native_error}
                 row.update(code=error.operation, native_error=error.native_error)
             finally:
-                phases["restored"] = _phase(stage, "restored", tcp, udp)
+                phases["restored"] = _phase(api, stage, "restored", tcp, udp)
         row["cleanup_completed"] = (stage.identity["post_run_readback"] is True and not stage.executable.exists()
                                     and row["filter_control"].get("cleanup_verified") is True)
         if not row["cleanup_completed"]:
@@ -262,6 +248,8 @@ def run_block_control(*, disposable_runner=False):
                 row.update(status="PASS", code=None)
     except container._Unavailable as error:
         row.update(code=error.step, native_error=error.error)
+        if getattr(error, "diagnostic", None):
+            row["child_diagnostic"] = error.diagnostic
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         row.update(code="CALIBRATION_UNAVAILABLE", native_error=getattr(error, "winerror", None))
     return row

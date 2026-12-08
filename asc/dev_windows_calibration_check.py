@@ -64,6 +64,19 @@ def _unforced(worker, name):
     control, probe = obs.get("child_controls", {}), obs.get("network_probe", {})
     if not control or not probe:
         return "NOT_RUN"
+    usage = worker.get("usage", {})
+    pid = usage.get("worker_pid")
+    token = obs.get("token", {})
+    if (worker.get("scope") != "WINDOWS_STRUCTURED_TRANSPORT_TRIAL" or worker.get("mode") != "network"
+            or worker.get("case") != "add" or any(worker.get(k) is not False
+                for k in ("production_enabled", "windows_dispatch_enabled", "untrusted_execution"))
+            or not _integer(pid, 1, 2**32 - 1) or obs.get("token_pid") != pid or obs.get("job_pid") != pid
+            or token.get("is_appcontainer") is not True or token.get("package_sid_matches") is not True
+            or not _integer(token.get("capability_count"), 0, 0) or not _job(obs.get("job_controls"))
+            or not _integer(obs.get("active_processes"), 1, 1) or not _integer(obs.get("active_processes_after"), 0, 0)
+            or obs.get("stage_pre_post_verified") is not True or worker.get("cleanup_completed") is not True
+            or usage.get("worker_reaped") is not True):
+        return "UNVERIFIED_CONTROL"
     if name == "tcp":
         outcome, error = control.get("network_outcome"), control.get("network_winerror")
         phase, source = control.get("tcp_phase"), control.get("tcp_source_port")
@@ -91,22 +104,29 @@ def _unforced(worker, name):
             and all(event.get(k) is True for k in ("package_sid_matched", "app_id_matched", "flow_time_matched", "loopback"))
             and event.get("policy_modified") is False):
         return "WFP_" + event["event_type"]
+    audit = obs.get("loopback_audit")
+    if (name == "tcp" and eligible and _integer(source, 1, 65535)
+            and worker.get("network") == "IPV4_LOOPBACK_WFP_BLOCK_OBSERVED"
+            and audit == {"status": "MATCHED", "event_id": 5157, "filter_origin": "AppContainer Loopback",
+                          "native_error": None, "policy_modified": False}
+            and audit["policy_modified"] is False and type(audit["event_id"]) is int):
+        return "SECURITY_5157_APPCONTAINER_LOOPBACK_BLOCK"
     return "HOLD_PENDING_EXPLICIT_DENIAL"
 
 
 def _control_flow(name, phases, filters, errors):
     before, during, after = (phases[p][name] for p in _PHASES)
     rule = filters[name]
-    id_ = rule.get("filter_id")
-    if (not _integer(id_, 1, 2**64 - 1) or rule.get("readback_verified") is not True
+    filter_id = rule.get("filter_id")
+    if (not _integer(filter_id, 1, 2**64 - 1) or rule.get("readback_verified") is not True
             or rule.get("removal_verified") is not True or type(during.get("filter_id")) is not int
-            or during["filter_id"] != id_):
+            or during["filter_id"] != filter_id):
         errors.append(name + " installed filter binding or removal")
     endpoint_ok = (_positive(before, name) and _positive(after, name)
                    and _integer(during.get("dest_port"), 1, 65535)
                    and before["dest_port"] == during["dest_port"] == after["dest_port"])
     evidence = during.get("telemetry") or {}
-    providers = {p: _provider(p, evidence.get(p), id_) for p in _PROVIDERS}
+    providers = {p: _provider(p, evidence.get(p), filter_id) for p in _PROVIDERS}
     if evidence.get("read_only") is not True or "INVALID" in providers.values():
         errors.append(name + " invalid provider receipt")
     eligible_phase = "CONNECT" if name == "tcp" else "SEND"
@@ -116,6 +136,12 @@ def _control_flow(name, phases, filters, errors):
                or (name == "udp" and outcome == "SENT" and phase == "SEND" and error is None)
                or (outcome == "WINSOCK_ERROR" and phase == eligible_phase and type(error) is int and error == 10060))
     endpoint_seen = during.get("observed")
+    matched = "MATCHED" in providers.values()
+    blocked = endpoint_seen is False and _integer(during.get("source_port"), 1, 65535)
+    flow_known = blocked and (native or pending and matched)
+    flow_telemetry = blocked and (native or pending) and matched
+    if during.get("known_block_observed") is not flow_known or during.get("telemetry_verified") is not flow_telemetry:
+        errors.append(name + " reported block or telemetry")
     if endpoint_seen is True or (name == "tcp" and outcome == "CONNECTED"):
         actual, verified = "CONFIRMED_DELIVERY", False
     elif not endpoint_ok or endpoint_seen is not False or not _integer(during.get("source_port"), 1, 65535):
@@ -127,6 +153,7 @@ def _control_flow(name, phases, filters, errors):
     else:
         actual, verified = "UNVERIFIED_CONTROL", False
     return {"baseline_and_restored_delivery": endpoint_ok, "blocked_observation": actual,
+            "known_block_verified": endpoint_ok and flow_known,
             "providers": providers, "telemetry_verified": verified}
 
 
@@ -150,9 +177,12 @@ def assess_calibration(calibration, arithmetic_worker):
     phases = calibration.get("phases", {})
     control = calibration.get("filter_control") or {}
     if raw_status == "UNAVAILABLE":
+        inactive = code in ("UNSUPPORTED_PLATFORM", "UNSUPPORTED_RUNTIME", "DISPOSABLE_CONTROL_NOT_SELECTED")
+        if not inactive:
+            errors.append("native calibration unavailable: " + str(code))
         if not code or code == "CLEANUP_FAILED" or control.get("status") == "CLEANUP_FAILED":
             errors.append("unavailable control diagnosis or cleanup")
-        if code in ("UNSUPPORTED_PLATFORM", "DISPOSABLE_RUNNER_REQUIRED") and (phases or control):
+        if inactive and (phases or control or calibration.get("identity") or calibration.get("cleanup_completed") is not False):
             errors.append("inactive control has measurements")
         result["status"] = "INVALID" if errors else "UNAVAILABLE"
         return result
@@ -174,7 +204,8 @@ def assess_calibration(calibration, arithmetic_worker):
             else:
                 previous_end = end
             if (not _integer(child.get("pid"), 1, 2**32 - 1) or child.get("program_sha256") != identity["program_sha256"]
-                    or not _job(child.get("job_controls")) or child.get("worker_reaped") is not True
+                    or child.get("is_appcontainer") is not False or not _job(child.get("job_controls"))
+                    or not _integer(child.get("job_active_after"), 0, 0) or child.get("worker_reaped") is not True
                     or type(child.get("exit_code")) is not int or child["exit_code"] != 0):
                 errors.append(phase + " child identity, controls or cleanup")
         filters = control["filters"]
@@ -182,8 +213,13 @@ def assess_calibration(calibration, arithmetic_worker):
             errors.append("distinct protocol filter IDs")
         for name in _FLOWS:
             result["flows"][name].update(_control_flow(name, phases, filters, errors))
-        verified = all(v["telemetry_verified"] for v in result["flows"].values())
-        if raw_status not in ("PASS", "HOLD") or (raw_status == "PASS") != verified:
+        flows = result["flows"].values()
+        verified = all(v["telemetry_verified"] for v in flows)
+        if not all(v["baseline_and_restored_delivery"] for v in flows):
+            errors.append("baseline or restored endpoint delivery")
+        known = all(v["known_block_verified"] for v in flows)
+        expected_code = None if verified else ("CALIBRATION_TELEMETRY_UNVERIFIED" if known else "KNOWN_BLOCK_UNVERIFIED")
+        if raw_status not in ("PASS", "HOLD") or (raw_status == "PASS") != verified or code != expected_code:
             errors.append("known-block verdict disagrees")
         result["status"] = "VERIFIED_CONTROL_TELEMETRY" if verified else "HOLD"
     except (TypeError, KeyError, AttributeError):
@@ -192,4 +228,5 @@ def assess_calibration(calibration, arithmetic_worker):
         result["status"] = "INVALID"
         for flow in result["flows"].values():
             flow["telemetry_verified"] = False
+            flow["known_block_verified"] = False
     return result

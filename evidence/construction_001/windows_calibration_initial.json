@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "commit": "cac473a122d4c6b670e3639e4933989790f1d262",
+  "workflow_run": 47987243941,
+  "windows_job": 147210566801,
+  "initial_runner_criterion": "PASS",
+  "interpretation": "Calibration did not run to completion. The earlier verifier returned PASS for an unavailable native control. No blocking observation was established.",
+  "calibration": {
+    "cleanup_completed": false,
+    "code": "CALIBRATION_CHILD_EXIT",
+    "filter_control": {},
+    "identity": {
+      "child_sha256": "8c69c1e4c63b71e4c4b55ad54e4ee9753201521b8d0118a4f64102ca4b47b33c",
+      "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+      "stage_manifest_sha256": "334d5af96020dc4e37248e474f05167986fcf01f2dcc1b8675084b5b5794fa2a"
+    },
+    "native_error": 1,
+    "phases": {},
+    "scope": "DISPOSABLE_WINDOWS_KNOWN_BLOCK",
+    "status": "UNAVAILABLE"
+  },
+  "telemetry_readiness": {
+    "filtering_platform_connection": {
+      "api_error": null,
+      "auditing_information": 0,
+      "failure_auditing_enabled": null,
+      "native_status": 0,
+      "subcategory_matched": true
+    },
+    "read_only": true,
+    "wfp": {
+      "api_error": null,
+      "capability_drop_keyword": false,
+      "close_status": 0,
+      "collect_net_events": {
+        "native_status": 0,
+        "value": 1,
+        "value_type": 3
+      },
+      "collection_enabled": true,
+      "match_any_keywords": {
+        "native_status": 0,
+        "value": 0,
+        "value_type": 3
+      },
+      "open_status": 0
+    }
+  },
+  "unforced_flow_verdicts": {
+    "tcp": {
+      "unforced_worker": "HOLD_PENDING_EXPLICIT_DENIAL"
+    },
+    "udp": {
+      "unforced_worker": "HOLD_PENDING_EXPLICIT_DENIAL"
+    }
+  }
+}

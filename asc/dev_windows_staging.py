@@ -92,7 +92,7 @@ def _grant_profile_read_execute(stage, sid, name):
         raise container._Unavailable("STAGE_GRANT_READ_EXECUTE", acl.returncode)
 
 
-def _sources(structured, network_probe):
+def _sources(structured, network_probe, calibration=False):
     base = Path(sys.base_prefix).resolve()
     if sys.prefix != sys.base_prefix or Path(sys.executable).resolve() != base / "python.exe":
         raise container._Unavailable("STAGE_INTERPRETER_LAYOUT")
@@ -116,6 +116,8 @@ def _sources(structured, network_probe):
         for name in ("_ctypes.pyd", "libffi-8.dll"):
             yield base / "DLLs", name
     project = Path(__file__).resolve().parents[1]
+    if calibration:
+        yield project, "asc/dev_windows_block_child.py"
     for name in _APP:
         yield project, "asc/" + name
 
@@ -146,14 +148,15 @@ def _verify(stage, hashes):
 
 
 @contextmanager
-def stage_python(sid, profile_name, *, structured=False, network_probe=False):
+def stage_python(sid, profile_name, *, structured=False, network_probe=False, calibration=False):
     """Stage one pinned runtime for a single profile and remove it on exit.
 
     The only authority extension is RX for the matching package SID on
     disposable copies. Absolute source paths and package SIDs stay local.
     The manifest contains relative names and SHA-256 values.
     """
-    if type(structured) is not bool or type(network_probe) is not bool or (network_probe and not structured):
+    if (any(type(value) is not bool for value in (structured, network_probe, calibration))
+            or (network_probe or calibration) and not structured or network_probe and calibration):
         raise container._Unavailable("STAGE_MODE")
     if sys.platform != "win32" or not container._pinned_runtime():
         raise container._Unavailable("STAGE_UNSUPPORTED_RUNTIME")
@@ -162,7 +165,7 @@ def stage_python(sid, profile_name, *, structured=False, network_probe=False):
         _grant_profile_read_execute(stage, sid, profile_name)
         hashes = {}
         total = 0
-        for base, name in _sources(structured, network_probe):
+        for base, name in _sources(structured, network_probe, calibration):
             source = base / name
             if source.resolve() != source or not source.is_file():
                 raise container._Unavailable("STAGE_SOURCE_UNAVAILABLE:" + name)

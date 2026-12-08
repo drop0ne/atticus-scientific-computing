@@ -43,3 +43,151 @@ class CalibrationProviderTests(unittest.TestCase):
             self.assertEqual(_provider(name, missing, 403), "NOT_OBSERVED")
             self.assertEqual(_provider(name, missing | {"status": "UNAVAILABLE", "native_error": 5}, 403),
                              "UNAVAILABLE")
+
+
+def fixture():
+    calibration = {"scope": "DISPOSABLE_WINDOWS_KNOWN_BLOCK", "status": "PASS", "code": None,
+                   "cleanup_completed": True, "identity": {"program_sha256": "a"*64, "child_sha256": "b"*64,
+                   "stage_manifest_sha256": "c"*64}, "phases": {},
+                   "filter_control": {"status": "REMOVED", "session_closed": True, "cleanup_verified": True,
+                                      "filters": {}}}
+    for i, name in enumerate(("baseline", "blocked", "restored")):
+        phase = {"pid": 8000+i, "is_appcontainer": False, "job_active_after": 0, "program_sha256": "a"*64, "exit_code": 0, "worker_reaped": True,
+                 "start_utc_ns": 100+i*100, "end_utc_ns": 150+i*100,
+                 "job_controls": {"assignment_verified": True, "kill_on_job_close": True,
+                                  "active_process_limit": 1, "breakaway_allowed": False,
+                                  "process_memory_limit_bytes": 134217728, "job_memory_limit_bytes": 134217728}}
+        for j, proto in enumerate(("tcp", "udp")):
+            filter_id = 150+j
+            row = {"source_port": 41000+2*i+j, "dest_port": 42000+j, "observed": True,
+                   "phase": "CONNECT" if j == 0 else "SEND", "outcome": "CONNECTED" if j == 0 else "SENT",
+                   "winerror": None, "telemetry": None, "filter_id": None}
+            if name == "blocked":
+                row.update(observed=False, filter_id=filter_id, known_block_observed=True,
+                           telemetry_verified=True, phase="WAIT" if j == 0 else "SEND",
+                           outcome="WAIT_EXPIRED" if j == 0 else "SENT",
+                           telemetry={"read_only": True,
+                                      "wfp": {"status": "MATCHED", "event_type": "CLASSIFY_DROP",
+                                              "matched_filter_id": filter_id, "native_error": None},
+                                      "security_5157": {"status": "NOT_OBSERVED", "matched_filter_id": None,
+                                                        "native_error": None}})
+                calibration["filter_control"]["filters"][proto] = {
+                    "filter_id": filter_id, "removal_verified": True, "readback_verified": True}
+            phase[proto] = row
+        calibration["phases"][name] = phase
+    return calibration
+
+
+class CalibrationAssessmentTests(unittest.TestCase):
+    @staticmethod
+    def worker():
+        # The saved R24 sample has independent BFE and child receipts, with no
+        # drop observed. Keeping it separate exercises cross-experiment contamination.
+        import json
+        from pathlib import Path
+        record = Path(__file__).resolve().parents[1]/"evidence/construction_001/windows_loopback_flows.json"
+        return json.loads(record.read_text(encoding="utf-8"))["report"]["receipt"]
+
+    def assess(self, calibration, worker=None):
+        from asc.dev_windows_calibration_check import assess_calibration
+        return assess_calibration(calibration, self.worker() if worker is None else worker)
+
+    def test_control_verified_but_separate_worker_timeouts_stay_open(self):
+        assessment = self.assess(fixture())
+        self.assertEqual((assessment["errors"], assessment["status"]), ([], "VERIFIED_CONTROL_TELEMETRY"))
+        self.assertEqual(assessment["general_network_enforcement"], "HOLD")
+        for flow in assessment["flows"].values():
+            self.assertTrue(flow["known_block_verified"])
+            self.assertTrue(flow["telemetry_verified"])
+            self.assertEqual(flow["unforced_worker"], "HOLD_PENDING_EXPLICIT_DENIAL")
+
+    def test_native_access_denied_without_event_cannot_calibrate_a_provider(self):
+        for native in (True, False):
+            calibration = fixture()
+            row = calibration["phases"]["blocked"]["udp"]
+            row["telemetry"]["wfp"].update(status="NOT_OBSERVED", matched_filter_id=None, event_type=None)
+            row.update(known_block_observed=native, telemetry_verified=False)
+            if native:
+                row.update(outcome="WINSOCK_ERROR", winerror=10013)
+            calibration.update(status="HOLD", code="CALIBRATION_TELEMETRY_UNVERIFIED" if native else "KNOWN_BLOCK_UNVERIFIED")
+            assessment = self.assess(calibration)
+            self.assertEqual((assessment["errors"], assessment["status"]), ([], "HOLD"))
+            self.assertTrue(assessment["flows"]["tcp"]["telemetry_verified"])
+            flow = assessment["flows"]["udp"]
+            self.assertIs(flow["known_block_verified"], native)
+            self.assertFalse(flow["telemetry_verified"])
+            self.assertEqual(flow["blocked_observation"], "WINSOCK_ACCESS_DENIED" if native else "HOLD_PENDING_EXPLICIT_DENIAL")
+
+    def test_provider_is_not_transferable_across_filter_ids_or_protocols(self):
+        calibration = fixture()
+        blocked = calibration["phases"]["blocked"]
+        blocked["udp"]["telemetry"] = blocked["tcp"]["telemetry"]
+        self.assertEqual(self.assess(calibration)["status"], "INVALID")
+        calibration = fixture()
+        calibration["phases"]["blocked"]["udp"]["outcome"] = "WAIT_EXPIRED"
+        self.assertEqual(self.assess(calibration)["status"], "INVALID")
+
+    def test_pid_reaping_identity_gates_and_filter_cleanup_required(self):
+        for path, value in (
+            (("filter_control","filters","udp","removal_verified"), False),
+            (("filter_control","session_closed"), False), (("cleanup_completed",), False),
+            (("phases","blocked","worker_reaped"), False), (("phases","blocked","pid"), True),
+            (("phases","blocked","program_sha256"), "d"*64),
+            (("phases","blocked","is_appcontainer"), 0),
+            (("phases","blocked","job_active_after"), False),
+            (("phases","restored","job_controls","assignment_verified"), 1),
+            (("phases","blocked","start_utc_ns"), 99),
+            (("phases","restored","udp","observed"), None),
+            (("phases","baseline","tcp","outcome"), "WINSOCK_ERROR"),
+            (("phases","blocked","udp","dest_port"), 42000),
+            (("phases","blocked","udp","source_port"), None),
+            (("phases","blocked","tcp","observed"), True),
+        ):
+            sample = fixture()
+            obj = sample
+            for part in path[:-1]:
+                obj = obj[part]
+            obj[path[-1]] = value
+            with self.subTest(path=path):
+                assessment = self.assess(sample)
+                self.assertEqual(assessment["status"], "INVALID")
+                self.assertTrue(assessment["errors"])
+                self.assertFalse(any(v["telemetry_verified"] for v in assessment["flows"].values()))
+
+    def test_delivery_requires_marker_as_well_as_source_match(self):
+        from unittest.mock import Mock, patch
+        from asc.dev_windows_block_control import _packet
+        endpoint = Mock()
+        with patch("asc.dev_windows_block_control.select.select", return_value=([endpoint], [], [])):
+            for data, source, expected in ((b"ASC-UDP-F", ("127.0.0.1", 41001), True),
+                                           (b"ASC-UDP-R", ("127.0.0.1", 41001), None),
+                                           (b"ASC-UDP-F", ("127.0.0.1", 41002), None),
+                                           (b"ASC-UDP-F", ("127.0.0.2", 41001), None)):
+                endpoint.recvfrom.return_value = data, source
+                self.assertIs(_packet(endpoint, False, b"F", 41001), expected)
+
+    def test_security_provider_can_be_calibrated_independently_of_wfp(self):
+        cal = fixture()
+        row = cal["phases"]["blocked"]["tcp"]
+        row["telemetry"]["wfp"].update(status="UNAVAILABLE", matched_filter_id=None, event_type=None, native_error=5)
+        row["telemetry"]["security_5157"].update(status="MATCHED", matched_filter_id=row["filter_id"])
+        a = self.assess(cal)
+        self.assertEqual((a["status"], a["flows"]["tcp"]["providers"]),
+                         ("VERIFIED_CONTROL_TELEMETRY", {"wfp":"UNAVAILABLE","security_5157":"MATCHED"}))
+
+    def test_unforced_worker_requires_its_own_token_process_and_scoped_event(self):
+        cal = fixture()
+        worker = self.worker()
+        obs = worker["observations"]
+        obs["loopback_audit"] = {"status": "MATCHED", "event_id": 5157, "filter_origin": "AppContainer Loopback",
+                                 "native_error": None, "policy_modified": False}
+        worker["network"] = "IPV4_LOOPBACK_WFP_BLOCK_OBSERVED"
+        self.assertEqual(self.assess(cal, worker)["flows"]["tcp"]["unforced_worker"],
+                         "SECURITY_5157_APPCONTAINER_LOOPBACK_BLOCK")
+        self.assertEqual(self.assess(cal, worker)["flows"]["udp"]["unforced_worker"], "HOLD_PENDING_EXPLICIT_DENIAL")
+        obs["loopback_audit"]["filter_origin"] = "Different Filter"
+        self.assertEqual(self.assess(cal, worker)["flows"]["tcp"]["unforced_worker"], "HOLD_PENDING_EXPLICIT_DENIAL")
+        obs["child_controls"].update(tcp_phase="CONNECT", network_outcome="WINSOCK_ERROR", network_winerror=10013)
+        self.assertEqual(self.assess(cal, worker)["flows"]["tcp"]["unforced_worker"], "WINSOCK_ACCESS_DENIED")
+        obs["token_pid"] += 1
+        self.assertEqual(self.assess(cal, worker)["flows"]["tcp"]["unforced_worker"], "UNVERIFIED_CONTROL")

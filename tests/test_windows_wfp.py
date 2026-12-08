@@ -3,8 +3,10 @@ import ctypes as ct
 from unittest import TestCase
 from unittest.mock import patch
 from uuid import UUID
+from xml.etree import ElementTree
 
 from asc import dev_windows_wfp as wfp
+from asc import dev_windows_loopback_audit as audit
 from asc.dev_windows_loopback_audit import _query
 
 
@@ -93,3 +95,65 @@ class WfpTests(TestCase):
         self.assertIn("Data[@Name='SourcePort']=50317", _query(*args, source_port=50317))
         with self.assertRaises(ValueError):
             _query(*args, source_port=0)
+
+    def test_desktop_event_requires_own_filter_and_full_outbound_flow(self):
+        event, detail, storage, app_id = self._event(3)
+        header = event.header
+        header.flags = 0x013f  # Desktop image without a package SID.
+        header.package_sid = None
+        header.family = 1  # SDK defines this member only for IP_VERSION_NONE.
+        params = (3, app_id, None, None, 6, 50127, 50227, 1200, 1500)
+        self.assertTrue(wfp._matches(event, *params, filter_id=370))
+        self.assertFalse(wfp._matches(event, *params, filter_id=371))
+        for obj, field, bad in (
+                (header, "version", 1), (header, "flags", 0x011f), (header, "protocol", 17),
+                (header.local, "v4", 0x7f000002), (header.remote, "v4", 0x7f000002),
+                (header, "local_port", 50227), (header, "remote_port", 50127),
+                (header.time, "low", 1501), (detail, "loopback", 0), (detail, "direction", 0x3900)):
+            original = getattr(obj, field)
+            setattr(obj, field, bad)
+            with self.subTest(field=field):
+                self.assertFalse(wfp._matches(event, *params, filter_id=370))
+            setattr(obj, field, original)
+        storage[0] = b"X"
+        self.assertFalse(wfp._matches(event, *params, filter_id=370))
+
+    def test_desktop_providers_retry_same_filter_pid_image_window_and_full_flow(self):
+        path = r"C:\Temp\asc-cpython-123\python.exe"
+        image = r"\Device\HarddiskVolume4\temp\asc-cpython-123\python.exe"
+        args = (path, 1474, 17, 50501, 50502, 120000, 150000, 388)
+        with (patch.object(wfp.sys, "platform", "win32"), patch.object(wfp.time, "sleep") as sleep,
+              patch.object(wfp, "_read", side_effect=[None, "CLASSIFY_DROP"]) as reader,
+              patch.object(audit, "_device_image", return_value=image),
+              patch.object(audit, "_has_match", side_effect=[False, True]) as query):
+            row = wfp.observe_calibration_drop(*args)
+        self.assertTrue(row["read_only"])
+        self.assertEqual(row["wfp"]["event_type"], "CLASSIFY_DROP")
+        for key in ("wfp", "security_5157"):
+            self.assertEqual((row[key]["status"], row[key]["matched_filter_id"]), ("MATCHED", 388))
+        self.assertEqual(reader.call_count, 2)
+        self.assertEqual(reader.call_args_list[0], reader.call_args_list[1])
+        self.assertEqual(query.call_count, 2)
+        self.assertEqual(query.call_args_list[0], query.call_args_list[1])
+        sleep.assert_called_once()
+        selector = ElementTree.fromstring(query.call_args.args[0]).findtext("Query/Select")
+        for term in ("EventID=5157", "Microsoft-Windows-Security-Auditing", "Data[@Name='ProcessID']=1474",
+                     "Data[@Name='Protocol']=17", "Data[@Name='SourcePort']=50501", "Data[@Name='DestPort']=50502",
+                     "Data[@Name='FilterRTID']=388", "Data[@Name='Direction']='%%14593'",
+                     "Data[@Name='SourceAddress']='127.0.0.1'", "Data[@Name='DestAddress']='127.0.0.1'",
+                     image.lower(), "@SystemTime >= '", "@SystemTime <= '"):
+            self.assertIn(term, selector)
+
+    def test_incomplete_calibration_returns_no_evidence_and_never_opens_providers(self):
+        args = [r"C:\Temp\asc-cpython-123\python.exe", 1474, 6, 50501, 50502, 120000, 150000, 388]
+        with (patch.object(wfp.sys, "platform", "win32"), patch.object(wfp, "_read") as reader,
+              patch.object(audit, "_has_match") as query):
+            for index, value in ((0, "python.exe"), (1, True), (2, 9), (3, 0), (4, None),
+                                 (5, 151000), (6, 31_000_150_000), (7, 0), (7, 2**64)):
+                invalid = args.copy()
+                invalid[index] = value
+                row = wfp.observe_calibration_drop(*invalid)
+                for key in ("wfp", "security_5157"):
+                    self.assertEqual((row[key]["status"], row[key]["matched_filter_id"]), ("UNAVAILABLE", None))
+            reader.assert_not_called()
+            query.assert_not_called()
