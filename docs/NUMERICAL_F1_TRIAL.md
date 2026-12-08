@@ -66,3 +66,13 @@ pypi-attestations verify pypi --offline \
 ```
 
 [NumPy 2.5.5 distribution](https://pypi.org/project/numpy/2.5.5/) · [SciPy 1.18.1 distribution](https://pypi.org/project/scipy/1.18.1/) · [NumPy solve](https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html) · [NumPy condition numbers](https://numpy.org/doc/stable/reference/generated/numpy.linalg.cond.html) · [PyPI digital attestations](https://docs.pypi.org/attestations/)
+
+## Verify a retained numerical receipt offline
+
+Run the standard-library verifier from a reviewed checkout that contains the producer commit. For a shallow clone, fetch the producer revision or pass `--source-root` pointing to a local clone containing that commit.
+
+```sh
+python tools/verify_numerical_f1.py evidence/numerical_f1_001/local.json --revision 09ea275a05b1952d2e3b2a80121b0d0d3ca24111
+```
+
+Replay checks the pinned wheel and source identities, all 21 fixture dispositions, and the exact residual and forward-error calculations for the six accepted binary64 vectors. The zero-tolerance rejection retains metrics and withholds the rejected vector. Process timing and native containment cannot be authenticated from the report alone. [Offline verifier](../tools/verify_numerical_f1.py)

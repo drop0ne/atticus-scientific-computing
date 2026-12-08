@@ -78,6 +78,7 @@ jobs:
             cat "$RUNNER_TEMP/asc-f1.json"
             exit 1
           }
+          python tools/verify_numerical_f1.py "$RUNNER_TEMP/asc-f1.json" --revision "$(git rev-parse HEAD)"
       - name: Preserve exact Linux trial receipts
         if: runner.os == 'Linux'
         shell: bash
