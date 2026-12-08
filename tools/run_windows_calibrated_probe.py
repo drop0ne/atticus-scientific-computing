@@ -118,8 +118,14 @@ def main():
                       and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted")
     if hosted_windows and options.capture_capability_drops and capture["assessment"]["status"] != "RECORDED":
         errors.append("selected hosted capture did not complete its verified arithmetic trial")
-    if hosted_windows and options.capture_filtering_failures and failure_capture["assessment"]["status"] != "RECORDED":
-        errors.append("selected hosted failure audit did not complete its verified control and arithmetic trial")
+    if hosted_windows and options.capture_filtering_failures:
+        checked = failure_capture["assessment"]
+        if checked["status"] != "RECORDED":
+            errors.append("selected hosted failure audit did not complete its verified control and arithmetic trial")
+        for protocol in ("tcp", "udp"):
+            flow = checked["flows"].get(protocol, {})
+            if flow.get("control_known_block_verified") is not True or flow.get("control_provider") != "MATCHED":
+                errors.append(protocol + " deliberate block lacked an exact Security 5157 calibration match")
     report = {
         "schema_version": 1, "scope": "DISPOSABLE_WINDOWS_LOOPBACK_CALIBRATION",
         "platform": platform.system(), "runtime": runtime, "checkout_revision": git(["rev-parse", "HEAD"])["value"],

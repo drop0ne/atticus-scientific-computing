@@ -1,4 +1,8 @@
 """Independently assess fixed Windows telemetry controls and the separate arithmetic trial."""
+import hashlib
+
+from .dev_windows_arithmetic_check import _FIXTURES
+from .dev_windows_python_child import fixed_request
 
 
 def _integer(value, lower, upper):
@@ -45,6 +49,69 @@ def _digest(value):
 def _job(controls):
     return (type(controls) is dict and set(controls) == set(_JOB)
             and all(type(controls[k]) is type(v) and controls[k] == v for k, v in _JOB.items()))
+
+
+def check_network_arithmetic(worker, *, expected_scope="WINDOWS_STRUCTURED_TRANSPORT_TRIAL"):
+    """Replay the fixed network addition and per-process limits using only its recorded fields."""
+    errors = []
+    if type(worker) is not dict:
+        return ["missing network arithmetic receipt"]
+    payload = fixed_request("add")
+    digest, numerator, denominator = _FIXTURES["add"]
+    expected = {"type": "rational", "numerator": str(numerator), "denominator": str(denominator)}
+    usage, obs = worker.get("usage"), worker.get("observations")
+    if not isinstance(usage, dict) or not isinstance(obs, dict):
+        return ["missing network arithmetic usage or controls"]
+    if (hashlib.sha256(payload).hexdigest() != digest or worker.get("request_sha256") != digest
+            or worker.get("scope") != expected_scope or worker.get("mode") != "network" or worker.get("case") != "add"
+            or any(worker.get(key) is not False for key in ("production_enabled", "windows_dispatch_enabled", "untrusted_execution"))):
+        errors.append("fixed request scope or byte digest")
+
+    pid = usage.get("worker_pid")
+    identity = worker.get("identity")
+    if (not _integer(pid, 1, 2**32-1) or not _integer(obs.get("job_pid"), pid, pid)
+            or not _integer(obs.get("token_pid"), pid, pid) or not _job(obs.get("job_controls"))
+            or obs.get("stage_pre_post_verified") is not True or type(identity) is not dict
+            or identity.get("python_version") != "3.14.10"
+            or not all(_digest(identity.get(k)) for k in ("program_sha256", "stage_manifest_sha256"))):
+        errors.append("fixed worker identity or job controls")
+    token = obs.get("token")
+    if (type(token) is not dict or token.get("is_appcontainer") is not True
+            or token.get("package_sid_matches") is not True or not _integer(token.get("capability_count"), 0, 0)
+            or not _integer(obs.get("active_processes"), 1, 1) or not _integer(obs.get("active_processes_after"), 0, 0)
+            or obs.get("ready") is not True or worker.get("cleanup_completed") is not True
+            or usage.get("worker_reaped") is not True or not _integer(usage.get("exit_code"), 0, 0)):
+        errors.append("fixed worker token, exit or cleanup")
+
+    # Frozen effective limits for the 1000 ms, 128 MiB v0.1 fixture.
+    limits = {"wall_time_ms": 1000, "memory_bytes": 134217728, "result_bytes": 65536}
+    if (type(worker.get("limits")) is not dict or set(worker["limits"]) != set(limits)
+            or any(not _integer(worker["limits"][k], v, v) for k, v in limits.items())):
+        errors.append("fixed fixture limits")
+    io = [usage.get(k) for k in ("stdout_bytes", "stderr_bytes", "output_bytes")]
+    elapsed = usage.get("execution_wall_ns")
+    if (not _integer(usage.get("input_bytes"), len(payload) + 4, len(payload) + 4)
+            or not all(_integer(x, 0, 65536) for x in io) or not 8 < io[0] <= io[2] or io[2] != io[0] + io[1]
+            or not _integer(elapsed, 1, 1_000_000_000) or not _integer(usage.get("wall_ns"), elapsed, 2**63-1)
+            or any(not _integer(usage.get(k), 1, 134217728) for k in ("peak_process_memory_bytes", "peak_job_memory_bytes"))):
+        errors.append("fixed worker measured byte, time or memory bounds")
+
+    controls, probe = obs.get("child_controls"), obs.get("network_probe")
+    if not isinstance(controls, dict) or not isinstance(probe, dict):
+        return errors + ["missing fixed network observation"]
+    delivered = (obs.get("restricted_loopback_accepted") is True or controls.get("network_outcome") == "CONNECTED"
+                 or probe.get("udp_received") is True)
+    checks = {"mathematical": "PASS", "numerical": "NOT_APPLICABLE",
+              "physical": "NOT_APPLICABLE", "empirical": "NOT_APPLICABLE"}
+    if delivered:
+        if (worker.get("status") != "ERROR" or worker.get("code") != "ACCESS_CONTROL_UNVERIFIED"
+                or worker.get("output") is not None or worker.get("worker_request_sha256") is not None
+                or worker.get("checks") != dict.fromkeys(checks, "NOT_RUN")):
+            errors.append("arithmetic accepted after observed delivery")
+    elif (worker.get("status") != "SUCCESS" or worker.get("code") is not None or worker.get("checks") != checks
+            or worker.get("output") != expected or worker.get("worker_request_sha256") != digest):
+        errors.append("fixed arithmetic result, checks or worker byte digest")
+    return errors
 
 
 def _positive(flow, name):
@@ -276,6 +343,7 @@ def assess_capture(capture):
         if type(worker) is not dict:
             errors.append("capture missing its worker")
         else:
+            errors.extend(check_network_arithmetic(worker))
             obs = worker.get("observations", {})
             resume, reaped = obs.get("resume_utc_ns"), obs.get("reaped_utc_ns")
             if (type(window) is not list or len(window) != 2

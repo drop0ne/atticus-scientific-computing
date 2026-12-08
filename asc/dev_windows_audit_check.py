@@ -1,5 +1,5 @@
 """Independently verify one disposable Windows failure-audit interval."""
-from .dev_windows_calibration_check import _FLOWS, _integer, _unforced, assess_calibration
+from .dev_windows_calibration_check import _FLOWS, _integer, _unforced, assess_calibration, check_network_arithmetic
 
 
 _SUBCATEGORY = "0cce9226-69ae-11d9-bed3-505054503030"  # Filtering Platform Connection
@@ -159,6 +159,7 @@ def assess_audit_capture(record):
     else:
         result["restoration"] = _restoration(sensor, errors)
         try:
+            errors.extend(check_network_arithmetic(worker))
             derived = assess_calibration(cal, worker)
             if record.get("calibration_assessment") != derived or derived["errors"] or derived["status"] not in ("HOLD", "VERIFIED_CONTROL_TELEMETRY"):
                 errors.append("independent known-block control assessment")

@@ -7,10 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from asc.dev_windows_calibration_check import check_network_arithmetic
 from asc.dev_windows_transport import run_structured_trial, transport_request
 from check_runtime import observed_runtime, verify_runtime
 from resume import git
-from run_windows_job_trial import EXPECTED_CONTROLS, process_exit_readback, sha256
+from run_windows_job_trial import process_exit_readback, sha256
 from validate_state import load
 
 
@@ -27,21 +28,10 @@ def check_receipt(row, payload):
                 "UNAVAILABLE", "UNSUPPORTED_PLATFORM", None, None):
             errors.append("unsupported host refusal")
         return errors
+    errors.extend(check_network_arithmetic(row))
     pid = usage["worker_pid"]
-    if (type(pid) is not int or obs.get("job_pid") != pid or obs.get("token_pid") != pid
-            or obs.get("job_controls") != EXPECTED_CONTROLS or obs.get("active_processes") != 1
-            or obs.get("token") != {"is_appcontainer": True, "package_sid_matches": True, "capability_count": 0}
-            or not row["identity"] or obs.get("stage_pre_post_verified") is not True):
-        errors.append("confined process identity, staging or job controls")
-    if (usage["worker_reaped"] is not True or not row["cleanup_completed"] or obs.get("active_processes_after") != 0
-            or process_exit_readback(pid) not in ("PID_ABSENT", "PROCESS_SIGNALED")):
-        errors.append("process cleanup")
-    if (usage["input_bytes"] != len(payload) + 4 or usage["output_bytes"] != usage["stdout_bytes"] + usage["stderr_bytes"]
-            or not 8 < usage["output_bytes"] <= row["limits"]["result_bytes"]
-            or not 0 < (usage.get("execution_wall_ns") or 0) <= row["limits"]["wall_time_ms"] * 1_000_000
-            or any(not 0 < (usage.get(key) or 0) <= row["limits"]["memory_bytes"]
-                   for key in ("peak_process_memory_bytes", "peak_job_memory_bytes"))):
-        errors.append("bounded I/O, execution time or memory")
+    if type(pid) is not int or pid <= 0 or process_exit_readback(pid) not in ("PID_ABSENT", "PROCESS_SIGNALED"):
+        errors.append("process cleanup readback")
     probe = obs.get("network_probe", {})
     controls = obs.get("child_controls", {})
     if (not all(value is True for value in (obs.get("positive_before"), obs.get("positive_after"),
@@ -86,12 +76,6 @@ def check_receipt(row, payload):
         capability_status = "UNAVAILABLE"
     if capability.get("status") != capability_status:
         errors.append("address capability diagnosis")
-    if "CONFIRMED_DELIVERY" in (probe.get("tcp"), probe.get("udp")):
-        if (row["code"], row["output"], row["worker_request_sha256"]) != ("ACCESS_CONTROL_UNVERIFIED", None, None):
-            errors.append("unexpected delivery accepted")
-    elif ((row["status"], row["worker_request_sha256"], row["checks"]["mathematical"]) != ("SUCCESS", digest, "PASS")
-          or row["output"] != {"type": "rational", "numerator": "1", "denominator": "6"}):
-        errors.append("fixed arithmetic receipt")
     return errors
 
 
