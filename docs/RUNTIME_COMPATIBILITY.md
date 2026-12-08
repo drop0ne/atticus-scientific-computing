@@ -34,3 +34,7 @@ Julia and Lean backends use separate toolchains. Native specialist packages (DOL
 
 ## Verification gate
 The CI workflow installs the exact version from .python-version using a reviewed immutable setup-python action revision and verifies CPython, exact patch, stable release, x64 and non-free-threaded build before running foundation tests. This only verifies ASC foundation execution. For each selected dependency profile resolve and lock the full graph, verify package hashes, licensing and platform compatibility, test import and independent mathematical benchmarks on supported platforms, and store exact-head evidence before approval. Recheck upstream support on upgrades. Full dependency compatibility: NOT_VERIFIED; approved dependencies: zero.
+
+## Linux-first deployment direction (R32)
+
+Debian is the preferred Linux target, Ubuntu retains CI. Debian compatibility remains NOT_VERIFIED. Add a pinned supported Debian test environment and reproduce applicable mathematical, scientific and worker-control checks; record OS/kernel/ABI and runtime identities and actual prerequisites. Linux x86-64 uses standard kernel facilities and util-linux prlimit, but their availability alone does not establish enforcement. Keep Windows evidence and admission independent. Later numerical/simulation profiles need separately pinned compatible toolchains, justified resource budgets and actual enforcement. [Scientific roadmap](SCIENTIFIC_ROADMAP.md)

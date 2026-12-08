@@ -1,0 +1,79 @@
+# ASC scientific development roadmap — Linux-first
+
+**ASC-SCI-ROADMAP-001 · Operator direction adopted December 8, 2026 · Planning and scheduling, not release or capability approval.**
+
+## Objective and platform direction
+
+ASC is intended to grow from reusable verified mathematics into an open, AI-first, provider-neutral scientific modeling and multiphysics environment with capabilities comparable in ambition to COMSOL-class modeling. This is a long-term functional goal, not a clone, present equivalence claim, or requirement to recreate mature solvers. Reuse established mathematical and scientific libraries behind independently accepted language-neutral profiles.
+
+**Linux is primary. Debian is the preferred deployment distribution; Ubuntu remains the existing CI environment.** Current trusted arithmetic uses Linux x86-64, pinned standard-GIL CPython, procfs, util-linux prlimit and required kernel controls. Debian support is not yet verified. Add a pinned supported Debian test environment; record distribution/kernel/ABI, interpreter and dependencies; reproduce foundation, worker-control probes, representative scientific workflows and refusal cases. Document reproducible installation and actual system prerequisites. Avoid unnecessary Ubuntu-specific dependencies. Do not infer Debian or arbitrary container compatibility from Ubuntu CI.
+
+**Windows is a maintained secondary compatibility target.** Keep common mathematical contracts portable; retain existing Windows CI and scoped native tests, record unsupported operations, defects and build-specific evidence. Do not delay independent Linux scientific work while awaiting Windows-specific lab evidence. R31 recorded the required disposable offline host and guest unavailable to its Linux executor; availability elsewhere is unknown. All six routed cells and the independent repeat remain NOT_RUN. Ordinary windows-default-deny calls remain PROFILE_NOT_ADMITTED. Resume that separate conditional peer packet when the required authorized environment exists. Never lower platform admission or production gates.
+
+## Foundation-first delivery
+
+The 19-operation ASC-LOCAL-1 trusted Linux interface and R31 research benchmark are the starting point. Advance useful foundational capabilities and independent verification before actual simulation capability. Implement small, testable slices, not an entire mathematical library in advance of the first simple simulation. Each phase requires the applicable prerequisites for its workload; unrelated mathematical or physical reference domains do not unnecessarily block it.
+
+### 1. Exact and verified research foundations — current foundation
+
+- Preserve the existing 19 trusted Linux operations and their independent verification.
+- Complete R31 benchmark-driven improvements: exact linear inconsistency witness and bounded scalar definite polynomial integral; version changed contracts and test negative cases.
+- Extend typed shapes, units/dimensions, uncertainty and precision semantics as needed; measure safe composition and overhead.
+
+Acceptance: Reproducible local results, independent checks and no regression or inferred production promotion.
+
+### 2. Numerical scientific foundations — planned
+
+- Evaluate the existing asc-python-numerical candidate profile and its applicable dependencies, runtime and execution gates.
+- Add approximate scalar/array semantics, larger dense/sparse matrices, conditioning/residuals, error tolerances, multivariate derivatives, vectors/tensors, quadrature, optimization, probability and uncertainty propagation in bounded slices.
+- Test independent analytic and numerical cases, ill-conditioned problems and explicit solver failures.
+
+Acceptance: Scoped numerical backend acceptance and appropriate resource controls; evidence for mathematical operations required by the first simulation.
+
+### 3. Time evolution and dynamical systems — planned
+
+- Introduce typed initial-value models, bounded ODE integration, adaptive time steps, events, trajectories and parameter studies.
+- Evaluate suitable SciPy or separate Julia/SciML profiles; verify analytic references, stability, convergence and relevant invariants.
+
+Acceptance: Actual computed time histories and independent error evidence on a supported Linux build.
+
+### 4. First verified physical simulation — planned
+
+- Implement a small time-dependent heat diffusion benchmark, initially constant-property 1D conduction with explicit geometry, units, coefficients and initial/boundary conditions.
+- Use an independently reviewed discretization/backend; compare analytic or manufactured solution, refine spatial and temporal grids separately, and evaluate error and energy balance where applicable.
+- Preserve computed time-indexed fields, coordinates and numerical evidence, including failure/nonconvergence.
+
+Acceptance: Applicable mathematical prerequisites and simulation profile accepted; reproducible solved fields and convergence evidence.
+
+### 5. Spatial PDE and finite element modeling — planned
+
+- Evaluate existing asc-native-dolfinx and full native solver/mesh dependency closure. Reuse appropriate finite element, finite volume or other mature methods.
+- Support geometry, mesh/topology, material laws, boundary/initial conditions, discretization and diagnostics in 1D, 2D and 3D; add stationary, transient and frequency-domain models with applicable evidence.
+
+Acceptance: Independent spatial/time refinement, residual, convergence, units and physical-balance checks on public benchmarks.
+
+### 6. Coupled multiphysics and scientific exploration — planned
+
+- Extend to independently verified coupled material, thermal, mechanical, electromagnetic and other applicable models through benign public benchmarks.
+- Add parameter sweeps, uncertainty, sensitivity, field visualization, adaptive refinement, checkpoint/restart and separately reviewed parallel/accelerator profiles where justified.
+- Separate established models and hypotheses, preserving applicability, calibration and limits.
+
+Acceptance: Reproducible coupled modeling in explicitly supported domains; no blanket COMSOL equivalence or physics certification.
+
+## Scientific state, time and parameter axes
+
+Represent a physical state as S(x,y,z,t;θ), where x,y,z are spatial coordinates, t is an explicitly defined time coordinate and θ is an independent parameter tuple. A state may contain temperature, displacement, stress or other scalar/vector/tensor fields. Record coordinate frames, units, mesh topology, field location, nonuniform/adaptive time steps and parameter axes independently. Additional mathematical dimensions are not automatically additional physical spatial or temporal dimensions.
+
+Define equations, material laws, geometry, initial and boundary conditions, applicable regime and assumptions. Preserve actual solved fields and diagnostics in versioned local artifacts with explicit shapes, units, dtype, coordinate/time/parameter axes, schema, hashes, solver identity and run/restart lineage. Evaluate interoperable mesh and scientific array formats separately. Large arrays belong in bounded artifact storage, not the small JSON control channel. Visualization is a derived view, not a substitute for computation. Keep unpublished and restricted data outside public records.
+
+## Resource and backend evolution
+
+The existing exact worker's 5 s / 128 MiB / 64 KiB ceilings and narrow syscall scope are not a simulation runtime. Preserve them. Introduce independently reviewed numerical and simulation execution profiles with justified bounded deadlines, memory/CPU/output/storage quotas, controlled scientific files and native libraries, safe cancellation and restart, and separately reviewed parallel execution when required. Retain enforceable network/filesystem and process boundaries; no arbitrary code dispatch or insecure fallback. Pin compatible toolchains per profile, not silently change orchestration runtime.
+
+Use the existing numerical, symbolic, Julia dynamics and DOLFINx candidate profiles as evaluation starting points. Review applicable dependency closure, licenses/provenance, runtime compatibility, resource enforcement and per-capability evidence before admission. No dependency is approved here. Keep mathematical validity, numerical accuracy, physical consistency and empirical validation separate. Verify units, initial/boundary conditions, discretization, independent error and convergence checks, uncertainty, conservation laws and model/reference applicability. A converged solver does not establish scientific truth. Preserve UNKNOWN, NOT_RUN and NOT_APPLICABLE.
+
+## Current routing
+
+**Default next: ASC-WP-005A, trusted Linux scientific foundations.** Begin with R31's proposed checkable inconsistency witness and bounded definite polynomial integral returning a scalar. Preserve exact results/receipts, version any changed contract, and test with the existing workload benchmark. Then prepare the smallest useful Linux numerical profile and verified capability slice. Linux profile review under ASC-WP-006A and dependency review under ASC-WP-003A remain available within their authorized scope. The Windows peer evidence remains separate and conditional; no production ASC-WP-008A/009A prerequisite is bypassed.
+
+Read the [machine-readable roadmap](../state/scientific_roadmap.json), live [resumption](../state/resumption.json), [construction state](../state/workspace_construction.json), [backend profiles](../state/backend_profiles.json), [scientific verification](SCIENTIFIC_VERIFICATION.md), [research benchmark](RESEARCH_REUSE_BENCHMARK.md) and [runtime compatibility](RUNTIME_COMPATIBILITY.md). Update actual phase evidence as work progresses. This document supplies direction, not execution permission, provisioning authority or completion evidence.

@@ -6,6 +6,10 @@ Open-source, AI-first scientific computing infrastructure for advanced mathemati
 
 ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
 
+## Scientific direction
+
+Linux-first scientific development, with Debian as the preferred separately verified deployment target and Ubuntu CI; Windows compatibility is maintained independently. Extend mathematical and numerical foundations toward reproducible time-dependent PDE, finite element and coupled multiphysics modeling. COMSOL-class capability is a long-term ambition, not a current feature claim. See [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [machine-readable phase plan](state/scientific_roadmap.json).
+
 ## Start here
 
 - [AGENTS.md](AGENTS.md): rules for human and AI contributors.

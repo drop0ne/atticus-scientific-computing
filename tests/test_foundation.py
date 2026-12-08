@@ -228,13 +228,23 @@ class FoundationTests(unittest.TestCase):
     def test_workspace_packet_requires_all_phases(self):
         self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
 
+    def test_scientific_roadmap_does_not_approve_simulation(self):
+        self.mutate("scientific_roadmap.json", lambda d: d.update(simulation_implemented=True))
+
+    def test_scientific_roadmap_does_not_admit_windows(self):
+        self.mutate("scientific_roadmap.json", lambda d: d["platforms"].update(windows_admission="PASS"))
+
+    def test_scientific_roadmap_foundations_first(self):
+        self.mutate("scientific_roadmap.json", lambda d: d["scheduling"].update(foundation_before_simulation=False))
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
         self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
         self.assertTrue(result["outstanding_tasks"])
         self.assertEqual(result["windows_default_deny_profile"]["admission"], "HOLD")
-        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-006A")
+        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-005A")
+        self.assertEqual(result["scientific_direction"]["priority"], "LINUX_FIRST")
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)
         self.assertEqual(result["counts"]["capabilities"], 0)
