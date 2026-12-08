@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R20",
-  "next_action": "Build and verify a bounded request and result channel for fixed Windows CPython cases, including a child-computed request digest. Exercise cancellation and confirm reaping. Verify file and network access for the same worker before considering a general Windows developer dispatch decision.",
+  "checkpoint": "ASC-CP-20261207-R21",
+  "next_action": "Keep general Windows dispatch held until direct per-worker I/O evidence supports its scope. Continue verified mathematical work on the supported Linux worker.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -245,5 +245,15 @@
       "job": 147172581598
     },
     "initial_failure": "evidence/construction_001/windows_python_initial_trial.json"
+  },
+  "windows_structured_transport": {
+    "scope": "REVIEWED_DEVELOPER_FIXTURES",
+    "entry_point": "asc.dev_windows_transport.run_structured_trial",
+    "reproduce": "python tools/run_windows_structured_worker.py",
+    "reference": "docs/WINDOWS_STRUCTURED_WORKER.md",
+    "worker_digest": "SHA-256",
+    "general_dispatch": false,
+    "production_enabled": false,
+    "untrusted_execution": false
   }
 }

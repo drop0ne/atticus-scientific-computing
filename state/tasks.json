@@ -31,13 +31,13 @@
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
       "status": "PARTIAL",
-      "progress": "R20 exercises fixed ASC arithmetic with the pinned Windows interpreter under both native controls. General Windows dispatch requires additional worker-specific evidence."
+      "progress": "R21 structured Windows diagnostic, native cleanup and direct I/O measurements. Check each observed control before expanding the supported scope."
     },
     {
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R20 links the independently read R19 public checkpoint digest, native Windows reproduction instructions and the remaining acceptance gates."
+      "progress": "R21 records the exact R20 Drive digest and reproduces Windows structured receipts from the checked-out revision."
     },
     {
       "id": "ASC-DEV-008",

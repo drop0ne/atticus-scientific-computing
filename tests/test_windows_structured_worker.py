@@ -1,0 +1,143 @@
+"""Independent wire identity, arithmetic and Windows resource observations."""
+import hashlib
+import io
+import json
+import os
+import platform
+import sys
+import threading
+import unittest
+from unittest.mock import patch
+
+from asc.contracts import ContractError, MAX_REQUEST_BYTES
+from asc.dev_windows_python_child import _read_request, _structured_reply
+from asc.dev_windows_transport import run_structured_trial, transport_request
+
+if __package__:
+    from .test_windows_job_trial import assert_worker_exited
+else:
+    from test_windows_job_trial import assert_worker_exited
+
+
+WINDOWS = sys.platform == "win32" and platform.machine().lower() in {"amd64", "x86_64"}
+
+
+class TransportProtocolTests(unittest.TestCase):
+    def test_invalid_and_off_scope_bytes_are_refused(self):
+        other = json.loads(transport_request("add"))
+        other["arguments"]["a"] = {"type": "integer", "value": "15"}
+        for data in (b"{", b"\xff", b" " * (MAX_REQUEST_BYTES + 1), json.dumps(other).encode()):
+            with self.subTest(length=len(data)), self.assertRaises(ContractError):
+                run_structured_trial(data)
+
+    def test_unsupported_host_never_claims_a_child_digest(self):
+        data = transport_request("add") + b"\n"
+        with patch.object(sys, "platform", "unsupported"):
+            result = run_structured_trial(data)
+        self.assertEqual((result["status"], result["code"]), ("UNAVAILABLE", "UNSUPPORTED_PLATFORM"))
+        self.assertEqual(result["request_sha256"], hashlib.sha256(data).hexdigest())
+        self.assertIsNone(result["worker_request_sha256"])
+        self.assertIsNone(result["usage"]["worker_pid"])
+        self.assertIsNone(result["output"])
+
+    def test_child_frame_consumes_exact_declared_bytes_and_eof(self):
+        data = transport_request("wide") + b"\n"
+        size = len(data).to_bytes(4, "little")
+        self.assertEqual(_read_request(io.BytesIO(size + data)), data)
+        for frame in (b"\x01\x00", bytes(4), (MAX_REQUEST_BYTES + 1).to_bytes(4, "little"),
+                      size + data[:-1], size + data + b"\x00"):
+            with self.subTest(frame_length=len(frame)), self.assertRaises(ValueError):
+                _read_request(io.BytesIO(frame))
+
+    def test_contrary_access_observations_block_child_math(self):
+        data = transport_request("add")
+        controls = {"source_write_winerror": 5, "marker_read_winerror": 5,
+                    "network_outcome": "WAIT_EXPIRED", "network_winerror": None}
+        for change, reason in (({"marker_read_winerror": 0}, "CONTROL_VIOLATION"),
+                               ({"source_write_winerror": 0}, "CONTROL_VIOLATION"),
+                               ({"network_outcome": "CONNECTED"}, "CONTROL_VIOLATION"),
+                               ({"marker_read_winerror": 2}, "CONTROL_UNAVAILABLE")):
+            with self.subTest(change=change):
+                reply = _structured_reply(data, controls | change)
+                self.assertEqual(reply["request_sha256"], hashlib.sha256(data).hexdigest())
+                self.assertEqual((reply["output"], reply["code"]), (None, reason))
+
+    def test_no_request_selected_workload(self):
+        data = json.loads(transport_request("add"))
+        data["mode"] = "wait"
+        with self.assertRaises(ContractError):
+            run_structured_trial(json.dumps(data).encode())
+
+
+@unittest.skipUnless(WINDOWS, "native Windows x64 required")
+class WindowsTransportTests(unittest.TestCase):
+    def assert_bound(self, row, payload):
+        digest = hashlib.sha256(payload).hexdigest()
+        self.assertEqual(row["request_sha256"], digest)
+        self.assertEqual(row["worker_request_sha256"], digest)
+        self.assertEqual(row["scope"], "WINDOWS_STRUCTURED_TRANSPORT_TRIAL")
+        self.assertTrue(row["identity"])
+        self.assertFalse(row["production_enabled"])
+        self.assertFalse(row["untrusted_execution"])
+        pid = row["usage"]["worker_pid"]
+        self.assertNotEqual(pid, os.getpid())
+        assert_worker_exited(self, pid)
+
+    def test_semantically_identical_requests_have_distinct_native_digests(self):
+        canonical = transport_request("add")
+        full = canonical + b" " * (MAX_REQUEST_BYTES - len(canonical))
+        digests = set()
+        for data in (canonical, full):
+            with self.subTest(size=len(data)):
+                row = run_structured_trial(data)
+                self.assertEqual((row["status"], row["code"]), ("SUCCESS", None), row)
+                self.assert_bound(row, data)
+                self.assertEqual(row["output"], {"type": "rational", "numerator": "1", "denominator": "6"})
+                self.assertEqual(row["checks"]["mathematical"], "PASS")
+                digests.add(row["worker_request_sha256"])
+        self.assertEqual(len(digests), 2)
+
+    def test_large_negative_rational_survives_transport_exactly(self):
+        data = transport_request("wide")
+        req = json.loads(data)["arguments"]
+        a, b = req["a"], req["b"]
+        self.assertEqual((a["numerator"], a["denominator"], b["value"]), ("-" + "9" * 60, "2", "1" + "0" * 60 + "1"))
+        row = run_structured_trial(data)
+        self.assertEqual(row["status"], "SUCCESS", row)
+        self.assert_bound(row, data)
+        expected = -(10**60 - 1) * (10**61 + 1)
+        self.assertEqual(row["output"], {"type": "rational", "numerator": str(expected), "denominator": "2"})
+
+    def test_completed_error_replies_bind_exact_bytes(self):
+        for case, code in (("division_zero", "INVALID_OPERATION"), ("overflow", "OUTPUT_LIMIT_EXCEEDED")):
+            with self.subTest(case=case):
+                data = transport_request(case) + b"\n"
+                row = run_structured_trial(data)
+                self.assertEqual((row["status"], row["code"]), ("ERROR", code), row)
+                self.assert_bound(row, data)
+                self.assertIsNone(row["output"])
+                self.assertEqual(row["checks"]["mathematical"], "NOT_RUN")
+
+    def test_interrupted_replies_have_no_output_or_terminal_digest(self):
+        data = transport_request("add")
+        for mode, status, code in (
+            ("wait", "ERROR", "DEADLINE_EXCEEDED"),
+            ("flood", "ERROR", "OUTPUT_LIMIT_EXCEEDED"),
+            ("cancel-after-ready", "CANCELLED", "CANCELLED"),
+        ):
+            with self.subTest(mode=mode):
+                row = run_structured_trial(data, mode=mode)
+                self.assertEqual((row["status"], row["code"]), (status, code), row)
+                self.assertIsNone(row["worker_request_sha256"])
+                self.assertIsNone(row["output"])
+                self.assertEqual(row["request_sha256"], hashlib.sha256(data).hexdigest())
+                self.assertEqual(row["checks"]["mathematical"], "NOT_RUN")
+                assert_worker_exited(self, row["usage"]["worker_pid"])
+
+    def test_callers_pre_set_cancellation_event_creates_no_process(self):
+        cancel = threading.Event()
+        cancel.set()
+        row = run_structured_trial(transport_request("add"), cancel=cancel)
+        self.assertEqual((row["status"], row["code"]), ("CANCELLED", "CANCELLED"), row)
+        self.assertIsNone(row["worker_request_sha256"])
+        self.assertIsNone(row["usage"]["worker_pid"])

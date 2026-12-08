@@ -33,3 +33,5 @@
 - Add Windows AppContainer identity, protected-file and controlled IPv4 loopback diagnostics with separate observations and R19 resumption evidence.
 - Exercise a fixed .NET GCD under both Windows controls in one process, and independently verify its scalar result in the CPython supervisor.
 - Exercise the pinned Windows CPython interpreter and ASC exact arithmetic together under the Job Object and AppContainer in a fixed developer trial. Add independent result checks and R20 resumption evidence.
+
+- Add bounded Windows IPC, worker request hashes, structured mathematical outputs, termination checks and direct worker I/O measurements.
