@@ -47,3 +47,29 @@ For each observation interval, replay reconstructs conductive powers on every ce
 | Independent replay | Modal forcing and a discrete scalar recurrence supply the references for every actual spatial sample and integrated observable. Each interval budget is independently recomputed from the measured field endpoints, interval means and source data. Per-material inventories are relative to 293.15 K. Exterior face powers are identically zero by the prescribed insulation. |
 
 The read-only registration was published before the first solve. [Public preregistration](https://github.com/drop0ne/atticus-scientific-computing/commit/7ed3429e8247523517106e513c3661362e90bb30)
+
+## Interfaces and reproduction
+
+| Interface | Inputs, outputs and limits |
+| --- | --- |
+| `asc.thermal_descriptor.validate` | Validates the versioned, cell-centered three-mode description, aligned strip, physical coefficients, resolvable modes and bounded observation/refinement schedules. Returns a canonical descriptor hash. Only six named partitions are executable. |
+| `trials.nonseparable_heat.run(operation)` | Given a fixed partition name, checks the fixture digest and steps the full 2D temperature in binary64. Returns absolute cell temperatures (K), interval means (K), cell heat inputs (J), oriented strip powers (W), cumulative strip heats (J) and per-layer energy above 293.15 K (J). Source and contact integration use all internal timesteps. |
+| `tools.verify_nonseparable_heat.verify(result, operation)` | Consumes one complete returned partition. Validates field axes and hashes, independently evaluates the forced mode solutions, compares actual face records and local balances, and measures the compact result bytes. Returns maxima in K and J, three dimensionless continuum strip errors, and the terminal power range in W. Invalid signs, units, identities, layouts, thresholds and incomplete fields raise a validation error. |
+| `tools.verify_nonseparable_heat.verify_study(results)` | Requires precisely six operation-keyed results. Computes successive base-2 error reduction orders for the three space and three time partitions. The spatial norm uses sampled cell centers and the temporal norm uses the exact semi-discrete field on the same mesh. |
+
+Run the six fixed `nonsep_space_1` through `nonsep_space_3` and `nonsep_time_1` through `nonsep_time_3` selectors using the prepared interpreter and original producer checkout. The complete cycle verifies each native envelope, gathers the six actual result objects and applies `verify_study`. To independently repeat the mathematical checks alone, load those envelopes from the capture directory and pass the mapping from operation to envelope's `result` to `verify_study`. The latter uses the standard library. Replay checks the supplied observations and leaves execution authenticity unknown. [Cycle replay procedure](NUMERICAL_CYCLE.md) · [Independent verifier](../tools/verify_nonseparable_heat.py)
+
+## Measured Debian userland result
+
+All six Linux worker partitions at producer `7012cc263ebfdecca0b1b8062a742dfff79f2d69` passed independent replay, including the per-strip checks and interval budgets. On the finest spatial mesh, at 200 s the 16 strip powers ranged from −0.382953 to +0.927913 W. Opposite directions coexist along the same contact at the same instant. The largest individual cell energy residual across all six partitions was 2.06 × 10⁻¹⁰ J. The maximum difference between an actual temperature and its fully discrete reference was 1.71 × 10⁻¹³ K. [Six original receipts and checksums](../evidence/nonseparable_heat_001_gate/manifest.json)
+
+| Cells | Steps | Maximum continuum error (K) | Maximum semi-discrete error (K) | Maximum normalized error in strip-integrated power | Result bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 × 4 | 256 | 0.482094 | 2.77722 × 10⁻⁷ | 1.99585% | 8,538 |
+| 8 × 8 | 256 | 0.148934 | 8.36673 × 10⁻⁷ | 0.53219% | 15,578 |
+| 16 × 16 | 256 | 0.0390849 | 1.02790 × 10⁻⁶ | 0.13517% | 42,169 |
+| 16 × 16 | 8 | 0.0380323 | 0.00105360 | 0.13302% | 42,165 |
+| 16 × 16 | 16 | 0.0388227 | 0.000263207 | 0.13464% | 42,144 |
+| 16 × 16 | 32 | 0.0390201 | 0.0000657898 | 0.13504% | 42,191 |
+
+The two spatial refinements gave orders 1.69465 and 1.92999. Time refinement on the fixed 16 × 16 mesh gave 2.00105 and 2.00026 against its semi-discrete solution. Eight portable tests replay the six fields and deliberately falsify strip order, local trace continuity, face conductivity, layer identity, axis order and cancelling cell heats. [Portable falsification tests](../tests/test_nonseparable_heat.py)
