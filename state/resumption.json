@@ -169,9 +169,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R19 established same-process native controls for a fixed .NET GCD. R20 exercises ASC’s own pinned CPython arithmetic under the Windows Job and AppContainer. Consult the exact Windows run and its typed outcomes.",
+      "progress": "R20 Windows job 147172581598 returned four independently checked exact scalars from ASC’s own pinned kernel under Job and AppContainer controls. Reproduce the typed values and resource readings from the Windows CPython guide and construction receipt.",
       "remaining": [
-        "Use the fixed Windows CPython arithmetic receipt to assess result transport, deadline/cancellation and file/network access separately. Keep general Windows requests unavailable until each required control has direct evidence for that worker.",
+        "Build and verify a bounded request and result channel for fixed Windows CPython cases, including a child-computed request digest. Exercise cancellation and confirm reaping. Verify file and network access for the same worker before considering a general Windows developer dispatch decision.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },

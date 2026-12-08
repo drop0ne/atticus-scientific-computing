@@ -83,6 +83,9 @@ class WindowsPythonTrialTests(unittest.TestCase):
                 usage, obs, identity = case["usage"], case["observations"], case["identity"]
                 frame = (0x45 << 24) | ((numerator + 64) << 16) | (denominator << 8) | tag
                 self.assertEqual(usage["exit_code"], frame)
+                self.assertGreater(usage["execution_wall_ns"], 0)
+                self.assertLessEqual(usage["execution_wall_ns"], 1_000_000_000)
+                self.assertGreaterEqual(usage["wall_ns"], usage["execution_wall_ns"])
                 pid = usage["worker_pid"]
                 self.assertNotEqual(pid, os.getpid())
                 self.assertEqual((obs["token_pid"], obs["job_pid"]), (pid, pid))

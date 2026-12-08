@@ -45,3 +45,16 @@ Each case requests a 1,000 ms monotonic budget and 134,217,728 bytes of Windows 
 ## Scope of the result
 
 Keep a receipt from the exact revision together with its native Windows job. The older same-process .NET GCD and the separate AppContainer marker/loopback trial have distinct workloads and evidence. Filesystem and network enforcement for an arbitrary Windows arithmetic request still require direct verification. A timeout or an empty listener cannot establish an explicit policy denial. [Combined .NET example](WINDOWS_COMBINED_GCD.md) · [File and loopback observations](WINDOWS_APPCONTAINER_TRIAL.md)
+
+## Recorded Windows execution
+
+At `ce5c6b651950e3978e298d7e0b611e8c5a4ef268`, all four processes exited and the staged files passed both readbacks. Each row gives a separate Job’s measured aggregate commit and the interval from Job setup through the observed process exit. [Full receipt](../evidence/construction_001/windows_python_arithmetic.json) · [Windows verification job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/47975751213/job/147172581598)
+
+| Case | Observed scalar | Execution (ms) | Peak Job commit (bytes) |
+| --- | ---: | ---: | ---: |
+| Add | 1/6 | 189.0482 | 13,729,792 |
+| Multiply | −2/3 | 175.5116 | 14,348,288 |
+| Divide | −10/3 | 178.9223 | 13,819,904 |
+| GCD | 42 | 184.0824 | 14,147,584 |
+
+Run `python -m unittest discover -s tests -p test_construction_receipt.py -v` on either platform to verify the archived file digest and decode its four exit words again. The earlier Windows run returned exit code 1 for all four cases and produced no accepted scalar. [Initial run](../evidence/construction_001/windows_python_initial_trial.json)

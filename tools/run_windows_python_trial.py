@@ -70,8 +70,9 @@ def check_receipt(row):
         need(obs["job_controls"] == EXPECTED_CONTROLS and obs["active_processes"] == 1, name + " job limits")
         for key in ("peak_process_memory_bytes", "peak_job_memory_bytes"):
             need(0 < usage[key] <= 134217728, name + " " + key)
-        need(case["limits"]["wall_time_ms"] == 1000 and usage["wall_ns"] > 0 and usage["worker_reaped"] is True,
-             name + " deadline and usage")
+        need(case["limits"]["wall_time_ms"] == 1000 and 0 < usage["execution_wall_ns"] <= 1_000_000_000
+             and usage["wall_ns"] >= usage["execution_wall_ns"] and usage["worker_reaped"] is True,
+             name + " deadline and cleanup")
         identity = case["identity"]
         need(identity["program_sha256"] == stage["files_sha256"]["python.exe"]
              and identity["stage_manifest_sha256"] == stage["manifest_sha256"], name + " image identity")

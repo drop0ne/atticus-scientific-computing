@@ -1,0 +1,400 @@
+{
+  "tested_head": "ce5c6b651950e3978e298d7e0b611e8c5a4ef268",
+  "workflow_run": 47975751213,
+  "job": 147172581598,
+  "receipt": {
+    "checkout_revision": "ce5c6b651950e3978e298d7e0b611e8c5a4ef268",
+    "criterion": "VERIFY_FIXED_WINDOWS_COMPUTATIONS",
+    "criterion_status": "PASS",
+    "failed_checks": [],
+    "platform": "Windows",
+    "post_return_process_state": {
+      "add": "PID_ABSENT",
+      "divide": "PID_ABSENT",
+      "gcd": "PID_ABSENT",
+      "multiply": "PID_ABSENT"
+    },
+    "runner_sha256": "bb80fc2299e8a35cca44538776b1f9a8716896f397f307707a0b5801691441a9",
+    "runtime": {
+      "architecture": "x64",
+      "dependency_compatibility": "NOT_VERIFIED",
+      "free_threaded": false,
+      "implementation": "CPython",
+      "release_level": "final",
+      "status": "PASS",
+      "version": "3.14.10"
+    },
+    "schema_version": 1,
+    "scope": "WINDOWS_CPYTHON_ARITHMETIC_TRIAL",
+    "supervisor_python_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+    "trial": {
+      "backend": "CPYTHON_ASC_COMPUTE_TRUSTED",
+      "cases": [
+        {
+          "case": "add",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "expected": {
+            "denominator": "6",
+            "numerator": "1",
+            "type": "rational"
+          },
+          "fixture_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+          "identity": {
+            "broker_python_version": "3.14.10",
+            "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+            "stage_manifest_sha256": "bb7687b9e856a87aa194d940fa90e423f0b6d550900ce73235e7fabdf3f047f9"
+          },
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 1000
+          },
+          "observations": {
+            "active_processes": 1,
+            "bootstrap_environment_keys": [
+              "LOCALAPPDATA",
+              "SystemRoot",
+              "TEMP",
+              "TMP"
+            ],
+            "cleanup_completed": true,
+            "job_controls": {
+              "active_process_limit": 1,
+              "assignment_verified": true,
+              "breakaway_allowed": false,
+              "job_memory_limit_bytes": 134217728,
+              "kill_on_job_close": true,
+              "process_memory_limit_bytes": 134217728
+            },
+            "job_pid": 2624,
+            "token": {
+              "capability_count": 0,
+              "is_appcontainer": true,
+              "package_sid_matches": true
+            },
+            "token_pid": 2624
+          },
+          "observed": {
+            "denominator": "6",
+            "numerator": "1",
+            "type": "rational"
+          },
+          "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+          "status": "PASS",
+          "usage": {
+            "execution_wall_ns": 189048200,
+            "exit_code": 1161889281,
+            "live_peak_job_memory_bytes": 13729792,
+            "live_peak_process_memory_bytes": 12435456,
+            "peak_job_memory_bytes": 13729792,
+            "peak_process_memory_bytes": 12435456,
+            "wall_ns": 189279700,
+            "worker_pid": 2624,
+            "worker_reaped": true
+          },
+          "worker_request_sha256": null
+        },
+        {
+          "case": "multiply",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "expected": {
+            "denominator": "3",
+            "numerator": "-2",
+            "type": "rational"
+          },
+          "fixture_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+          "identity": {
+            "broker_python_version": "3.14.10",
+            "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+            "stage_manifest_sha256": "bb7687b9e856a87aa194d940fa90e423f0b6d550900ce73235e7fabdf3f047f9"
+          },
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 1000
+          },
+          "observations": {
+            "active_processes": 1,
+            "bootstrap_environment_keys": [
+              "LOCALAPPDATA",
+              "SystemRoot",
+              "TEMP",
+              "TMP"
+            ],
+            "cleanup_completed": true,
+            "job_controls": {
+              "active_process_limit": 1,
+              "assignment_verified": true,
+              "breakaway_allowed": false,
+              "job_memory_limit_bytes": 134217728,
+              "kill_on_job_close": true,
+              "process_memory_limit_bytes": 134217728
+            },
+            "job_pid": 8216,
+            "token": {
+              "capability_count": 0,
+              "is_appcontainer": true,
+              "package_sid_matches": true
+            },
+            "token_pid": 8216
+          },
+          "observed": {
+            "denominator": "3",
+            "numerator": "-2",
+            "type": "rational"
+          },
+          "request_sha256": "c62b46ec26764eba03ef840b66fcb74621c0b7e826918eabe71dd5d4ebd71093",
+          "status": "PASS",
+          "usage": {
+            "execution_wall_ns": 175511600,
+            "exit_code": 1161691905,
+            "live_peak_job_memory_bytes": 13684736,
+            "live_peak_process_memory_bytes": 12382208,
+            "peak_job_memory_bytes": 14348288,
+            "peak_process_memory_bytes": 13045760,
+            "wall_ns": 175699400,
+            "worker_pid": 8216,
+            "worker_reaped": true
+          },
+          "worker_request_sha256": null
+        },
+        {
+          "case": "divide",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "expected": {
+            "denominator": "3",
+            "numerator": "-10",
+            "type": "rational"
+          },
+          "fixture_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+          "identity": {
+            "broker_python_version": "3.14.10",
+            "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+            "stage_manifest_sha256": "bb7687b9e856a87aa194d940fa90e423f0b6d550900ce73235e7fabdf3f047f9"
+          },
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 1000
+          },
+          "observations": {
+            "active_processes": 1,
+            "bootstrap_environment_keys": [
+              "LOCALAPPDATA",
+              "SystemRoot",
+              "TEMP",
+              "TMP"
+            ],
+            "cleanup_completed": true,
+            "job_controls": {
+              "active_process_limit": 1,
+              "assignment_verified": true,
+              "breakaway_allowed": false,
+              "job_memory_limit_bytes": 134217728,
+              "kill_on_job_close": true,
+              "process_memory_limit_bytes": 134217728
+            },
+            "job_pid": 6136,
+            "token": {
+              "capability_count": 0,
+              "is_appcontainer": true,
+              "package_sid_matches": true
+            },
+            "token_pid": 6136
+          },
+          "observed": {
+            "denominator": "3",
+            "numerator": "-10",
+            "type": "rational"
+          },
+          "request_sha256": "eeede3cdd021d3cfa7d5f900cb7459f73de4a7720f5e1b1cb438bc4088746226",
+          "status": "PASS",
+          "usage": {
+            "execution_wall_ns": 178922300,
+            "exit_code": 1161167617,
+            "live_peak_job_memory_bytes": 13819904,
+            "live_peak_process_memory_bytes": 12521472,
+            "peak_job_memory_bytes": 13819904,
+            "peak_process_memory_bytes": 12521472,
+            "wall_ns": 179105700,
+            "worker_pid": 6136,
+            "worker_reaped": true
+          },
+          "worker_request_sha256": null
+        },
+        {
+          "case": "gcd",
+          "checks": {
+            "empirical": "NOT_APPLICABLE",
+            "mathematical": "PASS",
+            "numerical": "NOT_APPLICABLE",
+            "physical": "NOT_APPLICABLE"
+          },
+          "code": null,
+          "expected": {
+            "type": "integer",
+            "value": "42"
+          },
+          "fixture_sha256": "a1b92ec62f279f8099a5533043c5b7d60c5b933bc85c52867db65b01bcdc67a3",
+          "identity": {
+            "broker_python_version": "3.14.10",
+            "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+            "stage_manifest_sha256": "bb7687b9e856a87aa194d940fa90e423f0b6d550900ce73235e7fabdf3f047f9"
+          },
+          "limits": {
+            "memory_bytes": 134217728,
+            "result_bytes": 65536,
+            "wall_time_ms": 1000
+          },
+          "observations": {
+            "active_processes": 1,
+            "bootstrap_environment_keys": [
+              "LOCALAPPDATA",
+              "SystemRoot",
+              "TEMP",
+              "TMP"
+            ],
+            "cleanup_completed": true,
+            "job_controls": {
+              "active_process_limit": 1,
+              "assignment_verified": true,
+              "breakaway_allowed": false,
+              "job_memory_limit_bytes": 134217728,
+              "kill_on_job_close": true,
+              "process_memory_limit_bytes": 134217728
+            },
+            "job_pid": 5200,
+            "token": {
+              "capability_count": 0,
+              "is_appcontainer": true,
+              "package_sid_matches": true
+            },
+            "token_pid": 5200
+          },
+          "observed": {
+            "type": "integer",
+            "value": "42"
+          },
+          "request_sha256": "a1b92ec62f279f8099a5533043c5b7d60c5b933bc85c52867db65b01bcdc67a3",
+          "status": "PASS",
+          "usage": {
+            "execution_wall_ns": 184082400,
+            "exit_code": 1164574978,
+            "live_peak_job_memory_bytes": 14147584,
+            "live_peak_process_memory_bytes": 12857344,
+            "peak_job_memory_bytes": 14147584,
+            "peak_process_memory_bytes": 12857344,
+            "wall_ns": 184330400,
+            "worker_pid": 5200,
+            "worker_reaped": true
+          },
+          "worker_request_sha256": null
+        }
+      ],
+      "cleanup_completed": true,
+      "code": null,
+      "filesystem": "UNVERIFIED",
+      "network": "UNVERIFIED",
+      "production_enabled": false,
+      "schema_version": 1,
+      "scope": "WINDOWS_CPYTHON_ARITHMETIC_TRIAL",
+      "source_sha256": {
+        "asc/dev_windows_appcontainer.py": "18158a2eeab5cbcc5f08753fef8ff7db351c0441f5cb40ca7388dce3d64aba14",
+        "asc/dev_windows_arithmetic_check.py": "a58117a53b441da43d126ac8632637adf08695cf6b26aa0b13edadb9e15af665",
+        "asc/dev_windows_combined.py": "e9bbbe1b467a938f38ea41ccaafcd0e235acf214f94d8253e5055506e7965277",
+        "asc/dev_windows_job.py": "37771e07c26abc29c12e63398f52434b6dc1377aebdc08ce4befd6626e6c37fe",
+        "asc/dev_windows_python.py": "35599418758cb1f2a633e7b05561e41eca6a11aaccbba40860cc47f524c0bf87",
+        "asc/dev_windows_python_child.py": "f098214269d9779db2b1d17598e3801387b8614d3bc5b2431cce1421916608ad",
+        "asc/dev_windows_staging.py": "d95acc900b2dbf0c6bf922bf1bf0c234a6aaa45b5caa546a14a7f02f7688ad79"
+      },
+      "stage_identity": {
+        "bytes": 8067211,
+        "file_count": 56,
+        "files_sha256": {
+          "Lib/_collections_abc.py": "324cf48dd9086aa4d020684fdcddbe624a765be2328f32813da7d3a0da8216a3",
+          "Lib/_weakrefset.py": "1240398ecc4a08560bd03eb6ac97a70e8a10541709ad178ccc901c2c39d352c4",
+          "Lib/abc.py": "d51c54428495cd62a5da4360315fa84f692b5aa9db21be986b3e14a83f7cf288",
+          "Lib/codecs.py": "1a9c2322d454fdd4d733107c710eef94335be47c3bffd8d9eea07fbaefa5148d",
+          "Lib/collections/__init__.py": "a1dd5a9f08768eb72b8fc0e11aa1be3973cf9ad7ae104bba566e431c1fe3a507",
+          "Lib/contextlib.py": "ca6071e379d65e1ed13fea5206fb4cee35fdb6b3063fa4a47254acf10e42b764",
+          "Lib/copy.py": "d604d898e2eb041d0aa27123004d2e779cb36e2d05f0cfd0ba1cf677d65891d6",
+          "Lib/copyreg.py": "b4fc88bc9f9ac782175728099b309f9818e29be635b97104f80dea52f8c95316",
+          "Lib/encodings/__init__.py": "dbf9022ec9b4d68d4f3f76c9cda44b008c3942df7f927189daba810321bcfddd",
+          "Lib/encodings/_win_cp_codecs.py": "344faac7c9b1702d987233c500f5793f1d2729b7722578ceb344747078883b8e",
+          "Lib/encodings/aliases.py": "da008f5eb1b85548dcc319cd906b27286502dd1bd7b997fa902d6fe8593384e6",
+          "Lib/encodings/ascii.py": "698c578b9b5df7bd6f8b2761d114f74cff854c1396083c8ab912b11fcae83b86",
+          "Lib/encodings/cp1252.py": "7acb7b80c29d9ffda0fe79540509439537216df3a259973d54e1fb23c34e7519",
+          "Lib/encodings/latin_1.py": "6d5a6c46fe6675543ea3d04d9b27ccce8e04d6dfeb376691381b62d806a5d016",
+          "Lib/encodings/utf_8.py": "9c54c7db8ce0722ca4ddb5f45d4e170357e37991afb3fcdc091721bf6c09257e",
+          "Lib/enum.py": "1ca7df53237fb23471b60f6a7644edbf954386577a396aa2cee177fadf47a074",
+          "Lib/fnmatch.py": "52a65ca47cb1d6bf5b664f39d2067ecf43af468fff19443a9bae7bc79905ef21",
+          "Lib/fractions.py": "2fe5128f9198e3a09e223cfc10dde3b21b217e1bd893d55364dc313f1924d59b",
+          "Lib/functools.py": "8261e4fb2c712de2b4718a6c0390e614215b744bfb7b46f43bef472dedc75d0b",
+          "Lib/genericpath.py": "ad628dc3bb5c5f684a05f6a5322850e3875a65f32db9c865ee874d8b994e55a3",
+          "Lib/glob.py": "1f2e3cd76d6877fe17baa956c0c2d6ec864c19143f68de6dddb97d5c853e2a28",
+          "Lib/io.py": "f1e213175399ef7d480379344c36fc80de1732f285834eb14c8ef9ebdfcb4116",
+          "Lib/json/__init__.py": "27c55bb12498822e527294b61db64ba44c79a18d4baad651b1660714a9785c4e",
+          "Lib/json/decoder.py": "e85a0c8397dd727e09da69b00d536bf56700cc24689e97642cfe5e4c0704c792",
+          "Lib/json/encoder.py": "498ba55bf9907208e58426f98dd72e2756417ab5478b141284abd373863e621c",
+          "Lib/json/scanner.py": "b2577f9db9f69a0a27f251776349238b17b8b214a01128e7477b0f7d8e24a186",
+          "Lib/keyword.py": "1f28f509383273238ad86eda04a96343fa0dc10eeaf3189439959d75cdac0a0b",
+          "Lib/ntpath.py": "8c812023c6e5f56fd64bdbc8e21dc184f04fd32cf8839a45a4233f090e59ae1f",
+          "Lib/numbers.py": "9ea88bd701713ada94855ff63d18fee1f9ecc3c2000c6292002da04c96ee59cb",
+          "Lib/operator.py": "eb4bd627ac1a6ecd480cdaa7521322095506dc0cbad4106e0a272a5195b04e10",
+          "Lib/os.py": "7e72db44f2412b265fda28d665cfe0d5f2f8ddfa5b9d0b8be0f7b6ddc4f25230",
+          "Lib/pathlib/__init__.py": "208546aa566ca8df4b8e1259f30209c0f803c3f920e6d080ae1b10d53d05bd72",
+          "Lib/pathlib/_local.py": "93ec6d4ea5f137711563d64b981bd388e7af2f5509b6e1cb75d1977e0925aab7",
+          "Lib/pathlib/_os.py": "6d0d7b691069830cc46a971b8c45ee8a8f0a5340ab981b5c15183054cc9a77c9",
+          "Lib/posixpath.py": "eb4b02ede56f0e13d06f7a9c6ae35c4adb55469e06e663df67b1f60950efe97c",
+          "Lib/re/__init__.py": "5e285750c13fdf690a100379ec133d2038bb0f6c6e1b51206caf94e41288440b",
+          "Lib/re/_casefix.py": "b0dee234e5f8096fc9c1b035ec52d0b1b50cc1f3aea20b360b8be902e53ac752",
+          "Lib/re/_compiler.py": "2adaca25db0cfe86285f30b4575677b6fca46bada911c29e29801414c6148289",
+          "Lib/re/_constants.py": "4e6db98c59fec998d4145747536b3447c01d36e6f6e6bed18eb32682d81b3cf2",
+          "Lib/re/_parser.py": "015f98b5d25dccd79209deecd4499648b37e8d4d6bde8dadc9a9e613cb7cc5bf",
+          "Lib/reprlib.py": "98924232fa398cf72a7820722ee37606b271be663612e79356ecf2bf14484b9c",
+          "Lib/stat.py": "a79146ccc1baf78e60215e7f1b4b423adf58840978e0bfe5213d9fbfd3eff9c8",
+          "Lib/types.py": "adb19a9a4ad62df98fc5a687428fcc4c812a2eb7ade78eaf8173cb4c4600dba9",
+          "Lib/weakref.py": "02aeb820a71d78e65d602500368549905e25f273b896f65c61c716d74171a7e1",
+          "asc/__init__.py": "a0eb218990c3c9369b27da7a199dd42dd067e8c5a259c5194019cbdfe0dc5c9a",
+          "asc/contracts.py": "80e50fec668ac9b5dc79aba9f0dff9ca6502ef3a0bd0f886206bfeafaeaa2d4c",
+          "asc/dev_arithmetic.py": "f5e1c80218c2efc32b20931793a091480e61b7aae309d37993677b2ecaf83064",
+          "asc/dev_windows_python_child.py": "f098214269d9779db2b1d17598e3801387b8614d3bc5b2431cce1421916608ad",
+          "asc/evidence.py": "c234e9246db0f900b988c53e49fad230066813ee8d1d9ac645770958138293e8",
+          "asc/registry.py": "06d9eb18716f60cfd0a7e5702607ca07004eef25e5c695fa1184808781fb729a",
+          "python.exe": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+          "python3.dll": "7bb0a7df2d5cb829319dd8d122039843e2a762361bb5a61bb5d24ca34f4040b5",
+          "python314._pth": "f5761c2a61c278a4f14a67502c9e36141338e6cb795b962fe1e566f46969e2f0",
+          "python314.dll": "d8a06cc6ca3348925ea29e343e1c5c5895fe0bb433ff913e1cee44caf358aa6a",
+          "vcruntime140.dll": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+          "vcruntime140_1.dll": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        },
+        "manifest_sha256": "bb7687b9e856a87aa194d940fa90e423f0b6d550900ce73235e7fabdf3f047f9",
+        "package_sid_matched": true,
+        "post_run_readback": true,
+        "pre_launch_readback": true,
+        "stage_grant": "RX_INHERITED_FROM_EMPTY_STAGE"
+      },
+      "status": "PASS",
+      "untrusted_execution": false,
+      "windows_dispatch_enabled": false
+    }
+  }
+}
