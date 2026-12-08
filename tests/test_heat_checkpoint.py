@@ -68,6 +68,26 @@ class HeatCheckpointTests(unittest.TestCase):
                         recover(source, "push", "a"*40, Path(temp)/"incomplete")
                     files[name] = item
 
+    def test_recover_separate_package_receipt_and_reject_event_substitution(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, dest = Path(temp)/"archive", Path(temp)/"devkit"
+            record = self.checkpoint("R38")
+            for inner_revision in ("b"*40, "a"*40):
+                raw = json.dumps({"schema": "ASC-DEVKIT-QUALIFICATION-1", "revision": inner_revision}).encode()
+                packed = gzip.compress(raw, mtime=0)
+                item = {"bytes": len(raw), "compressed_bytes": len(packed), "encoding": "gzip+base64",
+                        "sha256": hashlib.sha256(raw).hexdigest(), "compressed_sha256": hashlib.sha256(packed).hexdigest(),
+                        "payload": base64.b64encode(packed).decode("ascii")}
+                record["devkit_evidence"] = {"push": {"source_revision": "a"*40, "files": {"qualification.json": item}}}
+                source.write_text(json.dumps(record))
+                if inner_revision == "b"*40:
+                    with self.assertRaisesRegex(ValueError, "receipt identity"):
+                        recover(source, "push", "a"*40, dest, "devkit")
+                    self.assertFalse(dest.exists())
+                else:
+                    self.assertEqual(recover(source, "push", "a"*40, dest, "devkit"), 1)
+                    self.assertEqual((dest/"qualification.json").read_bytes(), raw)
+
     def test_invalid_payload_or_inventory_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temp:
             source, dest = Path(temp)/"archive", Path(temp)/"captures"
