@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Historical observations from Windows CI. Each result applies only to its tested revision.",
+  "scope": "Historical Windows CI receipts. The last observation records a diagnostic HOLD; a passing test of honest reporting does not promote network enforcement.",
   "observations": [
     {
       "tested_head": "266507d33d02d4055a530fe09fe0f4f6b3d938d6",
@@ -51,6 +51,65 @@
         },
         "production_enabled": false,
         "status": "UNAVAILABLE",
+        "trial": "ASC-WINDOWS-APPCONTAINER-001",
+        "untrusted_execution": false
+      }
+    },
+    {
+      "tested_head": "d146a4f299fac238ad152ba2ca46b0befec390b2",
+      "workflow_run": 47971457821,
+      "job": 147158284881,
+      "foundation_job_conclusion": "success",
+      "trial": {
+        "code": "LOOPBACK_DENIAL_UNCONFIRMED",
+        "observations": {
+          "bootstrap_environment_keys": [
+            "ASC_MARKER",
+            "ASC_PORT",
+            "LOCALAPPDATA",
+            "PSModulePath",
+            "SystemRoot",
+            "TEMP",
+            "TMP",
+            "windir"
+          ],
+          "cleanup_completed": true,
+          "connect_wait_ms": 5000,
+          "loopback_policy": {
+            "error": null,
+            "status": "NOT_EXEMPT"
+          },
+          "positive_after": {
+            "exit_code": 1090584576,
+            "file": "READ_OK",
+            "listener_accepted": true,
+            "passed": true,
+            "socket": "CONNECTED",
+            "winsock_error": null
+          },
+          "positive_before": {
+            "exit_code": 1090584576,
+            "file": "READ_OK",
+            "listener_accepted": true,
+            "passed": true,
+            "socket": "CONNECTED",
+            "winsock_error": null
+          },
+          "restricted": {
+            "exit_code": 1090715646,
+            "file": "ACCESS_DENIED",
+            "listener_accepted": false,
+            "socket": "WAIT_EXPIRED",
+            "winsock_error": null
+          },
+          "token": {
+            "capability_count": 0,
+            "is_appcontainer": true,
+            "package_sid_matches": true
+          }
+        },
+        "production_enabled": false,
+        "status": "HOLD",
         "trial": "ASC-WINDOWS-APPCONTAINER-001",
         "untrusted_execution": false
       }

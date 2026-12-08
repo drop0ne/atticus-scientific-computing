@@ -16,6 +16,7 @@ import select
 import socket
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import uuid
 
@@ -218,11 +219,28 @@ def _stop_process(api, handle):
             raise _Unavailable("PROBE_REAP")
 
 
-def _fixed_command(system_directory):
+# An isolated numerical diagnostic returns the actual small integer in its
+# process exit code. Inputs, operation, and output range are fixed locally.
+_GCD_SCRIPT = r"""
+$ErrorActionPreference = 'Stop'
+try {
+    Add-Type -AssemblyName System.Numerics -ErrorAction Stop
+    $g = [System.Numerics.BigInteger]::GreatestCommonDivisor(
+        [System.Numerics.BigInteger]84, [System.Numerics.BigInteger]30)
+    if ($g -lt 0 -or $g -gt 127) { exit 78 }
+    exit (0x47430000 + [int]$g)
+} catch { exit 79 }
+"""
+
+
+def _fixed_command(system_directory, *, workload="isolation"):
+    scripts = {"isolation": _SCRIPT, "gcd": _GCD_SCRIPT}
+    if workload not in scripts:
+        raise ValueError("unknown fixed Windows diagnostic")
     program = system_directory / "WindowsPowerShell" / "v1.0" / "powershell.exe"
     if not program.is_file():
         raise _Unavailable("SYSTEM_PROBE_UNAVAILABLE")
-    return [str(program), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", _SCRIPT]
+    return [str(program), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", scripts[workload]]
 
 
 def _launch_environment(api, base, profile_name):
@@ -244,8 +262,11 @@ def _launch_environment(api, base, profile_name):
     return {**base, "LOCALAPPDATA": str(local), "TEMP": temp, "TMP": temp}
 
 
-def _run_restricted(api, env, cwd, observations):
+def _run_restricted(api, env, cwd, observations, *, workload="isolation",
+                    before_resume=None, wait_for_exit=None):
     """Launch only the fixed probe suspended; query its token before resuming."""
+    if workload == "gcd" and (before_resume is None or wait_for_exit is None):
+        raise ValueError("combined GCD requires a verified job and resource measurements")
     name = "asc.isolation." + uuid.uuid4().hex
     sid = C.c_void_p()
     with ExitStack() as owned:
@@ -276,7 +297,7 @@ def _run_restricted(api, env, cwd, observations):
         keys = sorted(env, key=str.casefold)
         observations["bootstrap_environment_keys"] = keys
         block = C.create_unicode_buffer("\0".join(k + "=" + env[k] for k in keys) + "\0\0")
-        command = _fixed_command(cwd)
+        command = _fixed_command(cwd, workload=workload)
         line = C.create_unicode_buffer(subprocess.list2cmdline(command))
         proc = _Process()
         _checked(api.CreateProcessW(command[0], line, None, None, False, flags, block, str(cwd),
@@ -288,9 +309,14 @@ def _run_restricted(api, env, cwd, observations):
         observations["token"] = observed
         if observed != {"is_appcontainer": True, "package_sid_matches": True, "capability_count": 0}:
             raise _Unavailable("TOKEN_IDENTITY_MISMATCH")
-        observations["loopback_policy"] = _loopback_policy(api, sid)
+        if workload == "isolation":
+            observations["loopback_policy"] = _loopback_policy(api, sid)
+        if before_resume is not None:
+            before_resume(api, proc)
         _checked(api.ResumeThread(proc.thread) == 1, "PROBE_RESUME")
-        if api.WaitForSingleObject(proc.handle, 15000) != 0:
+        if wait_for_exit is not None:
+            wait_for_exit(api, proc)
+        elif api.WaitForSingleObject(proc.handle, 15000) != 0:
             raise _Unavailable("PROBE_WAIT")
         code = W.DWORD()
         _checked(api.GetExitCodeProcess(proc.handle, C.byref(code)), "PROBE_EXIT_CODE")
@@ -339,6 +365,17 @@ def _positive_control(command, env, cwd, listener):
     return probe
 
 
+def _pinned_runtime():
+    """Verify the checked-in final, standard-GIL CPython broker before native work."""
+    try:
+        pin = (Path(__file__).resolve().parents[1] / ".python-version").read_text(encoding="ascii").strip()
+    except OSError:
+        return False
+    return (platform.python_implementation() == "CPython" and platform.python_version() == pin
+            and sys.version_info.releaselevel == "final"
+            and sysconfig.get_config_var("Py_GIL_DISABLED") in (None, 0, "0", "", False))
+
+
 def run_appcontainer_trial():
     """Run one fixed desktop trial. Return measured status; never grant dispatch.
 
@@ -352,6 +389,9 @@ def run_appcontainer_trial():
               "production_enabled": False, "untrusted_execution": False}
     if (sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_64")
             or C.sizeof(C.c_void_p) != 8):
+        return result
+    if not _pinned_runtime():
+        result["code"] = "UNSUPPORTED_RUNTIME"
         return result
     observations = result["observations"]
     try:

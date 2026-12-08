@@ -189,6 +189,33 @@
     "windows_supervised_arithmetic": "UNAVAILABLE",
     "production_enabled": false,
     "untrusted_execution": false,
-    "network_acceptance": "HOLD_PENDING_EXPLICIT_ENFORCEMENT_EVIDENCE"
+    "network_acceptance": "HOLD_PENDING_EXPLICIT_ENFORCEMENT_EVIDENCE",
+    "observed": {
+      "head": "d146a4f299fac238ad152ba2ca46b0befec390b2",
+      "windows_foundation_job": 147158284881,
+      "token": "EXPECTED_SID_ZERO_CAPABILITIES",
+      "protected_marker_read": "ACCESS_DENIED",
+      "loopback_exemption": "NOT_EXEMPT",
+      "restricted_connect": "WAIT_EXPIRED",
+      "restricted_connection_accepted": false,
+      "positive_controls": "BEFORE_AND_AFTER_PASS",
+      "network_gate": "HOLD",
+      "cleanup_completed": true
+    }
+  },
+  "windows_combined_trial": {
+    "id": "ASC-WINDOWS-COMBINED-GCD-001",
+    "scope": "ONE_FIXED_DEVELOPER_EXAMPLE",
+    "entry_point": "asc.dev_windows_combined.run_combined_trial",
+    "reproduce": "python -m asc.dev_windows_combined",
+    "inputs": [
+      84,
+      30
+    ],
+    "expected": 6,
+    "backend": "Windows PowerShell and .NET System.Numerics.BigInteger",
+    "independent_reference": "Integer Euclidean algorithm in the CPython supervisor",
+    "general_windows_dispatch": false,
+    "production_enabled": false
   }
 }

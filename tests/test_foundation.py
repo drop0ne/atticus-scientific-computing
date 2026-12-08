@@ -203,6 +203,12 @@ class FoundationTests(unittest.TestCase):
             self.mutate("workspace_construction.json",
                         lambda d: d["windows_job_trial"].update(change))
 
+    def test_windows_access_trials_cannot_enable_worker(self):
+        for change in ({"windows_supervised_arithmetic": "AVAILABLE"},
+                       {"production_enabled": True}, {"untrusted_execution": True}):
+            self.mutate("workspace_construction.json",
+                        lambda d: d["windows_appcontainer_trial"].update(change))
+
     def test_workspace_packet_requires_all_phases(self):
         self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
 
