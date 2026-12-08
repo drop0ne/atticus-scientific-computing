@@ -33,3 +33,24 @@ The unforced AppContainer arithmetic process then returned exactly 1/6 and was r
 The next packet applies explicit, stage-specific outbound filtering to the actual arithmetic worker, checks both flow IDs and repeats the mathematical and cleanup checks. The broader Windows execution profile remains unavailable.
 
 The dedicated hosted CI gate requires an exact Security 5157 match for each deliberate control. Missing or unavailable telemetry leaves the underlying observation visible and fails this calibration gate.
+
+## Deliberate filters on the arithmetic worker
+
+The dedicated, disposable Windows failure-audit job also runs
+`python tools/run_windows_filtered_arithmetic.py --disposable-filtered-worker`.
+The command sends one fixed addition, 1/2 + (−1/3), through the existing framed
+worker protocol. The supervisor places two temporary IPv4 loopback block rules
+on that worker’s unique staged executable. Each rule applies to one transport
+protocol and the exact port of its live local listener. The worker runs with
+the usual AppContainer token, Job Object, time limit and memory limit.
+
+The JSON report binds the reduced result 1/6 and the child’s exact request-byte
+digest to the worker receipt. For each transport it compares Security event 5157
+against the installed filter ID, actual worker PID and staged image, socket
+endpoints, outbound direction and worker lifetime. A verified result applies
+only to the deliberately installed rule and that observed flow. An earlier
+AppContainer restriction can prevent a flow from reaching the test filter. In
+that case the flow remains on hold. The report records rule deletion and
+absence, worker and profile cleanup, and effective and raw audit restoration.
+Default arithmetic behavior and general Windows network acceptance retain
+their previous scope.

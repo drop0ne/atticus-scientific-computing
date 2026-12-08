@@ -8,6 +8,7 @@ https://learn.microsoft.com/windows/win32/fwp/object-management
 from contextlib import contextmanager
 import ctypes as ct
 import hashlib
+import json
 import os
 from pathlib import Path
 import platform
@@ -65,7 +66,7 @@ def _check(operation, status):
         raise ControlFilterError(operation, status)
 
 
-def _stage_exe(stage):
+def _stage_exe(stage, *, arithmetic_worker=False):
     if type(stage) is not staging.StagedPython:
         raise ControlFilterError("STAGE_RECORD_TYPE")
     exe, directory = stage.executable, stage.executable.parent
@@ -77,7 +78,7 @@ def _stage_exe(stage):
         raise ControlFilterError("STAGE_READBACK_LIFETIME")
     if stage.identity.get("package_sid_matched") is not True:
         raise ControlFilterError("STAGE_PROFILE_IDENTITY")
-    if "asc/dev_windows_block_child.py" not in stage.identity.get("files_sha256", {}):
+    if not arithmetic_worker and "asc/dev_windows_block_child.py" not in stage.identity.get("files_sha256", {}):
         raise ControlFilterError("STAGE_CALIBRATION_MANIFEST")
     base = Path(tempfile.gettempdir()).resolve(strict=True)
     if not directory.parent.samefile(base):
@@ -286,6 +287,58 @@ def controlled_loopback(stage, tcp_listener, udp_receiver, evidence):
     prerequisite or cleanup raises ControlFilterError. The broker records workload
     outcomes separately from the rule lifecycle.
     """
+    with _control(stage, tcp_listener, udp_receiver, evidence, arithmetic_worker=False):
+        yield
+
+
+def hosted_worker_filter_allowed():
+    """Admit only the opted-in, dedicated failure-audit job on a disposable VM."""
+    from .dev_windows_drop_capture import _hosted
+    return (_hosted("ASC_DISPOSABLE_HOSTED_WORKER_FILTER")
+            and os.environ.get("ASC_DISPOSABLE_HOSTED_AUDIT") == "1"
+            and os.environ.get("GITHUB_JOB") == "windows-failure-audit")
+
+
+def _worker_target(stage, ports):
+    """Bind the genuine network-enabled arithmetic stage and the two live listeners."""
+    identity = stage.identity
+    hashes = identity["files_sha256"]
+    # The calibration child has a separate manifest. Only the existing network
+    # worker's complete source allowlist is admitted here, including its ._pth.
+    sources = {name: base / name for base, name in staging._sources(True, True)}
+    if set(hashes) != set(sources) | {"python314._pth"}:
+        raise ControlFilterError("STAGE_NETWORK_MANIFEST")
+    encoded = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("ascii")
+    if hashlib.sha256(encoded).hexdigest() != identity["manifest_sha256"]:
+        raise ControlFilterError("STAGE_NETWORK_MANIFEST_DIGEST")
+    staging._verify(stage.executable.parent, hashes)
+    for name in ("asc/dev_windows_python_child.py", "asc/dev_arithmetic.py"):
+        if hashlib.sha256(staging._bounded_bytes(sources[name])).hexdigest() != hashes[name]:
+            raise ControlFilterError("STAGE_ARITHMETIC_SOURCE_DIGEST")
+    return {"mode": "STAGED_NETWORK_ARITHMETIC", "program_sha256": hashes["python.exe"],
+            "stage_manifest_sha256": identity["manifest_sha256"],
+            "child_sha256": hashes["asc/dev_windows_python_child.py"],
+            "backend_sha256": hashes["asc/dev_arithmetic.py"],
+            "tcp_dest_port": ports[0], "udp_dest_port": ports[1]}
+
+
+@contextmanager
+def controlled_worker_loopback(stage, tcp_listener, udp_receiver, evidence):
+    """Install the two exact rules only inside a verified worker audit window."""
+    if not hosted_worker_filter_allowed():
+        raise ControlFilterError("FILTER_HOST_UNAVAILABLE")
+    from .dev_windows_telemetry_status import _read_audit
+    audit = {}
+    _read_audit(audit)
+    if (audit.get("native_status") != 0 or audit.get("subcategory_matched") is not True
+            or audit.get("failure_auditing_enabled") is not True):
+        raise ControlFilterError("FILTER_AUDIT_UNAVAILABLE", audit.get("native_status"))
+    with _control(stage, tcp_listener, udp_receiver, evidence, arithmetic_worker=True):
+        yield
+
+
+@contextmanager
+def _control(stage, tcp_listener, udp_receiver, evidence, *, arithmetic_worker):
     if type(evidence) is not dict or evidence:
         raise ControlFilterError("CALIBRATION_EVIDENCE")
     evidence.update(status="UNAVAILABLE", session_closed=False, cleanup_verified=False,
@@ -295,7 +348,9 @@ def controlled_loopback(stage, tcp_listener, udp_receiver, evidence):
             or not staging.container._pinned_runtime()):
         raise ControlFilterError("UNSUPPORTED_PLATFORM")
     try:
-        exe, ports = _stage_exe(stage), _ports(tcp_listener, udp_receiver)
+        exe, ports = _stage_exe(stage, arithmetic_worker=arithmetic_worker), _ports(tcp_listener, udp_receiver)
+        if arithmetic_worker:
+            evidence["target"] = _worker_target(stage, ports)
         api = _Native()
     except (OSError, KeyError, AttributeError) as exc:
         raise ControlFilterError("CALIBRATION_PREREQUISITE", getattr(exc, "winerror", None)) from exc

@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 import ctypes as ct
 import hashlib
+import json
 import os
 from pathlib import Path
 import socket
@@ -111,6 +112,47 @@ class ControlFilterTests(unittest.TestCase):
                 inside_alias.symlink_to(directory, target_is_directory=True)
                 with self.assertRaisesRegex(rules.ControlFilterError, "STAGE_REPARSE_POINT"):
                     rules._stage_exe(record(inside_alias))
+
+    def test_worker_filter_requires_both_host_job_guard_and_exact_active_audit(self):
+        with (patch.object(rules, "hosted_worker_filter_allowed", return_value=False),
+              patch.object(rules, "_Native", side_effect=AssertionError("BFE touched"))):
+            with self.assertRaisesRegex(rules.ControlFilterError, "FILTER_HOST_UNAVAILABLE"):
+                with rules.controlled_worker_loopback(None, None, None, {}):
+                    self.fail("Wrong host admitted")
+        with (patch.object(rules, "hosted_worker_filter_allowed", return_value=True),
+              patch("asc.dev_windows_telemetry_status._read_audit", side_effect=lambda row: row.update(
+                  native_status=0, subcategory_matched=True, failure_auditing_enabled=False)),
+              patch.object(rules, "_Native", side_effect=AssertionError("BFE touched"))):
+            with self.assertRaisesRegex(rules.ControlFilterError, "FILTER_AUDIT_UNAVAILABLE"):
+                with rules.controlled_worker_loopback(None, None, None, {}):
+                    self.fail("Inactive audit admitted")
+
+    def test_genuine_worker_target_rejects_control_child_and_modified_math(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, stage = root / "checkout", root / "stage"
+            hashes = {}
+            files = ("python.exe", "asc/dev_windows_python_child.py", "asc/dev_arithmetic.py")
+            for name in (*files, "python314._pth"):
+                for folder in (source, stage):
+                    path = folder / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(name.encode("ascii"))
+                hashes[name] = hashlib.sha256(name.encode("ascii")).hexdigest()
+            encoded = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("ascii")
+            identity = {"files_sha256": hashes, "manifest_sha256": hashlib.sha256(encoded).hexdigest()}
+            specimen = rules.staging.StagedPython(stage / "python.exe", stage / files[1], identity)
+            with patch.object(rules.staging, "_sources", return_value=[(source, name) for name in files]):
+                target = rules._worker_target(specimen, (45001, 45002))
+                self.assertEqual((target["child_sha256"], target["backend_sha256"]), (hashes[files[1]], hashes[files[2]]))
+                self.assertEqual((target["tcp_dest_port"], target["udp_dest_port"]), (45001, 45002))
+                hashes["asc/dev_windows_block_child.py"] = "0" * 64
+                with self.assertRaisesRegex(rules.ControlFilterError, "STAGE_NETWORK_MANIFEST"):
+                    rules._worker_target(specimen, (45001, 45002))
+                del hashes["asc/dev_windows_block_child.py"]
+                (source / files[2]).write_bytes(b"a substituted backend")
+                with self.assertRaisesRegex(rules.ControlFilterError, "STAGE_ARITHMETIC_SOURCE_DIGEST"):
+                    rules._worker_target(specimen, (45001, 45002))
 
     def test_rejects_missing_listen_and_non_loopback_targets(self):
         with socket.socket() as tcp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:

@@ -90,3 +90,9 @@ jobs:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
           ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
         run: python tools/run_windows_calibrated_probe.py --disposable-runner --capture-filtering-failures
+      - name: Measure exact filter IDs on the staged arithmetic worker
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+          ASC_DISPOSABLE_HOSTED_WORKER_FILTER: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+        run: python tools/run_windows_filtered_arithmetic.py --disposable-filtered-worker

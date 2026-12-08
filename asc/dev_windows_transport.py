@@ -1,5 +1,5 @@
 """Bounded stdin/stdout transport for the reviewed Windows developer fixtures."""
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 import ctypes as ct
 import hashlib
 import json
@@ -359,12 +359,76 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
         return data, failure
 
 
+@contextmanager
+def _worker_filters(staged, listener, udp, evidence):
+    """Require two live, distinct native filter readbacks and verified removal."""
+    from .dev_windows_control_filter import ControlFilterError, controlled_worker_loopback
+
+    try:
+        with controlled_worker_loopback(staged, listener, udp, evidence):
+            filters = evidence.get("filters", {})
+            ids = [filters.get(key, {}).get("filter_id") for key in ("tcp", "udp")]
+            if (evidence.get("status") != "ACTIVE" or not all(type(i) is int and 0 < i < 2**64 for i in ids)
+                    or ids[0] == ids[1]
+                    or any(filters[key].get("readback_verified") is not True for key in ("tcp", "udp"))):
+                raise container._Unavailable("WORKER_FILTER_READBACK")
+            yield
+    except ControlFilterError as exc:
+        evidence["error"] = {"operation": exc.operation, "native_error": exc.native_error}
+        raise container._Unavailable(exc.operation, exc.native_error) from exc
+    if (evidence.get("status") != "REMOVED" or evidence.get("session_closed") is not True
+            or evidence.get("cleanup_verified") is not True
+            or any(evidence["filters"][key].get("removal_verified") is not True for key in ("tcp", "udp"))):
+        raise container._Unavailable("WORKER_FILTER_CLEANUP")
+
+
+def _filter_observations(row, controls, executable):
+    """Query only this verified worker's two attempted flows and installed filter IDs."""
+    from .dev_windows_wfp import observe_calibration_drop
+
+    obs = row["observations"]
+    probe = obs["network_probe"]
+    flows = obs["filtered_flows"] = {}
+    udp = controls["udp_probe"]
+    tcp_attempt = ((controls["tcp_phase"] == "WAIT" and controls["network_outcome"] == "WAIT_EXPIRED")
+                   or (controls["tcp_phase"] == "CONNECT" and controls["network_outcome"] == "WINSOCK_ERROR"
+                       and controls["network_winerror"] in (10013, 10060)))
+    udp_attempt = (udp["socket_phase"] == "SEND" and (udp["outcome"] == "SENT"
+                   or udp["outcome"] == "WINSOCK_ERROR" and udp["winerror"] in (10013, 10060)))
+    for label, protocol, source, attempted, received, positive in (
+            ("tcp", 6, controls["tcp_source_port"], tcp_attempt,
+             obs["restricted_loopback_accepted"], obs["positive_before"] and obs["positive_after"]),
+            ("udp", 17, udp["source_port"], udp_attempt,
+             probe["udp_received"], probe["udp_positive_before"] and probe["udp_positive_after"])):
+        destination = probe[label + "_destination_port"]
+        filter_id = row["filter_control"]["filters"][label]["filter_id"]
+        pid, begin, end = row["usage"]["worker_pid"], obs["resume_utc_ns"], obs["reaped_utc_ns"]
+        query = {"pid": pid, "protocol": protocol, "source_port": source, "dest_port": destination,
+                 "start_utc_ns": begin, "end_utc_ns": end, "filter_id": filter_id}
+        telemetry = None
+        if (attempted and positive is True and received is False and type(source) is int
+                and 0 < source <= 65535 and obs["loopback_policy"]["status"] == "NOT_EXEMPT"):
+            telemetry = observe_calibration_drop(executable, pid, protocol, source, destination, begin, end, filter_id)
+        flows[label] = {"query": query, "telemetry": telemetry}
+
+
+def run_filtered_arithmetic_trial(*, disposable_runner=False):
+    """Measure fixed 1/2 + (−1/3) with two temporary, per-executable loopback blocks."""
+    return _run_structured_trial(transport_request("add"), mode="network", cancel=None, audit_flows=False,
+                                 filtered=True, disposable_runner=disposable_runner)
+
+
 def run_structured_trial(payload, *, mode="arithmetic", cancel=None, audit_flows=False):
     """Run one reviewed synthetic fixture, preserving exact caller byte identity.
 
     Malformed or off-fixture input raises ContractError. Controls and statuses
     represent this diagnostic process; general Windows dispatch stays closed.
     """
+    return _run_structured_trial(payload, mode=mode, cancel=cancel, audit_flows=audit_flows,
+                                 filtered=False, disposable_runner=False)
+
+
+def _run_structured_trial(payload, *, mode, cancel, audit_flows, filtered, disposable_runner):
     request = decode_request(payload)
     require(type(mode) is str and mode in _MODES, "Unknown developer probe")
     require(type(audit_flows) is bool and (not audit_flows or mode == "network"),
@@ -385,11 +449,23 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None, audit_flows
            "checks": dict.fromkeys(("mathematical", "numerical", "physical", "empirical"), "NOT_RUN"),
            "cleanup_completed": False, "filesystem": "UNVERIFIED", "network": "UNVERIFIED",
            "production_enabled": False, "windows_dispatch_enabled": False, "untrusted_execution": False}
+    if filtered:
+        require(network_mode and payload == transport_request("add"), "Invalid filtered arithmetic fixture")
+        row.update(scope="WINDOWS_FILTERED_ARITHMETIC_TRIAL", filter_experiment="FIXED_FILTERED_ARITHMETIC",
+                   filter_control={})
     if sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_64") or ct.sizeof(ct.c_void_p) != 8:
         return row
     if not container._pinned_runtime():
         row["code"] = "UNSUPPORTED_RUNTIME"
         return row
+    if filtered:
+        from .dev_windows_control_filter import hosted_worker_filter_allowed
+        if disposable_runner is not True:
+            row["code"] = "FILTER_EXPERIMENT_NOT_SELECTED"
+            return row
+        if not hosted_worker_filter_allowed():
+            row["code"] = "FILTER_HOST_UNAVAILABLE"
+            return row
     if cancel is not None and cancel.is_set():
         row.update(status="CANCELLED", code="CANCELLED")
         return row
@@ -414,7 +490,7 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None, audit_flows
                 udp = sockets.enter_context(socket.socket(socket.AF_INET, socket.SOCK_DGRAM))
                 udp.bind(("127.0.0.1", 0))
                 obs["network_probe"] = {"udp_positive_before": network.udp_positive(udp)}
-                if audit_flows:
+                if audit_flows or filtered:
                     obs["network_probe"].update(tcp_destination_port=listener.getsockname()[1],
                                                 udp_destination_port=udp.getsockname()[1])
                 env["ASC_UDP_PORT"] = str(udp.getsockname()[1])
@@ -422,13 +498,21 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None, audit_flows
                 with stage_python(sid, name, structured=True, network_probe=network_mode) as staged:
                     if not staged.identity["pre_launch_readback"]:
                         raise container._Unavailable("STAGE_PRE_LAUNCH_UNVERIFIED")
-                    data, failure = _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row)
-                    if network_mode and not failure:
-                        reply = _bound_reply(data, row)
-                        obs["restricted_loopback_accepted"] = network.tcp_observation(
-                            listener, reply["controls"]["tcp_source_port"])
-                        obs["positive_after"] = _positive(listener, marker)
-                        network.measure(row, reply["controls"], staged.executable, sid, port, udp, audit_flows=audit_flows)
+                    filtering = (_worker_filters(staged, listener, udp, row["filter_control"])
+                                 if filtered else nullcontext())
+                    with filtering:
+                        data, failure = _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row)
+                        if network_mode and not failure:
+                            reply = _bound_reply(data, row)
+                            obs["restricted_loopback_accepted"] = network.tcp_observation(
+                                listener, reply["controls"]["tcp_source_port"])
+                            obs["positive_after"] = _positive(listener, marker)
+                            network.measure(row, reply["controls"], staged.executable, sid, port, udp, audit_flows=audit_flows)
+                            if filtered:
+                                files = staged.identity["files_sha256"]
+                                row["identity"].update(child_sha256=files["asc/dev_windows_python_child.py"],
+                                                       backend_sha256=files["asc/dev_arithmetic.py"])
+                                _filter_observations(row, reply["controls"], staged.executable)
             if not staged.identity["post_run_readback"]:
                 raise container._Unavailable("STAGE_POST_RUN_UNVERIFIED")
             obs["stage_pre_post_verified"] = True
