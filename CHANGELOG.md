@@ -24,3 +24,4 @@
 - Add bounded finite Boolean entailment and counterexample validation with exact formalization identity and explicit vacuous-entailment handling.
 - Add reviewed BIPM/CODATA reference observations and PDG edition selection with explicit raw-byte, rights and production holds.
 - Add exact affine covariance verification fixtures and explicit reference acceptance holds; no independence or production approval inferred.
+- Add bounded official reference artifact acquisition trial, exact selected-row checking and first-observed versus pin-match receipt semantics.

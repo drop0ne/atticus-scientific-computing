@@ -1,0 +1,31 @@
+name: ASC reference artifact trial
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'asc/reference_artifacts.py'
+      - 'tools/run_reference_artifact_trial.py'
+      - '.github/workflows/reference-artifact-trial.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference-artifact-trial:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: .python-version
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+      - name: Exact runtime verification
+        run: python tools/check_runtime.py
+      - name: Fixed official source artifact trial
+        run: python tools/run_reference_artifact_trial.py

@@ -34,6 +34,7 @@ def report():
             "resource_enforcement_status": state["resource_enforcement_status"],
             "reference_data_status": state["reference_data_status"],
             "reference_acceptance_status": load("reference_acceptance.json")["status"],
+            "reference_artifact_trial_status": state["reference_artifact_trial_status"],
             "next_proposed_task": state["next_task"], "next_work_packet": next_packet,
             "checkpoint_id": resumption["checkpoint_id"], "baseline_evidence": resumption["baseline"],
             "work_packets": resumption["packets"], "outstanding_tasks": [t for t in tasks if t["status"] != "DONE"],
