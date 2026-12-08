@@ -37,6 +37,29 @@ class ThermalDescriptorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"timestep"):
             validate(bad)
 
+    def test_scalar_thresholds_reject_array_substitution(self):
+        steady = json.loads((ROOT/"trials/thermal_poisson_v1.json").read_bytes())
+        transient = from_interface_fixture(json.loads((ROOT/"trials/thermal_interface_v1.json").read_bytes()))
+        for descriptor, key in ((steady, "max_discrete_K"), (transient, "trace_K")):
+            descriptor["limits"][key] = [descriptor["limits"][key]]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate(descriptor)
+
+    def test_contact_aligns_with_an_actual_interior_face(self):
+        steady = json.loads((ROOT/"trials/thermal_poisson_v1.json").read_bytes())
+        length = steady["geometry"]["length_x_m"]
+        for distance in (1e-15, length-1e-15):
+            steady["geometry"]["interface_x_m"] = distance
+            with self.subTest(distance=distance), self.assertRaisesRegex(ValueError, "insufficient cells"):
+                validate(steady)
+        steady["geometry"]["interface_x_m"] = length/8
+        self.assertEqual(validate(steady), binding(steady))
+        transient = from_interface_fixture(json.loads((ROOT/"trials/thermal_interface_v1.json").read_bytes()))
+        for fraction in (0.25, 0.75):
+            transient["geometry"]["interface_x_m"] = fraction * transient["geometry"]["length_x_m"]
+            with self.subTest(fraction=fraction), self.assertRaisesRegex(ValueError, "insufficient cells"):
+                validate(transient)
+
     def test_closed_form_source_and_signed_poisson_heat(self):
         r = json.loads((EVIDENCE/"thermal_poisson.json").read_bytes())["result"]
         self.assertEqual(verify(r)["status"],"PASS")

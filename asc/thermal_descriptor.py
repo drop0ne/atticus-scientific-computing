@@ -79,8 +79,14 @@ def validate(descriptor):
         if type(pair) is not list or len(pair) != 2 or any(type(n) is not int or not 3 <= n <= 63 for n in pair):
             raise ValueError("thermal mesh extent")
         nx,ny = pair
-        if abs(nx*cut-round(nx*cut)) > 1e-12:
+        face_position = nx * cut
+        face_index = round(face_position)
+        if abs(face_position - face_index) > 1e-12:
             raise ValueError("contact must lie on a mesh face")
+        # The transient verifier extrapolates two independent centers from each side.
+        required_cells = 1 if steady else 2
+        if min(face_index, nx - face_index) < required_cells:
+            raise ValueError("insufficient cells on one side of the contact")
         if nx*ny*max(1,len(observations)) > 4096:
             raise ValueError("temperature field exceeds SI array limit")
     outputs = d["outputs"]
@@ -93,7 +99,10 @@ def validate(descriptor):
         _keys(limits, "max_continuum_K order max_discrete_K cell_residual_W per_face_W source_error_W")
         if type(limits["max_continuum_K"]) is not list or len(limits["max_continuum_K"]) != len(meshes):
             raise ValueError("one spatial error threshold per mesh")
-        orders = [limits["order"]]
+        for value in limits["max_continuum_K"]:
+            _number(value, True)
+        order_keys = {"order"}
+        scalar_keys = limits.keys() - order_keys - {"max_continuum_K"}
     else:
         _keys(limits, "space_order time_order space_time_error_fraction initial_K discrete_temperature_K "
               "steady_K trace_K power_W heat_J cell_balance_J material_balance_J total_balance_J "
@@ -101,20 +110,18 @@ def validate(descriptor):
         if (type(limits["max_encoded_result_bytes"]) is not int or
                 limits["max_encoded_result_bytes"] != outputs["max_result_bytes"]):
             raise ValueError("inconsistent output byte ceilings")
-        orders = [limits["space_order"], limits["time_order"]]
-    for pair in orders:
+        order_keys = {"space_order", "time_order"}
+        scalar_keys = limits.keys() - order_keys
+    for key in order_keys:
+        pair = limits[key]
         if type(pair) is not list or len(pair) != 2:
             raise ValueError("two limits required for convergence order")
         for value in pair:
             _number(value, True)
         if pair[0] > pair[1]:
             raise ValueError("inverted convergence order interval")
-    for v in limits.values():
-        values = v if type(v) is list else [v]
-        if not 1 <= len(values) <= 16:
-            raise ValueError("thermal threshold dimensions")
-        for scalar in values:
-            _number(scalar,True)
+    for key in scalar_keys:
+        _number(limits[key], True)
     return binding(d)
 
 
