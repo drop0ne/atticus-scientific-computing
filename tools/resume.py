@@ -31,6 +31,7 @@ def report():
             "capability_discovery_status": state["capability_discovery_status"],
             "scientific_evidence_contract_status": state["scientific_evidence_contract_status"],
             "developer_acceptance": load("developer_acceptance.json")["decision"],
+            "windows_appcontainer_scope": state["windows_appcontainer_scope"],
             "windows_control_trial": state["windows_control_trial"],
             "developer_arithmetic_status": state["developer_arithmetic_status"],
             "result_contract_status": state["result_contract_status"],

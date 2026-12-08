@@ -59,3 +59,7 @@ See [ASC-CONSTRUCT-001](docs/WORKSPACE_CONSTRUCTION_001.md), [machine-readable c
 To reproduce the [worker measurements](docs/DEVELOPER_WORKER.md), run `python tools/run_worker_examples.py` from the repository root. The same command on Windows verifies that the worker refuses to launch.
 
 The [Windows Job Object trial](docs/WINDOWS_WORKER_CONSTRUCTION.md) measures native resource controls separately from the arithmetic APIs.
+
+[Windows AppContainer trial](docs/WINDOWS_APPCONTAINER_TRIAL.md) documents the fixed access checks and their remaining limits.
+
+[Combined Windows GCD trial](docs/WINDOWS_COMBINED_GCD.md) runs one fixed integer calculation with both the resource and identity controls applied to the same process.

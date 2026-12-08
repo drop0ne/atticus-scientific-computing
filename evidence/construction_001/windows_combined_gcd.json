@@ -1,0 +1,77 @@
+{
+  "tested_head": "9e9c8b0fbcdfa90ff80660144d078ee18ad4249a",
+  "workflow_run": 47972227198,
+  "job": 147160872218,
+  "trial": {
+    "backend": "WINDOWS_POWERSHELL_DOTNET_BIGINTEGER",
+    "checks": {
+      "empirical": "NOT_APPLICABLE",
+      "mathematical": "PASS",
+      "numerical": "NOT_APPLICABLE",
+      "physical": "NOT_APPLICABLE"
+    },
+    "code": null,
+    "expected": 6,
+    "filesystem": "UNVERIFIED",
+    "identity": {
+      "broker_python_version": "3.14.10",
+      "program_sha256": "c604343dbc68f6c3816cb9595ef86cb39fdfbf5ee60342ca5349c9324767497e",
+      "script_sha256": "d59b8130f9889e76a960885a85c50e0e85e2f8da04e9fc9da7fcb166225f0953",
+      "source_sha256": {
+        "asc/dev_windows_appcontainer.py": "85a701a5086de1c7ead2e86484203af6077f702d8247f58d8159cd9be231a7c3",
+        "asc/dev_windows_combined.py": "e7cfb042cea8db1af16c9141890af1628722327d4e059a6d97f5d0c1f4794de3",
+        "asc/dev_windows_job.py": "37771e07c26abc29c12e63398f52434b6dc1377aebdc08ce4befd6626e6c37fe"
+      },
+      "windows_build": 26100
+    },
+    "inputs": [
+      84,
+      30
+    ],
+    "network": "UNVERIFIED",
+    "observations": {
+      "active_processes": 1,
+      "bootstrap_environment_keys": [
+        "LOCALAPPDATA",
+        "PSModulePath",
+        "SystemRoot",
+        "TEMP",
+        "TMP",
+        "windir"
+      ],
+      "cleanup_completed": true,
+      "job_controls": {
+        "active_process_limit": 1,
+        "assignment_verified": true,
+        "breakaway_allowed": false,
+        "job_memory_limit_bytes": 134217728,
+        "kill_on_job_close": true,
+        "process_memory_limit_bytes": 134217728
+      },
+      "job_pid": 7836,
+      "token": {
+        "capability_count": 0,
+        "is_appcontainer": true,
+        "package_sid_matches": true
+      },
+      "token_pid": 7836
+    },
+    "observed": 6,
+    "production_enabled": false,
+    "schema_version": 1,
+    "scope": "WINDOWS_COMBINED_GCD_TRIAL",
+    "status": "PASS",
+    "untrusted_execution": false,
+    "usage": {
+      "exit_code": 1195573254,
+      "live_peak_job_memory_bytes": 55218176,
+      "live_peak_process_memory_bytes": 54013952,
+      "peak_job_memory_bytes": 55218176,
+      "peak_process_memory_bytes": 54013952,
+      "wall_ns": 265119400,
+      "worker_pid": 7836,
+      "worker_reaped": true
+    },
+    "windows_dispatch_enabled": false
+  }
+}

@@ -72,3 +72,5 @@ The definition of done is actual verified computation and evidence for the suppo
 ## Windows continuation
 
 [Windows control construction](WINDOWS_WORKER_CONSTRUCTION.md) extends C001-C. Run fixed native control probes under the pinned Windows runtime. The versioned developer acceptance record requires Windows arithmetic refusal.
+
+The [Windows AppContainer trial](WINDOWS_APPCONTAINER_TRIAL.md) extends the control evidence. Read its per-control limits and actual CI outcome together with the Job Object receipt before evaluating the integrated worker.
