@@ -1,4 +1,4 @@
-"""Run or replay the fixed R34 Linux numerical fixtures in a reviewed source checkout."""
+"""Run or replay the fixed Linux numerical and physical fixtures in a reviewed source checkout."""
 import argparse
 import base64
 import gzip
@@ -14,8 +14,8 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-OPERATIONS = ("controls", "dense", "evolution", "sparse")
-FILES = ("preparation.json", "controls.json", "dense.json", "evolution.json", "sparse.json", "startup.json")
+OPERATIONS = ("controls", "dense", "evolution", "sparse", "heat")
+FILES = ("preparation.json", "controls.json", "dense.json", "evolution.json", "sparse.json", "heat.json", "startup.json")
 MAX_CAPTURE_BYTES = 2 * 1024 * 1024
 
 
@@ -59,7 +59,7 @@ def verify_operation(directory, op, revision):
     if op == "controls":
         return
     verifier = {"dense": "verify_dense_scaled.py", "evolution": "verify_time_evolution.py",
-                "sparse": "verify_sparse_stencil.py"}[op]
+                "sparse": "verify_sparse_stencil.py", "heat": "verify_heat_rod.py"}[op]
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "result.json"
         raw.write_text(json.dumps(receipt["result"], allow_nan=False), encoding="utf-8")
@@ -78,7 +78,7 @@ def verify(directory, revision):
             set(manifest) != {"schema", "revision", "tree", "system", "architecture", "captures",
                               "ordinary_dispatch", "execution_authenticity_on_replay"} or
             (manifest["system"], manifest["architecture"]) != ("Linux", "x86_64") or
-            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-1" or manifest.get("revision") != revision or
+            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-2" or manifest.get("revision") != revision or
             manifest.get("tree") != tree or manifest.get("ordinary_dispatch") is not False or
             manifest.get("execution_authenticity_on_replay") != "UNKNOWN" or
             manifest.get("captures") != {name: identity(directory / name) for name in FILES}):
@@ -108,7 +108,7 @@ def run(directory, python, prep):
         verify_operation(directory, op, revision)
     run_tool("measure_runtime_startup.py", "--output", directory / "startup.json", python=python)
     manifest = {
-        "schema": "ASC-NUMERICAL-CYCLE-1", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
+        "schema": "ASC-NUMERICAL-CYCLE-2", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
         "system": platform.system(), "architecture": platform.machine(),
         "captures": {name: identity(directory / name) for name in FILES},
         "ordinary_dispatch": False, "execution_authenticity_on_replay": "UNKNOWN",
@@ -127,9 +127,9 @@ def emit(directory):
             continue
         info = identity(path)
         packed = gzip.compress(path.read_bytes(), mtime=0)
-        print("ASC_R34_FILE", name, info["bytes"], info["sha256"], len(packed))
+        print("ASC_R35_FILE", name, info["bytes"], info["sha256"], len(packed))
         for offset in range(0, len(packed), 3072):
-            print("ASC_R34_PART", name, offset // 3072,
+            print("ASC_R35_PART", name, offset // 3072,
                   base64.b64encode(packed[offset:offset + 3072]).decode("ascii"))
 
 
