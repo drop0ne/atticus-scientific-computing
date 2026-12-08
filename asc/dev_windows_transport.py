@@ -145,6 +145,19 @@ def _startup_summary(data, executable):
     return summary
 
 
+def _boundary_offer(mode, diagnostic, executable, ceiling):
+    """Allocate exact aggregate space after all runtime startup stderr has arrived."""
+    require(mode in _BOUNDARY_MODES and diagnostic.endswith(_BOUNDARY_GATE), "Invalid boundary handshake")
+    startup = diagnostic[:-len(_BOUNDARY_GATE)]
+    if startup:
+        require(_startup_summary(startup, executable)["classification"] == "CPYTHON_STAGED_EXECUTABLE_REALPATH_WARNING",
+                "Unexpected startup diagnostic before boundary handshake")
+    goal = ceiling + int(mode == "output-over-limit")
+    budget = goal - len(diagnostic)
+    require(36 <= budget <= ceiling + 1, "Invalid diagnostic byte allocation")
+    return {"target_bytes": goal, "stderr_at_gate": len(diagnostic), "stdout_budget": budget, "input_control_bytes": 4}
+
+
 def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, deadline, row):
     """Drain separate result and diagnostic streams under one bounded output allowance."""
     import msvcrt
@@ -169,12 +182,9 @@ def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, 
         usage["output_bytes"] = len(data) + len(diagnostic)
         if boundary and pipes.thread is None and diagnostic.endswith(_BOUNDARY_GATE):
             require(not data, "Unexpected bytes before boundary gate")
-            goal = ceiling + (1 if row["mode"] == "output-over-limit" else 0)
-            budget = goal - len(diagnostic)
-            require(36 <= budget <= ceiling + 1, "Invalid diagnostic byte allocation")
-            obs["output_boundary"] = {"target_bytes": goal, "stderr_at_gate": len(diagnostic),
-                                      "stdout_budget": budget, "input_control_bytes": 4}
-            pipes.send(payload, prefix=budget.to_bytes(4, "little"))
+            offer = _boundary_offer(row["mode"], diagnostic, executable, ceiling)
+            obs["output_boundary"] = offer
+            pipes.send(payload, prefix=offer["stdout_budget"].to_bytes(4, "little"))
         if data.startswith(_READY):
             obs["ready"] = True
         return bool(stdout or stderr)
@@ -363,13 +373,7 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row, *, g
         def after_stop(context, proc):
             # Executed by the native process owner's ExitStack after _stop_process,
             # before either process handle or the outer policy context is closed.
-            if context.WaitForSingleObject(proc.handle, 0) != 0:
-                raise container._Unavailable("DEFAULT_WORKER_NOT_SIGNALED")
-            accounting_deadline = time.monotonic() + 5
-            while jobs._query(native, job, 1, jobs._Accounting).ActiveProcesses:
-                if time.monotonic() >= accounting_deadline:
-                    raise container._Unavailable("DEFAULT_JOB_NOT_EMPTY")
-                time.sleep(0.005)
+            guardian.ensure_stopped(context, native, proc, job)
             obs["active_processes_after"] = 0
             usage["worker_reaped"] = True
             guardian.after_reap(staged, row["filter_control"], context, native, proc, job)

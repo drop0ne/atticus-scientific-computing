@@ -14,21 +14,36 @@ OPERATIONS = ("stage.read_module", "stage.create", "stage.write", "stage.replace
               "package.create", "profile.create", "cwd.create", "temp.create", "tmp.create")
 
 
+def _open_native(path, desired_access, disposition):
+    import _winapi
+
+    # Preserve the exact Win32 error; CRT _open can collapse it into errno.
+    # FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE prevents a
+    # broker sharing-mode restriction from impersonating a permission denial.
+    handle = _winapi.CreateFile(str(path), desired_access, 7, 0, disposition, 0, 0)
+    _winapi.CloseHandle(handle)
+
+
 def _open_write(path):
-    # Obtain write-data access without truncating or modifying content.
-    with path.open("r+b"):
-        pass
+    # FILE_WRITE_DATA by itself: denial of an unrelated read right proves nothing.
+    if os.name == "nt":
+        _open_native(path, 2, 3)  # OPEN_EXISTING
+    else:
+        os.close(os.open(path, os.O_WRONLY))
 
 
 def _open_read(path):
-    # An unexpected successful open proves access. Never return its contents.
-    with path.open("rb"):
-        pass
+    if os.name == "nt":
+        _open_native(path, 1, 3)  # FILE_READ_DATA, OPEN_EXISTING
+    else:
+        os.close(os.open(path, os.O_RDONLY))
 
 
 def _create(path):
-    with path.open("xb"):
-        pass
+    if os.name == "nt":
+        _open_native(path, 0, 1)  # CREATE_NEW, no additional file access requested
+    else:
+        os.close(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
 
 
 def _enumerate(path):

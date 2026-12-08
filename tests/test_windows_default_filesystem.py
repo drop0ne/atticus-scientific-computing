@@ -157,3 +157,11 @@ class FilesystemReplayTests(unittest.TestCase):
             canary.write_bytes(b"synthetic value should stay private")
             self.assertIsNone(child._open_read(canary))
             self.assertEqual(child._try(child._open_read, canary), 0)
+            # A missing read permission cannot stand in for write-data denial.
+            with patch.object(child.os, "name", "nt"), patch.object(child, "_open_native") as native:
+                child._open_read(canary)
+                native.assert_called_with(canary, 1, 3)
+                child._open_write(canary)
+                native.assert_called_with(canary, 2, 3)
+                child._create(canary)
+                native.assert_called_with(canary, 0, 1)

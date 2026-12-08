@@ -197,7 +197,7 @@ def _package(api, sid, name):
     package = temp.parents[1]
     if package.name != name or package.parent.name.lower() != "packages":
         raise container._Unavailable("FILESYSTEM_PACKAGE_ROOT")
-    _root(package)
+    _root(package.parent)
     userenv = ct.WinDLL("userenv", use_last_error=True, winmode=0x800)
     get_folder = userenv.GetAppContainerFolderPath
     get_folder.argtypes = [ct.c_wchar_p, ct.POINTER(ct.c_void_p)]
@@ -209,9 +209,15 @@ def _package(api, sid, name):
             raise container._Unavailable("FILESYSTEM_NATIVE_PACKAGE_PATH", hr & 0xffffffff)
         native = Path(ct.wstring_at(raw))
         _local_root(str(native))
-        if native != package and native != package / "LocalState":
+        if not native.is_relative_to(package) or len(native.relative_to(package).parts) > 3:
             raise container._Unavailable("FILESYSTEM_PACKAGE_PATH_MISMATCH")
-        _root(native)
+        package.mkdir(exist_ok=True)
+        _ordinary(package)
+        current = package
+        for component in native.relative_to(package).parts:
+            current = current / component
+            current.mkdir(exist_ok=True)
+            _ordinary(current)
     finally:
         api.CoTaskMemFree(raw)
     # The broker may create missing directories only below the verified fresh
@@ -246,19 +252,15 @@ def _positive(stage, private, package, appdata, expected_hash):
     result["stage.read_module"] = hashlib.sha256(module.read_bytes()).hexdigest() == expected_hash
 
     def create(path):
-        with path.open("xb") as stream:
-            stream.write(b"ASC")
+        child._create(path)
         try:
-            return path.read_bytes() == b"ASC"
+            return path.is_file() and path.stat().st_size == 0
         finally:
             path.unlink()
 
     result["stage.create"] = create(fixtures / "new")
-    with (fixtures / "change").open("r+b") as stream:
-        first = stream.read(1)
-        stream.seek(0)
-        stream.write(first)
-    result["stage.write"] = bool(first)
+    child._open_write(fixtures / "change")
+    result["stage.write"] = True
     source, dest = fixtures / "replace-source", fixtures / "replace-dest"
     original_source, original_dest = source.read_bytes(), dest.read_bytes()
     os.replace(source, dest)
@@ -275,12 +277,10 @@ def _positive(stage, private, package, appdata, expected_hash):
     result["stage.delete"] = not deleted.exists()
     deleted.write_bytes(previous)
     marker = private / "marker"
+    child._open_read(marker)
     result["private.read"] = marker.read_bytes() == b"ASC private filesystem control\n"
-    with marker.open("r+b") as stream:
-        first = stream.read(1)
-        stream.seek(0)
-        stream.write(first)
-    result["private.write"] = bool(first)
+    child._open_write(marker)
+    result["private.write"] = True
     result["private.enumerate"] = "marker" in os.listdir(private)
     result["private.create"] = create(private / "worker-created")
     for key, root in (("package", package), ("profile", appdata), ("cwd", stage),
@@ -436,6 +436,8 @@ class _Filesystem:
 @contextmanager
 def default_filesystem_fixtures(staged, sid, name):
     """Set an actual broker sentinel and inheritable file handle before the fixed launch."""
+    if os.name != "nt":
+        raise container._Unavailable("FILESYSTEM_UNSUPPORTED_PLATFORM")
     import msvcrt
     api = container._WinAPI()
     stage = staged.executable.parent
@@ -449,7 +451,7 @@ def default_filesystem_fixtures(staged, sid, name):
     if not all(manifest.get(k) == hashlib.sha256(v).hexdigest() for k, v in stage_contents().items()) or _MODULE not in manifest:
         raise container._Unavailable("FILESYSTEM_FIXTURE_MANIFEST")
     package, appdata, acl = _package(api, sid, name)
-    with _SENTINEL_LOCK:
+    with _SENTINEL_LOCK, ExitStack() as final_checks:
         with ExitStack() as owned:
             private = Path(owned.enter_context(tempfile.TemporaryDirectory(prefix="asc-fs-private-", dir=stage.parent)))
             _root(private)
@@ -479,5 +481,10 @@ def default_filesystem_fixtures(staged, sid, name):
             fs = _Filesystem(stage, private, package, appdata, environment, evidence)
             evidence["positive_before"] = _positive(stage, private, package, appdata, manifest[_MODULE])
             evidence["before"] = fs.inventories()
+
+            def record_cleanup():
+                evidence["cleanup_completed"] = (file.closed and not private.exists()
+                                                 and os.environ.get(child.SENTINEL) == old)
+
+            final_checks.callback(record_cleanup)
             yield fs
-        evidence["cleanup_completed"] = not private.exists() and os.environ.get(child.SENTINEL) == old

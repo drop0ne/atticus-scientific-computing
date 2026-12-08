@@ -96,8 +96,12 @@ class Guardian:
     def is_set(self):
         if self.row is not None and self.row["observations"].get("ready") is True and not self._seen("WORKER_READY"):
             self._mark("WORKER_READY")
-            self.publish({"event": "READY", "guardian_pid": self.evidence["guardian_pid"],
-                          "supervisor_pid": self.evidence["supervisor_pid"], "worker_pid": self.evidence["worker_pid"]})
+            try:
+                self.publish({"event": "READY", "guardian_pid": self.evidence["guardian_pid"],
+                              "supervisor_pid": self.evidence["supervisor_pid"], "worker_pid": self.evidence["worker_pid"]})
+            except OSError:
+                if self.supervisor_alive():
+                    raise
         if not self.supervisor_alive():
             if not self._seen("SUPERVISOR_SIGNALED"):
                 self._mark("SUPERVISOR_SIGNALED")
@@ -208,6 +212,8 @@ def _records(stream, ready, tick=lambda: None):
         if not line or len(line) > _MAX_MESSAGE or not line.endswith(b"\n"):
             _fail("GUARDIAN_RESPONSE_INCOMPLETE")
         data = json.loads(line, object_pairs_hook=unique_object)
+        if type(data) is not dict:
+            _fail("GUARDIAN_PROTOCOL")
         if data.get("event") == "QUARANTINE":
             _fail("GUARDIAN_REAP_QUARANTINED")
         if data.get("event") == "RESULT" and type(data.get("row")) is dict:
@@ -255,6 +261,9 @@ def _launch_guardian(payload, workload, cancel, *, forwarding=False, on_ready=No
             receipt = _records(child.stdout, ready, tick)
             if child.wait(timeout=10) != 0:
                 _fail("GUARDIAN_EXIT")
+            proof = receipt.get("lifecycle", {})
+            if proof.get("guardian_pid") != child.pid or proof.get("supervisor_pid") != os.getpid():
+                _fail("GUARDIAN_RECEIPT_IDENTITY")
             return receipt
         finally:
             # Never kill the independent policy owner. Its job must be reaped before filter teardown.

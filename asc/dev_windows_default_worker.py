@@ -78,16 +78,28 @@ def run_default_profile_trial(payload=None, *, disposable_runner=False, workload
         row.update(status="CANCELLED", code="CANCELLED")
         return row
     from .dev_windows_default_lifecycle import supervise_default_trial
-    return supervise_default_trial(payload, workload, cancel)
+    row = supervise_default_trial(payload, workload, cancel)
+    if row.get("profile_status") == "PASS" or row.get("output") is not None:
+        # The guardian's terminal record now includes filter removal and reap.
+        # Recompute each component before releasing an outcome to this caller.
+        from .dev_windows_default_check import assess_worker
+        verification = assess_worker(row, payload)
+        if (verification["status"] != "RECORDED" or verification["network"] != "PASS"
+                or verification["filesystem"] != "PASS"):
+            row.update(status="ERROR", code="DEFAULT_PROFILE_REPLAY_FAILED", profile_status="FAIL",
+                       output=None, worker_request_sha256=None)
+            row["checks"] = dict.fromkeys(row["checks"], "NOT_RUN")
+    return row
 
 
 @contextmanager
 def _required_policy(staged, evidence):
-    from .dev_windows_control_filter import ControlFilterError, controlled_default_network
+    from .dev_windows_control_filter import ControlFilterError, _default_target_bound, controlled_default_network
     try:
         with controlled_default_network(staged, evidence):
             rules = evidence.get("filters", {})
             require(evidence.get("status") == "ACTIVE" and set(rules) == {"ipv4", "ipv6"}, "Incomplete policy")
+            require(_default_target_bound(staged, evidence.get("target", {})), "Policy target is unverified")
             for family, layer in (("ipv4", "ALE_AUTH_CONNECT_V4"), ("ipv6", "ALE_AUTH_CONNECT_V6")):
                 rule = rules[family]
                 require(type(rule.get("filter_id")) is int and 0 < rule["filter_id"] < 2**64

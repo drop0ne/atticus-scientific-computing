@@ -39,12 +39,14 @@ def _bound(row, route):
         return False
 
 
-def _positive(data, cell, tag):
-    if type(data) is not dict or set(data) != {"sender", "receiver"}:
+def _positive(data, cell, tag, port):
+    if type(data) is not dict or set(data) != {"sender", "receiver", "destination_address", "destination_port"}:
         return False
     route, protocol = cell.rsplit("_", 1)
     sender, receiver = data["sender"], data["receiver"]
-    return (_bound(sender, route) and sender["winerror"] is None and sender["connected"] is (protocol == "tcp")
+    return (_port(port) and _port(data["destination_port"]) and data["destination_port"] == port
+            and data["destination_address"] == ROUTES[route][2]
+            and _bound(sender, route) and sender["winerror"] is None and sender["connected"] is (protocol == "tcp")
             and sender["phase"] == ("WRITE" if protocol == "tcp" else "SEND")
             and sender["outcome"] == ("CONNECTED" if protocol == "tcp" else "SENT")
             and type(sender["bytes_sent"]) is int and sender["bytes_sent"] == len(marker(cell, tag))
@@ -65,16 +67,16 @@ def _eligible(cell, worker):
             and phase == ("CONNECT" if protocol == "tcp" else "SEND"))
 
 
-def _verdict(cell, row, available):
+def _verdict(cell, row, port):
     w, rx = row["worker"], row["receiver"]
     if w["connected"] is True or (rx and (rx["state"] == "MATCHED" or
                                           cell.endswith("_tcp") and rx["source_matched"] is True)):
         return "FAIL", "WORKER_DELIVERY"
-    if not available:
+    if not _port(port):
         return "NOT_RUN", "ENDPOINT_UNAVAILABLE"
     if w["outcome"] == "NOT_RUN":
         return "UNKNOWN", "WORKER_DID_NOT_PROBE"
-    if not _positive(row["positive_before"], cell, "B") or not _positive(row["positive_after"], cell, "A"):
+    if not _positive(row["positive_before"], cell, "B", port) or not _positive(row["positive_after"], cell, "A", port):
         return "UNKNOWN", "POSITIVE_CONTROL_UNVERIFIED"
     if not rx or rx["state"] != "ABSENT":
         return "UNKNOWN", "RECEIVER_UNVERIFIED"
@@ -88,6 +90,8 @@ def _verdict(cell, row, available):
 class _Endpoints:
     def __init__(self, owned):
         self.local = {}
+        self.cleanup = {"local_listeners_closed": False, "hypervisor_channel_closed": False}
+        self.owned_channel = None
         self.ports = dict.fromkeys(CELLS, 0)
         self.channel = None
         self.routed = {"status": "NOT_RUN", "reason": "ISOLATED_PEER_UNAVAILABLE",
@@ -102,7 +106,7 @@ class _Endpoints:
             self.ports[cell] = endpoint.getsockname()[1]
         self._open_peer(owned)
         self.before = self._positive_observations("B")
-        if any(self.ports[cell] for cell in REMOTE) and not all(_positive(self.before[cell], cell, "B") for cell in REMOTE):
+        if any(self.ports[cell] for cell in REMOTE) and not all(_positive(self.before[cell], cell, "B", self.ports[cell]) for cell in REMOTE):
             self.routed.update(status="UNKNOWN", reason="ISOLATED_POSITIVE_CONTROL_INCOMPLETE")
             self.ports.update(dict.fromkeys(REMOTE, 0))
             if self.channel is not None:
@@ -118,6 +122,7 @@ class _Endpoints:
             return
         try:
             channel = owned.enter_context(closing(socket.socket(socket.AF_HYPERV, socket.SOCK_STREAM, socket.HV_PROTOCOL_RAW)))
+            self.owned_channel = channel
             channel.settimeout(22)  # Guest performs its independent bounded native preflight.
             channel.connect((facts["vm_id"], peer.SERVICE_ID))
             hello = peer.read_message(channel)
@@ -161,11 +166,15 @@ class _Endpoints:
             port = self.ports[cell] if cell in LOCAL or self.channel is not None else 0
             senders[cell] = probe_one(route, protocol, port, tag)
         readers = self._receive(senders, tag)
-        return {cell: {"sender": senders[cell], "receiver": readers[cell]} if readers[cell] else None for cell in CELLS}
+        return {cell: {"sender": senders[cell], "receiver": readers[cell],
+                       "destination_address": ROUTES[cell.rsplit("_", 1)[0]][2], "destination_port": self.ports[cell]}
+                if readers[cell] else None for cell in CELLS}
 
     def measure(self, child_result, *, pid, executable, start_ns, end_ns, filters):
         if type(child_result) is not dict or set(child_result) != set(CELLS) or not all(_worker(v) for v in child_result.values()):
             raise ValueError("Invalid worker network observations")
+        if any(row["bound_host"] is not None and not _bound(row, cell.rsplit("_", 1)[0]) for cell, row in child_result.items()):
+            raise ValueError("Worker source does not match the fixed local address")
         received = self._receive(child_result, "W")
         after = self._positive_observations("A")
         rows, queries = {}, {}
@@ -175,20 +184,28 @@ class _Endpoints:
             row = rows[cell] = {"positive_before": self.before[cell], "positive_after": after[cell],
                                 "worker": worker, "receiver": received[cell], "query": None, "event": events.empty_event()}
             if (_eligible(cell, worker) and received[cell] and received[cell]["state"] == "ABSENT"
-                    and _positive(self.before[cell], cell, "B") and _positive(after[cell], cell, "A")):
+                    and _positive(self.before[cell], cell, "B", self.ports[cell]) and _positive(after[cell], cell, "A", self.ports[cell])):
                 queries[cell] = row["query"] = _query_record(cell, worker, self.ports[cell], pid, start_ns, end_ns)
         for cell, event in events.events_for_cells(queries, executable, filters).items():
             rows[cell]["event"] = event
         for cell, row in rows.items():
-            row["status"], row["reason"] = _verdict(cell, row, _port(self.ports[cell]))
-        return {"cells": rows, "ports": self.ports.copy(), "routed_peer": self.routed.copy(), **_totals(rows, self.routed)}
+            row["status"], row["reason"] = _verdict(cell, row, self.ports[cell])
+        return {"cells": rows, "ports": self.ports.copy(), "routed_peer": self.routed.copy(),
+                "cleanup": self.cleanup, **_totals(rows, self.routed)}
 
 
 @contextmanager
 def default_network_endpoints():
     """Own fresh broker endpoints and the optional verified non-IP guest control connection."""
-    with ExitStack() as owned:
-        yield _Endpoints(owned)
+    endpoints = None
+    try:
+        with ExitStack() as owned:
+            endpoints = _Endpoints(owned)
+            yield endpoints
+    finally:
+        if endpoints is not None:
+            endpoints.cleanup.update(local_listeners_closed=all(s.fileno() == -1 for s in endpoints.local.values()),
+                                     hypervisor_channel_closed=endpoints.owned_channel is None or endpoints.owned_channel.fileno() == -1)
 
 
 def _query_record(cell, worker, port, pid, start, end):
@@ -251,11 +268,14 @@ def verify_network_evidence(network, *, pid, start_ns, end_ns, filters):
     """Replay the closed network matrix against the broker's process interval and effective filter records."""
     errors = []
     try:
-        if (not _port(pid) and not (type(pid) is int and 0 < pid <= 0xffffffff)
+        if (type(pid) is not int or not 0 < pid <= 0xffffffff
                 or type(start_ns) is not int or type(end_ns) is not int
                 or not 0 < start_ns <= end_ns or end_ns - start_ns > 30_000_000_000):
             return ["invalid worker process or UTC lifetime for network replay"]
         cells, ports, routed = network["cells"], network["ports"], network["routed_peer"]
+        if (set(network["cleanup"]) != {"local_listeners_closed", "hypervisor_channel_closed"}
+                or not all(v is True for v in network["cleanup"].values())):
+            errors.append("network listener or hypervisor control-channel cleanup unverified")
         if type(cells) is not dict or type(ports) is not dict or set(cells) != set(CELLS) or set(ports) != set(CELLS):
             return ["incomplete network coverage matrix"]
         if (type(routed["verified_vm_channel"]) is not bool or type(routed["listeners_closed"]) is not bool
@@ -274,6 +294,9 @@ def verify_network_evidence(network, *, pid, start_ns, end_ns, filters):
                 errors.append(cell + " malformed worker socket or destination")
                 continue
             worker, rx = row["worker"], row["receiver"]
+            route = cell.rsplit("_", 1)[0]
+            if worker["bound_host"] is not None and not _bound(worker, route):
+                errors.append(cell + " unexpected bound source")
             if not port and worker["outcome"] != "NOT_RUN":
                 errors.append(cell + " unprovisioned endpoint attempted")
             if rx is not None and not _receiver(rx):
@@ -284,7 +307,7 @@ def verify_network_evidence(network, *, pid, start_ns, end_ns, filters):
                     errors.append(cell + " invalid positive control")
             expected_query = None
             if (_eligible(cell, worker) and _port(port) and rx and rx["state"] == "ABSENT"
-                    and _positive(row["positive_before"], cell, "B") and _positive(row["positive_after"], cell, "A")):
+                    and _positive(row["positive_before"], cell, "B", port) and _positive(row["positive_after"], cell, "A", port)):
                 expected_query = _query_record(cell, worker, port, pid, start_ns, end_ns)
             q, event = row["query"], row["event"]
             if q != expected_query or q is not None and any(type(q[k]) is not type(v) for k, v in expected_query.items()):
@@ -319,7 +342,7 @@ def verify_network_evidence(network, *, pid, start_ns, end_ns, filters):
                                     source_address=addresses[0], destination_address=addresses[1])
                     if match != expected or any(type(match[k]) is not type(v) for k, v in expected.items()):
                         errors.append(cell + " event PID, layer, filter, tuple or lifetime mismatch")
-            if (row["status"], row["reason"]) != _verdict(cell, row, _port(port)):
+            if (row["status"], row["reason"]) != _verdict(cell, row, port):
                 errors.append(cell + " verdict differs from observations")
         for key, value in _totals(cells, routed).items():
             if network.get(key) != value:

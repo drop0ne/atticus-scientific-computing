@@ -94,8 +94,11 @@ def measure_arithmetic(run, meta, strict):
         net = obs.get("default_network", {})
         record = dict(meta, kind="ARITHMETIC", case=case, padded=padded, receipt=row, assessment=check)
         emit(record)
-        if check["errors"] or check["filesystem"] != "PASS" or net.get("loopback_status") != "PASS":
+        if (check["errors"] or check["filesystem"] != "PASS" or net.get("loopback_status") != "PASS"
+                or net.get("mapped_loopback_status") != "PASS"):
             errors.append(case + " worker or filesystem/loopback verification")
+        if net.get("routed_peer", {}).get("status") != "NOT_RUN" and net.get("routed_status") != "PASS":
+            errors.append(case + " isolated-peer coverage incomplete")
         if check["network"] != "PASS":
             network_complete = False
             if strict:
@@ -133,7 +136,9 @@ def main():
             else:
                 from asc.dev_windows_default_lifecycle_trial import run_lifecycle_trial
                 record = run_lifecycle_trial(disposable_runner=True)
-                emit(dict(meta, kind="LIFECYCLE", receipt=record))
+                for case, receipt in record["cases"].items():
+                    emit(dict(meta, kind="LIFECYCLE_CASE", case=case, receipt=receipt))
+                emit(dict(meta, kind="LIFECYCLE", receipt={k:v for k,v in record.items() if k != "cases"}))
                 if record.get("criterion_status") != "PASS":
                     errors.append("worker lifecycle")
     except AuditRestoreError as exc:

@@ -89,6 +89,13 @@ def send_message(stream, payload):
 
 
 def read_message(stream):
+    def unique(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("Duplicate peer field")
+            result[key] = value
+        return result
     def exact(size):
         data = bytearray()
         while len(data) < size:
@@ -100,7 +107,7 @@ def read_message(stream):
     size = int.from_bytes(exact(4), "little")
     if not 0 < size <= MAX_MESSAGE:
         raise ValueError("Invalid peer frame length")
-    return json.loads(exact(size).decode("ascii"))
+    return json.loads(exact(size).decode("ascii"), object_pairs_hook=unique)
 
 
 def serve(stream, topology):

@@ -25,6 +25,9 @@ def check_lifetime(row, *, reason=None):
     if (any(type(n) is not str or n not in allowed for n in names) or len(set(names)) != len(names)
             or any(type(t) is not int or t <= 0 for t in times) or times != sorted(times)):
         return False
+    signals = [name for name in names if name in ("SUPERVISOR_SIGNALED", "CANCELLATION_SIGNALED")]
+    if signals != ([] if reason is None else [reason]):
+        return False
     required = ["ACTIVE_BEFORE_RESUME"]
     if reason is not None:
         required += ["WORKER_READY", reason]
@@ -45,9 +48,10 @@ def check_lifetime(row, *, reason=None):
     if type(live) is not dict or set(live) != {"ipv4", "ipv6"} or type(slots) is not dict or set(slots) != set(live):
         return False
     if (any(type(i) is not int or not 0 < i < 2**64 for i in live.values()) or live["ipv4"] == live["ipv6"]
-            or guard.get("post_reap_filter_ids") != live):
+            or guard.get("post_reap_filter_ids") != live
+            or any(type(v) is not int for v in guard["post_reap_filter_ids"].values())):
         return False
-    return all(type(slots[k]) is dict and slots[k].get("filter_id") == live[k]
+    return all(type(slots[k]) is dict and type(slots[k].get("filter_id")) is int and slots[k]["filter_id"] == live[k]
                and slots[k].get("readback_verified") is True and slots[k].get("removal_verified") is True
                for k in live)
 
@@ -78,7 +82,7 @@ def check_crash(report):
     return (observer.get("supervisor_terminated_after_ready") is True
             and type(observer.get("supervisor_exit_code")) is int and observer["supervisor_exit_code"] != 0
             and observer.get("worker_signaled_on_return") is True and observer.get("guardian_signaled_on_return") is True
-            and all(observer.get(k) == g.get(k) for k in ("worker_pid", "supervisor_pid", "guardian_pid"))
+            and all(type(observer.get(k)) is int and observer[k] == g.get(k) for k in ("worker_pid", "supervisor_pid", "guardian_pid"))
             and _failed_row(row, "CANCELLED", "SUPERVISOR_SIGNALED"))
 
 
@@ -133,7 +137,7 @@ def run_lifecycle_trial(*, disposable_runner=False):
                 and row.get("worker_request_sha256") is None)
         checks["fresh_recovery"] = (computed and (released or held) and row.get("request_sha256") == digest
                                     and check_lifetime(row) and _resource_readback(row))
-        result["recovery_output_release"] = "PASS" if released else "HOLD" if held else "FAIL"
+        result["recovery_output_release"] = "PASS" if released else row["profile_status"] if held else "FAIL"
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, container._Unavailable) as exc:
         result.update(criterion_status="FAIL", code=getattr(exc, "step", type(exc).__name__))
         return result
