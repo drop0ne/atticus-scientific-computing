@@ -47,6 +47,7 @@ def _wait_measured(api, proc, native, job, deadline_ns, usage):
     while time.monotonic_ns() < deadline_ns:
         state = api.WaitForSingleObject(proc.handle, 0)
         if state == 0:
+            observed_exit_ns = time.monotonic_ns()
             usage["worker_reaped"] = True
             break
         if state != 258:  # WAIT_TIMEOUT means the worker remains live.
@@ -70,6 +71,9 @@ def _wait_measured(api, proc, native, job, deadline_ns, usage):
             "live_peak_process_memory_bytes", "live_peak_job_memory_bytes",
             "peak_process_memory_bytes", "peak_job_memory_bytes")):
         raise container._Unavailable("LIVE_JOB_MEMORY_UNVERIFIED")
+    if observed_exit_ns > deadline_ns:
+        raise container._Unavailable("COMBINED_DEADLINE")
+    return observed_exit_ns
 
 
 def _verify_process_evidence(obs, usage):

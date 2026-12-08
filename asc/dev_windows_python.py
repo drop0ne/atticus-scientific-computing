@@ -28,7 +28,8 @@ def _run_case(api, native, cwd, staged, sid, name, case):
     """Start one reviewed fixture in a new job and preserve its native readbacks."""
     payload = fixed_request(case)
     limits = plan_resources(payload)["effective_limits"]
-    usage = {"worker_pid": None, "exit_code": None, "wall_ns": None, "worker_reaped": False,
+    usage = {"worker_pid": None, "exit_code": None, "wall_ns": None, "execution_wall_ns": None,
+             "worker_reaped": False,
              "peak_process_memory_bytes": None, "peak_job_memory_bytes": None}
     observations = {}
     identity = {}
@@ -55,7 +56,8 @@ def _run_case(api, native, cwd, staged, sid, name, case):
                                 stage_manifest_sha256=staged.identity["manifest_sha256"])
 
             def wait_for_exit(context, proc):
-                combined._wait_measured(context, proc, native, job, deadline, usage)
+                finished = combined._wait_measured(context, proc, native, job, deadline, usage)
+                usage["execution_wall_ns"] = finished - start
 
             code = container._launch_confined(api, {"SystemRoot": str(cwd.parent)}, cwd, observations,
                                               sid, name, workload="python", staged=staged, case=case,
@@ -63,9 +65,14 @@ def _run_case(api, native, cwd, staged, sid, name, case):
         finally:
             jobs._checked(native.CloseHandle(job))
         combined._verify_process_evidence(observations, usage)
-        if usage["exit_code"] != code or not identity:
+        if (usage["exit_code"] != code or not identity or type(usage["execution_wall_ns"]) is not int
+                or not 0 < usage["execution_wall_ns"] <= limits["wall_time_ms"] * 1_000_000):
             raise container._Unavailable("PYTHON_WORKER_EVIDENCE_INCOMPLETE")
         observations["cleanup_completed"] = True
+        refused = {121: "CHILD_RUNTIME_OR_MODE", 122: "CHILD_SEARCH_PATH_UNVERIFIED",
+                   123: "CHILD_SOURCE_DENIAL_INCONCLUSIVE", 124: "CHILD_SOURCE_WRITABLE"}
+        if code in refused:
+            raise container._Unavailable(refused[code])
         # Acceptance is deferred until all staged bytes have been read back again.
         row.update(status="PENDING", code="STAGE_READBACK_PENDING")
     except container._Unavailable as failure:

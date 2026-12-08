@@ -20,7 +20,7 @@ from . import dev_windows_appcontainer as container
 
 _LIB = """
 _collections_abc.py _weakrefset.py abc.py codecs.py collections/__init__.py contextlib.py
-copy.py copyreg.py encodings/__init__.py encodings/aliases.py encodings/ascii.py
+copy.py copyreg.py encodings/__init__.py encodings/_win_cp_codecs.py encodings/aliases.py encodings/ascii.py
 encodings/cp1252.py encodings/latin_1.py encodings/utf_8.py enum.py fnmatch.py
 fractions.py functools.py genericpath.py glob.py io.py json/__init__.py json/decoder.py
 json/encoder.py json/scanner.py keyword.py ntpath.py numbers.py operator.py os.py

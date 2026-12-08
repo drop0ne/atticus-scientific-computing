@@ -41,7 +41,14 @@ def check_receipt(row):
     need(row["status"] == "PASS", "completed Windows trial")
     need(row["backend"] == "CPYTHON_ASC_COMPUTE_TRUSTED", "backend")
     need(row["cleanup_completed"] is True, "profile and stage cleanup")
-    need(bool(row["stage_identity"]), "stage identity")
+    stage = row["stage_identity"]
+    need(bool(stage), "stage identity")
+    if stage:
+        need(stage.get("pre_launch_readback") is True and stage.get("post_run_readback") is True,
+             "pre/post stage readback")
+        hashes = stage["files_sha256"]
+        manifest = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("ascii")
+        need(stage["manifest_sha256"] == hashlib.sha256(manifest).hexdigest(), "stage digest")
     cases = row["cases"]
     names = [example[0].split(".")[-1] for example in EXAMPLES]
     need([case["case"] for case in cases] == names, "four distinct fixed cases")
@@ -63,9 +70,11 @@ def check_receipt(row):
         need(obs["job_controls"] == EXPECTED_CONTROLS and obs["active_processes"] == 1, name + " job limits")
         for key in ("peak_process_memory_bytes", "peak_job_memory_bytes"):
             need(0 < usage[key] <= 134217728, name + " " + key)
-        need(usage["wall_ns"] > 0 and usage["worker_reaped"] is True, name + " usage")
-        need(re.fullmatch(r"[0-9a-f]{64}", case["identity"]["program_sha256"]) is not None,
-             name + " image identity")
+        need(case["limits"]["wall_time_ms"] == 1000 and usage["wall_ns"] > 0 and usage["worker_reaped"] is True,
+             name + " deadline and usage")
+        identity = case["identity"]
+        need(identity["program_sha256"] == stage["files_sha256"]["python.exe"]
+             and identity["stage_manifest_sha256"] == stage["manifest_sha256"], name + " image identity")
         state = process_exit_readback(pid)
         pid_states[name] = state
         need(state in ("PID_ABSENT", "PROCESS_SIGNALED"), name + " post-return process state")

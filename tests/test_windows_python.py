@@ -1,5 +1,6 @@
 """Independent end-to-end checks of the fixed Windows CPython arithmetic trial."""
 import hashlib
+import json
 import os
 import platform
 import sys
@@ -54,7 +55,15 @@ class WindowsPythonTrialTests(unittest.TestCase):
         self.assertIs(stage["post_run_readback"], True)
         with open(sys.executable, "rb") as host_python:
             python_digest = hashlib.file_digest(host_python, "sha256").hexdigest()
-        self.assertEqual(stage["files_sha256"]["python.exe"], python_digest)
+        hashes = stage["files_sha256"]
+        self.assertEqual(hashes["python.exe"], python_digest)
+        self.assertEqual(stage["file_count"], len(hashes))
+        manifest = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("ascii")
+        self.assertEqual(stage["manifest_sha256"], hashlib.sha256(manifest).hexdigest())
+        with (Path(sys.base_prefix) / "python314.dll").open("rb") as library:
+            self.assertEqual(hashes["python314.dll"], hashlib.file_digest(library, "sha256").hexdigest())
+        for name in ("asc/dev_arithmetic.py", "asc/contracts.py", "asc/dev_windows_python_child.py"):
+            self.assertEqual(hashes[name], hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
         for name in ("asc/dev_windows_python.py", "asc/dev_windows_python_child.py",
                      "asc/dev_windows_staging.py", "asc/dev_windows_arithmetic_check.py"):
             self.assertEqual(row["source_sha256"][name], hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
@@ -68,6 +77,8 @@ class WindowsPythonTrialTests(unittest.TestCase):
                 self.assertEqual(case["observed"], scalar)
                 self.assertEqual(case["expected"], scalar)
                 self.assertIsNone(case["worker_request_sha256"])
+                self.assertEqual(case["limits"]["wall_time_ms"], 1000)
+                self.assertEqual(case["limits"]["memory_bytes"], 128 * 1024 * 1024)
                 self.assertEqual(case["checks"]["mathematical"], "PASS")
                 usage, obs, identity = case["usage"], case["observations"], case["identity"]
                 frame = (0x45 << 24) | ((numerator + 64) << 16) | (denominator << 8) | tag
