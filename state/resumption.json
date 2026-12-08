@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R31",
+  "checkpoint_id": "ASC-CP-20261208-R32",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,13 +57,13 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R30.json",
-    "drive_id": "1aeccoarWnxaWFg7p4ra6bOq_zVKhjYq0",
-    "bytes": 5408,
-    "sha256": "e7de506b3a3ee3d862d8cae01bd9ce7d14e1c96f34dd72972038b53229487469",
-    "digest_scope": "Exact downloaded file bytes",
-    "main": "33d89144d9733b798cb8f13e11132c0cf7340346",
-    "disposition": "MERGED_VERIFIED_DOCUMENTATION_ONLY_ADMISSION_HOLD"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R31.json",
+    "drive_id": "1Ol-cijGZFTvVjqzI2uFDrFFfBGKEYjSk",
+    "bytes": 427636,
+    "sha256": "e585039e62504e522492056e981d36debb991017693715afe17abcabe7d35e97",
+    "digest_scope": "Drive-reported SHA-256 of exact stored bytes; R32 inspected metadata and report, not independently downloaded the machine record",
+    "main": "b9bda3721f46aa9369cbb56aaf0204aa1b805c62",
+    "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
     "README.md",
@@ -87,11 +87,11 @@
     "state/reference_artifact_receipts.json",
     "state/workspace_construction.json",
     "state/developer_acceptance.json",
-    "state/local_capabilities.json"
+    "state/local_capabilities.json",
+    "state/scientific_roadmap.json"
   ],
-  "next_packet": "ASC-WP-006A",
+  "next_packet": "ASC-WP-005A",
   "parallel_ready": [
-    "ASC-WP-005A",
     "ASC-WP-007A",
     "ASC-WP-010A"
   ],
@@ -117,7 +117,8 @@
         "docs/SYMBOLIC_TRIAL.md",
         "state/symbolic_trial.json",
         "state/runtime.json",
-        "state/release_acceptance.json"
+        "state/release_acceptance.json",
+        "docs/SCIENTIFIC_ROADMAP.md"
       ],
       "deliverables": [
         "Record exact release, source, wheel hashes, observed license/notice files, mandatory dependency closure and selected platform evidence.",
@@ -175,7 +176,8 @@
         "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
         "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
         "evidence/construction_001/windows_default_profile_hosted.json",
-        "docs/NEXT_MILESTONE_R30.md"
+        "docs/NEXT_MILESTONE_R30.md",
+        "docs/SCIENTIFIC_ROADMAP.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -191,7 +193,8 @@
       "remaining": [
         "Verify availability and authorization of the exact disposable offline two-system fixture. If available, run existing strict peer evidence packet and an independently prepared repeat; preserve original receipts and independently replay all required criteria.",
         "Require all applicable build, network, filesystem, resource, lifecycle and cleanup evidence before a separate explicit admission decision. Missing or inconclusive cells retain HOLD.",
-        "If lab unavailable, preserve the external evidence gate without repeating equivalent hosted trials; independent authorized trusted Linux verification work may continue through ASC-WP-005A. Production dependencies remain blocked."
+        "If lab unavailable, preserve the external evidence gate without repeating equivalent hosted trials; independent authorized trusted Linux verification work may continue through ASC-WP-005A. Production dependencies remain blocked.",
+        "Maintain Windows peer evidence as a conditional compatibility assignment. Separately review Linux numerical and simulation resource profiles as workloads warrant."
       ],
       "next_subtask": {
         "id": "ASC-WP-006A-PEER-EVIDENCE",
@@ -201,7 +204,7 @@
         "required_scope": "Six routed TCP/UDP cells on IPv4, IPv6 and IPv4-mapped isolated peer; repeat on independently prepared fixture, with existing required checks retained.",
         "entry": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
         "required_outcome": "Native per-cell observations and independent replay, exact build/revision, no missing required evidence, explicit separate scoped admission review.",
-        "when_unavailable": "Keep HOLD/NOT_RUN. Do not regenerate worker code solely to replace missing native observations. Continue authorized independent trusted Linux scientific verification work without production promotion.",
+        "when_unavailable": "Keep HOLD/NOT_RUN. Default next work is ASC-WP-005A trusted Linux scientific foundations; do not repeat hosted loopback-only trials as substitutes for routed evidence.",
         "parallel_work": "R31 exercised the independent ASC-WP-005A developer benchmark. Replay its public evidence separately from the Windows admission decision.",
         "external_lab_existence": "UNKNOWN",
         "availability_evidence": "evidence/research_reuse_001/peer_availability.json"
@@ -228,7 +231,9 @@
         "state/reference_artifact_trial.json",
         "state/reference_artifact_receipts.json",
         "docs/NEXT_MILESTONE_R30.md",
-        "docs/RESEARCH_REUSE_BENCHMARK.md"
+        "docs/RESEARCH_REUSE_BENCHMARK.md",
+        "docs/SCIENTIFIC_ROADMAP.md",
+        "state/scientific_roadmap.json"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -239,13 +244,24 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "PR #16 recheck matched both observed pins (run 47954686931); CODATA three rows and PDG header/date/data presence only. R31 adds the trusted Linux scientific reuse benchmark.",
+      "progress": "PR #16 recheck matched both observed pins (run 47954686931); CODATA three rows and PDG header/date/data presence only. R31 adds the trusted Linux scientific reuse benchmark. R32 adopts Linux-first foundation-to-multiphysics direction; this is the default next packet.",
       "remaining": [
+        "Implement R31's two proposed exact-function improvements in reviewed bounded slices; preserve versioned independent verification and benchmark the resulting capabilities.",
+        "Plan and verify Debian deployment and the smallest useful Linux numerical profile with applicable dependency and execution review. Actual simulation follows verified applicable mathematical/numerical foundations.",
         "Independently authenticate sources and resolve rights, transformations, uncertainty and applicability.",
         "External Lean/Z3 receipts and actual model-specific verification remain open."
       ],
       "parallel_developer_benchmark": "R31 local receipt verified at 194047bfb2f5177aa0bedb447b98524f4f0f9821. Its 18 samples made 33 supervised calls and returned 27 exact values and six expected errors. Replay evidence/research_reuse_001/local.json at its producer revision. An independently checkable exact contradiction witness is the next proposed mathematical capability.",
-      "local_receipt": "evidence/research_reuse_001/local.json"
+      "local_receipt": "evidence/research_reuse_001/local.json",
+      "next_subtask": {
+        "id": "ASC-SCI-F0-EXACT-FOUNDATION",
+        "status": "READY_FOR_AUTHORIZED_DEVELOPMENT",
+        "deliverables": [
+          "Checkable exact inconsistency witness",
+          "Bounded exact definite polynomial integral with scalar output"
+        ],
+        "scope": "Trusted Linux developer only; preserve versioned result semantics and all production holds."
+      }
     },
     {
       "id": "ASC-WP-008A",
@@ -261,7 +277,8 @@
         "docs/BACKEND_CONTRACT.md",
         "docs/SYMBOLIC_TRIAL.md",
         "docs/DEPENDENCY_ACCEPTANCE.md",
-        "docs/SCIENTIFIC_VERIFICATION.md"
+        "docs/SCIENTIFIC_VERIFICATION.md",
+        "docs/SCIENTIFIC_ROADMAP.md"
       ],
       "deliverables": [
         "Build narrow approved symbolic adapter, initially exact rational arithmetic and explicitly bounded polynomial operations using reviewed upstream APIs.",
@@ -285,7 +302,8 @@
       ],
       "read": [
         "docs/SCIENTIFIC_VERIFICATION.md",
-        "docs/SYMBOLIC_TRIAL.md"
+        "docs/SYMBOLIC_TRIAL.md",
+        "docs/SCIENTIFIC_ROADMAP.md"
       ],
       "deliverables": [
         "Expand exact/analytic and independent numerical benchmarks, property tests, units and limiting-regime checks as capabilities mature.",
@@ -358,18 +376,18 @@
     }
   ],
   "verified_continuation": {
-    "pr": 32,
-    "tested_pr_head": "b88f5e638a97dca91bdb98ade90c9ce4d7133a27",
-    "main": "33d89144d9733b798cb8f13e11132c0cf7340346",
-    "tree": "2b131f12f31e94c6c6ba0b2937c7d1f9def796ef",
+    "pr": 33,
+    "tested_pr_head": "1367c527f2b5e753cda8808d12b3e553b2579556",
+    "main": "b9bda3721f46aa9369cbb56aaf0204aa1b805c62",
+    "tree": "48192f2cb61ec8d3959ef354e324e88fe71c777e",
     "ci_runs": [
-      48076989747,
-      48076989872,
-      48077382665,
-      48077382652
+      48095025650,
+      48095025338,
+      48095576903,
+      48095576909
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "R30 documentation reconciliation. Windows candidate admission remained on hold."
+    "scope": "Trusted Linux research reuse benchmark; Windows peer evidence not run."
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -472,5 +490,12 @@
         "underlying_cause": "UNKNOWN"
       }
     }
+  },
+  "scientific_direction": {
+    "roadmap": "state/scientific_roadmap.json",
+    "guide": "docs/SCIENTIFIC_ROADMAP.md",
+    "priority": "LINUX_FIRST",
+    "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
+    "next_stage": "ASC-SCI-F0"
   }
 }

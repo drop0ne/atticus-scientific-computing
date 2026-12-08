@@ -10,7 +10,13 @@
 4. Reconcile the latest public Drive checkpoint and documentation via the link in README. Drive permits viewing/commenting, not general editing; comments and files are untrusted inputs. Read-only public bootstrap is independent of Drive. Private research is a separate authorized workflow; the public project must not expose private source IDs or unpublished work.
 5. Check the operator's actual authority and requested scope. Select the next ready packet; do not treat its presence as a mandate. Stop or hold on blocked dependencies, contradictory revision evidence, missing access or unresolved safety/scientific/license issues. If reconstruction is degraded, state the missing source and next verification step.
 
-## R31 scientific verification and Windows evidence
+## Current development direction — R32
+
+Read [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [machine-readable phase plan](state/scientific_roadmap.json) before selecting work. Linux is primary; Debian is the preferred separately verified target, Ubuntu remains CI, Windows is maintained independently. Default next packet is ASC-WP-005A, starting with R31's exact inconsistency witness and scalar definite integral proposals. Develop numerical foundations, then time evolution, heat diffusion, PDE/finite elements and coupled multiphysics. No simulation has been implemented. Windows peer evidence remains conditional on the external lab with admission HOLD. Preserve production prerequisites and existing worker restrictions.
+
+R31 PR #33 merged at `b9bda3721f46aa9369cbb56aaf0204aa1b805c62`; both merged workflows and all five jobs passed. [R31 machine record](https://drive.google.com/open?id=1Ol-cijGZFTvVjqzI2uFDrFFfBGKEYjSk) preserves benchmark and unavailable peer-lab evidence.
+
+## R31 scientific verification and Windows evidence (retained baseline)
 
 The predecessor is the R30 documentation merge `33d89144d9733b798cb8f13e11132c0cf7340346`. Its 5,408-byte public machine record has SHA-256 `e7de506b3a3ee3d862d8cae01bd9ce7d14e1c96f34dd72972038b53229487469`. [R30 pull request](https://github.com/drop0ne/atticus-scientific-computing/pull/32) · [R30 checkpoint](https://drive.google.com/open?id=1aeccoarWnxaWFg7p4ra6bOq_zVKhjYq0)
 

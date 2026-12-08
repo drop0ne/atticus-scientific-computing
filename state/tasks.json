@@ -26,19 +26,19 @@
       "id": "ASC-DEV-005",
       "title": "Scientific verification contracts and reference datasets",
       "status": "PARTIAL",
-      "progress": "R31 verified 18 synthetic workflow samples with 33 supervised calls across seven existing capabilities. The exact reference and fixture checks all passed. A checkable exact inconsistency witness is proposed. Reference authentication, uncertainty and model applicability remain open."
+      "progress": "R31 verified 18 synthetic workflow samples with 33 supervised calls across seven existing capabilities. The exact reference and fixture checks all passed. A checkable exact inconsistency witness is proposed. Reference authentication, uncertainty and model applicability remain open. R32 default priority: Linux-first exact foundation improvements and numerical capability verification before simulation."
     },
     {
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
       "status": "PARTIAL",
-      "progress": "R30 reviewed final PR #31 and merged native evidence: eight cases, 37 filesystem/handle/environment passes, four required and two supplemental localhost passes per case, six required routed NOT_RUN, eight lifecycle passes. Candidate ordinary execution remains PROFILE_NOT_ADMITTED. The authorized offline Windows host and guest were unavailable in this Linux workspace. An external fixture may exist elsewhere. All six required routed cells and the independently prepared repeat remain NOT_RUN. Windows candidate admission is HOLD."
+      "progress": "R30 reviewed final PR #31 and merged native evidence: eight cases, 37 filesystem/handle/environment passes, four required and two supplemental localhost passes per case, six required routed NOT_RUN, eight lifecycle passes. Candidate ordinary execution remains PROFILE_NOT_ADMITTED. The authorized offline Windows host and guest were unavailable in this Linux workspace. An external fixture may exist elsewhere. All six required routed cells and the independently prepared repeat remain NOT_RUN. Windows candidate admission is HOLD. Windows peer lab is conditional; Linux numerical and simulation profiles can be developed independently within authorized scope."
     },
     {
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R31 reconciled R30 documentation PR #32, the merged workflows and the exact public checkpoint bytes. Preserve separate local and CI benchmark evidence, the external Windows peer prerequisite and prior failure records."
+      "progress": "R32 adopts operator-directed Linux-first, Debian-targeted foundation-to-multiphysics roadmap and updates machine-readable scheduling; preserve R31 evidence."
     },
     {
       "id": "ASC-DEV-008",
@@ -46,7 +46,8 @@
       "status": "BLOCKED",
       "progress": "Six bounded polynomial operations and nine matrix operations support trusted developer execution. General solve classifies unique, affine and inconsistent systems. The four calculus cases and 128 general-system reference cases run separately in the locked symbolic trial. Production integration remains held.",
       "developer_milestone_status": "IMPLEMENTED_TRUSTED_LOCAL_19_OPERATIONS",
-      "production_status": "BLOCKED"
+      "production_status": "BLOCKED",
+      "long_term_goal": "Verified numerical, dynamical-system, PDE/FEM and coupled multiphysics through ASC-SCI-ROADMAP-001; production remains blocked."
     },
     {
       "id": "ASC-DEV-009",
@@ -54,7 +55,8 @@
       "status": "BLOCKED",
       "progress": "The general solver has an exhaustive 729-system benchmark and a separate 128-system SymPy comparison across all supported shapes. Broader scientific and production gates remain open.",
       "developer_milestone_status": "IMPLEMENTED_BOUNDED_EXACT_AND_SYMBOLIC_TRIAL_BENCHMARKS",
-      "production_status": "BLOCKED"
+      "production_status": "BLOCKED",
+      "long_term_goal": "Independent numerical, physical and empirical evidence for staged simulation workloads; production remains blocked."
     },
     {
       "id": "ASC-DEV-010",

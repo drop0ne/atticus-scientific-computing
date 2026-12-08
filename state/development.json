@@ -16,7 +16,7 @@
   "task_queue": "state/tasks.json",
   "capability_registry": "state/capabilities.json",
   "upstream_registry": "state/upstream.json",
-  "next_task": "ASC-DEV-006",
+  "next_task": "ASC-DEV-005",
   "evidence_policy": "Git commit and CI evidence; no inferred completion",
   "upstream_top_level_inventory_complete": true,
   "documentation_access_policy": "PUBLIC_LINK_COMMENTER",
@@ -28,7 +28,7 @@
   "execution_contract_status": "PROPOSED",
   "symbolic_trial_registry": "state/symbolic_trial.json",
   "resumption_registry": "state/resumption.json",
-  "next_work_packet": "ASC-WP-006A",
+  "next_work_packet": "ASC-WP-005A",
   "release_acceptance_registry": "state/release_acceptance.json",
   "request_validation_status": "PROTOTYPE_NO_EXECUTION",
   "capability_proposal_registry": "state/capability_proposals.json",
@@ -82,5 +82,10 @@
     "guide": "docs/RESEARCH_REUSE_BENCHMARK.md",
     "evidence": "evidence/research_reuse_001/local.json",
     "local_replay": "VERIFIED"
-  }
+  },
+  "scientific_roadmap_registry": "state/scientific_roadmap.json",
+  "scientific_platform_priority": "LINUX_FIRST",
+  "preferred_linux_distribution": "Debian",
+  "debian_compatibility": "NOT_VERIFIED",
+  "simulation_status": "PLANNED_FOUNDATIONS_FIRST"
 }

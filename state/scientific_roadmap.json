@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "ASC-SCI-ROADMAP-001",
+  "status": "ADOPTED_DIRECTION_NOT_IMPLEMENTATION",
+  "operator_direction_date": "2026-12-08",
+  "goal": "AI-first, open, modular and reproducible COMSOL-class scientific modeling and multiphysics capability over time; integrate established solvers, not clone commercial code or claim current equivalence.",
+  "platforms": {
+    "priority": "LINUX_FIRST",
+    "preferred_distribution": "Debian",
+    "current_ci": "Ubuntu Linux x86-64",
+    "debian_acceptance": "NOT_VERIFIED",
+    "windows": "MAINTAINED_SECONDARY_COMPATIBILITY_TARGET",
+    "windows_admission": "HOLD",
+    "windows_peer_cells": "NOT_RUN",
+    "rule": "Windows-specific missing evidence must not block independently authorized Linux scientific work. Preserve Windows native tests, failure evidence and admission gates."
+  },
+  "scheduling": {
+    "default_next": "ASC-WP-005A",
+    "windows_packet": "ASC-WP-006A-PEER-EVIDENCE",
+    "windows_status": "WAITING_FOR_VERIFIED_ISOLATED_PEER",
+    "foundation_before_simulation": true,
+    "initial_construction_primary": "ASC-WP-006A",
+    "independence": "Use current trusted developer scope for independent foundations; do not bypass blocked production prerequisites. Review numerical and solver dependency and execution profiles in scoped increments."
+  },
+  "stages": [
+    {
+      "id": "ASC-SCI-F0",
+      "title": "Exact and verified research foundations",
+      "status": "IN_PROGRESS",
+      "depends_on": [],
+      "deliverables": [
+        "Preserve the existing 19 trusted Linux operations and their independent verification.",
+        "Complete R31 benchmark-driven improvements: exact linear inconsistency witness and bounded scalar definite polynomial integral; version changed contracts and test negative cases.",
+        "Extend typed shapes, units/dimensions, uncertainty and precision semantics as needed; measure safe composition and overhead."
+      ],
+      "exit": [
+        "Reproducible local results, independent checks and no regression or inferred production promotion."
+      ]
+    },
+    {
+      "id": "ASC-SCI-F1",
+      "title": "Numerical scientific foundations",
+      "status": "PLANNED",
+      "depends_on": [
+        "ASC-SCI-F0"
+      ],
+      "deliverables": [
+        "Evaluate the existing asc-python-numerical candidate profile and its applicable dependencies, runtime and execution gates.",
+        "Add approximate scalar/array semantics, larger dense/sparse matrices, conditioning/residuals, error tolerances, multivariate derivatives, vectors/tensors, quadrature, optimization, probability and uncertainty propagation in bounded slices.",
+        "Test independent analytic and numerical cases, ill-conditioned problems and explicit solver failures."
+      ],
+      "exit": [
+        "Scoped numerical backend acceptance and appropriate resource controls; evidence for mathematical operations required by the first simulation."
+      ]
+    },
+    {
+      "id": "ASC-SCI-F2",
+      "title": "Time evolution and dynamical systems",
+      "status": "PLANNED",
+      "depends_on": [
+        "ASC-SCI-F1"
+      ],
+      "deliverables": [
+        "Introduce typed initial-value models, bounded ODE integration, adaptive time steps, events, trajectories and parameter studies.",
+        "Evaluate suitable SciPy or separate Julia/SciML profiles; verify analytic references, stability, convergence and relevant invariants."
+      ],
+      "exit": [
+        "Actual computed time histories and independent error evidence on a supported Linux build."
+      ]
+    },
+    {
+      "id": "ASC-SCI-S1",
+      "title": "First verified physical simulation",
+      "status": "PLANNED",
+      "depends_on": [
+        "ASC-SCI-F1",
+        "ASC-SCI-F2"
+      ],
+      "deliverables": [
+        "Implement a small time-dependent heat diffusion benchmark, initially constant-property 1D conduction with explicit geometry, units, coefficients and initial/boundary conditions.",
+        "Use an independently reviewed discretization/backend; compare analytic or manufactured solution, refine spatial and temporal grids separately, and evaluate error and energy balance where applicable.",
+        "Preserve computed time-indexed fields, coordinates and numerical evidence, including failure/nonconvergence."
+      ],
+      "exit": [
+        "Applicable mathematical prerequisites and simulation profile accepted; reproducible solved fields and convergence evidence."
+      ]
+    },
+    {
+      "id": "ASC-SCI-S2",
+      "title": "Spatial PDE and finite element modeling",
+      "status": "PLANNED",
+      "depends_on": [
+        "ASC-SCI-S1"
+      ],
+      "deliverables": [
+        "Evaluate existing asc-native-dolfinx and full native solver/mesh dependency closure. Reuse appropriate finite element, finite volume or other mature methods.",
+        "Support geometry, mesh/topology, material laws, boundary/initial conditions, discretization and diagnostics in 1D, 2D and 3D; add stationary, transient and frequency-domain models with applicable evidence."
+      ],
+      "exit": [
+        "Independent spatial/time refinement, residual, convergence, units and physical-balance checks on public benchmarks."
+      ]
+    },
+    {
+      "id": "ASC-SCI-S3",
+      "title": "Coupled multiphysics and scientific exploration",
+      "status": "PLANNED",
+      "depends_on": [
+        "ASC-SCI-S2"
+      ],
+      "deliverables": [
+        "Extend to independently verified coupled material, thermal, mechanical, electromagnetic and other applicable models through benign public benchmarks.",
+        "Add parameter sweeps, uncertainty, sensitivity, field visualization, adaptive refinement, checkpoint/restart and separately reviewed parallel/accelerator profiles where justified.",
+        "Separate established models and hypotheses, preserving applicability, calibration and limits."
+      ],
+      "exit": [
+        "Reproducible coupled modeling in explicitly supported domains; no blanket COMSOL equivalence or physics certification."
+      ]
+    }
+  ],
+  "simulation_data": {
+    "model": "Versioned spatiotemporal state S(x,y,z,t;theta), scalar/vector/tensor fields and independent parameter axes",
+    "requirements": [
+      "Explicit geometry/mesh, coordinates, units, material model and applicability",
+      "Initial/boundary conditions, solver/discretization identity, tolerances and adaptive step history",
+      "Time-indexed field arrays and parameter cases with dimensions, axes, dtype, units, missing data semantics, chunking and hashes",
+      "Actual model inputs, diagnostics, independent check receipts, provenance, restart lineage and output artifact references",
+      "Controlled local artifact storage; private or restricted data excluded from public archive"
+    ]
+  },
+  "resource_profiles": {
+    "existing_small_worker": "Preserve current narrow exact-worker limits and acceptance.",
+    "future": "Separately reviewed bounded numerical and simulation profiles with justified deadlines, memory/CPU/storage quotas, controlled native libraries and scratch/artifact paths, cancellation, checkpoint/restart, network/filesystem restrictions and optional reviewed parallelism.",
+    "status": "PROPOSED_ONLY"
+  },
+  "production_enabled": false,
+  "simulation_implemented": false,
+  "authority": "NOT_INFERRED_FROM_ROADMAP"
+}

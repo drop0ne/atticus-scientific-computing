@@ -10,3 +10,5 @@
 8. Use bounded resources, allowlisted tools, explicit units and precision; no arbitrary execution of model-generated expressions or network access by default.
 9. Do not elevate experimental functions to trusted status without documented verification and explicit promotion criteria. Unsupported checks must return UNKNOWN or NOT_APPLICABLE rather than silently passing.
 10. A resume report is a state observation, not authority to perform the next task.
+
+11. Follow the operator's Linux-first, foundation-first [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [machine-readable plan](state/scientific_roadmap.json). Verify Debian separately from Ubuntu CI; maintain Windows compatibility without blocking independent authorized Linux scientific work. Preserve platform-specific evidence and gates. Reuse established solvers and establish applicable mathematical/numerical and execution prerequisites before simulation. No production, data or dependency approval is implied.

@@ -233,6 +233,31 @@ def validate(root=ROOT):
     if d.get("workspace_construction_registry") != "state/workspace_construction.json":
         raise ValueError("Missing workspace construction registry")
     construction = load("workspace_construction.json", root)
+    roadmap = load("scientific_roadmap.json", root)
+    if (d.get("scientific_roadmap_registry") != "state/scientific_roadmap.json"
+            or d.get("scientific_platform_priority") != "LINUX_FIRST"
+            or roadmap.get("id") != "ASC-SCI-ROADMAP-001"
+            or roadmap.get("status") != "ADOPTED_DIRECTION_NOT_IMPLEMENTATION"
+            or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
+            or roadmap.get("production_enabled") is not False
+            or roadmap.get("simulation_implemented") is not False
+            or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
+            or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
+            or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
+            or roadmap["platforms"]["windows_admission"] != "HOLD"
+            or roadmap["scheduling"]["default_next"] != d["next_work_packet"]
+            or roadmap["scheduling"]["foundation_before_simulation"] is not True):
+        raise ValueError("Scientific roadmap boundary mismatch")
+    stage_ids = [s["id"] for s in roadmap["stages"]]
+    if (stage_ids != ["ASC-SCI-F0", "ASC-SCI-F1", "ASC-SCI-F2", "ASC-SCI-S1", "ASC-SCI-S2", "ASC-SCI-S3"]
+            or roadmap["stages"][0]["status"] != "IN_PROGRESS"
+            or any(s["status"] != "PLANNED" for s in roadmap["stages"][1:])):
+        raise ValueError("Unexpected roadmap implementation claim")
+    prior_stages = set()
+    for stage in roadmap["stages"]:
+        if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:
+            raise ValueError("Invalid roadmap dependency or missing acceptance")
+        prior_stages.add(stage["id"])
     candidate = construction.get("windows_default_deny_profile", {})
     if (candidate.get("profile") != "windows-default-deny" or candidate.get("packet") != "ASC-WP-006A"
             or candidate.get("admission") != "HOLD"

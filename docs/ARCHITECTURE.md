@@ -21,3 +21,7 @@ ADR-002: Git is authoritative for implementation; documentation follows immutabl
 ADR-003: experimental and established reference models remain separate. A conflicting hypothesis may be evaluated and explicitly classified; it must not be certified as established physics.
 ADR-004: Apache-2.0 project; dependency approval is component-specific. No upstream code copied in this foundation.
 ADR-005: Best-fit languages with independent profiles and a language-neutral execution contract; see [BACKEND_CONTRACT.md](BACKEND_CONTRACT.md).
+
+## ADR-006 — Linux-first foundation-to-multiphysics direction (adopted 2026-12-08)
+
+Primary Linux, preferred Debian deployment target subject to separate native verification, Ubuntu CI and independently maintained Windows compatibility. Linux scientific advancement is independent of Windows admission while all applicable platform and production gates remain intact. The [scientific roadmap](SCIENTIFIC_ROADMAP.md) sequences exact and numerical foundations, time evolution, heat diffusion, spatial PDE/finite elements and coupled multiphysics. Use established solvers with reviewed native dependencies. Preserve the narrow exact worker and develop separate bounded simulation profiles and artifact-backed spatiotemporal field results. COMSOL-class functionality is a long-term ambition, not present equivalence.
