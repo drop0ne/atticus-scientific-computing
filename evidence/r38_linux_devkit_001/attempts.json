@@ -1,0 +1,28 @@
+{
+  "schema": "ASC-LINUX-DEVELOPER-PACKAGE-ATTEMPTS-1",
+  "revision": "7012cc263ebfdecca0b1b8062a742dfff79f2d69",
+  "first_attempt": {
+    "interpreter_entry": "uv user-level python3.14 symlink",
+    "disposition": "VIRTUAL_ENVIRONMENT_SETUP_FAILED",
+    "stage": "ensurepip before installation",
+    "log": {
+      "path": "first_attempt.log",
+      "bytes": 2071,
+      "sha256": "03fbc8b361e2fbca60d7147c8be8cfedec97bbfd22d89a72dc1008575440bc52"
+    }
+  },
+  "reproduction": {
+    "error": "copied venv executable looked under /install/lib/python3.14 and could not import encodings",
+    "observation": "same exception reproduced with copied interpreters under both ordinary temporary and workspace directories"
+  },
+  "second_attempt": {
+    "interpreter_entry": "resolved CPython 3.14.10 executable",
+    "status": "PASS",
+    "receipt": {
+      "path": "qualification.json",
+      "bytes": 127374,
+      "sha256": "fb445221714d8a8984ed246d45ad80cc27ea7f887d01c87599117b8b355b243e"
+    }
+  },
+  "scientific_cycle": "separate successful measurement at the same source revision"
+}
