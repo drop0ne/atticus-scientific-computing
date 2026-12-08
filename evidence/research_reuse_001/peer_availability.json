@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "packet": "ASC-WP-006A-PEER-EVIDENCE",
+  "date": "2026-12-08",
+  "checkpoint_examined": "ASC-CP-20261208-R30",
+  "revision": "33d89144d9733b798cb8f13e11132c0cf7340346",
+  "procedure": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+  "probe_source": "asc/dev_windows_peer_topology.py",
+  "probe_source_git_blob": "85d11324802a7d519fbc665c1a5c5866dffcfcb5",
+  "workspace_observation": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "CPython 3.14.10",
+    "socket_AF_HYPERV_available": false,
+    "offline_fixture_selected": false,
+    "authorized_offline_pair_access": "UNAVAILABLE_IN_THIS_WORKSPACE",
+    "external_lab_existence": "UNKNOWN"
+  },
+  "local_read_only_probes": [
+    {
+      "command": "python -B -m asc.dev_windows_peer_topology --side host",
+      "exit_code": 0,
+      "observation": {"checks": {}, "reason": "WINDOWS_X64_REQUIRED", "status": "NOT_RUN"}
+    },
+    {
+      "command": "python -B -m asc.dev_windows_peer_topology --side guest",
+      "exit_code": 0,
+      "observation": {"checks": {}, "reason": "WINDOWS_X64_REQUIRED", "status": "NOT_RUN"}
+    }
+  ],
+  "scope": "Both commands ran on the local Linux executor. Platform selection returned before native topology inspection. The available execution environments and R30 project records supplied no authorized offline host and guest consoles.",
+  "packets_sent_by_preflight": 0,
+  "routed_cells": {
+    "ipv4_unicast_tcp": "NOT_RUN",
+    "ipv4_unicast_udp": "NOT_RUN",
+    "ipv6_unicast_tcp": "NOT_RUN",
+    "ipv6_unicast_udp": "NOT_RUN",
+    "mapped_unicast_tcp": "NOT_RUN",
+    "mapped_unicast_udp": "NOT_RUN"
+  },
+  "independent_routed_repeat": "NOT_RUN",
+  "routed_receipts": [],
+  "windows_default_deny_admission": "HOLD",
+  "ordinary_windows_default_deny_execution": "PROFILE_NOT_ADMITTED",
+  "next_prerequisite": "Provide the authorized disposable Windows Hyper-V host and guest at local consoles with the same reviewed revision and pinned x64 runtime. Verify native topology on both sides and the intended Windows build, complete the six routed cells and an independently prepared repeat, then replay both sets of original receipts before a separate scoped admission decision."
+}
