@@ -103,7 +103,7 @@ def _worker_fields(receipt, request, elapsed, kernel, sources):
               for k in ("user_cpu_s", "system_cpu_s")), "invalid worker CPU measurement")
 
 
-def _replay_sample(sample, cases, kernel, sources):
+def _replay_sample(sample, cases, kernel, sources, used_receipts):
     _shape(sample, "workflow repeat steps output reference_output expected workflow_verified baseline_verified timing_ns",
            "sample fields")
     name, steps = sample["workflow"], sample["steps"]
@@ -130,7 +130,10 @@ def _replay_sample(sample, cases, kernel, sources):
         _need(wire == make_request(capability, arguments, request_id=request_id, policy="standard"),
               "noncanonical request bytes, policy or workflow step identifier")
         receipt = step["receipt"]
-        _need(step["receipt_sha256"] == _sha(_canonical(receipt)), "canonical SDK receipt digest")
+        digest = _sha(_canonical(receipt))
+        _need(step["receipt_sha256"] == digest, "canonical SDK receipt digest")
+        _need(digest not in used_receipts, "same measured SDK receipt counted as a second execution")
+        used_receipts.add(digest)
         audit = verify_result(wire, receipt)
         _equal(step["audit"], audit, "saved SDK audit disagrees with independent verification")
         _need(audit["byte_binding"] == "MATCH" and audit["execution_authenticity"] == "UNKNOWN",
@@ -193,6 +196,7 @@ def verify_report(report, *, expected_revision=None):
               "workflow repetition count or coverage")
         required = {(name, repeat) for name in cases.WORKFLOWS for repeat in range(1, repeats + 1)}
         sources = _source_hashes(WORKER_SOURCES)
+        used_receipts = set()
         for index, sample in enumerate(samples, 1):
             try:
                 _need(type(sample) is dict and type(sample.get("workflow")) is str
@@ -200,7 +204,7 @@ def verify_report(report, *, expected_revision=None):
                 key = sample["workflow"], sample["repeat"]
                 _need(key in required, "duplicate or unrecognized workflow repetition")
                 required.remove(key)
-                _replay_sample(sample, cases, platform["kernel"], sources)
+                _replay_sample(sample, cases, platform["kernel"], sources, used_receipts)
             except (ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError, IndexError) as exc:
                 errors.append(f"sample {index}: {exc}")
         if required:

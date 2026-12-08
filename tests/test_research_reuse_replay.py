@@ -120,6 +120,24 @@ class ReuseReplayTests(unittest.TestCase):
         report["samples"][0]["steps"].pop()
         self.assertEqual(replay.verify_report(report)["status"], "INVALID")
 
+    def test_duplicate_measurements_cannot_be_relabelled_as_independent_repeats(self):
+        report = deepcopy(self.report)
+        report["repeats"] = 2
+        second = deepcopy(report["samples"])
+        for sample in second:
+            sample["repeat"] = 2
+        report["samples"].extend(second)
+        invalid = replay.verify_report(report)
+        self.assertEqual(invalid["status"], "INVALID")
+        self.assertTrue(any("second execution" in e for e in invalid["errors"]))
+        # A repeat may legitimately reuse request bytes and PIDs while supplying
+        # a different measured receipt for every step.
+        for sample in second:
+            for step in sample["steps"]:
+                step["receipt"]["usage"]["wall_ns"] += 1
+                step["receipt_sha256"] = _digest(step["receipt"])
+        self.assertEqual(replay.verify_report(report)["status"], "VERIFIED")
+
     def test_scope_source_metrics_and_baseline_falsifications(self):
         for path, value in ((("scientific_checks", "execution_authenticity"), "PASS"),
                             (("holds", "production_enabled"), 0), (("repeats",), True), (("catalog",), []),
