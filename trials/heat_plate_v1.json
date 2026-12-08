@@ -1,0 +1,27 @@
+{
+  "id": "ASC-S2-PLATE-1",
+  "geometry": {"length_x_m": 1.0, "length_y_m": 0.5, "thickness_m": 0.025},
+  "material": {"density_kg_m3": 2500.0, "specific_heat_J_kg_K": 400.0, "conductivity_W_m_K": 100.0},
+  "boundary_temperature_K": 293.15,
+  "initial_excess_amplitude_K": 10.0,
+  "initial_mode_xy": [1, 1],
+  "out_of_plane_faces": "INSULATED",
+  "volumetric_source_W_m3": 0.0,
+  "field_location": "NODES_INCLUDING_DIRICHLET_EDGES",
+  "axis_order": ["time", "y", "x"],
+  "linearization": "C_ORDER_X_FASTEST",
+  "method": "FIVE_POINT_DIRICHLET_CRANK_NICOLSON_SUPERLU",
+  "observation_times_s": [0.0, 125.0, 250.0],
+  "operations": {
+    "plate_space_1": {"intervals_xy": [4, 6], "steps": 256, "max_error_K": 0.16},
+    "plate_space_2": {"intervals_xy": [8, 12], "steps": 256, "max_error_K": 0.04},
+    "plate_space_3": {"intervals_xy": [16, 24], "steps": 256, "max_error_K": 0.010},
+    "plate_time_1": {"intervals_xy": [16, 24], "steps": 8, "max_error_K": 0.015},
+    "plate_time_2": {"intervals_xy": [16, 24], "steps": 16, "max_error_K": 0.00375},
+    "plate_time_3": {"intervals_xy": [16, 24], "steps": 32, "max_error_K": 0.00094}
+  },
+  "limits": {"order_interval": [1.85, 2.15], "space_study_time_error_fraction": 0.01,
+    "initial_error_K": 3e-13, "fully_discrete_error_K": 5e-11, "face_power_error_W": 2e-8,
+    "face_heat_error_J": 2e-6, "energy_error_J": 2e-6, "interval_balance_J": 3e-6,
+    "space_study_continuum_face_fraction": [0.17, 0.045, 0.012]}
+}
