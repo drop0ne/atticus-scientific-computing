@@ -125,3 +125,7 @@ Review of the archived run found that its arithmetic verdict could survive chang
 ## 2026-12-07 — R27 general exact linear systems
 
 Extended rational elimination and independent minor checks to rectangular and singular systems with one right-hand side. The exact result returns a canonical affine family, a unique solution or a rank-certified inconsistency. The existing invertible multi-column solve retains its contract. An independent small-system benchmark covers 432 unique, 97 affine and 200 inconsistent cases. A separate 128-case locked SymPy trial covers all 16 supported shapes. [Function reference](MATRICES.md) · [Benchmark](../tests/test_general_solve_benchmark.py)
+
+Two dedicated Windows audit attempts on the R26 merge missed the TCP 5157 record while matching UDP. The dedicated known-control reader now tries the identical selector up to five times within a total six seconds of scheduled waiting. A regression checks fixed time bounds and a persistent miss. A separate readback corrected 20 UTC nanosecond fields in three archived R26 snapshots, each by at most 200 ns. Replaying the corrected integers preserved the existing verdicts. [Calibration evidence and limits](WINDOWS_NETWORK_CALIBRATION.md)
+
+Verified the supervised affine example at code revision `eb5fec2fecb91189bd9d34f0e35677bfe29f74d2`. The offline checker rejected a receipt with its nullspace basis removed while the input digest still matched. [Reproducible receipt](../evidence/construction_001/rectangular_linear_solve.json)

@@ -154,7 +154,7 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R26",
+  "checkpoint": "ASC-CP-20261207-R27",
   "next_action": "Apply the reviewed, temporary, executable-specific TCP/UDP block to an actual staged arithmetic worker in a separately labeled controlled trial. Verify its mathematical result, filter-specific 5157 evidence for each flow and cleanup. Keep unforced AppContainer and broader Windows admission separate.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
@@ -331,7 +331,12 @@
       ],
       "benchmark": "tests/test_general_solve_benchmark.py",
       "locked_trial": "trials/matrix_general_reference.py",
-      "production_enabled": false
+      "production_enabled": false,
+      "verified_example": {
+        "head": "eb5fec2fecb91189bd9d34f0e35677bfe29f74d2",
+        "path": "evidence/construction_001/rectangular_linear_solve.json",
+        "sha256_lf": "9d038017270825b9f872117ab5ccaf6ab937d1ed567c008e4b20d99709bbc536"
+      }
     }
   },
   "local_interface": {
@@ -424,6 +429,30 @@
       ],
       "filter_removal": "VERIFIED",
       "general_windows_dispatch": false
+    },
+    "native_integer_readback": {
+      "path": "evidence/construction_001/windows_native_integer_readback.json",
+      "sha256_lf": "aa66409df5e64b4532745b68c320be8e0317a8f06b8c7ea17b9a2270d6c1188d",
+      "originals_preserved": true
+    },
+    "r26_postmerge": {
+      "path": "evidence/construction_001/windows_r26_postmerge_calibration.json",
+      "sha256_lf": "687861e1f09552a654671ac618f465fe602e58999553f61653b6f5b025a09cfd",
+      "main": "354d32073bc005cb2f11111182b908de019149f3",
+      "workflow_run": 47990214694,
+      "jobs": [
+        147220380044,
+        147221184050
+      ],
+      "status": "HOLD"
+    },
+    "dedicated_5157_readback": {
+      "scope": "Known blocked control in dedicated failure-audit trial",
+      "max_queries_per_flow": 5,
+      "scheduled_wait_seconds_total": 6,
+      "selector": "Same worker PID, executable, IPv4 tuple, filter ID and closed UTC interval for all queries",
+      "positive_criterion": "Both control flows require their own exact 5157 record",
+      "unforced_worker_admission": "HOLD"
     }
   }
 }

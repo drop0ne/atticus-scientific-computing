@@ -71,7 +71,8 @@ class LocalInterfaceTests(unittest.TestCase):
     def test_archived_results_replay_without_a_worker(self):
         state = json.loads((ROOT / "state/workspace_construction.json").read_text(encoding="utf-8"))
         integral = state["exact_kernel_expansion"]["normalized_antiderivative"]["verified_example"]
-        for pin in (state["local_interface"]["verified_example"], integral):
+        systems = state["exact_kernel_expansion"]["general_linear_systems"]["verified_example"]
+        for pin in (state["local_interface"]["verified_example"], integral, systems):
             with self.subTest(path=pin["path"]):
                 raw = (ROOT / pin["path"]).read_text(encoding="utf-8")
                 self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), pin["sha256_lf"])
@@ -86,6 +87,11 @@ class LocalInterfaceTests(unittest.TestCase):
                         failed = verify_result(payload, altered)
                         self.assertEqual(failed, sample["changed_constant_offline_check"])
                         self.assertEqual((failed["byte_binding"], failed["mathematical"]), ("MATCH", "FAIL"))
+                    if pin == systems:
+                        altered = copy.deepcopy(sample["receipt"])
+                        altered["output"]["nullspace_basis"] = []
+                        self.assertEqual(verify_result(payload, altered), sample["omitted_basis_check"])
+                        self.assertEqual(sample["omitted_basis_check"]["mathematical"], "FAIL")
                 self.assertEqual(audit, sample["offline_mathematical_check"])
                 self.assertEqual(audit["mathematical"], "PASS")
                 self.assertEqual(sample["receipt"]["output"], sample["independent_expected"])

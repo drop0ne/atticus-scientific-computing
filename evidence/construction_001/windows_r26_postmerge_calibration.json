@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "scope": "R26 post-merge verification",
+  "trials": [
+    {
+      "arithmetic_result": {
+        "denominator": "6",
+        "numerator": "1",
+        "type": "rational"
+      },
+      "assessment": {
+        "errors": [],
+        "flows": {
+          "tcp": {
+            "audit_event": "NOT_OBSERVED",
+            "control_known_block_verified": true,
+            "control_provider": "NOT_OBSERVED",
+            "filter_origin": null,
+            "unforced_native": "HOLD_PENDING_EXPLICIT_DENIAL",
+            "verdict": "HOLD_PENDING_EXPLICIT_DENIAL"
+          },
+          "udp": {
+            "audit_event": "NOT_OBSERVED",
+            "control_known_block_verified": true,
+            "control_provider": "MATCHED",
+            "filter_origin": null,
+            "unforced_native": "HOLD_PENDING_EXPLICIT_DENIAL",
+            "verdict": "HOLD_PENDING_EXPLICIT_DENIAL"
+          }
+        },
+        "general_network_enforcement": "HOLD",
+        "restoration": {
+          "broker_effective_audit_bits_restored": true,
+          "raw_system_flags_equal": true,
+          "system_audit_bits_restored": true
+        },
+        "status": "RECORDED"
+      },
+      "audit_restoration": true,
+      "blocked": {
+        "end_utc_ns": 1796705736907128900,
+        "exit_code": 0,
+        "is_appcontainer": false,
+        "job_active_after": 0,
+        "job_controls": {
+          "active_process_limit": 1,
+          "assignment_verified": true,
+          "breakaway_allowed": false,
+          "job_memory_limit_bytes": 134217728,
+          "kill_on_job_close": true,
+          "process_memory_limit_bytes": 134217728
+        },
+        "pid": 9960,
+        "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+        "start_utc_ns": 1796705736819855300,
+        "tcp": {
+          "dest_port": 59924,
+          "filter_id": 75450,
+          "known_block_observed": true,
+          "observed": false,
+          "outcome": "WINSOCK_ERROR",
+          "phase": "CONNECT",
+          "source_port": 59926,
+          "telemetry": {
+            "read_only": true,
+            "security_5157": {
+              "matched_filter_id": null,
+              "native_error": null,
+              "status": "NOT_OBSERVED"
+            },
+            "wfp": {
+              "event_type": null,
+              "matched_filter_id": null,
+              "native_error": null,
+              "status": "NOT_OBSERVED"
+            }
+          },
+          "telemetry_verified": false,
+          "winerror": 10013
+        },
+        "udp": {
+          "dest_port": 50207,
+          "filter_id": 75451,
+          "known_block_observed": true,
+          "observed": false,
+          "outcome": "SENT",
+          "phase": "SEND",
+          "source_port": 50209,
+          "telemetry": {
+            "read_only": true,
+            "security_5157": {
+              "matched_filter_id": 75451,
+              "native_error": null,
+              "status": "MATCHED"
+            },
+            "wfp": {
+              "event_type": null,
+              "matched_filter_id": null,
+              "native_error": null,
+              "status": "NOT_OBSERVED"
+            }
+          },
+          "telemetry_verified": true,
+          "winerror": null
+        },
+        "worker_reaped": true
+      },
+      "checkout_revision": "354d32073bc005cb2f11111182b908de019149f3",
+      "criterion_status": "FAIL",
+      "failed_checks": [
+        "tcp deliberate block lacked an exact Security 5157 calibration match"
+      ],
+      "hosted_report_line_sha256": "595bbdba7ed486614ff6168f5697ac5b084914bf0b20df87cc3c46ecd7281bea",
+      "job": 147220380044
+    },
+    {
+      "arithmetic_result": {
+        "denominator": "6",
+        "numerator": "1",
+        "type": "rational"
+      },
+      "assessment": {
+        "errors": [],
+        "flows": {
+          "tcp": {
+            "audit_event": "NOT_OBSERVED",
+            "control_known_block_verified": true,
+            "control_provider": "NOT_OBSERVED",
+            "filter_origin": null,
+            "unforced_native": "HOLD_PENDING_EXPLICIT_DENIAL",
+            "verdict": "HOLD_PENDING_EXPLICIT_DENIAL"
+          },
+          "udp": {
+            "audit_event": "NOT_OBSERVED",
+            "control_known_block_verified": true,
+            "control_provider": "MATCHED",
+            "filter_origin": null,
+            "unforced_native": "HOLD_PENDING_EXPLICIT_DENIAL",
+            "verdict": "HOLD_PENDING_EXPLICIT_DENIAL"
+          }
+        },
+        "general_network_enforcement": "HOLD",
+        "restoration": {
+          "broker_effective_audit_bits_restored": true,
+          "raw_system_flags_equal": true,
+          "system_audit_bits_restored": true
+        },
+        "status": "RECORDED"
+      },
+      "audit_restoration": true,
+      "blocked": {
+        "end_utc_ns": 1796705858346092600,
+        "exit_code": 0,
+        "is_appcontainer": false,
+        "job_active_after": 0,
+        "job_controls": {
+          "active_process_limit": 1,
+          "assignment_verified": true,
+          "breakaway_allowed": false,
+          "job_memory_limit_bytes": 134217728,
+          "kill_on_job_close": true,
+          "process_memory_limit_bytes": 134217728
+        },
+        "pid": 9468,
+        "program_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+        "start_utc_ns": 1796705858215673300,
+        "tcp": {
+          "dest_port": 50015,
+          "filter_id": 75450,
+          "known_block_observed": true,
+          "observed": false,
+          "outcome": "WINSOCK_ERROR",
+          "phase": "CONNECT",
+          "source_port": 50017,
+          "telemetry": {
+            "read_only": true,
+            "security_5157": {
+              "matched_filter_id": null,
+              "native_error": null,
+              "status": "NOT_OBSERVED"
+            },
+            "wfp": {
+              "event_type": null,
+              "matched_filter_id": null,
+              "native_error": null,
+              "status": "NOT_OBSERVED"
+            }
+          },
+          "telemetry_verified": false,
+          "winerror": 10013
+        },
+        "udp": {
+          "dest_port": 50030,
+          "filter_id": 75451,
+          "known_block_observed": true,
+          "observed": false,
+          "outcome": "SENT",
+          "phase": "SEND",
+          "source_port": 50032,
+          "telemetry": {
+            "read_only": true,
+            "security_5157": {
+              "matched_filter_id": 75451,
+              "native_error": null,
+              "status": "MATCHED"
+            },
+            "wfp": {
+              "event_type": null,
+              "matched_filter_id": null,
+              "native_error": null,
+              "status": "NOT_OBSERVED"
+            }
+          },
+          "telemetry_verified": true,
+          "winerror": null
+        },
+        "worker_reaped": true
+      },
+      "checkout_revision": "354d32073bc005cb2f11111182b908de019149f3",
+      "criterion_status": "FAIL",
+      "failed_checks": [
+        "tcp deliberate block lacked an exact Security 5157 calibration match"
+      ],
+      "hosted_report_line_sha256": "fb85c4f4ebe044181f2d65fd4ab9b4014de0ff51ba9b9486d2a8f49a311c146f",
+      "job": 147221184050
+    }
+  ],
+  "workflow_run": 47990214694
+}

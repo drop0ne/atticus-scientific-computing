@@ -183,7 +183,7 @@ def _known_drops(flow):
     return unseen and (endpoint_denied or attempted and matching_sensor), unseen and attempted and matching_sensor
 
 
-def run_block_control(*, disposable_runner=False):
+def run_block_control(*, disposable_runner=False, wait_for_audit=False):
     """Measure one known WFP block on an explicitly chosen disposable Windows runner."""
     row = {"scope": "DISPOSABLE_WINDOWS_KNOWN_BLOCK", "status": "UNAVAILABLE", "code": "UNSUPPORTED_PLATFORM",
            "identity": {}, "phases": {}, "filter_control": {}, "cleanup_completed": False}
@@ -224,7 +224,8 @@ def run_block_control(*, disposable_runner=False):
                         if flow["source_port"] is not None:
                             flow["telemetry"] = observe_calibration_drop(
                                 stage.executable, blocked["pid"], protocol, flow["source_port"], flow["dest_port"],
-                                blocked["start_utc_ns"], blocked["end_utc_ns"], filter_id)
+                                blocked["start_utc_ns"], blocked["end_utc_ns"], filter_id,
+                                wait_for_audit=wait_for_audit)
             except ControlFilterError as error:
                 row["filter_error"] = {"operation": error.operation, "native_error": error.native_error}
                 row.update(code=error.operation, native_error=error.native_error)

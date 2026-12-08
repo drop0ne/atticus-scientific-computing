@@ -86,3 +86,5 @@ print(verify_result(request, sample["receipt"]))
 ## General linear systems
 
 Use `math.matrix.solve_general` with a rectangular or square matrix A and one right-hand-side column b. Discovery describes the `linear_solution` result type. A result can report UNIQUE, AFFINE or INCONSISTENT, with independently checked ranks. For a consistent system, read the particular solution and add arbitrary rational multiples of the supplied nullspace basis. For an invertible square matrix and multiple right-hand sides, use `math.matrix.solve`. [Exact matrix domains and examples](MATRICES.md)
+
+The [general linear-system receipt](../evidence/construction_001/rectangular_linear_solve.json) contains the exact request bytes, supervised Linux output and independent replay. Its altered result omits a basis vector and fails the mathematical check with the original input digest intact.

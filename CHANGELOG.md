@@ -43,3 +43,4 @@
 - Add exact normalized integration of bounded rational polynomials, a coefficient-level verifier, Linux CLI/SDK execution and an independent deterministic benchmark.
 - Add disposable Windows loopback blocking controls, filter-removal checks and separate receipts for the ordinary control and the confined arithmetic worker.
 - Solve rectangular and singular rational systems with explicit unique, affine and inconsistent results, verified nullspace bases and an independent 128-case SymPy comparison.
+- Preserve both R26 Windows post-merge audit failures and the integer-precision corrections. Retry the dedicated control’s exact event query within a bounded interval.
