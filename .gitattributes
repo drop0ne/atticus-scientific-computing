@@ -29,3 +29,4 @@ trials/nonseparable_heat_v1.json text eol=lf
 trials/gaussian_copula_v1.json text eol=lf
 evidence/nonseparable_heat_001_gate/* -text
 evidence/r38_platform_availability/* -text
+evidence/gaussian_copula_001_gate/* -text

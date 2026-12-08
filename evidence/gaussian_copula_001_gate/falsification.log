@@ -1,0 +1,12 @@
+test_all_three_correlations_and_registered_bounds (tests.test_gaussian_copula.GaussianCopulaTests.test_all_three_correlations_and_registered_bounds) ... ok
+test_joint_counts_must_match_actual_pairs (tests.test_gaussian_copula.GaussianCopulaTests.test_joint_counts_must_match_actual_pairs) ... ok
+test_marginal_axis_and_payload_completeness (tests.test_gaussian_copula.GaussianCopulaTests.test_marginal_axis_and_payload_completeness) ... ok
+test_reordered_full_pairs_preserve_joint_empirical_distribution (tests.test_gaussian_copula.GaussianCopulaTests.test_reordered_full_pairs_preserve_joint_empirical_distribution) ... ok
+test_shuffled_marginal_preserves_empirical_cdf_exactly (tests.test_gaussian_copula.GaussianCopulaTests.test_shuffled_marginal_preserves_empirical_cdf_exactly) ... ok
+test_wrong_correlation_sign_with_original_labels_and_source_stream (tests.test_gaussian_copula.GaussianCopulaTests.test_wrong_correlation_sign_with_original_labels_and_source_stream) ... ok
+test_wrong_spawn_path_and_restart (tests.test_gaussian_copula.GaussianCopulaTests.test_wrong_spawn_path_and_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.055s
+
+OK

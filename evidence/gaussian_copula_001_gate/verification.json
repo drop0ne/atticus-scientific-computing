@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "family_alpha": 0.01,
+  "comparisons": 12,
+  "cases": {
+    "copula_negative": {
+      "status": "PASS",
+      "operation": "copula_negative",
+      "rho": -0.75,
+      "sample_pairs": 512,
+      "result_bytes": 43925,
+      "marginal_dkw": [
+        0.06021909538771919,
+        0.07182954720848045
+      ],
+      "quadrant_probability": 0.11328125,
+      "quadrant_reference": 0.11502672808130793,
+      "concordance_probability": 0.21875,
+      "concordance_reference": 0.23005345616261585,
+      "kendall_tau_reference": -0.5398930876747683,
+      "marginal_and_quadrant_limit": 0.08718259403948223,
+      "disjoint_concordance_limit": 0.12329480689350351
+    },
+    "copula_independent": {
+      "status": "PASS",
+      "operation": "copula_independent",
+      "rho": 0.0,
+      "sample_pairs": 512,
+      "result_bytes": 43886,
+      "marginal_dkw": [
+        0.0545018416694798,
+        0.03659379163966481
+      ],
+      "quadrant_probability": 0.2109375,
+      "quadrant_reference": 0.25,
+      "concordance_probability": 0.48828125,
+      "concordance_reference": 0.5,
+      "kendall_tau_reference": 0.0,
+      "marginal_and_quadrant_limit": 0.08718259403948223,
+      "disjoint_concordance_limit": 0.12329480689350351
+    },
+    "copula_positive": {
+      "status": "PASS",
+      "operation": "copula_positive",
+      "rho": 0.75,
+      "sample_pairs": 512,
+      "result_bytes": 43895,
+      "marginal_dkw": [
+        0.050481547354155776,
+        0.0418027247146342
+      ],
+      "quadrant_probability": 0.400390625,
+      "quadrant_reference": 0.384973271918692,
+      "concordance_probability": 0.73828125,
+      "concordance_reference": 0.769946543837384,
+      "kendall_tau_reference": 0.5398930876747681,
+      "marginal_and_quadrant_limit": 0.08718259403948223,
+      "disjoint_concordance_limit": 0.12329480689350351
+    }
+  },
+  "empirical_validation": "NOT_APPLICABLE"
+}
