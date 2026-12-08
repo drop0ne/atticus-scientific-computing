@@ -58,7 +58,7 @@ def measure_pair():
     observed_pid = None
     stopped = threading.Event()
     snapshots = []
-    ack_offset = None
+    launch_offset = ack_offset = None
 
     def sample():
         while not stopped.is_set() and len(snapshots) < MAX_SAMPLES:
@@ -69,7 +69,8 @@ def measure_pair():
             stopped.wait(0.025)
 
     def launched(pid):
-        nonlocal observed_pid
+        nonlocal observed_pid, launch_offset
+        launch_offset = time.monotonic_ns() - start
         observed_pid = pid
 
     def acknowledged():
@@ -93,16 +94,16 @@ def measure_pair():
     start = time.monotonic_ns()
     fresh = dev_worker.run_trusted(PAYLOAD)
     recovery_elapsed = time.monotonic_ns() - start
-    return {"cancelled": cancelled, "acknowledged": ack, "requested": requested, "ack_elapsed_ns": ack_offset,
+    return {"cancelled": cancelled, "launch_elapsed_ns": launch_offset, "acknowledged": ack, "requested": requested, "ack_elapsed_ns": ack_offset,
             "cancel_elapsed_ns": elapsed, "pre_ack_samples": snapshots, "cancel_cleanup": cleanup,
             "recovery": fresh, "recovery_elapsed_ns": recovery_elapsed,
             "recovery_cleanup": cleanup_observations(fresh["usage"]["worker_pid"])}
 
 
-def check_samples(rows, ack_elapsed):
+def check_samples(rows, launched, ack_elapsed):
     """Verify that ordered observations precede acknowledgement and use only the public measurement schema."""
     require(type(rows) is list and 0 < len(rows) <= MAX_SAMPLES, "missing or excessive pre-ack samples")
-    previous = 0
+    previous = launched
     for row in rows:
         current = row["elapsed_ns"]
         require(type(current) is int and previous < current <= ack_elapsed, "pre-ack sample timestamp")
@@ -134,8 +135,10 @@ def verify(report, revision):
         c, r = trial["cancelled"], trial["recovery"]
         require(trial["cancel_cleanup"] == clean == trial["recovery_cleanup"]
                 and trial["acknowledged"] is True and trial["requested"] is True
-                and 0 < trial["ack_elapsed_ns"] <= trial["cancel_elapsed_ns"], "acknowledgement or cleanup")
-        check_samples(trial["pre_ack_samples"], trial["ack_elapsed_ns"])
+                and 0 < trial["launch_elapsed_ns"] < trial["ack_elapsed_ns"] <= trial["cancel_elapsed_ns"]
+                and trial["ack_elapsed_ns"] - trial["launch_elapsed_ns"] < 3_000_000_000,
+                "acknowledgement, three-second deadline or cleanup")
+        check_samples(trial["pre_ack_samples"], trial["launch_elapsed_ns"], trial["ack_elapsed_ns"])
         _worker_measurements(r, REQUEST, trial["recovery_elapsed_ns"], report["kernel"], _source_hashes(dev_worker._BASE_SOURCES))
         for row in (c, r):
             require(row["schema_version"] == "ASC-DEV-WORKER-1" and row["scope"] == "TRUSTED_DEVELOPMENT"
