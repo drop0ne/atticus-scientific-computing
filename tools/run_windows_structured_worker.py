@@ -32,6 +32,8 @@ def control_errors(row, payload_size):
     for key in ("peak_process_memory_bytes", "peak_job_memory_bytes"):
         if not 0 < (usage.get(key) or 0) <= row["limits"]["memory_bytes"]:
             errors.append(key)
+    if usage["output_bytes"] != usage.get("stdout_bytes", 0) + usage.get("stderr_bytes", 0):
+        errors.append("aggregate output byte accounting")
     if usage["input_bytes"] != payload_size + 4:
         errors.append("framed input byte count")
     if not (obs.get("positive_before") is True and obs.get("positive_after") is True

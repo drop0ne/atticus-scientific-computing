@@ -27,6 +27,7 @@ CASES = ("add", "multiply", "divide", "gcd", "wide", "division_zero", "overflow"
 _MODES = {"arithmetic": "structured", "wait": "structured-wait",
           "cancel-after-ready": "structured-wait", "flood": "structured-flood"}
 _READY = b"ASC1"
+_read_stdout = jobs._read_output
 
 
 def transport_request(case):
@@ -56,14 +57,15 @@ class _Pipes:
                     owned.enter_context(os.fdopen(write, "wb", buffering=0)))
         self.child_in, self.sender = pair()
         self.reader, self.child_out = pair()
+        self.diagnostics, self.child_err = pair()
         self.sent = 0
         self.thread = None
 
     @contextmanager
     def child_handles(self):
-        """Limit inheritance to the child's two one-way endpoints at creation."""
+        """Limit inheritance to the child's three standard-stream endpoints at creation."""
         import msvcrt
-        handles = [msvcrt.get_osfhandle(f.fileno()) for f in (self.child_in, self.child_out)]
+        handles = [msvcrt.get_osfhandle(f.fileno()) for f in (self.child_in, self.child_out, self.child_err)]
         try:
             for handle in handles:
                 os.set_handle_inheritable(handle, True)
@@ -71,6 +73,7 @@ class _Pipes:
         finally:
             self.child_in.close()
             self.child_out.close()
+            self.child_err.close()
 
     def send(self, payload):
         # An input frame can exceed the pipe capacity. The supervisor stays
@@ -110,10 +113,15 @@ def _positive(listener, marker):
     return True
 
 
-def _startup_summary(data):
+def _startup_summary(data, executable):
     """Publish exception classes, module names and basenames only, never stderr."""
     text = data[:8192].decode("ascii", errors="replace")
     summary = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    warning = f"Failed to find real location of {executable}".encode("utf-8")
+    if data in (warning + b"\r\n", warning + b"\n"):
+        summary["classification"] = "CPYTHON_STAGED_EXECUTABLE_REALPATH_WARNING"
+        return summary
+    summary["classification"] = "UNRECOGNIZED_STDERR"
     classes = re.findall(r"(?:^|\n)([A-Za-z_]{1,48}(?:Error|Warning|Exception)):", text)
     summary["exception_classes"] = classes[:6]
     missing = re.search(r"No module named ['\"]([A-Za-z_][A-Za-z0-9_.]{0,63})['\"]", text)
@@ -130,20 +138,34 @@ def _startup_summary(data):
         ("init_fs_encoding", "FILESYSTEM_ENCODING"), ("encodings module", "ENCODINGS_BOOTSTRAP"),
         ("ModuleNotFoundError", "MODULE_NOT_FOUND"), ("DLL load failed", "DLL_LOAD_FAILED"),
         ("PermissionError", "ACCESS_DENIED"), ("Could not find", "DEPENDENCY_NOT_FOUND"),
-        ("ASC1", "READY_PRESENT_AFTER_DIAGNOSTIC")) if literal in text]
+        ("Failed to find real location of ", "EXECUTABLE_REALPATH_LOOKUP")) if literal in text]
     return summary
 
 
-def _observe(api, proc, native, job, pipes, payload, cancel, start, deadline, row):
-    """Watch the process and both byte directions; stop and reap the job on failure."""
+def _observe(api, proc, native, job, pipes, executable, payload, cancel, start, deadline, row):
+    """Drain separate result and diagnostic streams under one bounded output allowance."""
     import msvcrt
     usage, obs = row["usage"], row["observations"]
-    read_handle = msvcrt.get_osfhandle(pipes.reader.fileno())
+    out_handle = msvcrt.get_osfhandle(pipes.reader.fileno())
+    err_handle = msvcrt.get_osfhandle(pipes.diagnostics.fileno())
     ceiling = row["limits"]["result_bytes"]
-    data = bytearray()
+    data, diagnostic = bytearray(), bytearray()
     failure = None
     peak_job = peak_process = 0
     pipes.send(payload)
+
+    def drain():
+        remaining = ceiling + 1 - len(data) - len(diagnostic)
+        stdout = _read_stdout(pipes.reader, out_handle, native, remaining)
+        data.extend(stdout)
+        stderr = jobs._read_output(pipes.diagnostics, err_handle, native, remaining - len(stdout))
+        diagnostic.extend(stderr)
+        usage["stdout_bytes"], usage["stderr_bytes"] = len(data), len(diagnostic)
+        usage["output_bytes"] = len(data) + len(diagnostic)
+        if data.startswith(_READY):
+            obs["ready"] = True
+        return bool(stdout or stderr)
+
     while True:
         now = time.monotonic_ns()
         if (cancel is not None and cancel.is_set()) or (row["mode"] == "cancel-after-ready" and obs["ready"]):
@@ -152,24 +174,17 @@ def _observe(api, proc, native, job, pipes, payload, cancel, start, deadline, ro
             failure = "DEADLINE_EXCEEDED"
         if failure:
             break
-        chunk = jobs._read_output(pipes.reader, read_handle, native, ceiling + 1 - len(data))
-        data.extend(chunk)
-        usage["output_bytes"] = len(data)
-        if not obs["ready"] and data.startswith(_READY):
-            obs["ready"] = True
-        if len(data) > ceiling:
+        progress = drain()
+        if usage["output_bytes"] > ceiling:
             failure = "OUTPUT_LIMIT_EXCEEDED"
             break
         state = api.WaitForSingleObject(proc.handle, 0)
         if state == 0:
-            if chunk:
+            # A last write can race an empty peek made before signaled exit.
+            if progress:
                 continue
-            # The last write could have raced the empty peek and process exit.
-            tail = jobs._read_output(pipes.reader, read_handle, native, ceiling + 1 - len(data))
-            if tail:
-                data.extend(tail)
-                usage["output_bytes"] = len(data)
-                if len(data) > ceiling:
+            if drain():
+                if usage["output_bytes"] > ceiling:
                     failure = "OUTPUT_LIMIT_EXCEEDED"
                     break
                 continue
@@ -179,12 +194,14 @@ def _observe(api, proc, native, job, pipes, payload, cancel, start, deadline, ro
         sample = jobs._query(native, job, 9, jobs._ExtendedLimits)
         peak_job = max(peak_job, sample.PeakJobMemoryUsed)
         peak_process = max(peak_process, sample.PeakProcessMemoryUsed)
-        if not chunk:
+        if not progress:
             time.sleep(0.002)
-    if not obs["ready"] and data:
-        obs["startup_diagnostic"] = _startup_summary(data)
-        if not failure:
-            failure = "INVALID_WORKER_RECORD"
+    if diagnostic:
+        obs["startup_diagnostic"] = _startup_summary(diagnostic, executable)
+        if not failure and obs["startup_diagnostic"]["classification"] == "UNRECOGNIZED_STDERR":
+            failure = "UNRECOGNIZED_STDERR"
+    if not obs["ready"] and not failure:
+        failure = "INVALID_WORKER_RECORD"
     elapsed = time.monotonic_ns() - start
     if not failure and start + elapsed > deadline:
         failure = "DEADLINE_EXCEEDED"
@@ -271,7 +288,7 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
 
         def wait_for_exit(context, proc):
             nonlocal data, failure
-            data, failure = _observe(context, proc, native, job, pipes, payload, cancel, start, deadline, row)
+            data, failure = _observe(context, proc, native, job, pipes, staged.executable, payload, cancel, start, deadline, row)
 
         try:
             exit_code = container._launch_confined(api, env, cwd, obs, sid, name, workload="transport",
@@ -303,7 +320,7 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
     limits = plan_resources(payload)["effective_limits"]
     obs = {"ready": False, "job_termination_requested": False}
     usage = {"worker_pid": None, "worker_reaped": False, "input_bytes": 0, "output_bytes": 0,
-             "wall_ns": None, "execution_wall_ns": None, "exit_code": None}
+             "stdout_bytes": 0, "stderr_bytes": 0, "wall_ns": None, "execution_wall_ns": None, "exit_code": None}
     row = {"schema_version": 1, "scope": "WINDOWS_STRUCTURED_TRANSPORT_TRIAL", "case": case, "mode": mode,
            "status": "UNAVAILABLE", "code": "UNSUPPORTED_PLATFORM", "limits": limits, "usage": usage,
            "observations": obs, "identity": {}, "request_sha256": hashlib.sha256(payload).hexdigest(),

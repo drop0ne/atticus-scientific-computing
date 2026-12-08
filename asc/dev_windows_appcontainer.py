@@ -323,12 +323,11 @@ def _launch_confined(api, env, cwd, observations, sid, name, *, workload,
         proc = _Process()
         with (pipes.child_handles() if pipes is not None else nullcontext(None)) as handles:
             if handles is not None:
-                allowed = (W.HANDLE * 2)(*handles)
+                allowed = (W.HANDLE * 3)(*handles)
                 _checked(api.UpdateProcThreadAttribute(attrs, 0, 0x00020002, allowed, C.sizeof(allowed),
                                                       None, None), "PIPE_HANDLE_LIST")
                 startup.basic.flags = 0x100  # STARTF_USESTDHANDLES
-                startup.basic.stdin, startup.basic.stdout = handles
-                startup.basic.stderr = handles[1]  # shared output allowance
+                startup.basic.stdin, startup.basic.stdout, startup.basic.stderr = handles
             _checked(api.CreateProcessW(command[0], line, None, None, handles is not None, flags,
                                         block, str(cwd), C.byref(startup), C.byref(proc)), "PROCESS_CREATE")
             owned.callback(_close, api, proc.handle)

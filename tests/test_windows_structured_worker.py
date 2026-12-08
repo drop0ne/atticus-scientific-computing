@@ -81,6 +81,26 @@ class TransportProtocolTests(unittest.TestCase):
         self.assertEqual((row["status"], row["code"], row["output"]), ("ERROR", "VERIFICATION_FAILED", None))
         self.assertEqual(row["checks"]["mathematical"], "FAIL")
 
+    def test_loopback_timeout_never_becomes_a_verified_denial(self):
+        payload = transport_request("add")
+        control = {"source_write_winerror": 5, "marker_read_winerror": 5}
+        cases = (
+            ("WAIT_EXPIRED", None, "NOT_EXEMPT", "HOLD_PENDING_EXPLICIT_DENIAL"),
+            ("WINSOCK_ERROR", 10013, "NOT_EXEMPT", "IPV4_LOOPBACK_ACCESS_DENIED"),
+            ("WINSOCK_ERROR", 10013, "EXEMPT", "HOLD_PENDING_EXPLICIT_DENIAL"),
+            ("WINSOCK_ERROR", 10061, "NOT_EXEMPT", "HOLD_PENDING_EXPLICIT_DENIAL"),
+        )
+        for outcome, error, exemption, expected in cases:
+            with self.subTest(outcome=outcome, error=error, exemption=exemption):
+                with patch.object(sys, "platform", "unsupported"):
+                    row = run_structured_trial(payload)
+                row["observations"].update(restricted_loopback_accepted=False, loopback_policy={"status": exemption})
+                reply = _structured_reply(payload, control | {"network_outcome": outcome, "network_winerror": error})
+                encoded = json.dumps(reply).encode()
+                frame = b"ASC1" + len(encoded).to_bytes(4, "little") + encoded
+                transport._terminal(frame, row, decode_request(payload))
+                self.assertEqual(row["network"], expected)
+
     def test_no_request_selected_workload(self):
         data = json.loads(transport_request("add"))
         data["mode"] = "wait"
@@ -157,7 +177,7 @@ class WindowsTransportTests(unittest.TestCase):
         cancel = threading.Event()
         readiness = threading.Event()
         prefix = bytearray()
-        original = transport.jobs._read_output
+        original = transport._read_stdout
 
         def observe_pipe(*args):
             fragment = original(*args)
@@ -173,7 +193,7 @@ class WindowsTransportTests(unittest.TestCase):
         controller = threading.Thread(target=caller)
         controller.start()
         try:
-            with patch.object(transport.jobs, "_read_output", side_effect=observe_pipe):
+            with patch.object(transport, "_read_stdout", side_effect=observe_pipe):
                 row = run_structured_trial(transport_request("add"), mode="wait", cancel=cancel)
         finally:
             readiness.set()

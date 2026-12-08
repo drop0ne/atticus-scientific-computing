@@ -126,12 +126,19 @@ def _structured_reply(payload, controls):
 def _structured_main(mode, source_write_error):
     import msvcrt
 
-    msvcrt.setmode(0, os.O_BINARY)
-    msvcrt.setmode(1, os.O_BINARY)
+    if sys.stdin is None or sys.stdout is None:
+        return 129
+    try:
+        msvcrt.setmode(0, os.O_BINARY)
+        msvcrt.setmode(1, os.O_BINARY)
+    except OSError:
+        return 129
     try:
         payload = _read_request(sys.stdin.buffer)
     except ValueError:
         return 125
+    except OSError:
+        return 130
     out = sys.stdout.buffer
     out.write(b"ASC1")
     out.flush()
@@ -143,6 +150,10 @@ def _structured_main(mode, source_write_error):
         for _ in range(17):
             out.write(b"X" * 4096)
             out.flush()
+        # Remain an active process for the supervisor's stop-and-reap check
+        # even if all over-limit bytes fit in an enlarged kernel pipe buffer.
+        import time
+        time.sleep(10)
         return 126
     marker = os.environ.get("ASC_MARKER")
     port_text = os.environ.get("ASC_PORT", "")
