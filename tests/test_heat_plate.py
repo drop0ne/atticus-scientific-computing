@@ -12,6 +12,13 @@ EVIDENCE = Path(__file__).resolve().parents[1] / "evidence/spatial_heat_001"
 
 
 class PlateGeometryTests(unittest.TestCase):
+    def test_unrepresentable_physical_stencil_rejected_before_assembly(self):
+        from trials.heat_plate import rectangular_operator
+
+        for length in (1.0e200, 1.0e-200):
+            with self.subTest(length=length), self.assertRaisesRegex(ValueError, "stencil weights"):
+                rectangular_operator(RectangularMesh(length, .5, 4, 6))
+
     def test_malformed_geometry_or_field_extent_rejected(self):
         for inputs in ((0.0, .5, 4, 6), (1.0, float("nan"), 4, 6), (1.0, .5, True, 6),
                        (1.0, .5, 4, 64), (1.0, 5e-324, 4, 6)):

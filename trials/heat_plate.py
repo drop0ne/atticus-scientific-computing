@@ -14,13 +14,13 @@ FIXTURE_SHA256 = "7bad2101d64aa491214e97a77b56da881ffe541669148f15eab7ca8e881f30
 
 def rectangular_operator(mesh):
     """Positive five-point Dirichlet operator (1/m²), interior row-major (y,x) ordering."""
-    from scipy.sparse import eye_array, kron
-
     mx, my = mesh.nx - 1, mesh.ny - 1
     inv_dx, inv_dy = mesh.nx / mesh.length_x, mesh.ny / mesh.length_y
     sx, sy = inv_dx * inv_dx, inv_dy * inv_dy
     if min(sx, sy) <= 0.0 or not math.isfinite(2 * (sx + sy)):
         raise ValueError("unrepresentable rectangular stencil weights")
+    from scipy.sparse import eye_array, kron
+
     operator = kron(eye_array(my), dirichlet_operator(mx), format="csr") * sx
     operator += kron(dirichlet_operator(my), eye_array(mx), format="csr") * sy
     operator.sort_indices()

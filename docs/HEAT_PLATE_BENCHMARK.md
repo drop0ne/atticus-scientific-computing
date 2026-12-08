@@ -32,3 +32,9 @@ The benchmark tests one initial mode of a constant-property rectangular domain. 
 The continuum outward power at the left and right is `2 k d U₀ Ly/Lx exp(−βt)`; the bottom and top use `Lx/Ly` instead, with d the thickness. Their time integrals follow from integrating that exponential. A sum of measured excess temperatures times ρ c d dx dy checks each reported stored energy. Each change in measured stored energy plus the four increments of outward heat must vanish within the preregistered tolerance.
 
 For independent field-only replay, extract the native receipt's `result` object and run `python -I -B tools/verify_heat_plate.py RESULT.json --operation plate_space_1` (use the requested operation for each partition). The full cycle also checks process and source bindings and requires the six-way convergence result.
+
+## First measured partitions
+
+All six locked native runs at producer `14fecd4301f04041e079f9c5ab8f4859f3e4b32f` passed individual receipt replay and the complete independent convergence check. The maximum error on the three spatial grids was 0.103026, 0.0256708 and 0.00640730 K. The observed space orders were 2.00480 and 2.00234. Time refinement against the semi-discrete solution gave 0.00711420, 0.00177543 and 0.000443662 K, with orders 2.00254 and 2.00063. The maximum interval energy imbalance across all six was 4.26 × 10⁻¹⁰ J. The finest spatial grid's normalized per-face continuum discrepancy was 0.7832%.
+
+The six complete fields contain 5,556 values. Each finest-grid case has 10,200 bytes of raw field samples and a total serialized scientific payload of 25,393–25,401 bytes, including geometry, independent per-side measurements, metadata and the fixture. Each native stdout was measured separately under the 65,536-byte ceiling. The local results concern a shared-kernel Debian userland. See the [capture manifest](../evidence/spatial_heat_001/manifest.json) and the cycle replay for the retained construction baseline.
