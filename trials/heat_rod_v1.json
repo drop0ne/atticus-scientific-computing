@@ -1,0 +1,17 @@
+{
+  "id": "ASC-S1-ROD-1",
+  "geometry": {"length_m": 1.0, "cross_section_m2": 0.01},
+  "material": {"density_kg_m3": 2500.0, "specific_heat_J_kg_K": 400.0, "conductivity_W_m_K": 100.0},
+  "field": "temperature_difference_K",
+  "reference_temperature_K": 293.15,
+  "initial_mode": {"amplitude_K": 10.0, "sine_mode": 1},
+  "end_temperature_difference_K": [0.0, 0.0],
+  "lateral_boundary": "INSULATED",
+  "volumetric_source_W_m3": 0.0,
+  "observation_times_s": [0.0, 250.0, 500.0, 750.0, 1000.0],
+  "method": "CENTERED_SECOND_DIFFERENCE_CRANK_NICOLSON_SUPERLU",
+  "space_study": {"interior_nodes": [7, 15, 31], "time_steps": 256, "continuum_error_limits_K": [0.06, 0.015, 0.004]},
+  "time_study": {"interior_nodes": 31, "time_steps": [8, 16, 32], "semidiscrete_error_limits_K": [0.006, 0.0015, 0.0004]},
+  "limits": {"order_interval": [1.9, 2.1], "space_study_time_error_fraction": 0.01, "fully_discrete_error_K": 3e-11, "initial_error_K": 2e-13, "energy_balance_J": 1e-6, "end_heat_error_J": 5e-7},
+  "failure_control": {"interior_nodes": 7, "requested_steps": 256, "permitted_steps": 3}
+}
