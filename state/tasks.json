@@ -38,7 +38,7 @@
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R33 tracks R32 by downloaded SHA-256, publishes Linux foundation evidence and maintains universal resumption."
+      "progress": "R33 tracks R32 by downloaded SHA-256, publishes Linux foundation evidence and maintains universal resumption. ASC-DOC-20261208-002 records current source map, PR #39 retry and next-cycle routing; Drive parity requires independent readback."
     },
     {
       "id": "ASC-DEV-008",

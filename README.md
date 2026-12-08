@@ -24,6 +24,8 @@ Linux-first scientific development, with Debian as the preferred separately veri
 
 ## Start here
 
+[Current documentation index](docs/DOCUMENTATION_INDEX.md) maps the complete public reference and manuals. [Next construction cycle](docs/NEXT_CONSTRUCTION_PACKET.md) coordinates physical, statistical and release-readiness work; consult live resumption state before execution.
+
 - [AGENTS.md](AGENTS.md): rules for human and AI contributors.
 - [Architecture](docs/ARCHITECTURE.md): proposed components and scope.
 - [Language-neutral backend contract](docs/BACKEND_CONTRACT.md): proposed execution profiles and interfaces.

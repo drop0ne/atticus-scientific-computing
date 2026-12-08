@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a complete current documentation source map and coordinated next construction sequence; preserve the PR #39 post-merge readiness failure and same-revision passing retry. No changes to execution or admission.
+
 - Register the supplementary statistical and stochastic behavioral research roadmap (ASC-SCI-STAT-ROADMAP-001), work packets 011A–013A and capability gaps. Refresh the public maturity and resumption descriptions to match R36; no new mathematical execution or release approval. Preserve the physical S2 assignment.
 
 - R36 adds fixed transient heat benchmarks for a boundary-lifted multimode rod and a rectangular plate. The scientific cycle verifies every returned field, directional and integrated heat flows, energy balance, independent refinements and cancellation during an actual rod step. Six bounded requests carry the complete plate study. A separate Debian DOLFINx assessment records the prerequisites for a first finite element benchmark.

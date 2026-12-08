@@ -1,5 +1,9 @@
 # Developer log
 
+## December 8, 2026 — Documentation parity and next construction routing
+
+ASC-DOC-20261208-002 indexes all public specification and state documents and routes the next interface, statistical and release-readiness work. PR #39 merged at 45809cc1dd17610186e671f4713f4b00e985b81e; first merged Ubuntu foundation job 147713365030 failed at the existing 3,000 ms pre-readiness limit while reading the CPython shared library. Same-revision job 147716152620 passed. All six submitted and merged jobs passed (merged after retry); underlying readiness cause remains unknown. No worker or deadline change. Preserve R36 scientific evidence and original numbered Drive snapshots; use the current documentation companion and index. No new execution or release approval.
+
 ## December 8, 2026 — Statistical extension registration and documentation reconciliation
 
 At verified R36, the operator added a supplementary general-purpose probability, statistics, psychometrics and synthetic behavioral simulation objective. The [new roadmap](STATISTICAL_BEHAVIORAL_ROADMAP.md) registers ASC-WP-011A, 012A and 013A and reuses existing covariance, array and native numerical foundations. It preserves the S2 material-interface assignment and all admission holds. [Project maturity](PROJECT_STATUS.md) distinguishes the working verified prototype from the unreleased alpha target. Registration is planning only; no new dependency, scientific execution, empirical dataset or release approval.

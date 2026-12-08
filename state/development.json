@@ -93,5 +93,7 @@
   "spatial_heat": "state/workspace_construction.json#spatial_heat",
   "statistical_roadmap_registry": "state/statistical_roadmap.json",
   "statistical_extension_status": "AUTHORIZED_OBJECTIVE_PLANNED",
-  "statistical_registration": "ASC-REG-20261208-STAT-001"
+  "statistical_registration": "ASC-REG-20261208-STAT-001",
+  "documentation_registry": "state/documentation.json",
+  "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md"
 }
