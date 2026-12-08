@@ -31,13 +31,13 @@
       "id": "ASC-DEV-006",
       "title": "Provider-independent execution contracts",
       "status": "PARTIAL",
-      "progress": "R21 structured Windows diagnostic, native cleanup and direct I/O measurements. Check each observed control before expanding the supported scope."
+      "progress": "The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification. Production acceptance remains held."
     },
     {
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R22 links the independently verified R21 archive hash and exact revision-bound verification instructions."
+      "progress": "R23 links the independently verified R22 archive hash and exact revision-bound verification instructions."
     },
     {
       "id": "ASC-DEV-008",

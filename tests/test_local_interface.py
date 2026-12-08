@@ -1,5 +1,6 @@
 """Exercise the provider-neutral developer API, malformed wire data and offline verification."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -52,6 +53,21 @@ class LocalInterfaceTests(unittest.TestCase):
                        {"capability_revisions": {"math.matrix.unknown": "1"}}):
             with self.subTest(update=update), self.assertRaises(ContractError):
                 validate_local_acceptance({**registry, **update})
+
+    def test_archived_solve_replays_without_a_worker(self):
+        root = ROOT / "evidence/construction_001/local_matrix_solve.json"
+        raw = root.read_text(encoding="utf-8")
+        sample = json.loads(raw)
+        state = json.loads((ROOT / "state/workspace_construction.json").read_text(encoding="utf-8"))
+        pin = state["local_interface"]["verified_example"]
+        self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), pin["sha256_lf"])
+        self.assertEqual(sample["checked_out_revision"], pin["head"])
+        payload = sample["request_utf8"].encode()
+        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
+            audit = verify_result(payload, sample["receipt"])
+        self.assertEqual(audit, sample["offline_mathematical_check"])
+        self.assertEqual(audit["mathematical"], "PASS")
+        self.assertEqual(sample["receipt"]["output"], sample["independent_expected"])
 
     def test_cli_json_failure(self):
         r = subprocess.run([sys.executable,"-m","asc.local","run"], cwd=ROOT, input=b"{}", capture_output=True,

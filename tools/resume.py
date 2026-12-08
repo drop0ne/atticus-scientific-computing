@@ -34,6 +34,8 @@ def report():
             "windows_appcontainer_scope": state["windows_appcontainer_scope"],
             "windows_python_arithmetic_scope": state["windows_python_arithmetic_scope"],
             "windows_control_trial": state["windows_control_trial"],
+            "local_interface": load("workspace_construction.json")["local_interface"],
+            "local_capability_registry": state["local_capability_registry"],
             "developer_arithmetic_status": state["developer_arithmetic_status"],
             "result_contract_status": state["result_contract_status"],
             "resource_enforcement_status": state["resource_enforcement_status"],

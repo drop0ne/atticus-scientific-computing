@@ -40,3 +40,5 @@ The [fixed Windows GCD example](WINDOWS_COMBINED_GCD.md) runs with `python -m as
 Reproduce the [Windows CPython arithmetic trial](WINDOWS_PYTHON_ARITHMETIC.md) from the exact checkout. Compare typed values and request digests across runs. Read each run’s process identifiers, times and memory measurements from its own receipt.
 
 Run `python -m unittest discover -s tests -p test_dev_polynomial.py -v` and `python -m unittest discover -s tests -p test_dev_matrix.py -v` from the pinned checkout. Run `python tools/run_symbolic_trial.py` for the original 11 and four further fixed calculus cases.
+
+Run `python tools/run_local_math_examples.py` to reproduce all 17 exact examples with the interface and platform semantics from the [SDK guide](LOCAL_INTERFACE.md).

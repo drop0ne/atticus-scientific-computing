@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R22",
+  "checkpoint_id": "ASC-CP-20261207-R23",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R21.json",
-    "sha256": "d7679749dab6db2eaac19854d492e21268f7d51be84cb912087222fc0876598d",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R22.json",
+    "sha256": "a984364a4bf3886f6b3663dc7f3f9037cb51eda91e744cae863aae536b4eda1a",
     "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
@@ -82,7 +82,8 @@
     "state/reference_artifact_trial.json",
     "state/reference_artifact_receipts.json",
     "state/workspace_construction.json",
-    "state/developer_acceptance.json"
+    "state/developer_acceptance.json",
+    "state/local_capabilities.json"
   ],
   "next_packet": "ASC-WP-006A",
   "parallel_ready": [
@@ -161,7 +162,8 @@
         "docs/WINDOWS_STRUCTURED_WORKER.md",
         "docs/POLYNOMIALS.md",
         "docs/MATRICES.md",
-        "docs/SYMBOLIC_CALCULUS_TRIAL.md"
+        "docs/SYMBOLIC_CALCULUS_TRIAL.md",
+        "docs/LOCAL_INTERFACE.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -173,9 +175,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies.",
+      "progress": "The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification.",
       "remaining": [
-        "Expose the bounded kernels through a trusted, local versioned interface on the verified supervised platform. Keep unresolved Windows and symbolic production gates explicit.",
+        "Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -326,13 +328,13 @@
     }
   ],
   "verified_continuation": {
-    "main": "61a75205acfc60b7eb22a06253848894157718cc",
-    "pr": 22,
+    "main": "7be05853cd576ae57f1b8990eeff2666b0d65956",
+    "pr": 23,
     "ci_runs": [
-      47981007422,
-      47981007436,
-      47981207270,
-      47981207164
+      47981542507,
+      47981542434,
+      47981697665,
+      47981697842
     ],
     "status": "MERGED_VERIFIED"
   },

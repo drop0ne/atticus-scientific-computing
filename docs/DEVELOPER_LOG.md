@@ -85,3 +85,9 @@ Two Windows runs rejected a startup warning on the combined output stream. Split
 ## 2026-12-07 — R22 developer construction
 
 Restored PR #22 at `61a75205acfc60b7eb22a06253848894157718cc` and verified the preceding public checkpoint. Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies. Expose the bounded kernels through a trusted, local versioned interface on the verified supervised platform. Keep unresolved Windows and symbolic production gates explicit.
+
+## 2026-12-07 — R23 developer construction
+
+Restored PR #23 at `7be05853cd576ae57f1b8990eeff2666b0d65956` and verified the preceding public checkpoint. The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification. Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.
+
+The archived two-column solve binds the original request bytes and independently checks the unique result. Windows and Linux can both run the seven reviewed scalar fixtures through the same explicit CLI/SDK profile. [Verified solve](../evidence/construction_001/local_matrix_solve.json) · [Local interface and commands](LOCAL_INTERFACE.md)

@@ -49,5 +49,7 @@ jobs:
         run: python tools/run_windows_structured_worker.py
       - name: Verify direct polynomial and matrix examples
         run: python tools/run_exact_kernel_examples.py
+      - name: Verify the developer interface catalog on this platform
+        run: python tools/run_local_math_examples.py
       - name: Resume report
         run: python tools/resume.py

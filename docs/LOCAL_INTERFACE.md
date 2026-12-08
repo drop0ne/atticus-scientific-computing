@@ -64,3 +64,7 @@ python -m asc.local verify --profile reviewed-scalar reviewed.json reviewed-rece
 ```
 
 Use byte-preserving redirection or write the SDK bytes with `Path.write_bytes`. The Windows profile retains the same-process filesystem observations and the separate network hold. Its fixed diagnostic cases include the large signed rational, division by zero and a bounded output overflow. [Native Windows requirements](WINDOWS_STRUCTURED_WORKER.md)
+
+## Replaying the archived solve
+
+The [matrix solve receipt](../evidence/construction_001/local_matrix_solve.json) contains the original UTF-8 request, the full Linux worker receipt and an independently derived answer. With A = [[1, 2], [0, 1]] and B = [[2, 0], [1, 3]], the solution of AX = B is [[0, −6], [1, 3]]. The verifier checks that A is nonsingular and multiplies A by the candidate to recover both columns of B. Run `python -m unittest discover -s tests -p test_local_interface.py -v` on either platform to replay that check.

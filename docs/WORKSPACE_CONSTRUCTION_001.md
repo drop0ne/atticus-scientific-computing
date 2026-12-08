@@ -80,3 +80,5 @@ R20 moves the fixed Windows calculation to the pinned CPython interpreter and th
 The [structured Windows transport](WINDOWS_STRUCTURED_WORKER.md) extends Phase C001-C with measured I/O and a typed result protocol.
 
 Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies. Expose the bounded kernels through a trusted, local versioned interface on the verified supervised platform. Keep unresolved Windows and symbolic production gates explicit.
+
+The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification. Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.
