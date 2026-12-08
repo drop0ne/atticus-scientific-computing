@@ -4,6 +4,13 @@ import threading
 from asc.dev_worker import run_probe
 
 
+def diagnostic(row):
+    """Return lifecycle evidence for one fixed worker, omitting the repeated identity manifest."""
+    fields = ("scope", "kind", "status", "code", "request_sha256", "worker_request_sha256",
+              "limits", "usage", "output", "checks")
+    return {field: row[field] for field in fields}
+
+
 def cancel_wait_probe(payload):
     """Return (receipt, acknowledged, cancellation_requested) for one real timeout probe.
 

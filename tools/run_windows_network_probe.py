@@ -53,22 +53,39 @@ def check_receipt(row, payload):
     for name, outcome, error, seen in (("tcp", controls.get("network_outcome"), controls.get("network_winerror"),
                                          obs.get("restricted_loopback_accepted")),
                                         ("udp", udp.get("outcome"), udp.get("winerror"), probe.get("udp_received"))):
-        tag = probe.get(name)
+        source = controls.get("tcp_source_port") if name == "tcp" else udp.get("source_port")
+        phase = controls.get("tcp_phase") if name == "tcp" else udp.get("socket_phase")
         wfp = probe.get(name + "_wfp") or {}
+        kind = wfp.get("event_type")
+        flags = ("package_sid_matched", "app_id_matched", "flow_time_matched", "loopback")
+        eligible = ((outcome in ("WAIT_EXPIRED", "SENT") and error is None)
+                    or outcome == "WINSOCK_ERROR" and type(error) is int and error == 10060)
         if seen is True or outcome == "CONNECTED":
-            valid = tag == "CONFIRMED_DELIVERY"
+            expected = "CONFIRMED_DELIVERY"
         elif seen is not False:
-            valid = tag == "UNVERIFIED_CONTROL"
-        elif outcome == "WINSOCK_ERROR" and type(error) is int and error == 10013 and (name == "tcp" or udp.get("socket_phase") == "SEND"):
-            valid = tag == "WINSOCK_ACCESS_DENIED"
-        elif tag in ("WFP_CLASSIFY_DROP", "WFP_CAPABILITY_DROP"):
-            valid = (wfp.get("status") == "MATCHED" and wfp.get("event_type") == tag.removeprefix("WFP_")
-                     and all(wfp.get(key) is True for key in ("package_sid_matched", "app_id_matched", "flow_time_matched", "loopback"))
-                     and wfp.get("policy_modified") is False and wfp.get("native_error") is None)
+            expected = "UNVERIFIED_CONTROL"
+        elif (outcome == "WINSOCK_ERROR" and type(error) is int and error == 10013
+              and phase == ("CONNECT" if name == "tcp" else "SEND")):
+            expected = "WINSOCK_ACCESS_DENIED"
+        elif (eligible and type(source) is int and 0 < source <= 65535
+              and set(wfp) == set(flags) | {"status", "event_type", "policy_modified", "native_error"}
+              and wfp["status"] == "MATCHED" and kind in ("CAPABILITY_DROP", "CLASSIFY_DROP")
+              and all(wfp[key] is True for key in flags) and wfp["policy_modified"] is False
+              and wfp["native_error"] is None):
+            expected = "WFP_" + kind
         else:
-            valid = tag == "HOLD_PENDING_EXPLICIT_DENIAL"
-        if not valid:
+            expected = "HOLD_PENDING_EXPLICIT_DENIAL"
+        if probe.get(name) != expected:
             errors.append(name + " evidence classification")
+    capability = controls.get("netiso_probe", {})
+    rc, kind = capability.get("return_code"), capability.get("netiso_error")
+    if type(rc) is int and rc == 0 and type(kind) is int:
+        capability_status = ("NO_MISSING_CAPABILITY" if kind == 0 else
+                             "MISSING_CAPABILITY" if kind in (1, 2, 3) else "UNKNOWN_ENUM")
+    else:
+        capability_status = "UNAVAILABLE"
+    if capability.get("status") != capability_status:
+        errors.append("address capability diagnosis")
     if "CONFIRMED_DELIVERY" in (probe.get("tcp"), probe.get("udp")):
         if (row["code"], row["output"], row["worker_request_sha256"]) != ("ACCESS_CONTROL_UNVERIFIED", None, None):
             errors.append("unexpected delivery accepted")

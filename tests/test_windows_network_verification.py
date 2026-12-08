@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from asc.contracts import ContractError
-from asc.dev_windows_network import classify_flow, udp_observation, validate_probe
+from asc.dev_windows_network import classify_flow, tcp_observation, udp_observation, validate_probe
 from asc.dev_windows_python_child import _loopback, _udp_loopback
 
 
@@ -120,6 +120,22 @@ class EvidenceInputTests(unittest.TestCase):
                          "sent_bytes": 0}):
             with self.subTest(changes=changes), self.assertRaises(ContractError):
                 validate_probe(self.report | {"udp_probe": udp | changes})
+
+    def test_accepted_tcp_socket_requires_the_observed_child_peer(self):
+        listener, peer = Mock(), Mock()
+        with patch("asc.dev_windows_network.select.select", return_value=([listener], [], [])):
+            for address, port, expected in (
+                (("127.0.0.1", 50001), 50001, True),
+                (("127.0.0.1", 50002), 50001, None),
+                (("127.0.0.2", 50001), 50001, None),
+                (("127.0.0.1", 50001), None, None),
+            ):
+                listener.accept.return_value = (peer, address)
+                with self.subTest(address=address, port=port):
+                    self.assertIs(tcp_observation(listener, port), expected)
+        self.assertEqual(peer.close.call_count, 4)
+        with patch("asc.dev_windows_network.select.select", return_value=([], [], [])):
+            self.assertIs(tcp_observation(listener, 50001), False)
 
     def test_datagram_observation_rejects_control_or_unrelated_marker_and_source(self):
         endpoint = Mock()

@@ -272,7 +272,10 @@ def _terminal(data, row, request):
         row.update(status="ERROR", code="ACCESS_CONTROL_UNVERIFIED")
         return
     row["filesystem"] = "STAGED_SOURCE_WRITE_AND_PRIVATE_MARKER_READ_DENIED"
-    if net == "WINSOCK_ERROR" and error == 10013 and row["observations"]["loopback_policy"]["status"] == "NOT_EXEMPT":
+    if (net == "WINSOCK_ERROR" and error == 10013
+            and row["observations"]["restricted_loopback_accepted"] is False
+            and row["observations"].get("positive_before") is True and row["observations"].get("positive_after") is True
+            and row["observations"]["loopback_policy"]["status"] == "NOT_EXEMPT"):
         row["network"] = "IPV4_LOOPBACK_ACCESS_DENIED"
     else:
         row["network"] = "HOLD_PENDING_EXPLICIT_DENIAL"
@@ -419,14 +422,14 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
                         reply = _bound_reply(data, row)
                         obs["restricted_loopback_accepted"] = network.tcp_observation(
                             listener, reply["controls"]["tcp_source_port"])
-                    else:
-                        obs["restricted_loopback_accepted"] = container._accept_pending(listener, 0)
-                    obs["positive_after"] = _positive(listener, marker)
-                    if network_mode and not failure:
+                        obs["positive_after"] = _positive(listener, marker)
                         network.measure(row, reply["controls"], staged.executable, sid, port, udp)
             if not staged.identity["post_run_readback"]:
                 raise container._Unavailable("STAGE_POST_RUN_UNVERIFIED")
             obs["stage_pre_post_verified"] = True
+            if not network_mode or failure:
+                obs["restricted_loopback_accepted"] = container._accept_pending(listener, 0)
+                obs["positive_after"] = _positive(listener, marker)
         row["cleanup_completed"] = True
         if failure:
             row.update(status="CANCELLED" if failure == "CANCELLED" else "ERROR", code=failure)

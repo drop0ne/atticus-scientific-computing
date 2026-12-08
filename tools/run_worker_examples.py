@@ -5,14 +5,15 @@ import json
 import os
 import platform
 import sys
-import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from asc.dev_worker import run_probe, run_trusted
 from check_runtime import observed_runtime, verify_runtime
-from run_arithmetic_examples import EXAMPLES, example_payload
+from resume import git
+from run_arithmetic_examples import EXAMPLES, example_payload, rational
 from validate_state import load
+from worker_cancellation import cancel_wait_probe, diagnostic
 
 
 def profile_index(profiles, row):
@@ -53,7 +54,7 @@ def probe_examples(profiles):
         "flood": ("ERROR", "OUTPUT_LIMIT_EXCEEDED", {"pipe_ceiling_exceeded": True}),
         "timeout": ("ERROR", "DEADLINE_EXCEEDED", {"deadline_reached": True,
                                                    "process_group_absent": True, "worker_reaped": True}),
-        "cancel": ("CANCELLED", "CANCELLED", {"cancel_requested": True,
+        "cancel": ("CANCELLED", "CANCELLED", {"cancel_requested": True, "input_acknowledged": True,
                                               "process_group_absent": True, "worker_reaped": True}),
     }
     examples = []
@@ -63,14 +64,7 @@ def probe_examples(profiles):
         digest = hashlib.sha256(payload).hexdigest()
         workload = "timeout" if name == "cancel" else name
         if name == "cancel":
-            cancel = threading.Event()
-            timer = threading.Timer(1.5, cancel.set)
-            timer.start()
-            try:
-                row = run_probe(workload, payload, cancel=cancel)
-            finally:
-                timer.cancel()
-                timer.join()
+            row, acknowledged, requested = cancel_wait_probe(payload)
         else:
             row = run_probe(workload, payload)
         usage = row["usage"]
@@ -88,7 +82,7 @@ def probe_examples(profiles):
             if name == "timeout":
                 observations["deadline_reached"] = (usage["wall_ns"] or 0) >= budget_ms * 1_000_000
             else:
-                observations["cancel_requested"] = cancel.is_set()
+                observations.update(cancel_requested=requested, input_acknowledged=acknowledged)
         else:
             for key, expected_value in expected_observations.items():
                 observed = actual.get(key)
@@ -115,6 +109,38 @@ def probe_examples(profiles):
     return examples
 
 
+def cancellation_reuse(profiles):
+    """Measure five separate cancellation and fresh-computation pairs at the original test limits."""
+    payload = example_payload("math.rational.add", rational(1, 7), rational(-2, 5), wall_time_ms=3000)
+    expected = rational(-9, 35)
+    digest = hashlib.sha256(payload).hexdigest()
+    pairs = []
+    for iteration in range(1, 6):
+        stopped, acknowledged, requested = cancel_wait_probe(payload)
+        stopped_cleanup = cleanup_observations(stopped["usage"]["worker_pid"])
+        followup = run_trusted(payload)
+        followup_cleanup = cleanup_observations(followup["usage"]["worker_pid"])
+        records = []
+        for row, cleanup in ((stopped, stopped_cleanup), (followup, followup_cleanup)):
+            records.append({**diagnostic(row), "cleanup": cleanup, "profile_index": profile_index(profiles, row)})
+        passed = (
+            acknowledged and requested and stopped["status"] == "CANCELLED" and stopped["code"] == "CANCELLED"
+            and stopped["output"] is None and stopped["worker_request_sha256"] is None
+            and set(stopped["checks"].values()) == {"NOT_RUN"}
+            and followup["status"] == "SUCCESS" and followup["code"] is None
+            and followup["output"] == expected and followup["worker_request_sha256"] == digest
+            and followup["checks"]["mathematical"] == "PASS" and followup["usage"]["exit_code"] == 0
+            and all(stopped_cleanup.values()) and all(followup_cleanup.values())
+            and all(row["request_sha256"] == digest and row["controls"] and row["identity"]
+                    and (row["usage"]["peak_rss_bytes"] or 0) > 0 for row in (stopped, followup))
+        )
+        pairs.append({
+            "iteration": iteration, "input_acknowledged": acknowledged, "cancel_requested": requested,
+            "cancel": records[0], "followup": records[1], "criterion_status": "PASS" if passed else "FAIL",
+        })
+    return {"request_utf8": payload.decode("utf-8"), "request_sha256": digest, "expected": expected, "pairs": pairs}
+
+
 def main():
     """Emit a measured receipt; fail if Linux computation or platform denial disagrees."""
     if len(sys.argv) != 1:
@@ -123,7 +149,12 @@ def main():
     linux_x64 = sys.platform == "linux" and platform.machine().lower() == "x86_64"
     report = {
         "schema_version": 1, "scope": "fixed trusted developer worker examples and control probes",
-        "runtime": runtime, "system": platform.system(), "profiles": [], "examples": [], "probes": [],
+        "runtime": runtime, "system": platform.system(), "checkout_revision": git(["rev-parse", "HEAD"])["value"],
+        "runner_sources_sha256": {
+            name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+            for name in ("run_worker_examples.py", "worker_cancellation.py", "run_arithmetic_examples.py")
+        },
+        "profiles": [], "examples": [], "probes": [],
     }
     for capability, a, b, expected in EXAMPLES:
         payload = example_payload(capability, a, b, wall_time_ms=5000)
@@ -158,8 +189,10 @@ def main():
         })
     if linux_x64:
         report["probes"] = probe_examples(report["profiles"])
+        report["cancellation_reuse"] = cancellation_reuse(report["profiles"])
     print(json.dumps(report, sort_keys=True))
-    if any(case["criterion_status"] == "FAIL" for case in report["examples"] + report["probes"]):
+    cases = report["examples"] + report["probes"] + report.get("cancellation_reuse", {}).get("pairs", [])
+    if any(case["criterion_status"] == "FAIL" for case in cases):
         raise SystemExit("Worker result, request binding or platform behavior disagreed")
 
 

@@ -2,7 +2,7 @@
 
 `asc.dev_worker.run_trusted(payload, *, cancel=None)` runs one reviewed synthetic request in a fixed worker and returns a measured Python dictionary. Use the project's pinned CPython, standard GIL, Linux x86-64 LP64, a mounted procfs and the host's `/usr/bin/prlimit`. Run from a trusted checkout with trusted OS and interpreter installations. The developer controls the local process, code and data. Public callers, hostile Python programs, dynamically loaded backends, shared-service use and production dispatch remain outside this execution scope.
 
-From the repository root, run the four fixed examples and the enforcement tests.
+From the repository root, run the four fixed examples and the enforcement tests. On pinned Linux, the worker runner also records five cancellation and recovery pairs. Each pair keeps the original 3,000 ms and 128 MiB per-process budgets. The receipt includes the child input acknowledgement, each process’s status, error code, limits, exit status, CPU and memory measurements, cleanup observations, and the fresh computation of $1/7 - 2/5 = -9/35$. A failed pair fails the gate.
 
 ```sh
 python tools/check_runtime.py
@@ -55,6 +55,6 @@ The `ASC-DEV-WORKER-1` record identifies a trusted development arithmetic run or
 
 The supervisor checks each completed arithmetic output against integer cross-products or Euclid's algorithm and validates the canonical output representation. An incorrect equality yields `VERIFICATION_FAILED`, a mathematical `FAIL` and no accepted output. The numerical approximation, physical and empirical dimensions are `NOT_APPLICABLE` for exact dimensionless arithmetic. A stopped or unavailable worker leaves scientific checks at `NOT_RUN`. The synthetic fixture validator and production preview keep their separate contracts.
 
-`run_probe(kind, payload, *, cancel=None)` accepts a fixed local workload name: `timeout`, `memory`, `flood`, `io`, `descendant` or `environment`. The names select reviewed test code only in this local test function. Protocol requests cannot select a diagnostic workload. The same supervisor, hard limits and startup checks apply. Probe success reports observations and makes no mathematical claim.
+`run_probe(kind, payload, *, cancel=None, started=None)` accepts one of six fixed local workload names, `timeout`, `memory`, `flood`, `io`, `descendant` or `environment`. The names select reviewed test code only in this local test function. Protocol requests cannot select a diagnostic workload. The same supervisor, hard limits and startup checks apply. For the timeout probe, a fresh local `threading.Event` passed as `started` signals when the confined child acknowledges the SHA-256 of its input just before its fixed wait. A caller may then set a separate cancellation event. An interrupted probe has no terminal reply. Its `worker_request_sha256` stays null. Probe success reports observations and makes no mathematical claim.
 
 `measure_identity()` reads only the fixed execution prerequisites and returns their SHA-256 identities and runtime facts. Source hashing cost is linear in the size of those files. A mid-run source change that alters an identity invalidates the receipt. Keep a trusted, stable checkout for the duration of a run.

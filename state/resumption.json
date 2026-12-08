@@ -178,7 +178,7 @@
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
       "progress": "A fixed Windows arithmetic worker and its broker measure separate IPv4 loopback TCP and UDP attempts. Linux tests synchronize cancellation with a child readiness signal and verify recovery.",
       "remaining": [
-        "Read the two native flow verdicts and the cancellation receipt. Resolve any Windows flow still on hold using a scoped positive control and attributable blocking evidence before considering broader Windows dispatch.",
+        "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },

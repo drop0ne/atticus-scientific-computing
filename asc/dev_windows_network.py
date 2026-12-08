@@ -94,7 +94,8 @@ def classify_flow(outcome, winerror, observed, positive_controls, not_exempt, wf
     if eligible and type(wfp) is dict:
         kind = wfp.get("event_type")
         keys = ("package_sid_matched", "app_id_matched", "flow_time_matched", "loopback")
-        if (kind in ("CLASSIFY_DROP", "CAPABILITY_DROP") and wfp.get("status") == "MATCHED"
+        if (set(wfp) == set(keys) | {"status", "event_type", "policy_modified", "native_error"}
+                and kind in ("CLASSIFY_DROP", "CAPABILITY_DROP") and wfp.get("status") == "MATCHED"
                 and all(wfp.get(key) is True for key in keys) and wfp.get("policy_modified") is False
                 and "native_error" in wfp and wfp["native_error"] is None):
             return "WFP_" + kind
@@ -116,7 +117,9 @@ def measure(row, control, executable, sid, tcp_port, udp):
             ("udp", 17, udp_result["source_port"], udp.getsockname()[1], udp_outcome, udp_result["winerror"],
              probe["udp_received"], probe["udp_positive_before"] and probe["udp_positive_after"])):
         evidence = None
-        if positive and not_exempt and observed is False and _port(source):
+        attempted = (outcome in ("WAIT_EXPIRED", "SENT")
+                     or outcome == "WINSOCK_ERROR" and type(error) is int and error in (10013, 10060))
+        if attempted and positive and not_exempt and observed is False and _port(source):
             evidence = observe_wfp_drop(executable, sid, protocol, source, target,
                                         obs["resume_utc_ns"], obs["reaped_utc_ns"])
         probe[name + "_wfp"] = evidence

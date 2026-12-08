@@ -94,7 +94,8 @@ class TransportProtocolTests(unittest.TestCase):
             with self.subTest(outcome=outcome, error=error, exemption=exemption):
                 with patch.object(sys, "platform", "unsupported"):
                     row = run_structured_trial(payload)
-                row["observations"].update(restricted_loopback_accepted=False, loopback_policy={"status": exemption})
+                row["observations"].update(positive_before=True, positive_after=True, restricted_loopback_accepted=False,
+                                           loopback_policy={"status": exemption})
                 reply = _structured_reply(payload, control | {"network_outcome": outcome, "network_winerror": error})
                 encoded = json.dumps(reply).encode()
                 frame = b"ASC1" + len(encoded).to_bytes(4, "little") + encoded

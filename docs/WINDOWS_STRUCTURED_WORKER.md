@@ -57,3 +57,5 @@ For a caller-controlled cancellation, pass a local `threading.Event` as `cancel`
 | Missing prerequisite or inconclusive result | Follow the reported status, code and observations. Preserve the failing CI run beside subsequent evidence. |
 
 This entry point is limited to trusted development. Production registration and untrusted execution remain held. Reuse the [fixed Windows arithmetic guide](WINDOWS_PYTHON_ARITHMETIC.md) to compare its exit-word fixture trials, and the [request contract](REQUEST_CONTRACT.md) for scalar encodings and validation.
+
+The [R24 network trial](WINDOWS_NETWORK_VERIFICATION.md) adds a fixed addition run with separate TCP and UDP receipts. The general Windows execution profile remains unavailable.
