@@ -1,0 +1,119 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "operation": "nonsep_space_1",
+      "peak_rss_bytes": 66093056,
+      "scientific_bytes": 8538,
+      "status": "PASS",
+      "stdout_bytes": 9478
+    },
+    {
+      "attempt": 1,
+      "operation": "nonsep_space_2",
+      "peak_rss_bytes": 65757184,
+      "scientific_bytes": 15578,
+      "status": "PASS",
+      "stdout_bytes": 16519
+    },
+    {
+      "attempt": 1,
+      "operation": "nonsep_space_3",
+      "peak_rss_bytes": 67256320,
+      "scientific_bytes": 42169,
+      "status": "PASS",
+      "stdout_bytes": 43111
+    },
+    {
+      "attempt": 1,
+      "operation": "nonsep_time_1",
+      "peak_rss_bytes": 65765376,
+      "scientific_bytes": 42165,
+      "status": "PASS",
+      "stdout_bytes": 43106
+    },
+    {
+      "attempt": 1,
+      "operation": "nonsep_time_2",
+      "peak_rss_bytes": 64987136,
+      "scientific_bytes": 42144,
+      "status": "PASS",
+      "stdout_bytes": 43085
+    },
+    {
+      "attempt": 1,
+      "operation": "nonsep_time_3",
+      "peak_rss_bytes": 65069056,
+      "scientific_bytes": 42191,
+      "status": "PASS",
+      "stdout_bytes": 43132
+    }
+  ],
+  "descriptor_sha256": "ccab3671ab388293f58ad295a6f360163a52bacd49cc4f95786e32b07228093c",
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "files": {
+    "falsification.log": {
+      "bytes": 1144,
+      "sha256": "1da68d874b233a567a46cbcc8fb1dda1daf171eca5caf690846faba518cd2fb1"
+    },
+    "independent-replay.json": {
+      "bytes": 4612,
+      "sha256": "90eb2e76c27c1519dd9db1e3cf8a638881f1e0ce0031bf204f0005400eac42a5"
+    },
+    "nonsep_space_1.json": {
+      "bytes": 14634,
+      "sha256": "fe99202529a8a0a5755fac60cf23db4bf0644aa714434fc039fae00917f3424e"
+    },
+    "nonsep_space_2.json": {
+      "bytes": 21676,
+      "sha256": "c02965fce11372a9596848df7d21a07e31c9b18c4dcb13a3650a013a844c19e8"
+    },
+    "nonsep_space_3.json": {
+      "bytes": 48268,
+      "sha256": "b3ee3d95531e16eb8c8522af9e653a16ddb71fba5bcddb89867fd3001b0f860e"
+    },
+    "nonsep_time_1.json": {
+      "bytes": 48273,
+      "sha256": "d31bc8c8eff416d347ba915059a5d5a388c175365bd35cc725a5c3e8bad4c903"
+    },
+    "nonsep_time_2.json": {
+      "bytes": 48240,
+      "sha256": "8974b052f8b6971bddd73ed5094680ce452aa105d236ebfbe29a8817bc0c4255"
+    },
+    "nonsep_time_3.json": {
+      "bytes": 48309,
+      "sha256": "cf93f65ebfd96b46f2501fe84d583d56a32ef6b67776f73b360018560a3ba217"
+    },
+    "run.log": {
+      "bytes": 4786,
+      "sha256": "33a4e92169887a84f7de81dcf63f044104a61ec082359aa7c3e36b034b87044c"
+    },
+    "verification.json": {
+      "bytes": 4611,
+      "sha256": "3632c487af8850400271daf1e57f83d231e83401076a2377cbde696d6ba6a124"
+    }
+  },
+  "fixture_sha256": "73d56b0de47d5d02bebb38c8ffebfaceab16e1dbc0355679397375673b6463f2",
+  "independent_gates": {
+    "complete_field_replay": "PASS",
+    "field_values": 3312,
+    "native_receipt_replays": 6,
+    "orders": {
+      "space": [
+        1.6946455755500307,
+        1.9299860831477675
+      ],
+      "time": [
+        2.0010499081262463,
+        2.0002622310566585
+      ]
+    },
+    "portable_falsification_suite": "PASS",
+    "test_count": 8
+  },
+  "independently_booted_debian": "NOT_RUN",
+  "preregistration": "7ed3429e8247523517106e513c3661362e90bb30",
+  "producer": "7012cc263ebfdecca0b1b8062a742dfff79f2d69",
+  "schema": "ASC-R38-NONSEPARABLE-HEAT-GATE-1",
+  "tree": "0bcedc3a441728e23b57d2e9091ad482851e16bf"
+}
