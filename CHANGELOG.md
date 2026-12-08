@@ -39,3 +39,4 @@
 - Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies.
 
 - The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification.
+- Measure fixed TCP and UDP loopback attempts from the Windows arithmetic process and record Linux cancellation readiness, cleanup and follow-up execution.

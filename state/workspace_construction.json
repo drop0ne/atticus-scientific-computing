@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R23",
-  "next_action": "Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.",
+  "checkpoint": "ASC-CP-20261207-R24",
+  "next_action": "Read the two native flow verdicts and the cancellation receipt. Resolve any Windows flow still on hold using a scoped positive control and attributable blocking evidence before considering broader Windows dispatch.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -312,5 +312,16 @@
       "sha256_lf": "e83102b23bece364c2f60780fa84ead105039f97ebaf2595f470380a0e21edf5",
       "head": "d09c1b58ac123569ad9db4749a867193637816c2"
     }
+  },
+  "windows_network_verification": {
+    "scope": "FIXED_ARITHMETIC_WORKER_IPV4_LOOPBACK",
+    "reference": "docs/WINDOWS_NETWORK_VERIFICATION.md",
+    "protocols": [
+      "TCP",
+      "UDP"
+    ],
+    "acceptance": "READ_PER_FLOW_VERDICT",
+    "general_windows_dispatch": false,
+    "production_enabled": false
   }
 }

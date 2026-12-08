@@ -282,6 +282,13 @@ def validate(root=ROOT):
             or any(structured.get(key) is not False for key in
                    ("general_dispatch", "production_enabled", "untrusted_execution"))):
         raise ValueError("Invalid Windows structured transport acceptance")
+    network = construction.get("windows_network_verification", {})
+    if (network.get("scope") != "FIXED_ARITHMETIC_WORKER_IPV4_LOOPBACK"
+            or network["scope"] != d.get("windows_network_trial")
+            or network.get("protocols") != ["TCP", "UDP"]
+            or network.get("acceptance") != "READ_PER_FLOW_VERDICT"
+            or any(network.get(k) is not False for k in ("general_windows_dispatch", "production_enabled"))):
+        raise ValueError("Invalid Windows network verification scope")
     expanded = construction.get("exact_kernel_expansion", {})
     if (expanded.get("scope") != "TRUSTED_LOCAL_DEVELOPMENT"
             or expanded.get("production_enabled") is not False

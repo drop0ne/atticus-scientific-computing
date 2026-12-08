@@ -91,3 +91,9 @@ Restored PR #22 at `61a75205acfc60b7eb22a06253848894157718cc` and verified the p
 Restored PR #23 at `7be05853cd576ae57f1b8990eeff2666b0d65956` and verified the preceding public checkpoint. The versioned local SDK and CLI discover 17 exact developer operations. The Linux worker executes typed scalar, polynomial and matrix requests with per-run OS checks and independent verification. Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.
 
 The archived two-column solve binds the original request bytes and independently checks the unique result. Windows and Linux can both run the seven reviewed scalar fixtures through the same explicit CLI/SDK profile. [Verified solve](../evidence/construction_001/local_matrix_solve.json) · [Local interface and commands](LOCAL_INTERFACE.md)
+
+## 2026-12-07 — R24 worker network and cancellation evidence
+
+Started from verified R23 main `cb72c792b308b6ad3ef267f8ae8385c0c6c4bde6`. On Ubuntu the first post-merge foundation job's fresh arithmetic request returned ERROR after cancellation. The log omitted its error code. A rerun at the same revision passed, as did 20 additional local repetitions. The new fixed Linux test waits for the worker to signal readiness and retains the follow-up receipt on failure. Its request deadline and resource limits still apply. [Original job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/47982197422/job/147193931497)
+
+The new Windows trial tests fixed TCP and UDP flows from the measured arithmetic process. Each has independent broker controls. Use its native receipt to distinguish observed delivery, an attributable denial and an unresolved attempt. [Windows network evidence](WINDOWS_NETWORK_VERIFICATION.md)

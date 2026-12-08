@@ -30,6 +30,10 @@ types.py weakref.py
 """.split()
 _APP = ("__init__.py", "contracts.py", "registry.py", "evidence.py", "dev_arithmetic.py",
         "dev_windows_python_child.py")
+# CPython 3.14.10's Windows ctypes path imports sysconfig, threading and
+# struct. Its _ctypes extension links libffi-8 (PCbuild/libffi.props).
+_NETWORK_LIB = ("ctypes/__init__.py", "ctypes/_endian.py", "struct.py",
+                "sysconfig/__init__.py", "threading.py")
 _MAX_FILE_BYTES = 16 * 1024 * 1024
 _MAX_TOTAL_BYTES = 48 * 1024 * 1024
 
@@ -88,7 +92,7 @@ def _grant_profile_read_execute(stage, sid, name):
         raise container._Unavailable("STAGE_GRANT_READ_EXECUTE", acl.returncode)
 
 
-def _sources(structured):
+def _sources(structured, network_probe):
     base = Path(sys.base_prefix).resolve()
     if sys.prefix != sys.base_prefix or Path(sys.executable).resolve() != base / "python.exe":
         raise container._Unavailable("STAGE_INTERPRETER_LAYOUT")
@@ -105,6 +109,11 @@ def _sources(structured):
         # Place only these standard extensions next to the staged interpreter.
         # The existing two-entry ._pth stays closed to the original DLL directory.
         for name in ("_socket.pyd", "select.pyd"):
+            yield base / "DLLs", name
+    if network_probe:
+        for name in _NETWORK_LIB:
+            yield base, "Lib/" + name
+        for name in ("_ctypes.pyd", "libffi-8.dll"):
             yield base / "DLLs", name
     project = Path(__file__).resolve().parents[1]
     for name in _APP:
@@ -137,14 +146,14 @@ def _verify(stage, hashes):
 
 
 @contextmanager
-def stage_python(sid, profile_name, *, structured=False):
+def stage_python(sid, profile_name, *, structured=False, network_probe=False):
     """Stage one pinned runtime for a single profile and remove it on exit.
 
     The only authority extension is RX for the matching package SID on
     disposable copies. Absolute source paths and package SIDs stay local.
     The manifest contains relative names and SHA-256 values.
     """
-    if type(structured) is not bool:
+    if type(structured) is not bool or type(network_probe) is not bool or (network_probe and not structured):
         raise container._Unavailable("STAGE_MODE")
     if sys.platform != "win32" or not container._pinned_runtime():
         raise container._Unavailable("STAGE_UNSUPPORTED_RUNTIME")
@@ -153,7 +162,7 @@ def stage_python(sid, profile_name, *, structured=False):
         _grant_profile_read_execute(stage, sid, profile_name)
         hashes = {}
         total = 0
-        for base, name in _sources(structured):
+        for base, name in _sources(structured, network_probe):
             source = base / name
             if source.resolve() != source or not source.is_file():
                 raise container._Unavailable("STAGE_SOURCE_UNAVAILABLE:" + name)

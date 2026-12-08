@@ -144,6 +144,8 @@ def run():
         elif kind == "local_math":
             output = compute(decode_local(payload))
         elif kind == "timeout":
+            # Acknowledge this exact request after confinement, immediately before waiting.
+            emit({"probe_started": "timeout", "request_sha256": binding})
             time.sleep(60)
         elif kind == "memory":
             try:

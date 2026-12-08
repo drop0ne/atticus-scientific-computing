@@ -38,6 +38,7 @@ jobs:
       - name: Reproduce developer arithmetic examples
         run: python tools/run_arithmetic_examples.py
       - name: Verify worker outcomes and emit measured receipt
+        if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
         run: python tools/run_worker_examples.py
       - name: Run fixed Windows Job Object control trial
         run: python tools/run_windows_job_trial.py
@@ -47,6 +48,9 @@ jobs:
       - name: Verify structured Windows developer worker
         if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
         run: python tools/run_windows_structured_worker.py
+      - name: Record fixed Windows TCP and UDP loopback observations
+        if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
+        run: python tools/run_windows_network_probe.py
       - name: Verify direct polynomial and matrix examples
         run: python tools/run_exact_kernel_examples.py
       - name: Verify the developer interface catalog on this platform

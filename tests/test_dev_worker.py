@@ -6,7 +6,6 @@ import os
 import platform
 import sys
 import sysconfig
-import threading
 import time
 import unittest
 from pathlib import Path
@@ -17,6 +16,7 @@ from asc.contracts import ContractError, MAX_REQUEST_BYTES
 from asc.dev_worker import run_probe, run_trusted
 from asc.registry import preview_candidate_request
 from asc.results import decode_success_fixture
+from tools.worker_cancellation import cancel_wait_probe
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -274,14 +274,17 @@ class LinuxWorkerTests(unittest.TestCase):
 
     def test_cancel_during_execution_and_then_run_again(self):
         data = encode(request())
-        cancelled = threading.Event()
-        timer = threading.Timer(0.2, cancelled.set)
-        timer.start()
-        try:
-            row = run_probe("timeout", data, cancel=cancelled)
-        finally:
-            timer.cancel()
-            timer.join()
+        row, acknowledged, requested = cancel_wait_probe(data)
+        self.assertTrue(acknowledged, row)
+        self.assertTrue(requested, row)
         self.assert_failure(row, "CANCELLED", "CANCELLED")
+        self.assertTrue(row["controls"], row)
+        self.assertIsNone(row["worker_request_sha256"], row)
         self.assert_process_group_reaped(row)
-        self.assertEqual(run_trusted(data)["status"], "SUCCESS")
+
+        followup = run_trusted(data)
+        self.assertEqual(followup["status"], "SUCCESS", followup)
+        self.assertEqual(followup["output"], {"type": "rational", "numerator": "-9", "denominator": "35"}, followup)
+        self.assertEqual(followup["worker_request_sha256"], hashlib.sha256(data).hexdigest(), followup)
+        self.assertEqual(followup["checks"]["mathematical"], "PASS", followup)
+        self.assert_process_group_reaped(followup)
