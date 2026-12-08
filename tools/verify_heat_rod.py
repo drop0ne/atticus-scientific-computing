@@ -120,10 +120,10 @@ def verify(result):
     raw = FIXTURE_PATH.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == REGISTERED_SHA256, "registered fixture source")
     rod = json.loads(raw)
-    require(type(result) is dict and set(result) == {"schema", "fixture", "fixture_sha256", "cases",
+    require(type(result) is dict and set(result) == {"schema", "status", "fixture", "fixture_sha256", "cases",
             "interrupted", "empirical_validation"} and result["schema"] == "ASC-S1-HEAT-RESULT-1" and
             result["fixture_sha256"] == REGISTERED_SHA256 and binding(result["fixture"]) == binding(rod) and
-            result["empirical_validation"] == "NOT_RUN", "fixed rod or disposition")
+            result["status"] == "PASS" and result["empirical_validation"] == "NOT_RUN", "fixed rod or disposition")
     require(binding(result["interrupted"]) == binding({"status": "STEP_BUDGET_EXCEEDED",
             "completed_steps": rod["failure_control"]["permitted_steps"], "accepted_field": None}), "failure control")
     space, time = rod["space_study"], rod["time_study"]

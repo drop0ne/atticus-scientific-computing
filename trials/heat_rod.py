@@ -63,6 +63,8 @@ def _solve(rod, n, steps, budget):
 
 def run():
     """Execute the six preregistered binary64 histories and a real premature-stop control."""
+    from tools.verify_heat_rod import verify
+
     raw = FIXTURE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != FIXTURE_SHA256:
         raise ValueError("heat fixture differs from the registered problem")
@@ -77,5 +79,8 @@ def run():
     space, time = rod["space_study"], rod["time_study"]
     cases = [_solve(rod, n, space["time_steps"], space["time_steps"]) for n in space["interior_nodes"]]
     cases.extend(_solve(rod, time["interior_nodes"], steps, steps) for steps in time["time_steps"])
-    return {"schema": "ASC-S1-HEAT-RESULT-1", "fixture": rod, "fixture_sha256": FIXTURE_SHA256,
-            "cases": cases, "interrupted": stopped, "empirical_validation": "NOT_RUN"}
+    result = {"schema": "ASC-S1-HEAT-RESULT-1", "status": "PASS", "fixture": rod,
+              "fixture_sha256": FIXTURE_SHA256, "cases": cases, "interrupted": stopped,
+              "empirical_validation": "NOT_RUN"}
+    verify(result)
+    return result
