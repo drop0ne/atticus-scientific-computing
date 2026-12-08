@@ -37,13 +37,13 @@
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R21 records the exact R20 Drive digest and reproduces Windows structured receipts from the checked-out revision."
+      "progress": "R22 links the independently verified R21 archive hash and exact revision-bound verification instructions."
     },
     {
       "id": "ASC-DEV-008",
       "title": "Computational kernel implementation",
       "status": "BLOCKED",
-      "progress": "Developer-only exact computation and per-run mathematical checks delivered. Production kernel depends on explicit resource and capability acceptance."
+      "progress": "Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies. Production acceptance remains held."
     },
     {
       "id": "ASC-DEV-009",

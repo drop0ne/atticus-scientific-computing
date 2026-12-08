@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R21",
+  "checkpoint_id": "ASC-CP-20261207-R22",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R20.json",
-    "sha256": "8577346687d23d9939fd5c58a49612d0620e026a56e0c6dfda45c17545b3c7b0",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R21.json",
+    "sha256": "d7679749dab6db2eaac19854d492e21268f7d51be84cb912087222fc0876598d",
     "digest_scope": "Exact downloaded file bytes"
   },
   "bootstrap": [
@@ -158,7 +158,10 @@
         "docs/WINDOWS_APPCONTAINER_TRIAL.md",
         "docs/WINDOWS_COMBINED_GCD.md",
         "docs/WINDOWS_PYTHON_ARITHMETIC.md",
-        "docs/WINDOWS_STRUCTURED_WORKER.md"
+        "docs/WINDOWS_STRUCTURED_WORKER.md",
+        "docs/POLYNOMIALS.md",
+        "docs/MATRICES.md",
+        "docs/SYMBOLIC_CALCULUS_TRIAL.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -170,9 +173,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R21 replaces the native exit word in the new Windows trial with bounded request/result frames, worker byte digests and same-process I/O checks.",
+      "progress": "Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies.",
       "remaining": [
-        "Keep general Windows dispatch held until direct per-worker I/O evidence supports its scope. Continue verified mathematical work on the supported Linux worker.",
+        "Expose the bounded kernels through a trusted, local versioned interface on the verified supervised platform. Keep unresolved Windows and symbolic production gates explicit.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -323,13 +326,13 @@
     }
   ],
   "verified_continuation": {
-    "main": "469700fbf888f732d3ea64dfdc1d41398a590cc1",
-    "pr": 21,
+    "main": "61a75205acfc60b7eb22a06253848894157718cc",
+    "pr": 22,
     "ci_runs": [
-      47975996106,
-      47975996036,
-      47976143000,
-      47976142817
+      47981007422,
+      47981007436,
+      47981207270,
+      47981207164
     ],
     "status": "MERGED_VERIFIED"
   },

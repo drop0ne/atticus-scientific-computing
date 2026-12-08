@@ -67,3 +67,5 @@ The [Windows Job Object trial](docs/WINDOWS_WORKER_CONSTRUCTION.md) measures nat
 The [Windows CPython arithmetic trial](docs/WINDOWS_PYTHON_ARITHMETIC.md) exercises ASC’s exact arithmetic kernel in a fixed developer workload with native Windows resource controls.
 
 The [Windows structured worker](docs/WINDOWS_STRUCTURED_WORKER.md) transports typed requests and results for reviewed developer cases.
+
+Use the [polynomial](docs/POLYNOMIALS.md) and [matrix](docs/MATRICES.md) developer APIs for bounded exact work. The [four calculus cases](docs/SYMBOLIC_CALCULUS_TRIAL.md) run in the locked trial environment.

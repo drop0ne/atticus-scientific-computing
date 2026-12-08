@@ -38,3 +38,5 @@ Run `python -m asc.dev_windows_appcontainer` on the pinned Windows host. Read th
 The [fixed Windows GCD example](WINDOWS_COMBINED_GCD.md) runs with `python -m asc.dev_windows_combined` on pinned Windows x64. The source, executable identities, native measurements and independent mathematical verdict are in its JSON output.
 
 Reproduce the [Windows CPython arithmetic trial](WINDOWS_PYTHON_ARITHMETIC.md) from the exact checkout. Compare typed values and request digests across runs. Read each run’s process identifiers, times and memory measurements from its own receipt.
+
+Run `python -m unittest discover -s tests -p test_dev_polynomial.py -v` and `python -m unittest discover -s tests -p test_dev_matrix.py -v` from the pinned checkout. Run `python tools/run_symbolic_trial.py` for the original 11 and four further fixed calculus cases.

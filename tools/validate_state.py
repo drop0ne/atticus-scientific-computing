@@ -282,6 +282,16 @@ def validate(root=ROOT):
             or any(structured.get(key) is not False for key in
                    ("general_dispatch", "production_enabled", "untrusted_execution"))):
         raise ValueError("Invalid Windows structured transport acceptance")
+    expanded = construction.get("exact_kernel_expansion", {})
+    if (expanded.get("scope") != "TRUSTED_LOCAL_DEVELOPMENT"
+            or expanded.get("production_enabled") is not False
+            or expanded.get("max_polynomial_degree") != 32 or expanded.get("max_matrix_dimension") != 4
+            or expanded.get("max_component_digits") != 128
+            or expanded.get("polynomial_operations") != ["add", "subtract", "multiply", "differentiate", "evaluate"]
+            or expanded.get("matrix_operations") != ["add", "subtract", "multiply", "transpose",
+                                                     "determinant", "rank", "inverse", "solve"]
+            or expanded.get("calculus") != "FOUR_FIXED_TRIAL_CASES_ONLY"):
+        raise ValueError("Invalid bounded exact kernel acceptance")
     resumption = load("resumption.json", root)
     if (construction.get("checkpoint") != resumption.get("checkpoint_id")
             or resumption["workspace_construction"].get("status") != construction["status"]):

@@ -35,3 +35,5 @@
 - Exercise the pinned Windows CPython interpreter and ASC exact arithmetic together under the Job Object and AppContainer in a fixed developer trial. Add independent result checks and R20 resumption evidence.
 
 - Add bounded Windows IPC, worker request hashes, structured mathematical outputs, termination checks and direct worker I/O measurements.
+
+- Five bounded rational polynomial operations and eight exact matrix operations have independent mathematical verifiers. Four additional locked symbolic calculus cases exercise the existing trial dependencies.

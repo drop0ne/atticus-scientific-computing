@@ -47,5 +47,7 @@ jobs:
       - name: Verify structured Windows developer worker
         if: ${{ !cancelled() && steps.state_validation.outcome == 'success' }}
         run: python tools/run_windows_structured_worker.py
+      - name: Verify direct polynomial and matrix examples
+        run: python tools/run_exact_kernel_examples.py
       - name: Resume report
         run: python tools/resume.py
