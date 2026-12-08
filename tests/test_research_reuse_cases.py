@@ -15,8 +15,9 @@ class ReuseCaseTests(unittest.TestCase):
         for name in cases.WORKFLOWS:
             codes = []
 
-            def call(capability, arguments):
-                request = decode_local(make_request(capability, arguments, request_id="reuse-case-test"))
+            def call(capability, arguments, revision="1"):
+                request = decode_local(make_request(capability, arguments, capability_revision=revision,
+                                                    request_id="reuse-case-test"))
                 try:
                     return compute(request)
                 except OutputLimitError:
@@ -72,6 +73,23 @@ class ReuseCaseTests(unittest.TestCase):
         self.assertTrue(all(not cases.verify_workflow("affine_system", x) for x in alternatives))
         self.assertFalse(cases.verify_workflow("inconsistent_system", reference))
         self.assertFalse(cases.verify_workflow("affine_system", cases.expected("inconsistent_system")))
+
+    def test_comparison_cases_require_normalization_null_witness_and_reduced_scalar(self):
+        expected = cases.expected("inconsistent_system_v2")
+        for vector in ((-2, -1, 0), (-4, -2, 2), (0, 0, 0), (-2, -1), (-2, -1, 1, 0)):
+            with self.subTest(vector=vector):
+                altered = dict(expected, inconsistency_witness=cases._column(vector))
+                self.assertFalse(cases.verify_workflow("inconsistent_system_v2", altered))
+        for witness in (None, cases._integer(1), cases._matrix([[-2, -1, 1]])):
+            self.assertFalse(cases.verify_workflow("inconsistent_system_v2", dict(expected, inconsistency_witness=witness)))
+        self.assertFalse(cases.verify_workflow("inconsistent_system_v2", cases.expected("inconsistent_system")))
+        self.assertFalse(cases.verify_workflow("inconsistent_system", expected))
+        consistent = cases.expected("affine_system_v2")
+        self.assertFalse(cases.verify_workflow("affine_system_v2", dict(consistent, inconsistency_witness=cases._column((0, 0, 0)))))
+        self.assertTrue(cases.verify_workflow("affine_system_v2", consistent))
+        for value in (None, cases._rational("1/32"), cases._integer(1),
+                      {"type": "rational", "numerator": "2", "denominator": "66"}):
+            self.assertFalse(cases.verify_workflow("definite_degree_32", value))
 
     def test_normalized_polynomial_rejects_spurious_constant_or_perturbed_high_coefficient(self):
         for index, value in ((0, 1), (4, 1)):

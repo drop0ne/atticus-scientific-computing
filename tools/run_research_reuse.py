@@ -41,9 +41,10 @@ class UnexpectedStep(Exception):
 def sample(sdk, cases, name, repeat):
     steps = []
 
-    def call(capability, arguments):
+    def call(capability, arguments, revision="1"):
         request_id = f"reuse-{name.replace('_', '-')}-{len(steps) + 1}"
-        payload, build = measure(sdk.make_request, capability, arguments, request_id=request_id, policy="standard")
+        payload, build = measure(sdk.make_request, capability, arguments, capability_revision=revision,
+                                 request_id=request_id, policy="standard")
         receipt, execute = measure(sdk.execute, payload, profile="supervised")
         audit, verify = measure(sdk.verify_result, payload, receipt, profile="supervised")
         steps.append({"capability": capability, "request": payload.decode("ascii"),
@@ -96,11 +97,11 @@ def run(repeats):
     samples = [sample(local, cases, name, i) for i in range(1, repeats + 1) for name in cases.WORKFLOWS]
     passed = all(s["workflow_verified"] and s["baseline_verified"] for s in samples)
     status = "PASS" if passed else "FAIL"
-    return {"schema": "ASC-RESEARCH-REUSE-1", "revision": revision, "source_sha256": source_digests(),
+    return {"schema": "ASC-RESEARCH-REUSE-2", "revision": revision, "source_sha256": source_digests(),
             "runtime": {"implementation": platform.python_implementation(), "version": platform.python_version(),
                         "free_threaded": bool(sysconfig.get_config_var("Py_GIL_DISABLED"))},
             "platform": {"system": platform.system(), "machine": platform.machine(), "kernel": platform.release()},
-            "profile": "supervised", "catalog": sorted(d["id"] for d in catalog["capabilities"]),
+            "profile": "supervised", "catalog": {d["id"]: d["supported_revisions"] for d in catalog["capabilities"]},
             "setup_ns": {"sdk_import": import_ns, "catalog_discovery": discovery_ns}, "repeats": repeats,
             "samples": samples, "status": status, "scientific_checks": {"mathematical": status,
             "numerical": "NOT_APPLICABLE", "physical": "NOT_APPLICABLE", "empirical": "NOT_APPLICABLE",
