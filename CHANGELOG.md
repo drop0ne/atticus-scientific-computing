@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- R37 adds a conservative cell-centered two-material heat model, per-cell and per-material energy checks, and a versioned descriptor exercised by a second fixed steady Poisson problem. Refinement, signed contact transfer and rejection of incorrect face conductance are independently checked. [Interface](docs/THERMAL_INTERFACE_BENCHMARK.md) · [Poisson](docs/THERMAL_POISSON.md)
+- Add fixed statistical axes, weighted covariance and correlation, explicit missing data, reproducible Philox sampling and restart, finite Markov transitions and scalar Ornstein–Uhlenbeck checks. Two accepted synthetic slices support bounded scoring and a directed four-tick adapter. [Statistics](docs/STATISTICAL_FOUNDATIONS.md) · [Synthetic measurement](docs/SYNTHETIC_MEASUREMENT_TRIAL.md)
+- Add a reproducible offline Linux developer wheel and install/uninstall checks for all 21 exact capability revisions. The native qualification records three runs of the existing 3,000 ms cancellation and recovery probe. The formal alpha decision and separately booted Debian qualification remain open. [Package](docs/LINUX_DEVELOPER_PACKAGE.md) · [Scientific capture manifest](evidence/interface_statistics_001/manifest.json)
+
 - Add a complete current documentation source map and coordinated next construction sequence; preserve the PR #39 post-merge readiness failure and same-revision passing retry. No changes to execution or admission.
 
 - Register the supplementary statistical and stochastic behavioral research roadmap (ASC-SCI-STAT-ROADMAP-001), work packets 011A–013A and capability gaps. Refresh the public maturity and resumption descriptions to match R36; no new mathematical execution or release approval. Preserve the physical S2 assignment.
