@@ -95,7 +95,8 @@ def qualify(revision, directory):
         one, info = build(revision, directory)
         other, _ = build(revision, clean)
         require(one.read_bytes() == other.read_bytes(), "builds differ")
-        venv.EnvBuilder(with_pip=True).create(clean / "env")
+        # Link the pinned Linux interpreter so a relocatable CPython can find its own standard library.
+        venv.EnvBuilder(with_pip=True, symlinks=True).create(clean / "env")
         executable = clean / "env/bin/python"
 
         def invoke(*args, input=None):
