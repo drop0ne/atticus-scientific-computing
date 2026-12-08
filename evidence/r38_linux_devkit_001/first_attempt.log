@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/521b74bc7f1e/r38-run/source-7012cc263ebfdecca0b1b8062a742dfff79f2d69/tools/qualify_linux_devkit.py", line 143, in <module>
+    result = qualify(args.revision, args.directory.resolve())
+  File "/workspace/scratch/521b74bc7f1e/r38-run/source-7012cc263ebfdecca0b1b8062a742dfff79f2d69/tools/qualify_linux_devkit.py", line 98, in qualify
+    venv.EnvBuilder(with_pip=True).create(clean / "env")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/agent/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/venv/__init__.py", line 82, in create
+    self._setup_pip(context)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/agent/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/venv/__init__.py", line 458, in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          '--default-pip', stderr=subprocess.STDOUT)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/venv/__init__.py", line 454, in _call_new_python
+    subprocess.check_output(args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/home/agent/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/tmp/asc-exact-install-blsldvp0/env/bin/python3.14', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
