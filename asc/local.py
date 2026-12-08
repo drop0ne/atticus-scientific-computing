@@ -14,6 +14,8 @@ from .local_kernel import SIGNATURES, VERSION, decode_local, validate_local_acce
 from .resources import MAX_RESULT_BYTES
 
 
+_PROFILE_CANDIDATE = "windows-default-deny"
+_PROFILES = ("supervised", "reviewed-scalar", _PROFILE_CANDIDATE)
 _POLICIES = {"interactive": 1000, "standard": 5000}
 _FAMILIES = {
     "integer": ("dimensionless integers", "Euclidean remainder algorithm", "docs/DEVELOPER_ARITHMETIC.md"),
@@ -65,7 +67,10 @@ def discover():
             "profiles": {"supervised": f"All {len(capabilities)} operations on verified Linux x86-64",
                          "reviewed-scalar": {"scope": "Seven fixed v0.1 request values on Linux and Windows x64",
                                             "cases": ["add", "multiply", "divide", "gcd", "wide", "division_zero", "overflow"],
-                                            "windows_network_gate": "HOLD_PENDING_EXPLICIT_DENIAL"}},
+                                            "windows_network_gate": "HOLD_PENDING_EXPLICIT_DENIAL"},
+                         _PROFILE_CANDIDATE: {"scope": "Reviewed Windows x64 scalar fixtures",
+                                              "acceptance": "HOLD", "ordinary_execution": False,
+                                              "evidence": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md"}},
             "host_availability": _availability(), "backend": "CPython stdlib, supervised Linux x86-64",
             "production_enabled": False, "untrusted_execution": False, "capabilities": capabilities,
             "held_backends": ["sympy/mpmath production", "general Windows execution"],
@@ -125,6 +130,15 @@ def execute(payload, *, profile="supervised", cancel=None):
     domain errors, cancellation and deadlines return a scoped result without output.
     """
     _accepted_registry()
+    if profile == _PROFILE_CANDIDATE:
+        request = _reviewed(payload)
+        return {"schema_version": VERSION, "interface_profile": profile, "status": "UNAVAILABLE",
+                "code": "PROFILE_NOT_ADMITTED", "request_id": request["request_id"],
+                "capability_id": request["capability_id"], "capability_revision": request["capability_revision"],
+                "request_sha256": hashlib.sha256(payload).hexdigest(), "worker_request_sha256": None,
+                "output": None, "checks": {"mathematical": "NOT_RUN", "numerical": "NOT_APPLICABLE",
+                                           "physical": "NOT_APPLICABLE", "empirical": "NOT_APPLICABLE"},
+                "production_enabled": False}
     if profile == "reviewed-scalar":
         request = _reviewed(payload)
         if sys.platform == "win32":
@@ -148,8 +162,8 @@ def verify_result(payload, receipt, *, profile="supervised"):
     This offline calculation verifies mathematical agreement. A local receipt alone
     cannot authenticate the process, machine, timing or resource observations.
     """
-    require(profile in ("supervised", "reviewed-scalar"), "Unknown execution profile")
-    reviewed = profile == "reviewed-scalar"
+    require(profile in _PROFILES, "Unknown execution profile")
+    reviewed = profile in ("reviewed-scalar", _PROFILE_CANDIDATE)
     request = _reviewed(payload) if reviewed else decode_local(payload)
     digest = hashlib.sha256(payload).hexdigest()
     require(type(receipt) is dict, "Expected a receipt object")
@@ -157,7 +171,7 @@ def verify_result(payload, receipt, *, profile="supervised"):
              and receipt.get("kind") == ("ARITHMETIC" if reviewed else "LOCAL_MATH"))
     windows = (reviewed and receipt.get("scope") == "WINDOWS_STRUCTURED_TRANSPORT_TRIAL"
                and receipt.get("schema_version") == 1 and receipt.get("mode") == "arithmetic")
-    bound = (receipt.get("interface_profile") == profile and (linux or windows)
+    bound = (profile != _PROFILE_CANDIDATE and receipt.get("interface_profile") == profile and (linux or windows)
              and receipt.get("request_sha256") == receipt.get("worker_request_sha256") == digest
              and all(receipt.get(key) == request[key] for key in ("request_id", "capability_id", "capability_revision")))
     verdict = "NOT_RUN"
@@ -194,7 +208,7 @@ def main():
     audit.add_argument("request")
     audit.add_argument("receipt")
     for command in (run, audit):
-        command.add_argument("--profile", choices=("supervised", "reviewed-scalar"), default="supervised")
+        command.add_argument("--profile", choices=_PROFILES, default="supervised")
     args = parser.parse_args()
     exit_code = 0
     try:

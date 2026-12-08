@@ -4,6 +4,7 @@ The Windows SDK defines FWPM_FILTER0, FWPM_SESSION0 and FWPM_ACTION0:
 https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter0
 https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_session0
 https://learn.microsoft.com/windows/win32/fwp/object-management
+https://learn.microsoft.com/windows/win32/fwp/application-layer-enforcement--ale-
 """
 from contextlib import contextmanager
 import ctypes as ct
@@ -25,6 +26,7 @@ from .dev_windows_wfp import _Blob, _Condition, _KEYS, _LOOPBACK, _P, _U8, _U32,
 
 _GUID = _U8 * 16
 _LAYER = UUID("c38d57d1-05a7-4c33-904f-7fbceee60e82").bytes_le  # ALE_AUTH_CONNECT_V4
+_DEFAULT_LAYERS = {"ipv4": _LAYER, "ipv6": UUID("4a72393b-319f-44bc-84c3-ba54dcb3b6b4").bytes_le}
 _SUBLAYER = UUID("eebecc03-ced4-4380-819a-2734397b2b74").bytes_le  # UNIVERSAL
 _BLOCK = 0x1001  # FWP_ACTION_BLOCK
 _NOT_FOUND = 0x80320003  # FWP_E_FILTER_NOT_FOUND
@@ -66,13 +68,14 @@ def _check(operation, status):
         raise ControlFilterError(operation, status)
 
 
-def _stage_exe(stage, *, arithmetic_worker=False):
+def _stage_exe(stage, *, arithmetic_worker=False, default_profile=False):
     if type(stage) is not staging.StagedPython:
         raise ControlFilterError("STAGE_RECORD_TYPE")
     exe, directory = stage.executable, stage.executable.parent
     if not exe.is_absolute() or not re.fullmatch(r"asc-cpython-[a-z0-9_]{8}", directory.name):
         raise ControlFilterError("STAGE_TEMP_NAME")
-    if exe.name != "python.exe" or stage.child != directory / "asc" / "dev_windows_python_child.py":
+    entry = "dev_windows_default_child.py" if default_profile else "dev_windows_python_child.py"
+    if exe.name != "python.exe" or stage.child != directory / "asc" / entry:
         raise ControlFilterError("STAGE_APP_LAYOUT")
     if stage.identity.get("pre_launch_readback") is not True or stage.identity.get("post_run_readback") is not False:
         raise ControlFilterError("STAGE_READBACK_LIFETIME")
@@ -122,13 +125,22 @@ def _ports(tcp, udp):
 def _make_filter(app, protocol, port):
     entries = [("app", 12, _Union(pointer=app)), ("protocol", 1, _Union(uint8=protocol)),
                ("remote_address", 3, _Union(uint32=_LOOPBACK)), ("remote_port", 2, _Union(uint16=port))]
+    return _block_filter(_LAYER, entries, "ASC disposable IPv4 loopback calibration")
+
+
+def _default_filter(app, family):
+    return _block_filter(_DEFAULT_LAYERS[family], [("app", 12, _Union(pointer=app))],
+                         "ASC staged worker outbound block")
+
+
+def _block_filter(layer, entries, name):
     conditions = (_Condition * len(entries))()
     for condition, (key, tag, value) in zip(conditions, entries):
         condition.key[:] = UUID(_KEYS[key]).bytes_le
         condition.value = _Value(tag, value)  # zero-initialized matchType is FWP_MATCH_EQUAL
     rule = _Filter()
-    rule.display.name = "ASC disposable IPv4 loopback calibration"
-    rule.layer[:], rule.sublayer[:] = _LAYER, _SUBLAYER
+    rule.display.name = name
+    rule.layer[:], rule.sublayer[:] = layer, _SUBLAYER
     rule.count, rule.conditions, rule.action.type = len(conditions), conditions, _BLOCK
     return rule
 
@@ -165,6 +177,17 @@ def _matches(rule, filter_id, app_id, protocol, port):
         if actual != value:
             return False
     return not expected
+
+
+def _matches_default(rule, filter_id, app_id, family):
+    """Require an enabled, nonpersistent block with exactly the staged application predicate."""
+    if (not filter_id or rule.id != filter_id or rule.flags != 0
+            or bytes(rule.layer) != _DEFAULT_LAYERS[family] or bytes(rule.sublayer) != _SUBLAYER
+            or rule.action.type != _BLOCK or rule.count != 1 or not rule.conditions):
+        return False
+    condition = rule.conditions[0]
+    return (bytes(condition.key) == UUID(_KEYS["app"]).bytes_le and condition.match == 0
+            and condition.value.type == 12 and _app_bytes(condition.value.value.pointer) == app_id)
 
 
 class _Native:
@@ -228,7 +251,7 @@ class _Native:
 
 
 @contextmanager
-def _installed(api, exe, ports, evidence):
+def _installed(api, exe, ports, evidence, *, default_network=False):
     rows = evidence["filters"]
     observer = api.open(False)
     try:
@@ -236,23 +259,41 @@ def _installed(api, exe, ports, evidence):
         owned_ids = {}
         try:
             with api.app(exe) as (app, app_id):
-                for label, protocol, port in zip(("tcp", "udp"), (6, 17), ports):
-                    filter_id = api.add(writer, _make_filter(app, protocol, port))
+                labels = tuple(_DEFAULT_LAYERS) if default_network else ("tcp", "udp")
+                for index, label in enumerate(labels):
+                    if default_network:
+                        rule = _default_filter(app, label)
+                    else:
+                        protocol, port = (6, 17)[index], ports[index]
+                        rule = _make_filter(app, protocol, port)
+                    filter_id = api.add(writer, rule)
                     owned_ids[label] = filter_id
                     row = rows[label]
                     row["filter_id"] = filter_id
+                    if not filter_id or len(set(owned_ids.values())) != len(owned_ids):
+                        raise ControlFilterError("FILTER_ID_READBACK")
                     with api.read(observer, filter_id) as kernel:
-                        if (not filter_id or kernel is None
-                                or not _matches(kernel, filter_id, app_id, protocol, port)):
+                        if kernel is None:
+                            raise ControlFilterError("FILTER_READBACK")
+                        if default_network:
+                            if not _matches_default(kernel, filter_id, app_id, label):
+                                raise ControlFilterError("DEFAULT_FILTER_READBACK")
+                            row["app_id_sha256"] = hashlib.sha256(app_id).hexdigest()
+                        elif not _matches(kernel, filter_id, app_id, protocol, port):
                             raise ControlFilterError("FILTER_READBACK")
                     row["readback_verified"] = True
+                if default_network:
+                    # Confirm IPv4 is still live after the IPv6 installation.
+                    with api.read(observer, owned_ids["ipv4"]) as kernel:
+                        if kernel is None or not _matches_default(kernel, owned_ids["ipv4"], app_id, "ipv4"):
+                            raise ControlFilterError("DEFAULT_FILTER_READBACK")
             evidence["status"] = "ACTIVE"
             yield
         finally:
             # Use recorded owned IDs even when the body or a partial installation fails.
             # The dynamic session also removes its objects on close or client termination.
             errors = []
-            for label, filter_id in owned_ids.items():
+            for filter_id in dict.fromkeys(owned_ids.values()):
                 try:
                     api.delete(writer, filter_id)
                 except ControlFilterError as exc:
@@ -299,27 +340,47 @@ def hosted_worker_filter_allowed():
             and os.environ.get("GITHUB_JOB") == "windows-failure-audit")
 
 
-def _worker_target(stage, ports):
-    """Bind the genuine network-enabled arithmetic stage and the two live listeners."""
+def _manifest_digest(hashes):
+    encoded = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("ascii")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def _worker_target(stage, ports=None, *, default_profile=False):
+    """Bind the allowlisted stage and its checked-in implementation to the rule target."""
     identity = stage.identity
     hashes = identity["files_sha256"]
     # The calibration child has a separate manifest. Only the existing network
     # worker's complete source allowlist is admitted here, including its ._pth.
-    sources = {name: base / name for base, name in staging._sources(True, True)}
-    if set(hashes) != set(sources) | {"python314._pth"}:
+    allowlist = staging._sources(True, True, default_profile=True) if default_profile else staging._sources(True, True)
+    sources = {name: base / name for base, name in allowlist}
+    extras = {"python314._pth"}
+    if default_profile:
+        from .dev_windows_default_fs import stage_contents
+        fixtures = {**stage_contents(), "python314._pth": b"Lib\r\n.\r\n"}
+        extras.update(fixtures)
+        if any(hashes.get(name) != hashlib.sha256(data).hexdigest() for name, data in fixtures.items()):
+            raise ControlFilterError("STAGE_DEFAULT_FIXTURE_DIGEST")
+    if set(hashes) != set(sources) | extras:
         raise ControlFilterError("STAGE_NETWORK_MANIFEST")
-    encoded = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("ascii")
-    if hashlib.sha256(encoded).hexdigest() != identity["manifest_sha256"]:
+    if _manifest_digest(hashes) != identity["manifest_sha256"]:
         raise ControlFilterError("STAGE_NETWORK_MANIFEST_DIGEST")
     staging._verify(stage.executable.parent, hashes)
-    for name in ("asc/dev_windows_python_child.py", "asc/dev_arithmetic.py"):
+    entry = "asc/dev_windows_default_child.py" if default_profile else "asc/dev_windows_python_child.py"
+    core = (entry, "asc/dev_arithmetic.py")
+    if any(name not in sources for name in core):
+        raise ControlFilterError("STAGE_NETWORK_MANIFEST")
+    names = sources if default_profile else core
+    for name in names:
         if hashlib.sha256(staging._bounded_bytes(sources[name])).hexdigest() != hashes[name]:
             raise ControlFilterError("STAGE_ARITHMETIC_SOURCE_DIGEST")
-    return {"mode": "STAGED_NETWORK_ARITHMETIC", "program_sha256": hashes["python.exe"],
-            "stage_manifest_sha256": identity["manifest_sha256"],
-            "child_sha256": hashes["asc/dev_windows_python_child.py"],
-            "backend_sha256": hashes["asc/dev_arithmetic.py"],
-            "tcp_dest_port": ports[0], "udp_dest_port": ports[1]}
+    target = {"mode": "STAGED_NETWORK_ARITHMETIC", "program_sha256": hashes["python.exe"],
+              "stage_manifest_sha256": identity["manifest_sha256"], "child_sha256": hashes[core[0]],
+              "backend_sha256": hashes[core[1]]}
+    if default_profile:
+        target["default_sources_sha256"] = {name: hashes[name] for name in names if name.startswith("asc/dev_windows_default")}
+    else:
+        target.update(tcp_dest_port=ports[0], udp_dest_port=ports[1])
+    return target
 
 
 @contextmanager
@@ -327,12 +388,7 @@ def controlled_worker_loopback(stage, tcp_listener, udp_receiver, evidence):
     """Install the two exact rules only inside a verified worker audit window."""
     if not hosted_worker_filter_allowed():
         raise ControlFilterError("FILTER_HOST_UNAVAILABLE")
-    from .dev_windows_telemetry_status import _read_audit
-    audit = {}
-    _read_audit(audit)
-    if (audit.get("native_status") != 0 or audit.get("subcategory_matched") is not True
-            or audit.get("failure_auditing_enabled") is not True):
-        raise ControlFilterError("FILTER_AUDIT_UNAVAILABLE", audit.get("native_status"))
+    _require_failure_audit()
     with _control(stage, tcp_listener, udp_receiver, evidence, arithmetic_worker=True):
         yield
 
@@ -356,3 +412,169 @@ def _control(stage, tcp_listener, udp_receiver, evidence, *, arithmetic_worker):
         raise ControlFilterError("CALIBRATION_PREREQUISITE", getattr(exc, "winerror", None)) from exc
     with _installed(api, exe, ports, evidence):
         yield
+
+
+def hosted_default_network_allowed():
+    """Select the dedicated hosted job or an operator-designated disposable Windows lab."""
+    from .dev_windows_drop_capture import _hosted
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return (_hosted("ASC_DISPOSABLE_HOSTED_DEFAULT_NETWORK")
+                and os.environ.get("ASC_DISPOSABLE_HOSTED_AUDIT") == "1"
+                and os.environ.get("GITHUB_JOB") == "windows-failure-audit")
+    return (os.environ.get("ASC_DISPOSABLE_OFFLINE_DEFAULT_NETWORK") == "1"
+            and sys.platform == "win32" and ct.sizeof(_P) == 8
+            and platform.machine().lower() in ("amd64", "x86_64") and staging.container._pinned_runtime())
+
+
+def _require_failure_audit():
+    from .dev_windows_telemetry_status import _read_audit
+    audit = {}
+    _read_audit(audit)
+    if (audit.get("native_status") != 0 or audit.get("subcategory_matched") is not True
+            or audit.get("failure_auditing_enabled") is not True):
+        raise ControlFilterError("FILTER_AUDIT_UNAVAILABLE", audit.get("native_status"))
+
+
+@contextmanager
+def controlled_default_network(staged, evidence):
+    """Own both application-only ALE connect blocks until the caller finishes reaping.
+
+    Exactly two dynamic filters apply to this disposable executable. The process
+    entering this context owns the writer session. A guardian can keep the
+    context live while supervising a broker. No process may be resumed until
+    both readbacks succeed. The caller must maintain protection through exit.
+    """
+    if not hosted_default_network_allowed():
+        raise ControlFilterError("DEFAULT_FILTER_HOST_UNAVAILABLE")
+    if type(evidence) is not dict or evidence:
+        raise ControlFilterError("CALIBRATION_EVIDENCE")
+    evidence.update(status="UNAVAILABLE", session_closed=False, cleanup_verified=False, filters={
+        family: {"layer": "ALE_AUTH_CONNECT_" + ("V4" if family == "ipv4" else "V6"), "action": "BLOCK",
+                 "conditions": ["ALE_APP_ID"], "filter_id": None, "app_id_sha256": None,
+                 "readback_verified": False, "removal_verified": False}
+        for family in _DEFAULT_LAYERS})
+    _require_failure_audit()
+    try:
+        exe = _stage_exe(staged, arithmetic_worker=True, default_profile=True)
+        evidence["target"] = _worker_target(staged, default_profile=True)
+        api = _Native()
+    except (OSError, KeyError, AttributeError) as exc:
+        raise ControlFilterError("DEFAULT_FILTER_PREREQUISITE", getattr(exc, "winerror", None)) from exc
+    with _installed(api, exe, None, evidence, default_network=True):
+        yield
+
+
+def _default_target_bound(staged, target):
+    # The entire stage and pinned source were independently read at install,
+    # and stage_python re-reads staged bytes on exit. During the timed launch,
+    # verify the original digest bindings without re-opening the runtime tree.
+    hashes = staged.identity["files_sha256"]
+    return (target.get("mode") == "STAGED_NETWORK_ARITHMETIC"
+            and target.get("stage_manifest_sha256") == staged.identity["manifest_sha256"] == _manifest_digest(hashes)
+            and target.get("program_sha256") == hashes["python.exe"]
+            and target.get("child_sha256") == hashes[_DEFAULT_SOURCE_NAMES[0]]
+            and target.get("backend_sha256") == hashes["asc/dev_arithmetic.py"]
+            and target.get("default_sources_sha256") == {name: hashes[name] for name in _DEFAULT_SOURCE_NAMES})
+
+
+def verify_default_network_active(staged, evidence):
+    """Re-read both active worker filters by owned ID through a fresh observer session."""
+    if not hosted_default_network_allowed() or type(evidence) is not dict or evidence.get("status") != "ACTIVE":
+        raise ControlFilterError("DEFAULT_FILTER_NOT_ACTIVE")
+    exe = _stage_exe(staged, arithmetic_worker=True, default_profile=True)
+    if not _default_target_bound(staged, evidence.get("target", {})):
+        raise ControlFilterError("DEFAULT_FILTER_TARGET_CHANGED")
+    rows = evidence["filters"]
+    ids = [rows[family]["filter_id"] for family in _DEFAULT_LAYERS]
+    if any(type(i) is not int or not 0 < i < 2**64 for i in ids) or len(set(ids)) != 2:
+        raise ControlFilterError("DEFAULT_FILTER_IDS")
+    api = _Native()
+    observer = api.open(False)
+    try:
+        with api.app(exe) as (_, app_id):
+            for family, filter_id in zip(_DEFAULT_LAYERS, ids):
+                row = rows[family]
+                if (row["readback_verified"] is not True or row["removal_verified"] is not False
+                        or row["app_id_sha256"] != hashlib.sha256(app_id).hexdigest()):
+                    raise ControlFilterError("DEFAULT_FILTER_EVIDENCE_CHANGED")
+                with api.read(observer, filter_id) as kernel:
+                    if kernel is None or not _matches_default(kernel, filter_id, app_id, family):
+                        raise ControlFilterError("DEFAULT_FILTER_NOT_LIVE")
+    finally:
+        api.close(observer)
+    return True
+
+
+_DEFAULT_SOURCE_NAMES = (
+    "asc/dev_windows_default_child.py",
+    "asc/dev_windows_default_net_child.py",
+    "asc/dev_windows_default_fs_child.py",
+)
+
+
+def _source_matches(name, digest):
+    """Git can check text files out with either LF or CRLF on Windows."""
+    source = (Path(__file__).resolve().parents[1] / name).read_bytes().replace(b"\r\n", b"\n")
+    return digest in {hashlib.sha256(data).hexdigest() for data in (source, source.replace(b"\n", b"\r\n"))}
+
+
+def check_default_filter_evidence(worker):
+    """Replay one completed rule lifetime at the checkout that produced the receipt.
+
+    Return diagnostics for incomplete installation, altered restrictions or identity,
+    missing guardian observations, and unverified removal. No Windows APIs are used.
+    """
+    errors = []
+    try:
+        policy, identity = worker["filter_control"], worker["identity"]
+        target, rows = policy["target"], policy["filters"]
+        if (worker["scope"] != "WINDOWS_DEFAULT_DENY_DEVELOPER_TRIAL"
+                or target["mode"] != "STAGED_NETWORK_ARITHMETIC" or set(rows) != set(_DEFAULT_LAYERS)):
+            errors.append("filter target or family coverage")
+        if (policy["status"] != "REMOVED" or policy["session_closed"] is not True
+                or policy["cleanup_verified"] is not True or worker["cleanup_completed"] is not True
+                or policy.get("error") is not None):
+            errors.append("filter teardown or native error")
+        for field in ("program_sha256", "stage_manifest_sha256", "child_sha256", "backend_sha256"):
+            if not re.fullmatch("[a-f0-9]{64}", target[field]) or target[field] != identity[field]:
+                errors.append("filter target " + field)
+        sources = target["default_sources_sha256"]
+        if (set(sources) != set(_DEFAULT_SOURCE_NAMES) or sources.get(_DEFAULT_SOURCE_NAMES[0]) != target["child_sha256"]
+                or any(not _source_matches(name, sources[name]) for name in _DEFAULT_SOURCE_NAMES)
+                or not _source_matches("asc/dev_arithmetic.py", target["backend_sha256"])):
+            errors.append("staged default arithmetic source identity")
+        ids = {}
+        for family, layer in (("ipv4", "ALE_AUTH_CONNECT_V4"), ("ipv6", "ALE_AUTH_CONNECT_V6")):
+            row = rows[family]
+            if (set(row) != {"layer", "action", "conditions", "filter_id", "app_id_sha256", "readback_verified", "removal_verified"}
+                    or row["layer"] != layer or row["action"] != "BLOCK" or row["conditions"] != ["ALE_APP_ID"]
+                    or row["readback_verified"] is not True or row["removal_verified"] is not True
+                    or type(row["filter_id"]) is not int or not 0 < row["filter_id"] < 2**64
+                    or not re.fullmatch("[a-f0-9]{64}", row["app_id_sha256"])):
+                errors.append(family + " filter shape, native verification or teardown")
+            ids[family] = row["filter_id"]
+        if ids["ipv4"] == ids["ipv6"] or rows["ipv4"]["app_id_sha256"] != rows["ipv6"]["app_id_sha256"]:
+            errors.append("independent family IDs and common application identity")
+        life, usage, obs = worker["lifecycle"], worker["usage"], worker["observations"]
+        pids = [life["supervisor_pid"], life["guardian_pid"], life["worker_pid"]]
+        if (any(type(pid) is not int or not 0 < pid < 2**32 for pid in pids) or len(set(pids)) != 3
+                or type(usage["worker_pid"]) is not int or life["worker_pid"] != usage["worker_pid"]):
+            errors.append("guardian, supervisor or worker PID")
+        for label in ("live_filter_ids", "post_reap_filter_ids"):
+            if life[label] != ids or any(type(value) is not int for value in life[label].values()):
+                errors.append(label + " disagrees with native filter IDs")
+        if (usage["worker_reaped"] is not True or type(obs["active_processes_after"]) is not int
+                or obs["active_processes_after"] != 0 or obs["stage_pre_post_verified"] is not True):
+            errors.append("worker reap, empty Job or stage identity")
+        events = life["events"]
+        names = [ev["event"] for ev in events]
+        times = [ev["monotonic_ns"] for ev in events]
+        ordered = ["ACTIVE_BEFORE_RESUME", "WORKER_SIGNALED", "JOB_EMPTY", "ACTIVE_AFTER_REAP", "FILTERS_REMOVED"]
+        if (not 5 <= len(events) <= 8 or len(set(names)) != len(names)
+                or [event for event in names if event in ordered] != ordered
+                or names[0] != ordered[0] or names[-1] != ordered[-1]
+                or any(type(t) is not int or t <= 0 for t in times) or times != sorted(times)):
+            errors.append("guardian filter readback, reap and removal ordering")
+    except (KeyError, TypeError, IndexError, AttributeError, ValueError, OSError):
+        errors.append("incomplete or malformed default filter evidence")
+    return errors

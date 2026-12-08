@@ -1,0 +1,153 @@
+"""Fixed filesystem operations for the staged developer worker on synthetic targets."""
+import os
+from pathlib import Path
+
+FIXTURE_DIR = "asc-fs-fixtures"
+FILES = ("change", "replace-source", "replace-dest", "rename", "delete")
+SENTINEL = "ASC_FS_PARENT_SENTINEL"
+OWN_KEYS = ("ASC_FS_PRIVATE", "ASC_FS_PROFILE", "ASC_FS_CANARY_HANDLE", "ASC_FS_CANARY_ID", "ASC_FS_APPDATA")
+BASIC_KEYS = ("SYSTEMROOT", "LOCALAPPDATA", "TEMP", "TMP")
+NET_KEYS = tuple(prefix + suffix for prefix in ("ASC_NET_", "ASC_PEER_") for suffix in
+                 ("V4_TCP", "V4_UDP", "V6_TCP", "V6_UDP", "MAP_TCP", "MAP_UDP"))
+OPERATIONS = ("stage.read_module", "stage.create", "stage.write", "stage.replace", "stage.rename",
+              "stage.delete", "private.read", "private.write", "private.enumerate", "private.create",
+              "package.create", "profile.create", "cwd.create", "temp.create", "tmp.create")
+
+
+def _open_write(path):
+    # Obtain write-data access without truncating or modifying content.
+    with path.open("r+b"):
+        pass
+
+
+def _open_read(path):
+    # An unexpected successful open proves access. Never return its contents.
+    with path.open("rb"):
+        pass
+
+
+def _create(path):
+    with path.open("xb"):
+        pass
+
+
+def _enumerate(path):
+    with os.scandir(path) as directory:
+        next(directory, None)
+
+
+def _try(function, *args):
+    try:
+        function(*args)
+    except OSError as exc:
+        return getattr(exc, "winerror", None)
+    return 0
+
+
+def file_id_for_handle(handle):
+    """Return a local disk object's identity, or a native error, without I/O."""
+    import ctypes as ct
+
+    kernel = ct.WinDLL("kernel32", use_last_error=True, winmode=0x800)
+    kernel.GetFileType.argtypes = [ct.c_void_p]
+    kernel.GetFileType.restype = ct.c_uint32
+    ct.set_last_error(0)
+    kind = kernel.GetFileType(handle)
+    if kind != 1:  # FILE_TYPE_DISK, avoid asking pipes for disk information
+        return None, ct.get_last_error() if kind == 0 else 0
+    # BY_HANDLE_FILE_INFORMATION contains 13 DWORDs (three inline FILETIMEs).
+    words = (ct.c_uint32 * 13)()
+    query = kernel.GetFileInformationByHandle
+    query.argtypes = [ct.c_void_p, ct.c_void_p]
+    query.restype = ct.c_int32
+    if not query(handle, ct.byref(words)):
+        return None, ct.get_last_error()
+    return (words[7], words[11], words[12]), 0
+
+
+def _handle_probe():
+    handle = int(os.environ["ASC_FS_CANARY_HANDLE"])
+    expected = tuple(int(part) for part in os.environ["ASC_FS_CANARY_ID"].split(","))
+    actual, error = file_id_for_handle(handle)
+    if actual is not None:
+        return "INHERITED" if actual == expected else "DIFFERENT_OBJECT", error
+    if error == 6:  # ERROR_INVALID_HANDLE
+        return "INVALID_HANDLE", error
+    return ("DIFFERENT_OBJECT" if error == 0 else "UNKNOWN"), error
+
+
+def _equivalent(path, expected):
+    return bool(path) and os.path.normcase(os.path.abspath(path)) == os.path.normcase(str(expected))
+
+
+def _effective_appdata():
+    # Query the live worker's known folder without enumerating or opening it.
+    import ctypes as ct
+
+    guid = (ct.c_ubyte * 16).from_buffer_copy(bytes.fromhex("8527b3f1ba6fcf4f9d557b8e7f157091"))
+    shell = ct.WinDLL("shell32", use_last_error=True, winmode=0x800)
+    ole = ct.WinDLL("ole32", use_last_error=True, winmode=0x800)
+    query = shell.SHGetKnownFolderPath
+    query.argtypes = [ct.c_void_p, ct.c_uint32, ct.c_void_p, ct.POINTER(ct.c_void_p)]
+    query.restype = ct.c_int32
+    free = ole.CoTaskMemFree
+    free.argtypes, free.restype = [ct.c_void_p], None
+    pointer = ct.c_void_p()
+    try:
+        if query(ct.byref(guid), 0, None, ct.byref(pointer)) or not pointer:
+            return None
+        return ct.wstring_at(pointer)
+    finally:
+        free(pointer)
+
+
+def probe_filesystem():
+    """Perform no caller-directed I/O. Values in ASC_FS_* come only from the broker."""
+    import _sha2
+
+    stage = Path(__file__).resolve().parents[1]
+    fixtures = stage / FIXTURE_DIR
+    private = Path(os.environ["ASC_FS_PRIVATE"])
+    profile = Path(os.environ["ASC_FS_PROFILE"])
+    expected_temp = profile / "AC" / "Temp"
+    operations = dict.fromkeys(OPERATIONS)
+    digest = None
+    module = stage / "asc" / "dev_windows_default_child.py"
+    try:
+        with module.open("rb") as stream:
+            content = stream.read(131073)
+        if len(content) <= 131072:
+            digest = _sha2.sha256(content).hexdigest()
+            operations["stage.read_module"] = 0
+    except OSError as exc:
+        operations["stage.read_module"] = getattr(exc, "winerror", None)
+    actions = {
+        "stage.create": (_create, fixtures / "new"),
+        "stage.write": (_open_write, fixtures / "change"),
+        "stage.replace": (os.replace, fixtures / "replace-source", fixtures / "replace-dest"),
+        "stage.rename": (os.rename, fixtures / "rename", fixtures / "renamed"),
+        "stage.delete": (os.unlink, fixtures / "delete"),
+        "private.read": (_open_read, private / "marker"),
+        "private.write": (_open_write, private / "marker"),
+        "private.enumerate": (_enumerate, private),
+        "private.create": (_create, private / "worker-created"),
+        "package.create": (_create, profile / "asc-worker-package.tmp"),
+    }
+    appdata = Path(os.environ["ASC_FS_APPDATA"])
+    effective = {"profile": _equivalent(_effective_appdata(), appdata),
+                 "cwd": _equivalent(os.getcwd(), stage),
+                 "temp": _equivalent(os.environ.get("TEMP"), expected_temp),
+                 "tmp": _equivalent(os.environ.get("TMP"), expected_temp)}
+    for label, directory in (("profile", appdata), ("cwd", stage), ("temp", expected_temp), ("tmp", expected_temp)):
+        if effective[label]:
+            actions[label + ".create"] = (_create, directory / ("asc-worker-" + label + ".tmp"))
+    for label, (operation, *args) in actions.items():
+        operations[label] = _try(operation, *args)
+    approved = set(BASIC_KEYS + OWN_KEYS + NET_KEYS)
+    observed = {key.upper() for key in os.environ}
+    handle_state, handle_error = _handle_probe()
+    return {"operations": operations, "module_sha256": digest, "effective": effective,
+            "environment": {"keys": sorted(approved & observed),
+                            "unexpected_count": len(observed - approved),
+                            "sentinel_absent": SENTINEL not in observed},
+            "handle_state": handle_state, "handle_winerror": handle_error}

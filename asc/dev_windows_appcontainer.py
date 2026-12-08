@@ -234,9 +234,13 @@ try {
 def _fixed_command(system_directory, *, workload="isolation", staged=None, case=None):
     if workload in ("python", "transport"):
         cases = (("add", "multiply", "divide", "gcd") if workload == "python" else
-                 ("structured", "structured-wait", "structured-flood", "structured-network"))
+                 ("structured", "structured-wait", "structured-flood", "structured-network",
+                  "structured-default", "structured-default-wait", "structured-default-flood", "structured-default-memory",
+                  "structured-default-at-limit", "structured-default-over-limit"))
         if staged is None or case not in cases:
             raise ValueError("unknown staged Python fixture")
+        if case.startswith("structured-default") and staged.child.name != "dev_windows_default_child.py":
+            raise ValueError("default mode requires its verified staged entry")
         return [str(staged.executable), "-I", "-S", "-B", "-X", "utf8", str(staged.child), case]
     scripts = {"isolation": _SCRIPT, "gcd": _GCD_SCRIPT}
     if workload not in scripts:
@@ -290,7 +294,7 @@ def _run_restricted(api, env, cwd, observations, *, workload="isolation",
 
 
 def _launch_confined(api, env, cwd, observations, sid, name, *, workload,
-                     before_resume=None, wait_for_exit=None, staged=None, case=None, pipes=None):
+                     before_resume=None, wait_for_exit=None, staged=None, case=None, pipes=None, after_stop=None):
     """Launch a fixed workload suspended. Only structured transport receives pipes."""
     if (workload == "transport") != (pipes is not None):
         raise ValueError("invalid diagnostic handle configuration")
@@ -332,6 +336,8 @@ def _launch_confined(api, env, cwd, observations, sid, name, *, workload,
                                         block, str(cwd), C.byref(startup), C.byref(proc)), "PROCESS_CREATE")
             owned.callback(_close, api, proc.handle)
             owned.callback(_close, api, proc.thread)
+            if after_stop is not None:
+                owned.callback(after_stop, api, proc)
             owned.callback(_stop_process, api, proc.handle)
         observed = _token_observations(api, proc.handle, sid)
         observations["token"] = observed

@@ -167,7 +167,9 @@
         "docs/WINDOWS_NETWORK_VERIFICATION.md",
         "docs/WINDOWS_NETWORK_CALIBRATION.md",
         "evidence/construction_001/windows_filtered_arithmetic.json",
-        "docs/WINDOWS_DEFAULT_DENY_WORK_PACKET.md"
+        "docs/WINDOWS_DEFAULT_DENY_WORK_PACKET.md",
+        "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
+        "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",

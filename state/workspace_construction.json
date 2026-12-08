@@ -497,5 +497,18 @@
       "production_enabled": false,
       "untrusted_execution": false
     }
+  },
+  "windows_default_deny_profile": {
+    "profile": "windows-default-deny",
+    "packet": "ASC-WP-006A",
+    "admission": "HOLD",
+    "ordinary_execution": false,
+    "production_enabled": false,
+    "implementation": "asc/dev_windows_default_worker.py",
+    "verifier": "asc/dev_windows_default_check.py",
+    "guide": "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
+    "measurement": "tools/run_windows_default_profile.py",
+    "isolated_peer_guide": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+    "native_evidence": "NOT_RUN"
   }
 }
