@@ -84,9 +84,17 @@ jobs:
           allow-prereleases: false
           freethreaded: false
       - name: Verify pinned runtime
+        id: audit_runtime
         run: python tools/check_runtime.py
       - name: Calibrate filtering-failure events on the dedicated VM
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
           ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
         run: python tools/run_windows_calibrated_probe.py --disposable-runner --capture-filtering-failures
+      - name: Measure exact filter IDs on the staged arithmetic worker
+        if: ${{ !cancelled() && steps.audit_runtime.outcome == 'success' }}
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          ASC_DISPOSABLE_HOSTED_AUDIT: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+          ASC_DISPOSABLE_HOSTED_WORKER_FILTER: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
+        run: python tools/run_windows_filtered_arithmetic.py --disposable-filtered-worker

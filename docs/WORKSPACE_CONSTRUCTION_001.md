@@ -90,3 +90,11 @@ R25 extends the local catalog to 18 operations. Six rational polynomial and eigh
 R26 calibrates the Windows blocking telemetry with a scoped temporary filter and a separate unforced arithmetic run. Read the [operational guide](WINDOWS_NETWORK_CALIBRATION.md) and verify cleanup in the native foundation job.
 
 R27 adds exact general linear systems, bringing the developer catalog to 19 operations. The direct runner covers nine matrix and six polynomial operations. The locked symbolic runner separately compares 128 general-solve cases to SymPy across all supported shapes. [Matrix domains and examples](MATRICES.md)
+
+## R28 deliberately filtered arithmetic worker
+
+R28 measured the confined arithmetic worker under temporary loopback filters. TCP recorded FILTER_ID_5157_VERIFIED and UDP recorded FILTER_ID_5157_VERIFIED.
+
+The fixed addition returned 1/6 with matching broker and worker request hashes. The broker verified temporary filter removal, worker cleanup and audit restoration. The separate R26 unforced TCP and UDP observations retain their hold. General Windows dispatch and untrusted execution remain on hold pending independent isolation verification. Production release requires the existing dependency, scientific acceptance and release gates.
+
+Independently review a bounded Windows developer worker profile with default-deny outbound network policy. Verify the intended host and OS coverage, IPv4 and IPv6, protocol scope, scoped filesystem access, resource limits, cancellation, cleanup and repeatability before considering a separate admission decision. [Native receipt](../evidence/construction_001/windows_filtered_arithmetic.json) · [Windows job](https://github.com/drop0ne/atticus-scientific-computing/actions/runs/47990880152/job/147222563618)

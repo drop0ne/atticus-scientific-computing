@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R27",
-  "next_action": "Apply the reviewed, temporary, executable-specific TCP/UDP block to an actual staged arithmetic worker in a separately labeled controlled trial. Verify its mathematical result, filter-specific 5157 evidence for each flow and cleanup. Keep unforced AppContainer and broader Windows admission separate.",
+  "checkpoint": "ASC-CP-20261207-R28",
+  "next_action": "Independently review a bounded Windows developer worker profile with default-deny outbound network policy. Verify the intended host and OS coverage, IPv4 and IPv6, protocol scope, scoped filesystem access, resource limits, cancellation, cleanup and repeatability before considering a separate admission decision.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -453,6 +453,49 @@
       "selector": "Same worker PID, executable, IPv4 tuple, filter ID and closed UTC interval for all queries",
       "positive_criterion": "Both control flows require their own exact 5157 record",
       "unforced_worker_admission": "HOLD"
+    },
+    "filtered_arithmetic": {
+      "scope": "DELIBERATELY_FILTERED_ARITHMETIC_WORKER_IPV4_LOOPBACK",
+      "command": "python tools/run_windows_filtered_arithmetic.py --disposable-filtered-worker",
+      "head": "1590b928e762e49d9c0d769fcc35dee6cb44f550",
+      "workflow_run": 47990880152,
+      "job": 147222563618,
+      "path": "evidence/construction_001/windows_filtered_arithmetic.json",
+      "sha256_lf": "5319201a4847d42a70c50116ab129ac28063dc977978c0ce9077b0d4aa37b131",
+      "assessment": "VERIFIED_FILTERED_WORKER",
+      "flows": {
+        "tcp": {
+          "verdict": "FILTER_ID_5157_VERIFIED",
+          "filter_id": 76644,
+          "security_5157": "MATCHED",
+          "wfp": "NOT_OBSERVED",
+          "native_outcome": "WINSOCK_ERROR",
+          "winsock_error": 10013,
+          "phase": "CONNECT",
+          "delivery_observed": false
+        },
+        "udp": {
+          "verdict": "FILTER_ID_5157_VERIFIED",
+          "filter_id": 76645,
+          "security_5157": "MATCHED",
+          "wfp": "NOT_OBSERVED",
+          "native_outcome": "SENT",
+          "winsock_error": null,
+          "phase": "SEND",
+          "delivery_observed": false
+        }
+      },
+      "request_sha256": "c7a1e40ff02b16c527691fd95273e248978fb541cafc153333d1f4e2b5b44d49",
+      "filter_removal_verified": true,
+      "worker_cleanup_verified": true,
+      "audit_restoration": {
+        "raw_system_flags_equal": true,
+        "system_audit_bits_restored": true,
+        "broker_effective_audit_bits_restored": true
+      },
+      "general_windows_dispatch": false,
+      "production_enabled": false,
+      "untrusted_execution": false
     }
   }
 }
