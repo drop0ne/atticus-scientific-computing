@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R29",
-  "next_action": "Reproduce the held Windows profile from its exact revision. Complete its native coverage matrix on a verified offline Hyper-V host and peer before a separate profile admission decision.",
+  "checkpoint": "ASC-CP-20261208-R30",
+  "next_action": "ASC-WP-006A-PEER-EVIDENCE: verify authorized disposable offline host and guest availability, then collect six routed cells and a separate repeat for the intended build. If unavailable retain HOLD and continue independent authorized trusted Linux verification tasks. See docs/NEXT_MILESTONE_R30.md.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -535,7 +535,38 @@
       "loopback_tcp_udp_checks_passed_per_trial": 6,
       "lifecycle_checks_passed": 8,
       "required_isolated_peer_cells_unexecuted": 6,
-      "routed_measurements": "NOT_RUN"
+      "routed_measurements": "NOT_RUN",
+      "final_merged_readback": {
+        "revision": "b05df3206a3c4a2523721015a898aab3b1d0a419",
+        "run": 48071616908,
+        "job": 147495649377,
+        "edition": "Windows Server Datacenter",
+        "build": 26100,
+        "arithmetic_cases": 8,
+        "filesystem_pass_per_case": 37,
+        "required_loopback_pass_per_case": 4,
+        "supplemental_mapped_loopback_pass_per_case": 2,
+        "required_routed_not_run_per_case": 6,
+        "lifecycle_pass": 8,
+        "lifecycle_total": 8,
+        "arithmetic_gate": "PASS",
+        "lifecycle_gate": "PASS",
+        "network": "UNKNOWN",
+        "admission": "HOLD",
+        "ordinary_execution": "PROFILE_NOT_ADMITTED",
+        "archive_sha256": "e9e7eaf4aa9463b720587e7a154117a569504780bf5b9977ac8a36bab6983891"
+      }
+    },
+    "next_subtask": {
+      "id": "ASC-WP-006A-PEER-EVIDENCE",
+      "parent": "ASC-WP-006A",
+      "status": "WAITING_FOR_VERIFIED_ISOLATED_PEER",
+      "environment_availability": "NOT_ESTABLISHED_IN_R30_REVIEW",
+      "required_scope": "Six routed TCP/UDP cells on IPv4, IPv6 and IPv4-mapped isolated peer; repeat on independently prepared fixture, with existing required checks retained.",
+      "entry": "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+      "required_outcome": "Native per-cell observations and independent replay, exact build/revision, no missing required evidence, explicit separate scoped admission review.",
+      "when_unavailable": "Keep HOLD/NOT_RUN. Do not regenerate worker code solely to replace missing native observations. Continue authorized independent trusted Linux scientific verification work without production promotion.",
+      "parallel_work": "ASC-WP-005A: bounded reproducible workflows using the existing 19-operation ASC-LOCAL-1 interface; compare independent exact expected values, measure reuse costs, preserve failed cases, and propose capability gaps. Do not mark production kernel or benchmark packets DONE or bypass their dependencies."
     }
   }
 }

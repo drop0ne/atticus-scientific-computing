@@ -2,7 +2,7 @@
 
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, physical consistency testing, formal verification and reproducible theoretical research.
 
-**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. A supervised Linux x86-64 worker records real resource use and independently checks each result. Windows supports the direct developer examples and a reviewed scalar worker profile. The local SDK exposes 19 supervised exact operations on Linux x86-64. Public dispatch and production acceptance remain on hold.
+**Pre-alpha.** Trusted local developers can run exact rational addition, multiplication, division and integer GCD. A supervised Linux x86-64 worker records real resource use and independently checks each result. Windows supports direct developer examples and the separately scoped reviewed-scalar profile. The `windows-default-deny` candidate has hosted filesystem, loopback and lifecycle evidence; its six required routed-peer cells remain NOT_RUN. Ordinary calls to this candidate return `PROFILE_NOT_ADMITTED`. The local SDK exposes 19 supervised exact operations on Linux x86-64. Public, untrusted and production execution remain on hold.
 
 ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
 
@@ -71,3 +71,7 @@ The [Windows structured worker](docs/WINDOWS_STRUCTURED_WORKER.md) transports ty
 Use the [polynomial](docs/POLYNOMIALS.md) and [matrix](docs/MATRICES.md) developer APIs for bounded exact work. The [four calculus cases](docs/SYMBOLIC_CALCULUS_TRIAL.md) run in the locked trial environment.
 
 Start with `python -m asc.local discover`. The [local SDK and CLI guide](docs/LOCAL_INTERFACE.md) covers request construction, execution, evidence and offline mathematical verification.
+
+## Current Windows verification boundary
+
+See the [default-deny candidate tracker](docs/WINDOWS_DEFAULT_DENY_PROFILE.md), [isolated peer lab](docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md) and [next-action review](docs/NEXT_MILESTONE_R30.md). The PR #31 hosted diagnostic passed on Windows Server Datacenter build 26100; the required isolated-peer evidence is still missing. Do not infer general Windows admission or production readiness from green CI. Resolve the live state before choosing new work.
