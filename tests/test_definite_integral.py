@@ -1,6 +1,7 @@
 """Check exact oriented integration with independent identities and hard output boundaries."""
 from fractions import Fraction
 from itertools import product
+from math import comb
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +22,13 @@ class DefiniteIntegralTests(unittest.TestCase):
         self.assertEqual(integrate_definite(polynomial, lo, hi), proposed)
         self.assertTrue(verify_definite_integral(polynomial, lo, hi, proposed))
         self.assertFalse(verify_definite_integral(polynomial, lo, hi, wire(Fraction(exact) + 1)))
+
+    def test_translated_powers_over_rational_interval_through_degree_limit(self):
+        left, right = Fraction(1, 2), Fraction(5, 3)
+        for degree in range(33):
+            with self.subTest(degree=degree):
+                terms = [wire(comb(degree, k) * (-left)**(degree - k)) for k in range(degree + 1)]
+                self.check(poly(*terms), wire(left), wire(right), (right - left)**(degree + 1) / (degree + 1))
 
     def test_orientation_linearity_and_degree_32(self):
         x32 = coefficients(*([0] * 32 + [1]))

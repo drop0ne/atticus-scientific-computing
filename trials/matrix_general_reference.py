@@ -65,12 +65,26 @@ def main():
     classes = Counter()
     shapes = Counter()
     digest = hashlib.sha256()
+    certified = 0
     for name, a, b in fixtures():
         left, right = matrix_wire(a), matrix_wire(b)
         expected = reference(a, b)
         observed = compute_matrix("solve_general", left, right)
         if observed != expected or not verify_matrix("solve_general", left, right, observed):
             raise ValueError(f"{TRIAL} mismatch in {name}: expected {expected!r}, observed {observed!r}")
+        updated = compute_matrix("solve_general", left, right, revision="2")
+        if not verify_matrix("solve_general", left, right, updated, revision="2"):
+            raise ValueError(f"{TRIAL} v2 verification failed in {name}")
+        witness = updated.pop("inconsistency_witness")
+        if updated != expected:
+            raise ValueError(f"{TRIAL} v2 solution-set mismatch in {name}")
+        if expected["classification"] == "INCONSISTENT":
+            y = sp.Matrix([sp.Rational(row[0]["numerator"], row[0]["denominator"]) for row in witness["values"]])
+            if y.T * a != sp.zeros(1, a.cols) or y.dot(b) != 1:
+                raise ValueError(f"{TRIAL} v2 witness mismatch in {name}")
+            certified += 1
+        elif witness is not None:
+            raise ValueError(f"{TRIAL} unexpected certificate for consistent {name}")
         classes[observed["classification"]] += 1
         shapes[a.rows, a.cols] += 1
         row = json.dumps([name, left, right, observed], sort_keys=True, separators=(",", ":"))
@@ -80,7 +94,7 @@ def main():
     if classes != {"AFFINE": 60, "INCONSISTENT": 43, "UNIQUE": 25}:
         raise ValueError(f"{TRIAL} unexpected fixture classifications: {classes}")
     print(json.dumps({"trial": TRIAL, "status": "PASS", "sympy": sp.__version__,
-                      "shapes": len(shapes), "cases": sum(classes.values()), "classifications": classes,
+                      "normalized_witnesses_verified": certified, "shapes": len(shapes), "cases": sum(classes.values()), "classifications": classes,
                       "fixture_result_sha256": digest.hexdigest(), "production_enabled": False}, sort_keys=True))
 
 
