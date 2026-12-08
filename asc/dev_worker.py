@@ -17,7 +17,7 @@ import time
 
 from .contracts import decode_request, fields, require, unique_object, validate_exact
 from .registry import DIMENSIONS
-from .resources import plan_resources
+from .resources import _plan_validated
 
 CHILD = Path(__file__).with_name("dev_worker_child.py").resolve()
 LAUNCHER = "/usr/bin/prlimit"
@@ -29,12 +29,15 @@ def _digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def measure_identity():
+def measure_identity(*, local_math=False):
     """Hash the fixed local source closure, Python runtime, arithmetic modules and launcher."""
     root = CHILD.parents[1]
     sources = ("asc/__init__.py", "asc/contracts.py", "asc/dev_arithmetic.py",
                "asc/dev_worker_child.py", "asc/dev_worker.py", "asc/evidence.py",
                "asc/registry.py", "asc/resources.py", "state/resource_policy.json", ".python-version")
+    if local_math:
+        sources += ("asc/local_kernel.py", "asc/dev_matrix.py", "asc/dev_matrix_check.py",
+                    "asc/dev_polynomial.py", "state/local_capabilities.json")
     stdlib = {}
     for module in (math, fractions):
         path = getattr(module, "__file__", None)
@@ -56,7 +59,7 @@ def measure_identity():
     }
 
 
-def _validate_ready(hello, memory):
+def _validate_ready(hello, memory, *, local_math=False):
     fields(hello, {"ready", "controls", "identity"})
     expected = {"memory_bytes": memory, "parent_death_signal": "SIGKILL", "no_new_privs": True,
                 "seccomp": "x86_64-allowlist-v1", "process_creation": "DENIED",
@@ -64,14 +67,14 @@ def _validate_ready(hello, memory):
     require(hello["ready"] is True and hello["controls"] == expected
             and hello["controls"]["no_new_privs"] is True
             and type(hello["controls"]["memory_bytes"]) is int, "Invalid worker control handshake")
-    require(hello["identity"] == measure_identity(), "Worker identity mismatch")
+    require(hello["identity"] == measure_identity(local_math=local_math), "Worker identity mismatch")
 
 
 def _validate_reply(reply, digest, kind):
     fields(reply, {"request_sha256", "output", "code", "observations"})
     require(reply["request_sha256"] == digest, "Worker input mismatch")
     code = reply["code"]
-    if kind == "arithmetic":
+    if kind in ("arithmetic", "local_math"):
         require(code in (None, "INVALID_OPERATION", "OUTPUT_LIMIT_EXCEEDED", "MEMORY_LIMIT")
                 and ((reply["output"] is None) == (code is not None))
                 and reply["observations"] == {}, "Invalid arithmetic reply")
@@ -188,14 +191,19 @@ def _collect(proc, usage):
 
 
 def _run(kind, payload, cancel):
-    request = decode_request(payload)
-    limits = plan_resources(payload)["effective_limits"]
+    local_math = kind == "local_math"
+    if local_math:
+        from .local_kernel import decode_local, verify
+        request = decode_local(payload)
+    else:
+        request = decode_request(payload)
+    limits = _plan_validated(request)["effective_limits"]
     usage = {"worker_pid": None, "exit_code": None, "wall_ns": None, "peak_rss_bytes": None,
              "stdout_bytes": 0, "stderr_bytes": 0, "user_cpu_s": None, "system_cpu_s": None}
     record = {
         "schema_version": "ASC-DEV-WORKER-1", "scope": "TRUSTED_DEVELOPMENT",
-        "kind": "ARITHMETIC" if kind == "arithmetic" else "CONTROL_PROBE",
-        "probe": None if kind == "arithmetic" else kind,
+        "kind": {"arithmetic": "ARITHMETIC", "local_math": "LOCAL_MATH"}.get(kind, "CONTROL_PROBE"),
+        "probe": kind if kind in PROBES else None,
         "request_id": request["request_id"], "request_sha256": hashlib.sha256(payload).hexdigest(),
         "worker_request_sha256": None,
         "capability_id": request["capability_id"], "capability_revision": request["capability_revision"],
@@ -244,7 +252,7 @@ def _run(kind, payload, cancel):
     try:
         if separator:
             hello = json.loads(first, object_pairs_hook=unique_object)
-            _validate_ready(hello, limits["memory_bytes"])
+            _validate_ready(hello, limits["memory_bytes"], local_math=local_math)
             record.update(identity=hello["identity"], controls=hello["controls"])
         if failure:
             record.update(status="CANCELLED" if failure == "CANCELLED" else "ERROR", code=failure)
@@ -255,8 +263,9 @@ def _run(kind, payload, cancel):
             code = received["code"]
             if code is not None:
                 record.update(status="ERROR", code=code, observations=received["observations"])
-            elif kind == "arithmetic":
-                passed = _check_math(request, received["output"])
+            elif kind in ("arithmetic", "local_math"):
+                check = verify if local_math else _check_math
+                passed = check(request, received["output"])
                 record["checks"] = dict.fromkeys(DIMENSIONS, "NOT_APPLICABLE")
                 record["checks"]["mathematical"] = "PASS" if passed else "FAIL"
                 if passed:

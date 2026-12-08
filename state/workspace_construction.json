@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R22",
-  "next_action": "Expose the bounded kernels through a trusted, local versioned interface on the verified supervised platform. Keep unresolved Windows and symbolic production gates explicit.",
+  "checkpoint": "ASC-CP-20261207-R23",
+  "next_action": "Resolve scoped Windows network enforcement, then evaluate broader Windows worker inputs using the same verified local contract. Keep new symbolic backends in their separate dependency review.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -294,6 +294,23 @@
       "head": "1a4379481240bbedcb3a6d65718bce822dca5fae",
       "sha256_lf": "be0d86b6e0a4aa7007b0a7fe96a267446035309532b8934b36d4ab4abedafc59",
       "platform": "Linux x86-64"
+    }
+  },
+  "local_interface": {
+    "schema": "ASC-LOCAL-1",
+    "discovery": "python -m asc.local discover",
+    "execute": "asc.local.execute",
+    "verify": "asc.local.verify_result",
+    "examples": "python tools/run_local_math_examples.py",
+    "reviewed_scalar_profile": "Seven explicitly selected v0.1 fixtures on Windows and Linux x64",
+    "supervised_platform": "Linux x86-64 with verified controls",
+    "capabilities": 17,
+    "production_enabled": false,
+    "untrusted_execution": false,
+    "verified_example": {
+      "path": "evidence/construction_001/local_matrix_solve.json",
+      "sha256_lf": "e83102b23bece364c2f60780fa84ead105039f97ebaf2595f470380a0e21edf5",
+      "head": "d09c1b58ac123569ad9db4749a867193637816c2"
     }
   }
 }

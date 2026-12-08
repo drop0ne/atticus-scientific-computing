@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "interface": "ASC-LOCAL-1",
+  "decision": "TRUSTED_LOCAL_DEVELOPER_ONLY",
+  "supervised_platforms": [
+    "linux_x86_64"
+  ],
+  "required_runtime": "CPython 3.14.10 standard GIL",
+  "capability_revisions": {
+    "math.rational.add": "1",
+    "math.rational.multiply": "1",
+    "math.rational.divide": "1",
+    "math.integer.gcd": "1",
+    "math.polynomial.add": "1",
+    "math.polynomial.subtract": "1",
+    "math.polynomial.multiply": "1",
+    "math.polynomial.evaluate": "1",
+    "math.polynomial.differentiate": "1",
+    "math.matrix.add": "1",
+    "math.matrix.subtract": "1",
+    "math.matrix.multiply": "1",
+    "math.matrix.transpose": "1",
+    "math.matrix.determinant": "1",
+    "math.matrix.rank": "1",
+    "math.matrix.inverse": "1",
+    "math.matrix.solve": "1"
+  },
+  "examples": "tools/run_local_math_examples.py",
+  "function_reference": "docs/LOCAL_INTERFACE.md",
+  "public_dispatch": false,
+  "untrusted_execution": false,
+  "production_enabled": false
+}

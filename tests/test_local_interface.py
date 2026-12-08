@@ -1,0 +1,106 @@
+"""Exercise the provider-neutral developer API, malformed wire data and offline verification."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import unittest
+from unittest.mock import patch
+
+from asc.contracts import ContractError, preview_request
+from asc.local import discover, execute, make_request, make_reviewed_request, verify_result
+from asc.local_kernel import validate_local_acceptance
+
+ROOT = Path(__file__).resolve().parents[1]
+ONE = {"type": "integer", "value": "1"}
+P = {"type": "polynomial", "coefficients": [ONE, ONE]}
+ARGS = {"a": P, "b": ONE}
+
+
+class LocalInterfaceTests(unittest.TestCase):
+    def test_discovery_policies(self):
+        catalog = discover()
+        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 17)
+        self.assertFalse(catalog["production_enabled"])
+        for key, policy in catalog["policies"].items():
+            payload = make_request("math.polynomial.evaluate", ARGS, policy=key)
+            self.assertEqual(json.loads(payload)["limits"], policy)
+            with self.assertRaises(ContractError):
+                preview_request(payload)
+
+    def test_invalid_input_denied_before_launch(self):
+        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
+            for name, args in (("math.polynomial.evaluate", {"a": P}), ("math.polynomial.unknown", ARGS),
+                               ("math.matrix.transpose", {"a": P}), ("math.rational.divide", ARGS)):
+                with self.subTest(name=name), self.assertRaises(ContractError):
+                    make_request(name, args)
+            for bad in (b"{}", b"[", b"x" * 16385, b'{"schema_version":1,"schema_version":1}'):
+                with self.assertRaises(ContractError):
+                    execute(bad)
+
+    def test_reviewed_profile_denies_other_values_before_launch(self):
+        payload = json.loads(make_reviewed_request("gcd"))
+        payload["arguments"]["a"]["value"] = "123"
+        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError), self.assertRaises(ContractError):
+            execute(json.dumps(payload).encode("ascii"), profile="reviewed-scalar")
+
+    def test_registry_rejects_scope_expansion(self):
+        registry = json.loads((ROOT / "state/local_capabilities.json").read_text(encoding="utf-8"))
+        validate_local_acceptance(registry)
+        for update in ({"production_enabled": True}, {"supervised_platforms": ["windows_x64"]},
+                       {"capability_revisions": {"math.matrix.unknown": "1"}}):
+            with self.subTest(update=update), self.assertRaises(ContractError):
+                validate_local_acceptance({**registry, **update})
+
+    def test_archived_solve_replays_without_a_worker(self):
+        root = ROOT / "evidence/construction_001/local_matrix_solve.json"
+        raw = root.read_text(encoding="utf-8")
+        sample = json.loads(raw)
+        state = json.loads((ROOT / "state/workspace_construction.json").read_text(encoding="utf-8"))
+        pin = state["local_interface"]["verified_example"]
+        self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), pin["sha256_lf"])
+        self.assertEqual(sample["checked_out_revision"], pin["head"])
+        payload = sample["request_utf8"].encode()
+        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
+            audit = verify_result(payload, sample["receipt"])
+        self.assertEqual(audit, sample["offline_mathematical_check"])
+        self.assertEqual(audit["mathematical"], "PASS")
+        self.assertEqual(sample["receipt"]["output"], sample["independent_expected"])
+
+    def test_cli_json_failure(self):
+        r = subprocess.run([sys.executable,"-m","asc.local","run"], cwd=ROOT, input=b"{}", capture_output=True,
+                           timeout=10)
+        self.assertEqual(r.returncode, 2)
+        self.assertEqual(json.loads(r.stdout)["code"], "INVALID_INPUT")
+
+    def test_unsupported_platform_refuses_launch(self):
+        with patch("sys.platform", "unknown"):
+            receipt = execute(make_request("math.polynomial.evaluate", ARGS))
+        self.assertEqual(receipt["code"], "UNSUPPORTED_PLATFORM")
+        self.assertIsNone(receipt["usage"]["worker_pid"])
+
+    @unittest.skipUnless(discover()["host_availability"] == "REQUIRES_PER_RUN_CONTROLS", "requires supported host")
+    def test_verification_and_cancellation(self):
+        payload = make_request("math.polynomial.evaluate", ARGS)
+        row = execute(payload)
+        self.assertEqual(row["checks"]["mathematical"], "PASS", row)
+        self.assertEqual(verify_result(payload, row)["mathematical"], "PASS")
+        self.assertEqual(verify_result(payload + b" ", row)["mathematical"], "FAIL")
+        altered = copy.deepcopy(row)
+        altered["output"]["numerator"] = "3"
+        self.assertEqual(verify_result(payload, altered)["mathematical"], "FAIL")
+        stop = threading.Event()
+        stop.set()
+        self.assertEqual(execute(payload, cancel=stop)["status"], "CANCELLED")
+
+    @unittest.skipUnless(discover()["host_availability"] == "REQUIRES_PER_RUN_CONTROLS", "requires supported host")
+    def test_singular_error_is_bound_and_has_no_result(self):
+        zero = {"type": "integer", "value": "0"}
+        m = {"type": "matrix", "rows": 1, "columns": 1, "values": [[zero]]}
+        payload = make_request("math.matrix.inverse", {"a": m})
+        row = execute(payload)
+        self.assertEqual((row["status"], row["code"], row["output"]), ("ERROR", "INVALID_OPERATION", None))
+        self.assertEqual(row["worker_request_sha256"], row["request_sha256"])
+        self.assertEqual(verify_result(payload, row)["mathematical"], "NOT_RUN")

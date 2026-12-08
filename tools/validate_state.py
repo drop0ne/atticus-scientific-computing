@@ -292,6 +292,15 @@ def validate(root=ROOT):
                                                      "determinant", "rank", "inverse", "solve"]
             or expanded.get("calculus") != "FOUR_FIXED_TRIAL_CASES_ONLY"):
         raise ValueError("Invalid bounded exact kernel acceptance")
+    from asc.local_kernel import validate_local_acceptance
+    local_registry = load("local_capabilities.json", root)
+    validate_local_acceptance(local_registry)
+    interface = construction.get("local_interface", {})
+    if (d.get("local_sdk") != "ASC-LOCAL-1_TRUSTED_DEVELOPER"
+            or interface.get("capabilities") != len(local_registry["capability_revisions"])
+            or interface.get("schema") != local_registry["interface"]
+            or interface.get("production_enabled") is not False or interface.get("untrusted_execution") is not False):
+        raise ValueError("Invalid developer invocation scope")
     resumption = load("resumption.json", root)
     if (construction.get("checkpoint") != resumption.get("checkpoint_id")
             or resumption["workspace_construction"].get("status") != construction["status"]):
@@ -315,7 +324,7 @@ def validate(root=ROOT):
         raise ValueError("Unexpected verification prototype")
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"developer_operations": dev_count, "tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates, "observed_reference_pins": len(observed_pins), "construction_phases": len(construction["phases"])}
+    return {"local_developer_capabilities": len(local_registry["capability_revisions"]), "developer_operations": dev_count, "tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates, "observed_reference_pins": len(observed_pins), "construction_phases": len(construction["phases"])}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))

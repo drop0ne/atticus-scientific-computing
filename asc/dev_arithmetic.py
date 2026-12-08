@@ -27,7 +27,11 @@ def compute_trusted(payload: bytes) -> dict:
     or unsupported operations, and OutputLimitError for an oversized
     reduced result. This in-process function does not isolate execution.
     """
-    request = decode_request(payload)
+    return _compute_validated(decode_request(payload))
+
+
+def _compute_validated(request):
+    """Use canonical scalar arguments from an already validated envelope."""
     require(request["capability_revision"] == "1", "Unsupported arithmetic revision")
     arguments = request["arguments"]
     fields(arguments, {"a", "b"})

@@ -51,5 +51,7 @@
   "windows_appcontainer_scope": "FIXED_DIAGNOSTIC_ONLY",
   "windows_python_arithmetic_scope": "FIXED_TRUSTED_TRIAL_ONLY",
   "windows_structured_transport": "REVIEWED_DEVELOPER_FIXTURES",
-  "bounded_exact_kernel": "DEVELOPER_ONLY_POLYNOMIAL_AND_MATRIX"
+  "bounded_exact_kernel": "DEVELOPER_ONLY_POLYNOMIAL_AND_MATRIX",
+  "local_sdk": "ASC-LOCAL-1_TRUSTED_DEVELOPER",
+  "local_capability_registry": "state/local_capabilities.json"
 }

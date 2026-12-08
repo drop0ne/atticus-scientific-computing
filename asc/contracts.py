@@ -69,6 +69,11 @@ def decode_request(payload):
     deadline, backend access, or scientific execution is provided here.
     Returns a validated data object or raises ContractError.
     """
+    return _decode_envelope(payload, "0.1", validate_exact)
+
+
+def _decode_envelope(payload, version, validate_argument):
+    """Read the common bounded fields before applying a local argument contract."""
     require(type(payload) is bytes and 0 < len(payload) <= MAX_REQUEST_BYTES, "Invalid request byte length")
     try:
         request = json.loads(payload.decode("utf-8"), object_pairs_hook=unique_object,
@@ -78,7 +83,7 @@ def decode_request(payload):
         raise ContractError("Malformed JSON or unsupported nesting") from exc
     fields(request, {"schema_version", "request_id", "capability_id", "capability_revision",
                      "arguments", "precision", "assumptions", "limits"})
-    require(request["schema_version"] == "0.1", "Unsupported schema version")
+    require(request["schema_version"] == version, "Unsupported schema version")
     identifier(request["request_id"], r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
     identifier(request["capability_id"], r"[a-z][a-z0-9_]{0,31}(?:\.[a-z][a-z0-9_]{0,31}){1,3}")
     identifier(request["capability_revision"], r"[1-9][0-9]{0,8}")
@@ -86,7 +91,7 @@ def decode_request(payload):
     require(type(arguments) is dict and len(arguments) <= MAX_ARGUMENTS, "Invalid argument collection")
     for key, value in arguments.items():
         identifier(key, r"[A-Za-z_][A-Za-z0-9_]{0,63}")
-        validate_exact(value)
+        validate_argument(value)
     fields(request["precision"], {"mode"})
     require(request["precision"]["mode"] == "exact", "Only exact precision is supported")
     assumptions = request["assumptions"]
