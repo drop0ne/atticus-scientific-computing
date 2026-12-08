@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from asc.numerical_arrays import binding
-from tools.numerical_cycle import read
+from tools.numerical_cycle import git, read
 
 FIXTURE = ROOT / "trials/synthetic_measurement_v1.json"
 REGISTERED = "ce905dc3922d07e1e1d943122784cdd695f96b93b7bb4e7d2e6f7e43bc1c3cc0"
@@ -148,6 +148,8 @@ def calculate(path, revision):
     from tools.run_native_science import verify as verify_native
     from tools.verify_statistical_foundations import verify as verify_statistics
     require(hashlib.sha256(FIXTURE.read_bytes()).hexdigest() == REGISTERED, "registered measurement key")
+    sources = ("tools/synthetic_measurement_trial.py", "trials/synthetic_measurement_v1.json")
+    require(not git("status", "--porcelain", "--", *sources), "uncommitted measurement source")
     spec = read(FIXTURE)
     envelope = read(path)
     require(envelope.get("operation") == "statistics" and envelope.get("status") == "PASS", "statistics prerequisite")
@@ -161,7 +163,9 @@ def calculate(path, revision):
     verify_measurement(scores, spec)
     simulation = adapter(spec, scores, uniforms)
     verify_adapter(simulation, uniforms, spec)
-    return {"schema":"ASC-SYNTHETIC-SLICES-1", "source_revision":revision, "fixture_sha256":REGISTERED,
+    return {"schema":"ASC-SYNTHETIC-SLICES-1", "source_revision":git("rev-parse", "HEAD"),
+            "source_tree":git("rev-parse", "HEAD^{tree}"), "statistics_revision":revision,
+            "derivation_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "fixture_sha256":REGISTERED,
             "statistics_receipt_sha256":hashlib.sha256(path.read_bytes()).hexdigest(), "chunk_sha256":first["sha256"],
             "uniforms":uniforms, "measurement":scores, "adapter":simulation, "empirical_validation":"NOT_RUN",
             "production_enabled":False, "scope":"FIXED_SYNTHETIC_ONLY"}
