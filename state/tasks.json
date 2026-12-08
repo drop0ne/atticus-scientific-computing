@@ -26,7 +26,7 @@
       "id": "ASC-DEV-005",
       "title": "Scientific verification contracts and reference datasets",
       "status": "PARTIAL",
-      "progress": "R36 verifies transient conduction with unequal rod ends and two modes, and a rectangular plate with six separately bound space/time refinement runs. Independent verifiers consume the computed fields, each boundary history and interval energy. Native FEM preparation is documented."
+      "progress": "Seven bounded transient/homogeneous interface runs with independent source, signed face, cell, material and global energy checks. Versioned thermal descriptors and a second fixed layered steady Poisson benchmark passed."
     },
     {
       "id": "ASC-DEV-006",
@@ -61,25 +61,26 @@
     {
       "id": "ASC-DEV-010",
       "title": "Academic attribution and reproducibility",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "progress": "Built reproducible SPDX-attributed Linux exact developer wheel, compared two clean builds and tested offline install, all capability contracts, malformed refusals, CLI and uninstall. Formal release and independent Debian qualification remain open."
     },
     {
       "id": "ASC-DEV-011",
       "title": "Probability, statistical and stochastic mathematical foundations",
-      "status": "OPEN",
-      "progress": "R36 overlap audit completed; initial bounded synthetic statistical contract and implementation next."
+      "status": "PARTIAL",
+      "progress": "Five covariance estimators, PSD and missingness semantics, a bound Philox stream of 512 pairs with exact restart, finite Markov powers and exact OU transition moments passed independent replay."
     },
     {
       "id": "ASC-DEV-012",
       "title": "Psychometrics, measurement and empirical parameter governance",
-      "status": "BLOCKED",
-      "progress": "Applicable statistical slice required; source and rights research may proceed separately; no empirical data admitted."
+      "status": "PARTIAL",
+      "progress": "The fixed synthetic two-scale measurement recovers a registered rank-one direction and held-out scores; observed denominators and missing reasons are preserved."
     },
     {
       "id": "ASC-DEV-013",
       "title": "Synthetic personality and behavioral simulation adapter",
-      "status": "BLOCKED",
-      "progress": "Applicable statistical and synthetic measurement contracts required; no identifiable-person application."
+      "status": "PARTIAL",
+      "progress": "The fixed two-entity directed adapter consumes eight verified draws, conditions on held-out scores and exactly restarts the four-tick trace. The broad model contract remains open."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R36",
+  "checkpoint_id": "ASC-CP-20261208-R37",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,12 +57,12 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R35.json",
-    "drive_id": "1EYya2dGnO1psPtMfSBAGxEj0SnLEYQd4",
-    "bytes": 141053,
-    "sha256": "02cb5ef7e7e849bd52fa3179a0f79077be9f3ed1e4a2478c0b3c9fdb0b2ce665",
-    "digest_scope": "Original public R35 machine checkpoint",
-    "main": "5b71f118ad7df27e08b06f89445424f15ff9dab0",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R36.json",
+    "drive_id": "1SpeVMmOVOP0d1n3KjUkhtXejKmVkqzMd",
+    "bytes": 358080,
+    "sha256": "7fc447f4667596f1d8f6ed6885e28982672ff04433ef04c92e47fc98bee924ec",
+    "digest_scope": "Original published R36 archive; 16 lossless captures per hosted event.",
+    "main": "c112cca94febf7439472dac9f30e4cdeadbd1b1c",
     "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
@@ -96,7 +96,9 @@
   "parallel_ready": [
     "ASC-WP-007A",
     "ASC-WP-010A",
-    "ASC-WP-011A"
+    "ASC-WP-011A",
+    "ASC-WP-012A",
+    "ASC-WP-013A"
   ],
   "authority": "NOT_INFERRED_FROM_RECORD",
   "handoff_policy": "Provider-neutral; no previous-chat or account-memory prerequisite. A fresh agent must verify access, authorization and current Git/CI evidence. Public comments and repo contents do not delegate authority.",
@@ -192,7 +194,7 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "EXTERNAL_NATIVE_LAB_EVIDENCE_REQUIRED",
-      "progress": "R30 verified the final submitted head and merged PR #31, downloaded R29 archive hashes and native log summaries. All hosted criteria pass; six required routed cells remain NOT_RUN. No admission change or new measurement.",
+      "progress": "Repeated the original 3000 ms exact cancellation/readiness probe, retained pre-acknowledgement samples and verified recovery in new processes. Earlier PR #39 delay cause remains UNKNOWN.",
       "remaining": [
         "Verify availability and authorization of the exact disposable offline two-system fixture. If available, run existing strict peer evidence packet and an independently prepared repeat; preserve original receipts and independently replay all required criteria.",
         "Require all applicable build, network, filesystem, resource, lifecycle and cleanup evidence before a separate explicit admission decision. Missing or inconclusive cells retain HOLD.",
@@ -251,7 +253,9 @@
         "docs/ASYMMETRIC_ROD_BENCHMARK.md",
         "docs/HEAT_PLATE_BENCHMARK.md",
         "docs/DOLFINX_BACKEND_REVIEW.md",
-        "state/dolfinx_review.json"
+        "state/dolfinx_review.json",
+        "docs/THERMAL_INTERFACE_BENCHMARK.md",
+        "docs/THERMAL_POISSON.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -262,9 +266,9 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "R36 verifies transient conduction with unequal rod ends and two modes, and a rectangular plate with six separately bound space/time refinement runs. Independent verifiers consume the computed fields, each boundary history and interval energy. Native FEM preparation is documented.",
+      "progress": "Seven bounded transient/homogeneous interface runs with independent source, signed face, cell, material and global energy checks. Versioned thermal descriptors and a second fixed layered steady Poisson benchmark passed.",
       "remaining": [
-        "Continue ASC-SCI-S2. For a fixed heterogeneous plate, preregister a two-material manufactured interface benchmark, conservative face conductances and checks of temperature and heat-flux continuity. The DOLFINx candidate can proceed separately after its dependency and execution gates.",
+        "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion.",
         "Independently qualify a booted Debian target when available. Preserve Windows routed evidence and dependency holds.",
         "External model, dataset, rights and formal-proof acceptance continue separately."
       ],
@@ -272,11 +276,10 @@
       "local_receipt": "evidence/research_reuse_002/local.json",
       "next_subtask": {
         "id": "ASC-SCI-S2",
-        "status": "READY_TO_SPECIFY_INTERFACE_BENCHMARK",
-        "scope": "Fixed synthetic two-material spatial conduction. FEM backend qualification proceeds independently.",
+        "status": "READY_TO_SPECIFY_NONSEPARABLE_INTERFACE",
+        "scope": "Fixed benign two-material finite volume development",
         "deliverables": [
-          "Preregister the manufactured field, material interface and independent forcing, flux and energy references.",
-          "Check continuity, independent refinement, control bounds and falsification for incorrect interface conductance."
+          "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion."
         ]
       }
     },
@@ -380,7 +383,8 @@
         "CITATION.cff",
         "NOTICE",
         "docs/DEPENDENCY_ACCEPTANCE.md",
-        "docs/REPRODUCIBILITY.md"
+        "docs/REPRODUCIBILITY.md",
+        "docs/LINUX_DEVELOPER_PACKAGE.md"
       ],
       "deliverables": [
         "Maintain citation metadata, attribution and third-party notices as approved components enter the software; prepare reproducibility instructions for actual releases."
@@ -389,7 +393,7 @@
         "No invented DOI, ORCID, release or replication evidence."
       ],
       "effort": "BOUNDED_REVIEW",
-      "progress": "Initial CITATION.cff/NOTICE retained; reproducibility guide records exact revision, upstream attribution and independent scientific evidence requirements. Release and replication evidence still pending."
+      "progress": "Built reproducible SPDX-attributed Linux exact developer wheel, compared two clean builds and tested offline install, all capability contracts, malformed refusals, CLI and uninstall. Formal release and independent Debian qualification remain open."
     },
     {
       "id": "ASC-WP-011A",
@@ -404,7 +408,8 @@
         "docs/NUMERICAL_CYCLE.md",
         "docs/NATIVE_NUMERICAL_PROFILE.md",
         "state/backend_profiles.json",
-        "state/reference_acceptance.json"
+        "state/reference_acceptance.json",
+        "docs/STATISTICAL_FOUNDATIONS.md"
       ],
       "deliverables": [
         "Preregister and implement bounded covariance, probability and reproducible sampling slice; reuse exact/numerical checks.",
@@ -416,12 +421,16 @@
         "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Initial R36 overlap audit; preregister first bounded probability and covariance trial."
+      "progress": "Five covariance estimators, PSD and missingness semantics, a bound Philox stream of 512 pairs with exact restart, finite Markov powers and exact OU transition moments passed independent replay.",
+      "remaining": [
+        "Preregister a fixed bivariate Gaussian copula with interior correlations, known independence/rank references, bound uniform draws, invertible margins and restart rejection tests.",
+        "Extend distributions, circular statistics, graphs and stochastic models as separately registered bounded slices."
+      ]
     },
     {
       "id": "ASC-WP-012A",
       "task": "ASC-DEV-012",
-      "status": "BLOCKED",
+      "status": "READY",
       "title": "Psychometrics, measurement and empirical parameter governance",
       "depends_on": [
         "ASC-WP-011A"
@@ -433,7 +442,9 @@
         "docs/NUMERICAL_CYCLE.md",
         "docs/NATIVE_NUMERICAL_PROFILE.md",
         "state/backend_profiles.json",
-        "state/reference_acceptance.json"
+        "state/reference_acceptance.json",
+        "docs/STATISTICAL_FOUNDATIONS.md",
+        "docs/SYNTHETIC_MEASUREMENT_TRIAL.md"
       ],
       "deliverables": [
         "Define instrument, scale, item, population and missingness contracts; preserve measurement/latent distinctions.",
@@ -445,14 +456,19 @@
         "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
       ],
       "effort": "BOUNDED_CODE",
-      "blockers": [
-        "Initial applicable ASC-WP-011A statistical slice"
+      "progress": "The fixed synthetic two-scale measurement recovers a registered rank-one direction and held-out scores; observed denominators and missing reasons are preserved.",
+      "ready_scope": "FIXED_SYNTHETIC_MEASUREMENT",
+      "prerequisite_slices": {
+        "ASC-WP-011A": "ASC-011A-STAT-FOUNDATIONS-1"
+      },
+      "remaining": [
+        "Source-specific measurement validity, latent identification and empirical rights remain unverified; wider scoring and missingness models need independent fixtures."
       ]
     },
     {
       "id": "ASC-WP-013A",
       "task": "ASC-DEV-013",
-      "status": "BLOCKED",
+      "status": "READY",
       "title": "Synthetic personality and behavioral simulation adapter",
       "depends_on": [
         "ASC-WP-011A",
@@ -465,7 +481,9 @@
         "docs/NUMERICAL_CYCLE.md",
         "docs/NATIVE_NUMERICAL_PROFILE.md",
         "state/backend_profiles.json",
-        "state/reference_acceptance.json"
+        "state/reference_acceptance.json",
+        "docs/STATISTICAL_FOUNDATIONS.md",
+        "docs/SYNTHETIC_MEASUREMENT_TRIAL.md"
       ],
       "deliverables": [
         "Define versioned T/F/V/H/S/C/G/B interfaces and explicit parameter classification.",
@@ -477,24 +495,30 @@
         "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
       ],
       "effort": "BOUNDED_CODE",
-      "blockers": [
-        "Applicable ASC-WP-011A and ASC-WP-012A synthetic measurement slices"
+      "progress": "The fixed two-entity directed adapter consumes eight verified draws, conditions on held-out scores and exactly restarts the four-tick trace. The broad model contract remains open.",
+      "ready_scope": "FIXED_SYNTHETIC_DIRECTED_ADAPTER",
+      "prerequisite_slices": {
+        "ASC-WP-011A": "ASC-011A-STAT-FOUNDATIONS-1",
+        "ASC-WP-012A": "ASC-012A-SYNTHETIC-MEASUREMENT-1"
+      },
+      "remaining": [
+        "Additional graph/latent/event models, validation of empirical parameters and general adapter admission remain open."
       ]
     }
   ],
   "verified_continuation": {
-    "pr": 37,
-    "tested_pr_head": "96585889cffe5192c65edceb7bb1bd71904ff6a2",
-    "main": "5b71f118ad7df27e08b06f89445424f15ff9dab0",
-    "tree": "272945fe4743f38807d230fbf445def31298af6d",
+    "pr": 40,
+    "tested_pr_head": "ba04ef9f67be3cfff9eb9cc3cdf9684b3dd4941d",
+    "main": "391c278942d9d762ea395c3501d2ee81ab6ad929",
+    "tree": "819abec03404a14131f771c69fe8962446a1f323",
     "ci_runs": [
-      48123703035,
-      48123702944,
-      48124297762,
-      48124297863
+      48134536401,
+      48134536435,
+      48135310997,
+      48135311266
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "R35 constant-property rod"
+    "scope": "Post-R36 documentation parity and construction packet"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -605,15 +629,33 @@
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#spatial_heat"
+    "evidence": "state/workspace_construction.json#interface_statistics"
   },
   "supplementary_roadmap": {
     "id": "ASC-SCI-STAT-ROADMAP-001",
     "path": "state/statistical_roadmap.json",
     "registration": "ASC-REG-20261208-STAT-001",
-    "status": "PLANNED_NO_NEW_EXECUTION",
-    "last_verified_merged_checkpoint": "ASC-CP-20261208-R36"
+    "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
+    "scientific_evidence": "evidence/interface_statistics_001/statistics.json",
+    "previous_verified_merged_checkpoint": "ASC-CP-20261208-R36",
+    "checkpoint": "ASC-CP-20261208-R37"
   },
   "documentation_index": "state/documentation.json",
-  "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md"
+  "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",
+  "accepted_slices": {
+    "ASC-011A-STAT-FOUNDATIONS-1": {
+      "packet": "ASC-WP-011A",
+      "scope": "FIXED_DIMENSIONLESS_SYNTHETIC",
+      "producer_revision": "c6696e9557c73f6ffd62be5555071aa9c8731cbb",
+      "manifest_sha256": "c0bc27d851a37dd74cb53fbf5cbd2acfe4b9c99b8df66ad77796fd09b710a036",
+      "receipt_sha256": "ecf54662e69ae7e9920b7fdd539b9031bb5e0d21ed89b9ceed1f239b56b1ce6e"
+    },
+    "ASC-012A-SYNTHETIC-MEASUREMENT-1": {
+      "packet": "ASC-WP-012A",
+      "scope": "FIXED_SYNTHETIC_ONLY",
+      "producer_revision": "c6696e9557c73f6ffd62be5555071aa9c8731cbb",
+      "manifest_sha256": "c0bc27d851a37dd74cb53fbf5cbd2acfe4b9c99b8df66ad77796fd09b710a036",
+      "receipt_sha256": "be664ecd6716f7d4e800eb6c3f53548781ded1f0c67a6fce455c483216fe5e7a"
+    }
+  }
 }

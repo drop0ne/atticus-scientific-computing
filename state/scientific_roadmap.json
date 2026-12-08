@@ -144,7 +144,7 @@
     {
       "id": "ASC-SCI-S2",
       "title": "Spatial PDE and finite element modeling",
-      "status": "VERIFIED_FIXED_ROD_AND_RECTANGULAR_PLATE",
+      "status": "VERIFIED_FIXED_LAYERED_TRANSIENT_AND_POISSON",
       "depends_on": [
         "ASC-SCI-S1"
       ],
@@ -163,7 +163,13 @@
       "fem_review": "state/dolfinx_review.json",
       "fem_execution": "NOT_RUN",
       "production_enabled": false,
-      "ordinary_dispatch": false
+      "ordinary_dispatch": false,
+      "additional_fixtures": [
+        "ASC-S2-THERMAL-INTERFACE-1",
+        "ASC-S2-RESISTANCE-POISSON-1"
+      ],
+      "latest_evidence": "state/workspace_construction.json#interface_statistics",
+      "next_work": "Preregister a nonseparable 2D two-material transient with normal interface flux that varies along the interface. Establish independent reference fields, one-sided fluxes, per-material budgets and observed refinement before expansion."
     },
     {
       "id": "ASC-SCI-S3",
@@ -204,7 +210,7 @@
     {
       "id": "ASC-SCI-STAT-ROADMAP-001",
       "path": "state/statistical_roadmap.json",
-      "status": "AUTHORIZED_OBJECTIVE_PLANNED",
+      "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
       "parallel_entry": "ASC-WP-011A",
       "does_not_replace_primary": true
     }
