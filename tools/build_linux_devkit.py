@@ -29,10 +29,31 @@ FILES = (
 )
 
 
-def from_commit(revision):
-    """Read the whitelisted files from an immutable commit independently of worktree edits."""
+def source_revision(revision):
+    """Resolve the exact commit or prove a historical producer's original tree from its commit bytes."""
     if not re.fullmatch("[0-9a-f]{40}", revision):
         raise ValueError("a full commit SHA is required")
+    found = subprocess.run(["git", "cat-file", "-t", revision], cwd=ROOT, capture_output=True)
+    if found.returncode == 0:
+        if found.stdout.strip() != b"commit":
+            raise ValueError("source must identify a commit")
+        return revision
+    record = json.loads((ROOT / "evidence/linux_exact_devkit_001/producer.json").read_bytes())
+    raw = record["raw_commit_utf8"].encode("utf-8")
+    digest = hashlib.sha1(b"commit " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+    public = record["published_revision"]
+    if (digest != revision or record["local_revision"] != revision or
+            not re.fullmatch("[0-9a-f]{40}", public)):
+        raise ValueError("no verified equivalent source for missing producer")
+    tree = subprocess.check_output(["git", "rev-parse", public + "^{tree}"], cwd=ROOT).strip()
+    if raw.splitlines()[0] != b"tree " + tree:
+        raise ValueError("published tree and original commit disagree")
+    return public
+
+
+def from_commit(revision):
+    """Read the whitelisted files from an immutable commit independently of worktree edits."""
+    revision = source_revision(revision)
     # cat-file preserves raw bytes even when the caller's checkout uses autocrlf.
     requests = "".join(f"{revision}:{name}\n" for name in FILES).encode("ascii")
     response = io.BytesIO(subprocess.check_output(["git", "cat-file", "--batch"], input=requests, cwd=ROOT))

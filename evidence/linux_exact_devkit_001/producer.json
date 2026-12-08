@@ -1,0 +1,5 @@
+{
+  "local_revision": "0cd416a66d24f1830eb6ec5f007b22058e17233f",
+  "published_revision": "7eae2163f359e35d7289485b4bd1dbe3a5a01b21",
+  "raw_commit_utf8": "tree 42741c39f8cadc7fa8119052e21fd64470552908\nparent 4879e06c6ab708c3604e05e0a88a17087e55ebaf\nauthor Codex <codex@openai.com> 1796756704 +0000\ncommitter Codex <codex@openai.com> 1796756704 +0000\n\nBuild and install a deterministic offline Linux exact SDK development wheel\n"
+}

@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from asc import local, reviewed_requests
@@ -73,3 +74,28 @@ class LinuxDevkitTests(unittest.TestCase):
             node[target] = wrong
             with self.subTest(target=target), self.assertRaises(ValueError):
                 verify(record, revision)
+
+    def test_clean_public_source_recovers_both_wheels_without_original_git_object(self):
+        data = builder.ROOT / "evidence/linux_exact_devkit_001"
+        producer = json.loads((data / "producer.json").read_bytes())
+        public = producer["published_revision"]
+        original = producer["local_revision"]
+        with tempfile.TemporaryDirectory() as tmp:
+            clean = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(clean)], check=True)
+            subprocess.run(["git", "fetch", "--depth=1", "--quiet", builder.ROOT.as_uri(), public],
+                           cwd=clean, check=True)
+            records = clean / "evidence/linux_exact_devkit_001"
+            records.mkdir(parents=True)
+            (records / "producer.json").write_bytes((data / "producer.json").read_bytes())
+            known = subprocess.run(["git", "cat-file", "-e", original], cwd=clean, capture_output=True)
+            self.assertNotEqual(known.returncode, 0)
+            with patch.object(builder, "ROOT", clean):
+                for name, revision in (("debian_userland.json", original), ("published_debian_userland.json", public)):
+                    report = json.loads((data / name).read_bytes())
+                    checked = verify(report, revision)
+                    self.assertEqual(checked["wheel_sha256"], report["wheel"]["sha256"])
+                producer["raw_commit_utf8"] += "changed"
+                (records / "producer.json").write_text(json.dumps(producer), encoding="ascii")
+                with self.assertRaisesRegex(ValueError, "no verified equivalent"):
+                    builder.source_revision(original)
