@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 from asc.registry import validate_catalog
 from asc.resources import validate_policy
 from asc.references import validate_reference_catalog
+from asc.reference_artifacts import validate_observed_pins
 from asc.reference_acceptance import validate_reference_acceptance
 TASK_STATES = {"OPEN", "IN_REVIEW", "PENDING_EXTERNAL_VERIFICATION", "PARTIAL", "BLOCKED", "DONE"}
 
@@ -221,6 +222,23 @@ def validate(root=ROOT):
         raise ValueError("Reference artifact trial boundary mismatch")
     if artifact_trial.get("sources") != [{"source_id":"NIST-CODATA-2022","scope":"THREE_REVIEWED_ROWS_ONLY"},{"source_id":"PDG-RPP-2026","scope":"HEADER_AND_DATA_PRESENCE_ONLY"}]:
         raise ValueError("Unreviewed artifact trial sources")
+    if d.get("reference_receipt_registry") != "state/reference_artifact_receipts.json":
+        raise ValueError("Missing observed reference receipt registry")
+    observed_pins = validate_observed_pins(load("reference_artifact_receipts.json", root))
+    if d.get("workspace_construction_registry") != "state/workspace_construction.json":
+        raise ValueError("Missing workspace construction registry")
+    construction = load("workspace_construction.json", root)
+    if (construction.get("id") != "ASC-CONSTRUCT-001"
+            or construction.get("status") != "READY_FOR_AUTHORIZED_WORKSPACE"
+            or construction.get("authority") != "NOT_INFERRED_FROM_PACKET"
+            or construction.get("production_enabled") is not False
+            or construction.get("primary_packet") != d["next_work_packet"]
+            or construction.get("release_status") != "UNRELEASED"):
+        raise ValueError("Workspace construction boundary mismatch")
+    if [p["id"] for p in construction["phases"]] != ["C001-A", "C001-B", "C001-C", "C001-D"] or any(not p["deliverables"] or not p["exit"] for p in construction["phases"]):
+        raise ValueError("Incomplete workspace construction phases")
+    if set(construction["required_merge_gates"]) != set(d["required_merge_gates"]):
+        raise ValueError("Workspace construction gate mismatch")
     if d.get("verification_prototype_registry") != "state/verification_prototypes.json":
         raise ValueError("Missing verification prototype registry")
     verification = load("verification_prototypes.json", root)
@@ -238,7 +256,7 @@ def validate(root=ROOT):
         raise ValueError("Unexpected verification prototype")
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
-    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates}
+    return {"tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates, "observed_reference_pins": len(observed_pins), "construction_phases": len(construction["phases"])}
 
 if __name__ == "__main__":
     print(json.dumps({"status": "PASS", **validate()}, sort_keys=True))

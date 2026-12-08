@@ -16,7 +16,7 @@
   "task_queue": "state/tasks.json",
   "capability_registry": "state/capabilities.json",
   "upstream_registry": "state/upstream.json",
-  "next_task": "ASC-DEV-005",
+  "next_task": "ASC-DEV-006",
   "evidence_policy": "Git commit and CI evidence; no inferred completion",
   "upstream_top_level_inventory_complete": true,
   "documentation_access_policy": "PUBLIC_LINK_COMMENTER",
@@ -28,7 +28,7 @@
   "execution_contract_status": "PROPOSED",
   "symbolic_trial_registry": "state/symbolic_trial.json",
   "resumption_registry": "state/resumption.json",
-  "next_work_packet": "ASC-WP-005A",
+  "next_work_packet": "ASC-WP-006A",
   "release_acceptance_registry": "state/release_acceptance.json",
   "request_validation_status": "PROTOTYPE_NO_EXECUTION",
   "capability_proposal_registry": "state/capability_proposals.json",
@@ -42,5 +42,7 @@
   "reference_data_status": "REVIEWED_TRANSCRIPTIONS_ONLY",
   "reference_acceptance_registry": "state/reference_acceptance.json",
   "reference_artifact_trial_registry": "state/reference_artifact_trial.json",
-  "reference_artifact_trial_status": "ACQUISITION_TRIAL_ONLY"
+  "reference_artifact_trial_status": "ACQUISITION_TRIAL_ONLY",
+  "reference_receipt_registry": "state/reference_artifact_receipts.json",
+  "workspace_construction_registry": "state/workspace_construction.json"
 }

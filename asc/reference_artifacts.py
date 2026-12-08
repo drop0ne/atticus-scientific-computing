@@ -103,3 +103,54 @@ def inspect_artifact(source_id, raw, *, expected_sha256=None, catalog=None):
             "identity_status": "PIN_MATCH" if expected_sha256 is not None else "FIRST_OBSERVED_HASH",
             "source_authenticated": False, "redistribution_approved": False,
             "production_approved": False, **result}
+
+
+def validate_observed_pins(record):
+    """Validate historical first-observation metadata without inferring authenticity."""
+    require(type(record) is dict and record.get("schema_version") == 1
+            and record.get("status") == "FIRST_OBSERVED_PINS_ONLY", "Invalid observed pin registry")
+    require(all(record.get(key) is False for key in
+                ("production_approved", "source_authenticated", "raw_artifacts_published")),
+            "Observed pins cannot grant approval or authentication")
+    origin = record["origin"]
+    require(all(type(origin.get(key)) is int and origin[key] > 0
+                for key in ("pr", "run_id", "job_id")), "Missing origin evidence")
+    for key in ("pr_head", "merged_main"):
+        require(type(origin.get(key)) is str and re.fullmatch(r"[0-9a-f]{40}", origin[key]),
+                "Invalid historical commit identity")
+    entries = record["observations"]
+    require(type(entries) is list and len(entries) == len(SOURCES), "Observed pin coverage mismatch")
+    pins = {}
+    expected_scope = {"NIST-CODATA-2022": "THREE_REVIEWED_ROWS_ONLY",
+                      "PDG-RPP-2026": "HEADER_AND_DATA_PRESENCE_ONLY"}
+    for entry in entries:
+        require(type(entry) is dict and type(entry.get("observed_utc")) is str
+                and bool(entry["observed_utc"].strip()), "Missing observed time")
+        receipt = entry["receipt"]
+        sid = receipt.get("source_id")
+        require(type(sid) is str and sid in SOURCES and sid not in pins, "Invalid observed source")
+        require(receipt.get("source_url") == SOURCES[sid]
+                and receipt.get("identity_status") == "FIRST_OBSERVED_HASH"
+                and receipt.get("trial_status") == "PASS"
+                and receipt.get("retrieval_status") == "HTTPS_FIXED_URL_OBSERVED"
+                and receipt.get("verification_scope") == expected_scope[sid],
+                "Observed source scope or status mismatch")
+        require(all(receipt.get(key) is False for key in
+                    ("source_authenticated", "redistribution_approved", "production_approved")),
+                "Receipt cannot grant approval")
+        digest = receipt.get("sha256")
+        require(type(digest) is str and re.fullmatch(r"[0-9a-f]{64}", digest), "Invalid observed digest")
+        count = receipt.get("byte_count")
+        require(type(count) is int and 0 < count <= MAX_ARTIFACT_BYTES, "Invalid observed byte count")
+        expected_rows = sorted(CODATA_ROWS.values()) if sid == "NIST-CODATA-2022" else []
+        require(receipt.get("matched_observation_ids") == expected_rows, "Observed row scope mismatch")
+        pins[sid] = digest
+    return pins
+
+def read_observed_pins():
+    """Read checked-in first-observation metadata; no source fetch."""
+    import json
+    from .contracts import unique_object
+    from .references import ROOT
+    with (ROOT / "state" / "reference_artifact_receipts.json").open(encoding="utf-8") as stream:
+        return validate_observed_pins(json.load(stream, object_pairs_hook=unique_object))

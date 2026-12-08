@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "ASC-RECEIPTS-REFERENCE-001",
+  "status": "FIRST_OBSERVED_PINS_ONLY",
+  "origin": {
+    "pr": 15,
+    "pr_head": "8e5d908e48aadacffa6d4f115463f81b9333b92e",
+    "merged_main": "317855da887ab3633848cd7a75910cb3aa693156",
+    "run_id": 47952371107,
+    "job_id": 147093479491
+  },
+  "observations": [
+    {
+      "observed_utc": "2026-12-08T00:17:35.6575174Z",
+      "receipt": {
+        "byte_count": 40801,
+        "edition_marker": "2022 CODATA adjustment",
+        "identity_status": "FIRST_OBSERVED_HASH",
+        "line_count": 366,
+        "matched_observation_ids": [
+          "codata.electron_mass",
+          "codata.fine_structure_constant",
+          "codata.gravitational_constant"
+        ],
+        "production_approved": false,
+        "redistribution_approved": false,
+        "retrieval_status": "HTTPS_FIXED_URL_OBSERVED",
+        "sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+        "source_authenticated": false,
+        "source_id": "NIST-CODATA-2022",
+        "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+        "trial_status": "PASS",
+        "verification_scope": "THREE_REVIEWED_ROWS_ONLY"
+      }
+    },
+    {
+      "observed_utc": "2026-12-08T00:17:35.9528728Z",
+      "receipt": {
+        "byte_count": 31863,
+        "edition_marker": "RPP 2026; generated 11-May-2026",
+        "identity_status": "FIRST_OBSERVED_HASH",
+        "line_count": 275,
+        "matched_observation_ids": [],
+        "production_approved": false,
+        "redistribution_approved": false,
+        "retrieval_status": "HTTPS_FIXED_URL_OBSERVED",
+        "sha256": "bc0f63b6ad65657ecacaa9d5df87b06a4076d7e3a14372bf9052b58fab62ac17",
+        "source_authenticated": false,
+        "source_id": "PDG-RPP-2026",
+        "source_url": "https://pdg.lbl.gov/2026/mcdata/mass_width_2026.txt",
+        "trial_status": "PASS",
+        "verification_scope": "HEADER_AND_DATA_PRESENCE_ONLY"
+      }
+    }
+  ],
+  "production_approved": false,
+  "source_authenticated": false,
+  "raw_artifacts_published": false,
+  "notes": "These pins preserve the first observed HTTPS response identities. Repeated matching downloads demonstrate byte consistency only. They are not independent publisher attestations or dataset approvals."
+}

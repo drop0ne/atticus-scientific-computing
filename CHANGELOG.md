@@ -25,3 +25,5 @@
 - Add reviewed BIPM/CODATA reference observations and PDG edition selection with explicit raw-byte, rights and production holds.
 - Add exact affine covariance verification fixtures and explicit reference acceptance holds; no independence or production approval inferred.
 - Add bounded official reference artifact acquisition trial, exact selected-row checking and first-observed versus pin-match receipt semantics.
+- Preserve observed reference artifact identities and compare subsequent acquisition trials to those pins.
+- Add academic reproducibility guide and first executable-kernel workspace construction packet; preserve production holds.

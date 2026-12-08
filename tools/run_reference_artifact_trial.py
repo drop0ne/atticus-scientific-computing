@@ -7,7 +7,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from asc.contracts import require
-from asc.reference_artifacts import MAX_ARTIFACT_BYTES, SOURCES, inspect_artifact
+from asc.reference_artifacts import MAX_ARTIFACT_BYTES, SOURCES, inspect_artifact, read_observed_pins
 
 class NoRedirect(HTTPRedirectHandler):
     """Reject any redirect away from the fixed reviewed URL."""
@@ -37,11 +37,12 @@ def fetch_fixed(source_id):
 
 def main():
     """Print only sanitized receipt metadata; preserve failure without payload."""
+    pins = read_observed_pins()
     failed = False
     for source_id in SOURCES:
         try:
             raw = fetch_fixed(source_id)
-            result = inspect_artifact(source_id, raw)
+            result = inspect_artifact(source_id, raw, expected_sha256=pins[source_id])
             result.update(retrieval_status="HTTPS_FIXED_URL_OBSERVED", trial_status="PASS")
         except Exception as exc:
             # Never include a raw response, exception body or upstream text in logs.

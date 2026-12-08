@@ -51,3 +51,7 @@ These commands validate project metadata and generate a current-state report, no
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE). Third-party components retain their own licenses. Experimental research software is provided as-is; independently verify results before relying on them.
+
+## First workspace construction
+
+See [ASC-CONSTRUCT-001](docs/WORKSPACE_CONSTRUCTION_001.md), [machine-readable construction packet](state/workspace_construction.json) and [academic reproducibility guide](docs/REPRODUCIBILITY.md). This is the next proposed authorized implementation scope, not a release or an execution authorization.

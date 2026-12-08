@@ -176,12 +176,30 @@ class FoundationTests(unittest.TestCase):
     def test_artifact_trial_source_scope(self):
         self.mutate("reference_artifact_trial.json", lambda d: d["sources"].append({"source_id":"other","scope":"unknown"}))
 
+    def test_observed_receipts_not_authentication(self):
+        self.mutate("reference_artifact_receipts.json", lambda d: d.update(source_authenticated=True))
+
+    def test_observed_receipt_cannot_approve(self):
+        self.mutate("reference_artifact_receipts.json", lambda d: d["observations"][0]["receipt"].update(production_approved=True))
+
+    def test_observed_digest_identity(self):
+        self.mutate("reference_artifact_receipts.json", lambda d: d["observations"][0]["receipt"].update(sha256="latest"))
+
+    def test_workspace_packet_cannot_enable_production(self):
+        self.mutate("workspace_construction.json", lambda d: d.update(production_enabled=True))
+
+    def test_workspace_packet_cannot_infer_authority(self):
+        self.mutate("workspace_construction.json", lambda d: d.update(authority="GRANTED"))
+
+    def test_workspace_packet_requires_all_phases(self):
+        self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
+
     def test_resume(self):
         result = report()
         self.assertEqual(result["authority"], "NOT_INFERRED")
         self.assertEqual(result["ci_evidence"], "VERIFY_EXTERNALLY")
         self.assertTrue(result["outstanding_tasks"])
-        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-005A")
+        self.assertEqual(result["next_work_packet"]["id"], "ASC-WP-006A")
         self.assertEqual(result["baseline_evidence"]["state"], "MERGED_VERIFIED")
         self.assertEqual(result["counts"]["proposed_capabilities"], 4)
         self.assertEqual(result["counts"]["capabilities"], 0)
@@ -189,3 +207,5 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(result["counts"]["verification_prototypes"], 4)
         self.assertEqual(result["counts"]["reference_acceptance_gates"], 18)
         self.assertEqual(result["counts"]["reference_observations"], 10)
+        self.assertEqual(result["counts"]["observed_reference_pins"], 2)
+        self.assertEqual(result["counts"]["construction_phases"], 4)
