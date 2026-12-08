@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "cases": {
+    "interface_space_1": {
+      "status": "PASS",
+      "operation": "interface_space_1",
+      "field_values": 36,
+      "result_bytes": 7674,
+      "max_continuum_K": 0.13824478850187916,
+      "max_semidiscrete_K": 2.289601752636372e-08,
+      "max_fully_discrete_K": 7.389644451905042e-13,
+      "max_cell_imbalance_J": 8.966907216745312e-10,
+      "max_material_imbalance_J": 6.257323548197746e-10,
+      "max_total_imbalance_J": 1.0377334547229111e-09,
+      "max_contact_temperature_jump_K": 5.684341886080801e-13,
+      "max_contact_power_jump_W": 2.7948014273230606e-12
+    },
+    "interface_space_2": {
+      "status": "PASS",
+      "operation": "interface_space_2",
+      "field_values": 144,
+      "result_bytes": 13265,
+      "max_continuum_K": 0.03866407139264538,
+      "max_semidiscrete_K": 1.3431042589218123e-07,
+      "max_fully_discrete_K": 4.547473508864641e-13,
+      "max_cell_imbalance_J": 2.921183295256924e-10,
+      "max_material_imbalance_J": 8.694769348949194e-10,
+      "max_total_imbalance_J": 1.118905856856145e-09,
+      "max_contact_temperature_jump_K": 1.7053025658242404e-13,
+      "max_contact_power_jump_W": 8.526512829121202e-13
+    },
+    "interface_space_3": {
+      "status": "PASS",
+      "operation": "interface_space_3",
+      "field_values": 576,
+      "result_bytes": 34153,
+      "max_continuum_K": 0.00992705015971751,
+      "max_semidiscrete_K": 1.6864811414052383e-07,
+      "max_fully_discrete_K": 3.979039320256561e-13,
+      "max_cell_imbalance_J": 1.9161916497978382e-10,
+      "max_material_imbalance_J": 1.407897798344493e-09,
+      "max_total_imbalance_J": 1.6120793588925153e-09,
+      "max_contact_temperature_jump_K": 1.7053025658242404e-13,
+      "max_contact_power_jump_W": 3.7895612573872007e-13
+    },
+    "interface_time_1": {
+      "status": "PASS",
+      "operation": "interface_time_1",
+      "field_values": 576,
+      "result_bytes": 34104,
+      "max_continuum_K": 0.009754375658303616,
+      "max_semidiscrete_K": 0.00017284314913013077,
+      "max_fully_discrete_K": 1.1368683772161603e-13,
+      "max_cell_imbalance_J": 9.450218385609332e-11,
+      "max_material_imbalance_J": 2.2919266484677792e-10,
+      "max_total_imbalance_J": 2.589786163298413e-10,
+      "max_contact_temperature_jump_K": 1.1368683772161603e-13,
+      "max_contact_power_jump_W": 1.4210854715202004e-13
+    },
+    "interface_time_2": {
+      "status": "PASS",
+      "operation": "interface_time_2",
+      "field_values": 576,
+      "result_bytes": 34176,
+      "max_continuum_K": 0.00988403575695429,
+      "max_semidiscrete_K": 4.318305047945614e-05,
+      "max_fully_discrete_K": 1.1368683772161603e-13,
+      "max_cell_imbalance_J": 9.265477274311706e-11,
+      "max_material_imbalance_J": 2.0736479200422764e-10,
+      "max_total_imbalance_J": 2.2532731236424297e-10,
+      "max_contact_temperature_jump_K": 1.1368683772161603e-13,
+      "max_contact_power_jump_W": 1.4210854715202004e-13
+    },
+    "interface_time_3": {
+      "status": "PASS",
+      "operation": "interface_time_3",
+      "field_values": 576,
+      "result_bytes": 34073,
+      "max_continuum_K": 0.009916424776236,
+      "max_semidiscrete_K": 1.0794031140903826e-05,
+      "max_fully_discrete_K": 5.684341886080802e-14,
+      "max_cell_imbalance_J": 1.0447820386616513e-10,
+      "max_material_imbalance_J": 5.093170329928398e-11,
+      "max_total_imbalance_J": 8.753886504564434e-11,
+      "max_contact_temperature_jump_K": 5.684341886080802e-14,
+      "max_contact_power_jump_W": 1.8947806286936003e-13
+    },
+    "interface_homogeneous": {
+      "status": "PASS",
+      "operation": "interface_homogeneous",
+      "field_values": 144,
+      "result_bytes": 13382,
+      "max_continuum_K": 0.038655609459738116,
+      "max_semidiscrete_K": 8.596242480507499e-06,
+      "max_fully_discrete_K": 5.684341886080802e-14,
+      "max_cell_imbalance_J": 2.781064267765032e-11,
+      "max_material_imbalance_J": 3.456079866737127e-11,
+      "max_total_imbalance_J": 5.206857167650014e-11,
+      "max_contact_temperature_jump_K": 5.684341886080802e-14,
+      "max_contact_power_jump_W": 4.736951571734001e-14
+    }
+  },
+  "orders": {
+    "space": [
+      1.8381596264212978,
+      1.9615565765976941
+    ],
+    "time": [
+      2.000926356570332,
+      2.000231405278099
+    ]
+  },
+  "empirical_validation": "NOT_RUN"
+}

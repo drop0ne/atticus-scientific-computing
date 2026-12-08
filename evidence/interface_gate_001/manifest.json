@@ -1,0 +1,143 @@
+{
+  "schema": "ASC-S2-THERMAL-INTERFACE-GATE-1",
+  "producer": "41a65c5e0b57a74f49e5435e3df9ae46a99cc31a",
+  "tree": "4feb4338e11fcf68f22b6b6abb66fd92e32133a7",
+  "registration": "ecaa81135e90aa33d08031df1e42568b2e172673",
+  "fixture_sha256": "4070b98b1de108a5b85b8bded664b4d3da60a846366f8451c0d405d8c932063b",
+  "prelaunch_refusal": {
+    "operation": "interface_space_1",
+    "status": "UNSUPPORTED_PROFILE",
+    "supervisor": "CPython 3.12",
+    "child_launched": false,
+    "scientific_receipt": null,
+    "supervisor_stderr": "unqualified_supervisor.stderr",
+    "outer_harness_log_original_bytes": 1076,
+    "outer_harness_log_original_sha256": "1e0b14a9426371271fc375f98d494d1651cca1117b56f8e11a8203c1d622c964",
+    "scope": "Exact supervisor diagnostic retained. Outer orchestration traceback contains executor-local paths."
+  },
+  "qualified_supervisor": "CPython 3.14.10",
+  "operations": [
+    {
+      "operation": "interface_controls",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_controls.json"
+    },
+    {
+      "operation": "interface_homogeneous",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_homogeneous.json",
+      "result_bytes": 13382,
+      "stdout_bytes": 14323
+    },
+    {
+      "operation": "interface_space_1",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_space_1.json",
+      "result_bytes": 7674,
+      "stdout_bytes": 8614
+    },
+    {
+      "operation": "interface_space_2",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_space_2.json",
+      "result_bytes": 13265,
+      "stdout_bytes": 14206
+    },
+    {
+      "operation": "interface_space_3",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_space_3.json",
+      "result_bytes": 34153,
+      "stdout_bytes": 35094
+    },
+    {
+      "operation": "interface_time_1",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_time_1.json",
+      "result_bytes": 34104,
+      "stdout_bytes": 35045
+    },
+    {
+      "operation": "interface_time_2",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_time_2.json",
+      "result_bytes": 34176,
+      "stdout_bytes": 35117
+    },
+    {
+      "operation": "interface_time_3",
+      "qualified_attempt": 1,
+      "status": "PASS",
+      "envelope": "interface_time_3.json",
+      "result_bytes": 34073,
+      "stdout_bytes": 35014
+    }
+  ],
+  "files": {
+    "interface_controls.json": {
+      "bytes": 6917,
+      "sha256": "ad10a0d408633085292734ff102866c7ce1bea4aa0872d0ed43a246bc6118fb1"
+    },
+    "interface_homogeneous.json": {
+      "bytes": 19104,
+      "sha256": "f38e817333f8f943446672b2496f2c88e0b73f4343a44df9f235132e3a13c289"
+    },
+    "interface_space_1.json": {
+      "bytes": 13408,
+      "sha256": "39c6f6015eb2b8fab89ff5e13fb8b5667960ff78c613606a6e2817b718374731"
+    },
+    "interface_space_2.json": {
+      "bytes": 18980,
+      "sha256": "1f0b1729962535a7d4cb78cdfc617cb977faef30009c7916305c3c61547388ca"
+    },
+    "interface_space_3.json": {
+      "bytes": 39868,
+      "sha256": "56b5517da06adf9efa09d93228fff5e51a16b9b5c57182f46fcd87e592d9e333"
+    },
+    "interface_time_1.json": {
+      "bytes": 39818,
+      "sha256": "00141bf11d55b0ede7778ac4ff64afe41a88b4c0e224749d2b16e536c33e542f"
+    },
+    "interface_time_2.json": {
+      "bytes": 39900,
+      "sha256": "6549582b9838e0fd25a6b0db495be8dd977e1160f60bcfd80387dfbbee0ed30b"
+    },
+    "interface_time_3.json": {
+      "bytes": 39794,
+      "sha256": "f35a9bcb01fdc7d5d6856f143c710e9f6810e8fbf7aeb50f14a22b2ce22fc060"
+    },
+    "qualified_gate.log": {
+      "bytes": 5023,
+      "sha256": "e1b157bcdf01abf804e6a5392c5c864649154d553839772e1d4b5317166bfc39"
+    },
+    "unqualified_supervisor.stderr": {
+      "bytes": 20,
+      "sha256": "56882901c0e1c14ce8cf96d31706c344a2e9dcefc0e2f3a7eafa2680d3dd4c80"
+    },
+    "verification.json": {
+      "bytes": 4369,
+      "sha256": "cf9842ac454588ad7c24c2af343408f9ce69538750a80c4074430092325392c9"
+    },
+    "falsification.log": {
+      "bytes": 835,
+      "sha256": "ecbccb87c00d01483e8d266206a103ce6a130213fe1b1e1c884bacc0c6835157"
+    }
+  },
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "platform_scope": "Debian userland on shared Linux kernel",
+  "experiment_validation": "NOT_RUN",
+  "falsification": {
+    "test_source_blob_sha1": "e4f86830078fafc27197b1e6eba8c7f98e70ae49",
+    "suite": "tests/test_thermal_interface.py",
+    "tests": 5,
+    "rejected_defects": 21,
+    "status": "PASS"
+  }
+}

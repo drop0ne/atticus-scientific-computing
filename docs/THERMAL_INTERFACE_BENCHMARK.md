@@ -41,3 +41,38 @@ For contact continuity, the verifier independently extrapolates temperature to t
 | `tools.verify_thermal_interface.verify`, `verify_study` | Consume each original result and the map of all seven unique operations. Return mathematical errors, contact jumps, energy residuals and refinement orders. | Standard-library scalar replay reconstructs single-mode evolution, every cell budget, boundary integrals, both materials and steady conduction. It validates source and operation identity, mesh location and shape. `check_cancel_sample` independently checks the first fully discrete coarse-cell sample. |
 
 `vertices` describes the geometric grid and exterior edges. `x_centers` and `y_centers` describe the field locations. `temperature` and `steady_temperature` are absolute K in row-major y,x order. The leading time axis on a field contains three observations. The two entries along the leading time axis of `interval_mean_temperature` and `interval_source_heat` correspond, in order, to [0,100] and [100,200] s. Each contact sample is per transverse face strip; the reported cumulative contact heat is the sum across strips in J. Side powers and heats are whole-side totals. Material inventories and sources are indexed by geometric left/right region, including the equal-material control. File-level and field-level hashes bind the replay input. All physical data are synthetic.
+
+## Original material gate
+
+All seven partitions and the mid-solve cancellation/recovery suite passed at [producer 41a65c5](https://github.com/drop0ne/atticus-scientific-computing/commit/41a65c5e0b57a74f49e5435e3df9ae46a99cc31a) on Debian 13.7 userland sharing the executor kernel. The first invocation used a CPython 3.12 supervisor and returned `UNSUPPORTED_PROFILE` before a child started. Repeating with pinned CPython 3.14.10 yielded the first scientific receipts. The [attempt and capture manifest](../evidence/interface_gate_001/manifest.json) gives the original diagnostic, capture lengths and digests.
+
+Across 2,628 transient cell samples, spatial refinement relative to the continuum had orders 1.83816 and 1.96156, and temporal refinement relative to exact continuous-time mesh evolution had orders 2.00093 and 2.00023. On the finest spatial run the maximum absolute continuum temperature error was 0.0099271 K. Across all runs the greatest independently reconstructed contact jump was below 5.69 × 10⁻¹³ K in temperature and 2.80 × 10⁻¹² W in normal power per face strip. Maximum interval heat imbalances were below 8.97 × 10⁻¹⁰ J per cell, 1.41 × 10⁻⁹ J per material and 1.62 × 10⁻⁹ J for the whole specimen.
+
+The largest compact result occupied 34,176 bytes, with at most 35,117 bytes on the worker's stdout across any science case. The cancellation control observed the computed lower-left cell at 299.6119762502904 K after its first step, terminated the child and obtained a fresh successful traits receipt. The [portable tests](../tests/test_thermal_interface.py) rejected all 21 challenges to coverage, coefficients, face laws, contact continuity, array meaning, reported sources/heat and the cancellation sample.
+
+To replay the originals, create a detached checkout of the producer above. In that checkout, run the following with the absolute path of the archived gate directory as the first argument. The source revision is explicit, which lets the verifier check each original envelope's source closure.
+
+```sh
+archive=/absolute/path/to/evidence/interface_gate_001
+python -I -B - "$archive" <<'PYTHON'
+import hashlib, json, pathlib, subprocess, sys
+
+archive = pathlib.Path(sys.argv[1])
+manifest = json.loads((archive / "manifest.json").read_bytes())
+for name, metadata in manifest["files"].items():
+    raw = (archive / name).read_bytes()
+    if len(raw) != metadata["bytes"] or hashlib.sha256(raw).hexdigest() != metadata["sha256"]:
+        raise ValueError(name)
+sys.path.insert(0, str(pathlib.Path.cwd()))
+from tools.verify_thermal_interface import verify_study
+
+results = {}
+for row in manifest["operations"]:
+    path = archive / row["envelope"]
+    subprocess.run([sys.executable, "-I", "-B", "tools/run_native_science.py", "--verify", path,
+                    "--revision", manifest["producer"]], check=True)
+    if row["operation"] != "interface_controls":
+        results[row["operation"]] = json.loads(path.read_bytes())["result"]
+print(json.dumps(verify_study(results), indent=2))
+PYTHON
+```
