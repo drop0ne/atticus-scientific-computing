@@ -1,0 +1,20 @@
+# Academic attribution and reproducibility
+
+ASC is pre-alpha and unreleased. Cite Jacob Dougherty, *ATTICUS Scientific Computing*, repository https://github.com/drop0ne/atticus-scientific-computing, with the exact Git commit or future released version and retrieval date. Use [CITATION.cff](../CITATION.cff) for metadata. No DOI, ORCID, release date or peer-reviewed validation is asserted. Cite relevant original algorithm, mathematical/physical reference edition and upstream software independently of ASC. Preserve the Apache-2.0 LICENSE and NOTICE; imported libraries and datasets retain their own applicable terms. The existing SymPy/mpmath wheels are CI evaluation artifacts, not vendored code or production dependencies. Preserve their release licenses and bundled notices as specified in [SYMBOLIC_TRIAL.md](SYMBOLIC_TRIAL.md) and [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md). A source license is not a data license.
+
+## Reproduce the verified foundation
+
+Use an authorized checkout at an immutable commit, standard CPython 3.14.10 x64, a clean understood worktree, and record OS/architecture/toolchain. Run:
+
+```sh
+python tools/check_runtime.py
+python tools/validate_state.py
+python -m unittest discover -s tests -v
+python tools/resume.py
+```
+
+These commands validate the foundation and synthetic fixtures. The separate locked symbolic trial requires an authorized disposable environment and network access to the reviewed PyPI artifacts; see the exact trial instructions. The explicit reference acquisition trial is separate, uses fixed public source URLs, and records metadata rather than redistributing data. [Observed reference receipt registry](../state/reference_artifact_receipts.json) stores the initial hashes; rechecks compare against those observations and stop on mismatch. Matching bytes do not prove publisher authenticity or dataset approval.
+
+For every future result, record exact input bytes and hash, mathematical domain, assumptions, units, precision, algorithm, actual backend/toolchain and locked artifact versions, seed if applicable, platform, resource controls and measured usage, reference edition and source identities, independent benchmark expected values and tolerances, actual check results and limitations. Preserve the negative and inconclusive results. Store raw private inputs and any restricted reference artifacts only in separately authorized locations. Verification of software, mathematical statements, physical consistency and empirical confirmation remain separate. Distinguish exact reproduction, independent implementation and independent scientific replication.
+
+The first workspace packet [ASC-CONSTRUCT-001](WORKSPACE_CONSTRUCTION_001.md) defines the next reproducible executable milestone. Continue updating this guide and actual function documentation as implementation is delivered. No publication or package release is authorized by this guide.
