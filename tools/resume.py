@@ -34,6 +34,7 @@ def report():
             "windows_appcontainer_scope": state["windows_appcontainer_scope"],
             "windows_python_arithmetic_scope": state["windows_python_arithmetic_scope"],
             "windows_control_trial": state["windows_control_trial"],
+            "windows_network_calibration": load("workspace_construction.json")["windows_network_calibration"],
             "windows_network_verification": load("workspace_construction.json")["windows_network_verification"],
             "local_interface": load("workspace_construction.json")["local_interface"],
             "local_capability_registry": state["local_capability_registry"],

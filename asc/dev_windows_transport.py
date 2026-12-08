@@ -359,7 +359,7 @@ def _launch(api, native, cwd, staged, sid, name, env, payload, cancel, row):
         return data, failure
 
 
-def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
+def run_structured_trial(payload, *, mode="arithmetic", cancel=None, audit_flows=False):
     """Run one reviewed synthetic fixture, preserving exact caller byte identity.
 
     Malformed or off-fixture input raises ContractError. Controls and statuses
@@ -367,6 +367,8 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
     """
     request = decode_request(payload)
     require(type(mode) is str and mode in _MODES, "Unknown developer probe")
+    require(type(audit_flows) is bool and (not audit_flows or mode == "network"),
+            "Per-flow audit requires the fixed network probe")
     case = next((k for k in CASES if request == decode_request(transport_request(k))), None)
     require(case is not None, "Request outside fixed Windows diagnostic fixtures")
     network_mode = mode == "network"
@@ -412,6 +414,9 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
                 udp = sockets.enter_context(socket.socket(socket.AF_INET, socket.SOCK_DGRAM))
                 udp.bind(("127.0.0.1", 0))
                 obs["network_probe"] = {"udp_positive_before": network.udp_positive(udp)}
+                if audit_flows:
+                    obs["network_probe"].update(tcp_destination_port=listener.getsockname()[1],
+                                                udp_destination_port=udp.getsockname()[1])
                 env["ASC_UDP_PORT"] = str(udp.getsockname()[1])
             with container._temporary_profile(api) as (sid, name):
                 with stage_python(sid, name, structured=True, network_probe=network_mode) as staged:
@@ -423,7 +428,7 @@ def run_structured_trial(payload, *, mode="arithmetic", cancel=None):
                         obs["restricted_loopback_accepted"] = network.tcp_observation(
                             listener, reply["controls"]["tcp_source_port"])
                         obs["positive_after"] = _positive(listener, marker)
-                        network.measure(row, reply["controls"], staged.executable, sid, port, udp)
+                        network.measure(row, reply["controls"], staged.executable, sid, port, udp, audit_flows=audit_flows)
             if not staged.identity["post_run_readback"]:
                 raise container._Unavailable("STAGE_POST_RUN_UNVERIFIED")
             obs["stage_pre_post_verified"] = True

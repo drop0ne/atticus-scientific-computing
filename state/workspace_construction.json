@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261207-R25",
-  "next_action": "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
+  "checkpoint": "ASC-CP-20261207-R26",
+  "next_action": "Apply the reviewed, temporary, executable-specific TCP/UDP block to an actual staged arithmetic worker in a separately labeled controlled trial. Verify its mathematical result, filter-specific 5157 evidence for each flow and cleanup. Keep unforced AppContainer and broader Windows admission separate.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -347,6 +347,62 @@
       "sha256_lf": "5a30a84de37806a513ad22e91c55a66983d9ef0a084e63522969048b0e068b5e",
       "tcp": "HOLD_PENDING_EXPLICIT_DENIAL",
       "udp": "HOLD_PENDING_EXPLICIT_DENIAL"
+    }
+  },
+  "windows_network_calibration": {
+    "scope": "ISOLATED_WINDOWS_IPV4_LOOPBACK_CALIBRATION",
+    "command": "python tools/run_windows_calibrated_probe.py --disposable-runner",
+    "hardware_target": "Disposable Windows x64 runner with pinned CPython",
+    "controls": [
+      "TCP",
+      "UDP"
+    ],
+    "target_address": "127.0.0.1",
+    "guide": "docs/WINDOWS_NETWORK_CALIBRATION.md",
+    "production_enabled": false,
+    "general_windows_dispatch": false,
+    "initial_receipts": [
+      "evidence/construction_001/windows_calibration_initial.json",
+      "evidence/construction_001/windows_calibration_stage_trial.json",
+      "evidence/construction_001/windows_audit_setup_trial.json"
+    ],
+    "known_block_trial": {
+      "head": "f493061516e37e59a11c486ba16f198e1cfafed7",
+      "windows_job": 147213184158,
+      "path": "evidence/construction_001/windows_calibration_known_block.json",
+      "sha256_lf": "be8783ba9fe30640498fdb7e4ea61ca168ec2f61cc649b49802c66c34bb1fde7",
+      "controlled_tcp": "WINSOCK_ACCESS_DENIED",
+      "controlled_udp": "HOLD_PENDING_EXPLICIT_DENIAL",
+      "default_provider_matches": 0,
+      "capability_keyword_mask": [
+        0,
+        4,
+        0
+      ],
+      "production_enabled": false
+    },
+    "audited_control": {
+      "head": "bcc5f054128323a3531c29f399ff24d259e56fad",
+      "workflow_run": 47989203663,
+      "job": 147217041690,
+      "path": "evidence/construction_001/windows_audit_calibration.json",
+      "sha256_lf": "a854be70268d7ad3f9cfce847c1c3612a576d2975fc61c72878def78f0ca3139",
+      "control_5157": {
+        "TCP": "MATCHED",
+        "UDP": "MATCHED"
+      },
+      "unforced_worker_5157": {
+        "TCP": "NOT_OBSERVED",
+        "UDP": "NOT_OBSERVED"
+      },
+      "unforced_enforcement": "HOLD",
+      "raw_and_effective_audit_flags": [
+        0,
+        2,
+        0
+      ],
+      "filter_removal": "VERIFIED",
+      "general_windows_dispatch": false
     }
   }
 }

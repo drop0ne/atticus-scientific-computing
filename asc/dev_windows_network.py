@@ -21,8 +21,10 @@ def validate_probe(control):
     outcome = control["network_outcome"]
     require((outcome in ("CONNECTED", "WINSOCK_ERROR") and phase == "CONNECT")
             or (outcome == "WAIT_EXPIRED" and phase == "WAIT")
-            or (outcome == "SOCKET_API_ERROR" and phase in ("CREATE", "SETUP", "WAIT", "QUERY")),
+            or (outcome == "SOCKET_API_ERROR" and phase in ("CREATE", "SETUP", "BIND", "WAIT", "QUERY")),
             "Invalid TCP action and outcome")
+    require(phase not in ("CREATE", "SETUP", "BIND") or control["tcp_source_port"] is None,
+            "TCP source port requires a completed bind")
     udp = control["udp_probe"]
     fields(udp, {"outcome", "winerror", "sent_bytes", "socket_phase", "source_port"})
     require(udp["source_port"] is None or _port(udp["source_port"]), "Invalid UDP source port")
@@ -32,8 +34,8 @@ def validate_probe(control):
                 and udp["sent_bytes"] == len(_UDP_MESSAGE), "Invalid successful datagram")
     else:
         require(udp["outcome"] == "WINSOCK_ERROR" and type(udp["winerror"]) is int and udp["winerror"] > 0
-                and udp["sent_bytes"] == 0 and udp["socket_phase"] in ("CREATE", "SETUP", "SEND")
-                and (udp["socket_phase"] != "CREATE" or udp["source_port"] is None), "Invalid UDP error")
+                and udp["sent_bytes"] == 0 and udp["socket_phase"] in ("CREATE", "SETUP", "BIND", "SEND")
+                and (udp["socket_phase"] == "SEND" or udp["source_port"] is None), "Invalid UDP error")
     capability = control["netiso_probe"]
     fields(capability, {"status", "return_code", "netiso_error", "native_error"})
     rc, kind, native = (capability[key] for key in ("return_code", "netiso_error", "native_error"))
@@ -102,10 +104,13 @@ def classify_flow(outcome, winerror, observed, positive_controls, not_exempt, wf
     return "HOLD_PENDING_EXPLICIT_DENIAL"
 
 
-def measure(row, control, executable, sid, tcp_port, udp):
+def measure(row, control, executable, sid, tcp_port, udp, *, audit_flows=False):
     """Correlate native evidence while the recorded stage and package still exist."""
     obs = row["observations"]
     probe = obs["network_probe"]
+    if audit_flows:
+        from .dev_windows_loopback_audit import observe_worker_flow_5157
+        obs["audit_flows"] = {}
     udp_result = control["udp_probe"]
     probe["udp_received"] = udp_observation(udp, udp_result["source_port"])
     probe["udp_positive_after"] = udp_positive(udp)
@@ -119,8 +124,15 @@ def measure(row, control, executable, sid, tcp_port, udp):
         evidence = None
         attempted = (outcome in ("WAIT_EXPIRED", "SENT")
                      or outcome == "WINSOCK_ERROR" and type(error) is int and error in (10013, 10060))
-        if attempted and positive and not_exempt and observed is False and _port(source):
+        eligible = attempted and positive and not_exempt and observed is False and _port(source)
+        if eligible:
             evidence = observe_wfp_drop(executable, sid, protocol, source, target,
                                         obs["resume_utc_ns"], obs["reaped_utc_ns"])
         probe[name + "_wfp"] = evidence
         probe[name] = classify_flow(outcome, error, observed, positive, not_exempt, evidence)
+        if audit_flows:
+            pid, start, end = row["usage"]["worker_pid"], obs["resume_utc_ns"], obs["reaped_utc_ns"]
+            query = {"pid": pid, "protocol": protocol, "source_port": source, "dest_port": target,
+                     "start_utc_ns": start, "end_utc_ns": end}
+            event = observe_worker_flow_5157(pid, protocol, source, target, executable, start, end) if eligible else None
+            obs["audit_flows"][name] = {"query": query, "event": event}

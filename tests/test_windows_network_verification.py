@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from asc.contracts import ContractError
-from asc.dev_windows_network import classify_flow, tcp_observation, udp_observation, validate_probe
+from asc.dev_windows_network import classify_flow, measure, tcp_observation, udp_observation, validate_probe
 from asc.dev_windows_python_child import _loopback, _udp_loopback
 
 
@@ -112,6 +112,37 @@ class EvidenceInputTests(unittest.TestCase):
             self.assertEqual(classify_flow("WAIT_EXPIRED", None, False, True, True, diag),
                              "HOLD_PENDING_EXPLICIT_DENIAL")
 
+    def test_audit_reader_receives_the_attempted_workers_exact_lifetime_and_endpoints(self):
+        obs = {"network_probe": {"udp_positive_before": True}, "restricted_loopback_accepted": False,
+               "positive_before": True, "positive_after": True, "loopback_policy": {"status": "NOT_EXEMPT"},
+               "resume_utc_ns": 100_000, "reaped_utc_ns": 150_000}
+        row = {"usage": {"worker_pid": 3528}, "observations": obs}
+        endpoint = Mock()
+        endpoint.getsockname.return_value = ("127.0.0.1", 50552)
+        with (patch("asc.dev_windows_network.udp_positive", return_value=True),
+              patch("asc.dev_windows_network.udp_observation", return_value=False),
+              patch("asc.dev_windows_network.observe_wfp_drop", return_value=None),
+              patch("asc.dev_windows_loopback_audit.observe_worker_flow_5157", return_value={"status": "NOT_OBSERVED"}) as read):
+            measure(row, self.report, "staged-image", "package", 50551, endpoint)
+            read.assert_not_called()
+            self.assertNotIn("audit_flows", obs)
+            measure(row, self.report, "staged-image", "package", 50551, endpoint, audit_flows=True)
+            self.assertEqual(read.call_count, 2)
+            for index, (name, protocol, source, dest) in enumerate((
+                    ("tcp", 6, 50001, 50551), ("udp", 17, 50002, 50552))):
+                self.assertEqual(read.call_args_list[index].args, (3528, protocol, source, dest,
+                                                                   "staged-image", 100_000, 150_000))
+                record = obs["audit_flows"][name]
+                self.assertEqual(record["query"], {"pid": 3528, "protocol": protocol, "source_port": source,
+                                                  "dest_port": dest, "start_utc_ns": 100_000, "end_utc_ns": 150_000})
+                self.assertEqual(record["event"], {"status": "NOT_OBSERVED"})
+            read.reset_mock()
+            obs["restricted_loopback_accepted"] = True
+            control = self.report | {"udp_probe": self.report["udp_probe"] | {"source_port": None}}
+            measure(row, control, "staged-image", "package", 50551, endpoint, audit_flows=True)
+            read.assert_not_called()
+            self.assertTrue(all(obs["audit_flows"][name]["event"] is None for name in ("tcp", "udp")))
+
     def test_socket_phase_count_and_source_are_validated(self):
         udp = self.report["udp_probe"]
         for changes in ({"source_port": True}, {"source_port": 65536}, {"sent_bytes": 0},
@@ -157,6 +188,36 @@ class EvidenceInputTests(unittest.TestCase):
 
 
 class SocketPhaseTests(unittest.TestCase):
+    def test_only_diagnostic_tcp_binds_explicitly_and_both_sources_match_the_flow(self):
+        with patch("_socket.socket") as factory:
+            sock = factory.return_value
+            sock.connect_ex.return_value = 10013
+            sock.getsockname.return_value = ("127.0.0.1", 50001)
+            _loopback(50003)
+            sock.bind.assert_not_called()
+            self.assertEqual(_loopback(50003, bind_local=True), ("WINSOCK_ERROR", 10013, 50001, "CONNECT"))
+            sock.bind.assert_called_once_with(("127.0.0.1", 0))
+            sock.bind.reset_mock()
+            sock.sendto.return_value = 9
+            self.assertEqual(_udp_loopback(50003)["source_port"], 50001)
+            sock.bind.assert_called_once_with(("127.0.0.1", 0))
+            for source in ("0.0.0.0", "127.0.0.2"):
+                sock.getsockname.return_value = (source, 50001)
+                self.assertIsNone(_loopback(50003, bind_local=True)[2])
+                self.assertIsNone(_udp_loopback(50003)["source_port"])
+
+    def test_bind_denial_never_reaches_either_endpoint(self):
+        denied = OSError("synthetic bind denial")
+        denied.winerror = 10013
+        with patch("_socket.socket") as factory:
+            sock = factory.return_value
+            sock.bind.side_effect = denied
+            self.assertEqual(_loopback(50003, bind_local=True), ("SOCKET_API_ERROR", 10013, None, "BIND"))
+            self.assertEqual(_udp_loopback(50003), {"outcome": "WINSOCK_ERROR", "socket_phase": "BIND",
+                                                    "winerror": 10013, "sent_bytes": 0, "source_port": None})
+            sock.connect_ex.assert_not_called()
+            sock.sendto.assert_not_called()
+
     def test_setup_denial_is_distinct_from_denial_at_connect(self):
         denied = OSError("synthetic permission denial")
         denied.winerror = 10013

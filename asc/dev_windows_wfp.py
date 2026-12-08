@@ -9,6 +9,7 @@ import ctypes as ct
 from contextlib import ExitStack
 from pathlib import PureWindowsPath
 import sys
+import time
 from uuid import UUID
 
 
@@ -119,24 +120,33 @@ def _template(app, protocol, local_port, remote_port, start, end, event_type):
     return _Template(_FileTime.from_ticks(start), _FileTime.from_ticks(end), len(values), conditions)
 
 
-def _matches(event, kind, app_id, sid, equal_sid, protocol, local_port, remote_port, start, end):
+def _matches(event, kind, app_id, sid, equal_sid, protocol, local_port, remote_port, start, end, filter_id=None):
     h = event.header
     stamp = (h.time.high << 32) | h.time.low
-    if (event.type != kind or not event.detail or h.flags & _REQUIRED_FLAGS != _REQUIRED_FLAGS
-            or h.version != 0 or h.family != 0 or h.protocol != protocol or not start <= stamp <= end
+    # A desktop calibration matches the installed filter instead of a package SID.
+    # addressFamily is defined only for IP_VERSION_NONE; IPv4 uses ipVersion.
+    required = _REQUIRED_FLAGS if filter_id is None else _REQUIRED_FLAGS & ~0x0400
+    if (event.type != kind or not event.detail or h.flags & required != required
+            or h.version != 0 or h.protocol != protocol or not start <= stamp <= end
             or h.local.v4 != _LOOPBACK or h.remote.v4 != _LOOPBACK or h.local_port != local_port
-            or h.remote_port != remote_port or not h.package_sid or not equal_sid(h.package_sid, sid)
+            or h.remote_port != remote_port
             or h.app.size != len(app_id) or not h.app.data
             or ct.string_at(h.app.data, h.app.size) != app_id):
+        return False
+    if filter_id is None:
+        if not h.package_sid or not equal_sid(h.package_sid, sid):
+            return False
+    elif kind != 3:
         return False
     if kind == 7:
         detail = ct.cast(event.detail, ct.POINTER(_CapabilityDrop)).contents
         return bool(detail.filter and detail.loopback == 1 and detail.capability in (0, 1, 2))
     detail = ct.cast(event.detail, ct.POINTER(_ClassifyDrop)).contents
-    return bool(detail.filter and detail.loopback == 1 and detail.direction == 0x3901)
+    return bool(detail.filter and (filter_id is None or detail.filter == filter_id)
+                and detail.loopback == 1 and detail.direction == 0x3901)
 
 
-def _read(exe, sid, protocol, local_port, remote_port, start, end):
+def _read(exe, sid, protocol, local_port, remote_port, start, end, filter_id=None):
     api, equal_sid = _native()
     engine, app = _P(), _P()
     with ExitStack() as session:
@@ -151,6 +161,8 @@ def _read(exe, sid, protocol, local_port, remote_port, start, end):
             raise ValueError("Invalid staged app identity")
         app_id = ct.string_at(blob.data, blob.size)
         for kind, label in _TYPES.items():
+            if filter_id is not None and kind != 3:
+                continue
             template = _template(app, protocol, local_port, remote_port, start, end, kind)
             with ExitStack() as query:
                 handle, rows, count = _P(), _P(), _U32()
@@ -164,7 +176,7 @@ def _read(exe, sid, protocol, local_port, remote_port, start, end):
                 items = ct.cast(rows, ct.POINTER(ct.POINTER(_Event)))
                 for i in range(count.value):
                     if items[i] and _matches(items[i].contents, kind, app_id, sid, equal_sid,
-                                              protocol, local_port, remote_port, start, end):
+                                              protocol, local_port, remote_port, start, end, filter_id):
                         return label
     return None
 
@@ -173,8 +185,9 @@ def observe_wfp_drop(executable, sid, protocol, local_port, remote_port, start_n
     """Match a WFP drop to one probe; missing source ports or data yield no positive claim.
 
     The broker passes its live temporary profile SID, staged app, both exact
-    flow ports and the UTC launch/exit window in Unix nanoseconds. Two queries
-    can each return at most four events; only aggregate evidence is emitted.
+    flow ports and the UTC launch/exit window in Unix nanoseconds. Each of two
+    event kinds returns up to four rows. One delayed read repeats the same
+    closed window if neither kind was immediately visible.
     """
     row = {"status": "UNAVAILABLE", "event_type": None, "package_sid_matched": False,
            "app_id_matched": False, "flow_time_matched": False, "loopback": False,
@@ -190,8 +203,12 @@ def observe_wfp_drop(executable, sid, protocol, local_port, remote_port, start_n
                 or type(start_ns) is not int or type(end_ns) is not int or not 0 < start_ns <= end_ns <= 2**63-1
                 or end_ns - start_ns > 30_000_000_000):
             return row
-        result = _read(exe, sid, protocol, local_port, remote_port, _EPOCH + (start_ns + 99) // 100,
-                       _EPOCH + end_ns // 100)
+        args = (exe, sid, protocol, local_port, remote_port, _EPOCH + (start_ns + 99) // 100,
+                _EPOCH + end_ns // 100)
+        result = _read(*args)
+        if result is None:
+            time.sleep(0.35)
+            result = _read(*args)
     except _NativeError as error:
         row["native_error"] = error.args[0]
         return row
@@ -203,4 +220,69 @@ def observe_wfp_drop(executable, sid, protocol, local_port, remote_port, start_n
                    app_id_matched=True, flow_time_matched=True, loopback=True)
     else:
         row["status"] = "NOT_OBSERVED"
+    return row
+
+
+def observe_calibration_drop(executable, pid, protocol, local_port, remote_port, start_ns, end_ns, filter_id):
+    """Check for a disposable filter's outbound drop in two read-only providers.
+
+    WFP must match the unique staged image, exact installed filter ID, IPv4
+    loopback five-tuple and UTC child lifetime. Event 5157 additionally binds
+    the child PID. Only the latter provider contains a PID. Read both for the
+    same closed time interval, and allow one bounded retry for delayed records.
+    Neither reader changes collection settings or returns image paths or logs.
+    """
+    from . import dev_windows_loopback_audit as audit
+
+    wfp = {"status": "UNAVAILABLE", "matched_filter_id": None, "event_type": None, "native_error": None}
+    security = {"status": "UNAVAILABLE", "matched_filter_id": None, "native_error": None}
+    row = {"wfp": wfp, "security_5157": security, "read_only": True}
+    if sys.platform != "win32" or ct.sizeof(_P) != 8:
+        return row
+    try:
+        exe = PureWindowsPath(executable)
+    except TypeError:
+        return row
+    if (not exe.is_absolute() or len(exe.drive) != 2 or exe.drive[1] != ":" or ".." in exe.parts
+            or not exe.parent.name.startswith("asc-cpython-") or exe.name.lower() != "python.exe"
+            or type(pid) is not int or not 0 < pid <= 0xffffffff
+            or type(protocol) is not int or protocol not in (6, 17)
+            or not all(type(port) is int and 0 < port <= 65535 for port in (local_port, remote_port))
+            or type(filter_id) is not int or not 0 < filter_id <= 0xffffffffffffffff
+            or type(start_ns) is not int or type(end_ns) is not int or not 0 < start_ns <= end_ns <= 2**63 - 1
+            or end_ns - start_ns > 30_000_000_000):
+        return row
+    start_tick = _EPOCH + (start_ns + 99) // 100
+    end_tick = _EPOCH + end_ns // 100
+    if start_tick > end_tick:
+        return row
+    for attempt in range(2):
+        if attempt:
+            if all(provider["status"] != "NOT_OBSERVED" for provider in (wfp, security)):
+                break
+            time.sleep(0.35)
+        if not attempt or wfp["status"] == "NOT_OBSERVED":
+            try:
+                event = _read(exe, None, protocol, local_port, remote_port, start_tick, end_tick, filter_id)
+            except _NativeError as error:
+                wfp.update(status="UNAVAILABLE", native_error=error.args[0])
+            except (OSError, ValueError, TypeError, AttributeError) as error:
+                wfp.update(status="UNAVAILABLE", native_error=getattr(error, "winerror", None))
+            else:
+                if event == "CLASSIFY_DROP":
+                    wfp.update(status="MATCHED", matched_filter_id=filter_id, event_type=event)
+                else:
+                    wfp["status"] = "NOT_OBSERVED"
+        if not attempt or security["status"] == "NOT_OBSERVED":
+            try:
+                query = audit._query(pid, remote_port, audit._device_image(exe), start_ns, end_ns, local_port,
+                                     protocol=protocol, filter_id=filter_id)
+                matched = audit._has_match(query)
+            except (OSError, ValueError, TypeError, OverflowError, AttributeError) as error:
+                security.update(status="UNAVAILABLE", native_error=getattr(error, "winerror", None))
+            else:
+                if matched:
+                    security.update(status="MATCHED", matched_filter_id=filter_id)
+                else:
+                    security["status"] = "NOT_OBSERVED"
     return row

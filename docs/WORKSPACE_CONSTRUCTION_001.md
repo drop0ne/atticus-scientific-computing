@@ -86,3 +86,5 @@ The versioned local SDK and CLI discover 17 exact developer operations. The Linu
 R24 measures TCP and UDP attempts by the fixed Windows arithmetic process. Reproduce the [network trial](WINDOWS_NETWORK_VERIFICATION.md) and read each flow verdict in the native job. On Linux, `python tools/run_worker_examples.py` also records five acknowledged cancellations followed by independently checked fresh calculations, with resource usage and cleanup for both processes.
 
 R25 extends the local catalog to 18 operations. Six rational polynomial and eight matrix operations support direct execution. The new polynomial antiderivative fixes F(0)=0 and verifies the derivative coefficient by coefficient. Run `python tools/run_exact_kernel_examples.py` for the direct examples and `python tools/run_local_math_examples.py` for the host-specific supervised checks. [Polynomial specification](POLYNOMIALS.md)
+
+R26 calibrates the Windows blocking telemetry with a scoped temporary filter and a separate unforced arithmetic run. Read the [operational guide](WINDOWS_NETWORK_CALIBRATION.md) and verify cleanup in the native foundation job.
