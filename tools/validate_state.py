@@ -326,7 +326,7 @@ def validate_release_decision(root, development):
 
 def validate_interface_checkpoint(root, development, construction, stage):
     """Check the R37 inventory, preregistrations, producer identity and limits of the recorded results."""
-    from tools.numerical_cycle import FILES, identity
+    from tools.numerical_cycle import R37_FILES as FILES, identity
     from trials.interface_operations import INTERFACE_OPERATIONS
 
     run = construction.get("interface_statistics", {})
