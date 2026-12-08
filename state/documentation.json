@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "id": "ASC-DOC-20261208-002",
+  "status": "CURRENT_SOURCE_MAP",
+  "authority": "NOT_INFERRED_FROM_RECORD",
+  "last_scientific_checkpoint": "ASC-CP-20261208-R36",
+  "reviewed_registration": {
+    "pr": 39,
+    "revision": "45809cc1dd17610186e671f4713f4b00e985b81e",
+    "submitted_revision": "dcae424a3f9ce15b052146dd3edcd3fc1fff4396",
+    "submitted_ci": "6_OF_6_PASS",
+    "merged_ci": "6_OF_6_PASS_AFTER_RETRY",
+    "failed_job": 147713365030,
+    "retry_job": 147716152620,
+    "run_id": 48132844054,
+    "root_cause": "UNKNOWN",
+    "deadline_ms": 3000
+  },
+  "current_index": "docs/DOCUMENTATION_INDEX.md",
+  "next_cycle": "docs/NEXT_CONSTRUCTION_PACKET.md",
+  "sections": [
+    {
+      "id": "00",
+      "title": "Current entry point",
+      "sources": [
+        "README.md",
+        "docs/PROJECT_STATUS.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "01",
+      "title": "Master specification",
+      "sources": [
+        "docs/PROJECT_STATUS.md",
+        "docs/SCIENTIFIC_ROADMAP.md",
+        "docs/STATISTICAL_BEHAVIORAL_ROADMAP.md",
+        "docs/WORKSPACE_CONSTRUCTION_001.md"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "System architecture",
+      "sources": [
+        "docs/ARCHITECTURE.md",
+        "docs/BACKEND_CONTRACT.md",
+        "docs/REQUEST_CONTRACT.md",
+        "docs/RESULT_RESOURCE_CONTRACT.md",
+        "docs/NATIVE_NUMERICAL_PROFILE.md"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Mathematical reference",
+      "sources": [
+        "docs/DEVELOPER_ARITHMETIC.md",
+        "docs/POLYNOMIALS.md",
+        "docs/MATRICES.md",
+        "docs/UNCERTAINTY_CONTRACT.md",
+        "docs/NUMERICAL_CYCLE.md",
+        "docs/SCALED_DENSE_TRIAL.md",
+        "docs/SPARSE_STENCIL_TRIAL.md",
+        "docs/TIME_EVOLUTION_TRIAL.md",
+        "docs/FORMAL_VERIFICATION_CONTRACT.md",
+        "docs/SYMBOLIC_CALCULUS_TRIAL.md"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Physical reference",
+      "sources": [
+        "docs/REFERENCE_DATA.md",
+        "docs/REFERENCE_ARTIFACT_TRIAL.md",
+        "docs/HEAT_ROD_BENCHMARK.md",
+        "docs/ASYMMETRIC_ROD_BENCHMARK.md",
+        "docs/HEAT_PLATE_BENCHMARK.md",
+        "docs/DOLFINX_BACKEND_REVIEW.md"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Function reference",
+      "sources": [
+        "docs/LOCAL_INTERFACE.md",
+        "state/local_capabilities.json",
+        "docs/CAPABILITY_EVIDENCE_CONTRACT.md",
+        "state/capabilities.json"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Human operator manual",
+      "sources": [
+        "docs/OPERATIONS.md",
+        "docs/LOCAL_INTERFACE.md",
+        "docs/NUMERICAL_CYCLE.md",
+        "docs/DEBIAN_FOUNDATION.md"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "AI operator manual",
+      "sources": [
+        "AGENTS.md",
+        "RESUME.md",
+        "docs/OPERATIONS.md",
+        "state/resumption.json"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Developer manual",
+      "sources": [
+        "CONTRIBUTING.md",
+        "docs/WORKSPACE_CONSTRUCTION_001.md",
+        "docs/DEVELOPER_WORKER.md",
+        "docs/REPRODUCIBILITY.md",
+        "docs/RUNTIME_COMPATIBILITY.md"
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Developer log",
+      "sources": [
+        "docs/DEVELOPER_LOG.md"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Changelog",
+      "sources": [
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Development tracker",
+      "sources": [
+        "state/tasks.json",
+        "state/development.json",
+        "state/resumption.json",
+        "state/scientific_roadmap.json",
+        "state/statistical_roadmap.json"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Verification register",
+      "sources": [
+        "docs/SCIENTIFIC_VERIFICATION.md",
+        "docs/REFINEMENT_DIMENSION_CONTRACT.md",
+        "docs/R34_RUNTIME_QUALIFICATION.md",
+        "state/verification_prototypes.json",
+        "state/reference_acceptance.json",
+        "state/developer_acceptance.json",
+        "docs/RELEASE_ACCEPTANCE.md"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Upstream register",
+      "sources": [
+        "docs/UPSTREAM.md",
+        "docs/DEPENDENCY_ACCEPTANCE.md",
+        "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md",
+        "docs/NUMERICAL_EVOLUTION_DEPENDENCIES.md",
+        "state/backend_profiles.json",
+        "state/upstream.json",
+        "state/runtime.json"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Dynamic resumption",
+      "sources": [
+        "RESUME.md",
+        "state/resumption.json",
+        "state/workspace_construction.json",
+        "docs/NEXT_CONSTRUCTION_PACKET.md"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Private research crosswalk boundary",
+      "sources": [
+        "AGENTS.md",
+        "state/tasks.json",
+        "docs/REPRODUCIBILITY.md"
+      ]
+    }
+  ],
+  "additional_sources": [
+    "CITATION.cff",
+    "LICENSE",
+    "NOTICE",
+    "docs/NEXT_MILESTONE_R30.md",
+    "docs/NUMERICAL_F1_TRIAL.md",
+    "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md",
+    "docs/RESEARCH_REUSE_BENCHMARK.md",
+    "docs/SCALAR_CHAIN_TRIAL.md",
+    "docs/SYMBOLIC_TRIAL.md",
+    "docs/WINDOWS_APPCONTAINER_TRIAL.md",
+    "docs/WINDOWS_COMBINED_GCD.md",
+    "docs/WINDOWS_DEFAULT_DENY_PEER_LAB.md",
+    "docs/WINDOWS_DEFAULT_DENY_PROFILE.md",
+    "docs/WINDOWS_DEFAULT_DENY_WORK_PACKET.md",
+    "docs/WINDOWS_NETWORK_CALIBRATION.md",
+    "docs/WINDOWS_NETWORK_VERIFICATION.md",
+    "docs/WINDOWS_PYTHON_ARITHMETIC.md",
+    "docs/WINDOWS_STRUCTURED_WORKER.md",
+    "docs/WINDOWS_WORKER_CONSTRUCTION.md",
+    "state/capability_proposals.json",
+    "state/dolfinx_review.json",
+    "state/reference_artifact_receipts.json",
+    "state/reference_artifact_trial.json",
+    "state/reference_sources.json",
+    "state/release_acceptance.json",
+    "state/resource_policy.json",
+    "state/symbolic_trial.json"
+  ],
+  "archive_policy": "PRESERVE_HISTORICAL_SNAPSHOTS; REVISION_BOUND_CURRENT_COMPANION_AND_SOURCE_INDEX; NO_UNSUPPORTED_MIRROR_OR_SYNC_CLAIM",
+  "production_enabled": false
+}

@@ -20,3 +20,7 @@ R36 all six required jobs passed at the submitted and merged revisions. The foun
 ## Current direction
 
 Preserve ASC-WP-005A / ASC-SCI-S2 as the primary assignment: two-material interface benchmark with independent temperature/heat-flux continuity, conservative face conductance and energy checks. The [statistical and stochastic roadmap](STATISTICAL_BEHAVIORAL_ROADMAP.md) adds a parallel planning track, not a scientific implementation claim. Keep all original gates. A formal alpha designation requires an explicit release decision and separately documented acceptance scope; no requirement to call this working prototype merely "pre-alpha" in public-facing prose.
+
+## Documentation registration after R36
+
+PR #39 registered the statistical track. All six submitted jobs passed and all six merged jobs passed after retrying the recurring Ubuntu pre-readiness failure at the original deadline. The failed job and retry are preserved in [the documentation record](../state/documentation.json). No new statistical solver or empirical result was introduced. See [current documentation index](DOCUMENTATION_INDEX.md) and [next construction packet](NEXT_CONSTRUCTION_PACKET.md).

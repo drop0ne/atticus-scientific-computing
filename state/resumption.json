@@ -89,7 +89,8 @@
     "state/developer_acceptance.json",
     "state/local_capabilities.json",
     "state/scientific_roadmap.json",
-    "state/statistical_roadmap.json"
+    "state/statistical_roadmap.json",
+    "state/documentation.json"
   ],
   "next_packet": "ASC-WP-005A",
   "parallel_ready": [
@@ -612,5 +613,7 @@
     "registration": "ASC-REG-20261208-STAT-001",
     "status": "PLANNED_NO_NEW_EXECUTION",
     "last_verified_merged_checkpoint": "ASC-CP-20261208-R36"
-  }
+  },
+  "documentation_index": "state/documentation.json",
+  "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md"
 }
