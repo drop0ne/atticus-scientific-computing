@@ -7,14 +7,14 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.numerical_cycle import FILES, R35_FILES, R36_FILES
+from tools.numerical_cycle import FILES, R35_FILES, R36_FILES, R37_FILES
 from tools.recover_numerical_checkpoint import recover
 
 
 class HeatCheckpointTests(unittest.TestCase):
     def checkpoint(self, revision="R35"):
         files = {}
-        inventory = {"R35": R35_FILES, "R36": R36_FILES, "R37": FILES}[revision]
+        inventory = {"R35": R35_FILES, "R36": R36_FILES, "R37": R37_FILES, "R38": FILES}[revision]
         for name in (*inventory, "manifest.json"):
             data = name.encode("ascii")
             packed = gzip.compress(data, mtime=0)
@@ -49,9 +49,24 @@ class HeatCheckpointTests(unittest.TestCase):
             source, dest = Path(temp)/"archive", Path(temp)/"captures"
             archive = self.checkpoint("R37")
             source.write_text(json.dumps(archive))
-            self.assertEqual(recover(source, "push", "a"*40, dest), len(FILES) + 1)
+            self.assertEqual(recover(source, "push", "a"*40, dest), 28)
             self.assertTrue(all((dest/name).read_bytes() == name.encode("ascii")
                                 for name in ("statistics.json", "interface_homogeneous.json", "readiness.json")))
+
+    def test_nonseparable_and_copula_partitions_are_required(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, dest = Path(temp)/"archive", Path(temp)/"captures"
+            record = self.checkpoint("R38")
+            source.write_text(json.dumps(record))
+            self.assertEqual(recover(source, "push", "a"*40, dest), 37)
+            files = record["scientific_evidence"]["push"]["files"]
+            for name in ("copula_negative.json", "nonsep_time_3.json"):
+                with self.subTest(name=name):
+                    item = files.pop(name)
+                    source.write_text(json.dumps(record))
+                    with self.assertRaisesRegex(ValueError, "inventory"):
+                        recover(source, "push", "a"*40, Path(temp)/"incomplete")
+                    files[name] = item
 
     def test_invalid_payload_or_inventory_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temp:
