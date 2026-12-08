@@ -32,3 +32,9 @@ See [FORMAL_VERIFICATION_CONTRACT.md](FORMAL_VERIFICATION_CONTRACT.md). The boun
 
 ## Affine uncertainty and covariance prototype
 [UNCERTAINTY_CONTRACT.md](UNCERTAINTY_CONTRACT.md) implements exact synthetic affine variance checks, including full symmetric PSD matrix and diagonal validation. Missing covariance remains UNKNOWN; no independence is inferred. Nonlinear propagation, uncertainty-data authentication, actual model verification and production integration remain open.
+
+## R33 exact certificates and numerical evidence
+
+The general solver can return a normalized left-nullspace witness. Independent dot products certify the contradiction at the original equations. The locked SymPy trial also checks the witnesses for all 43 inconsistent cases in its 128-system corpus. Definite polynomial integrals use exact rational arithmetic with a separate denominator-clearing check, including manufactured translated powers of every supported degree. [Matrix functions](MATRICES.md) · [Polynomial functions](POLYNOMIALS.md)
+
+For the fixed binary64 trial, report native execution, the residual on the represented inputs, a condition estimate and forward error against an analytic answer separately. A successful native call may receive `ILL_CONDITIONED` or `RESIDUAL` and no accepted vector. Physical and empirical checks are inapplicable to these synthetic systems. [Numerical trial](NUMERICAL_F1_TRIAL.md)

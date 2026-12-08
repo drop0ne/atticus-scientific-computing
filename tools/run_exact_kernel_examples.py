@@ -5,8 +5,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from asc.dev_matrix import compute_matrix, verify_matrix
-from asc.dev_polynomial import compute_polynomial, verify_polynomial
+from asc.local import make_request
+from asc.local_kernel import compute, decode_local, verify
 from check_runtime import observed_runtime, verify_runtime
 from resume import git
 from validate_state import load
@@ -32,7 +32,7 @@ def matrix(rows, *, output=False):
 
 
 def kernel_examples():
-    """Return fifteen dimensionless cases with independently hand-derived outputs."""
+    """Return the dimensionless revision-1 cases with independently hand-derived outputs."""
     p, q = poly(1, 2), poly(-1, 1)
     for op, args, out in (
         ("add", {"a": p, "b": q}, poly(0, 3, output=True)),
@@ -40,6 +40,7 @@ def kernel_examples():
         ("multiply", {"a": p, "b": q}, poly(-1, -1, 2, output=True)),
         ("evaluate", {"a": p, "b": rational(1, 2)}, rational(2)),
         ("differentiate", {"a": poly(3, 0, -2)}, poly(0, -4, output=True)),
+        ("integrate_definite", {"a": poly(*([0] * 32 + [1])), "lower": integer(0), "upper": integer(1)}, rational(1, 33)),
         ("integrate", {"a": poly(-2, 0, 1)},
          {"type": "polynomial", "coefficients": [rational(0), rational(-2), rational(0), rational(1, 3)]}),
     ):
@@ -66,17 +67,26 @@ def kernel_examples():
     yield "math.matrix.rank", {"a": matrix([[1, 2], [-2, -4]])}, integer(1)
 
 
+def versioned_kernel_examples():
+    """Exercise the default contracts and the opt-in inconsistency certificate."""
+    for name, args, expected in kernel_examples():
+        yield name, "1", args, expected
+    yield "math.matrix.solve_general", "2", {"a": matrix([[1], [2]]), "b": matrix([[1], [3]])}, {
+        "type": "linear_solution", "classification": "INCONSISTENT", "rank": 1, "augmented_rank": 2,
+        "particular": None, "nullspace_basis": [], "free_columns": [],
+        "inconsistency_witness": matrix([[-2], [1]], output=True),
+    }
+
+
 def main():
     runtime = verify_runtime(observed_runtime(), load("runtime.json"))
     rows = []
-    for name, args, expected in kernel_examples():
-        _, family, operation = name.split(".")
-        compute, verify = ((compute_matrix, verify_matrix) if family == "matrix"
-                           else (compute_polynomial, verify_polynomial))
-        left, right = args["a"], args.get("b")
-        value = compute(operation, left, right)
-        passed = value == expected and verify(operation, left, right, value)
-        rows.append({"id": name, "arguments": args, "expected": expected, "output": value, "passed": passed})
+    for name, revision, args, expected in versioned_kernel_examples():
+        request = decode_local(make_request(name, args, capability_revision=revision))
+        value = compute(request)
+        passed = value == expected and verify(request, value)
+        rows.append({"id": name, "revision": revision, "arguments": args, "expected": expected,
+                     "output": value, "passed": passed})
     passed = all(row["passed"] for row in rows)
     print(json.dumps({"checkout_revision": git(["rev-parse", "HEAD"])["value"], "runtime": runtime,
                       "scope": "DIRECT_TRUSTED_DEVELOPMENT", "passed": passed, "cases": rows},

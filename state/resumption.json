@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R32",
+  "checkpoint_id": "ASC-CP-20261208-R33",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,12 +57,12 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R31.json",
-    "drive_id": "1Ol-cijGZFTvVjqzI2uFDrFFfBGKEYjSk",
-    "bytes": 427636,
-    "sha256": "e585039e62504e522492056e981d36debb991017693715afe17abcabe7d35e97",
-    "digest_scope": "Drive-reported SHA-256 of exact stored bytes; R32 inspected metadata and report, not independently downloaded the machine record",
-    "main": "b9bda3721f46aa9369cbb56aaf0204aa1b805c62",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R32.json",
+    "drive_id": "1MZIX7CzoWxnf8_u6N1c0ZEK6dO_mb61C",
+    "bytes": 5964,
+    "sha256": "abde38ec6dc862d1d39813a6152f810bb9aa388b6c494287079d0a8675c4b73f",
+    "digest_scope": "SHA-256 of original downloaded public machine record",
+    "main": "fb98f1dcdd652e9f887226a6aa0af4991edd4270",
     "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
@@ -233,7 +233,10 @@
         "docs/NEXT_MILESTONE_R30.md",
         "docs/RESEARCH_REUSE_BENCHMARK.md",
         "docs/SCIENTIFIC_ROADMAP.md",
-        "state/scientific_roadmap.json"
+        "state/scientific_roadmap.json",
+        "docs/NUMERICAL_F1_TRIAL.md",
+        "docs/SCALAR_CHAIN_TRIAL.md",
+        "docs/DEBIAN_FOUNDATION.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -244,23 +247,23 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "PR #16 recheck matched both observed pins (run 47954686931); CODATA three rows and PDG header/date/data presence only. R31 adds the trusted Linux scientific reuse benchmark. R32 adopts Linux-first foundation-to-multiphysics direction; this is the default next packet.",
+      "progress": "R33 exposes the normalized inconsistency witness at solve_general revision 2 and a scalar exact definite integral through ASC-LOCAL-1. Revision 1 remains available. Continue F1 numerical profile evaluation.",
       "remaining": [
-        "Implement R31's two proposed exact-function improvements in reviewed bounded slices; preserve versioned independent verification and benchmark the resulting capabilities.",
-        "Plan and verify Debian deployment and the smallest useful Linux numerical profile with applicable dependency and execution review. Actual simulation follows verified applicable mathematical/numerical foundations.",
+        "Extend tested numerical trial coverage for dense and sparse representation, conditioning/error and resource controls before general numerical dispatch.",
+        "Prepare the F2 bounded initial-value benchmark after its applicable F1 precision, verification and execution gates.",
         "Independently authenticate sources and resolve rights, transformations, uncertainty and applicability.",
         "External Lean/Z3 receipts and actual model-specific verification remain open."
       ],
-      "parallel_developer_benchmark": "R31 local receipt verified at 194047bfb2f5177aa0bedb447b98524f4f0f9821. Its 18 samples made 33 supervised calls and returned 27 exact values and six expected errors. Replay evidence/research_reuse_001/local.json at its producer revision. An independently checkable exact contradiction witness is the next proposed mathematical capability.",
-      "local_receipt": "evidence/research_reuse_001/local.json",
+      "parallel_developer_benchmark": "R31 archive retained. Replay that report at its producer; R33 extends the same benchmark to the new contracts.",
+      "local_receipt": "evidence/research_reuse_002/local.json",
       "next_subtask": {
-        "id": "ASC-SCI-F0-EXACT-FOUNDATION",
-        "status": "READY_FOR_AUTHORIZED_DEVELOPMENT",
+        "id": "ASC-SCI-F1",
+        "status": "IN_PROGRESS",
         "deliverables": [
-          "Checkable exact inconsistency witness",
-          "Bounded exact definite polynomial integral with scalar output"
+          "Independently repeat the fixed dense binary64 trial; review numerical resource and native dependency admission before accepting user inputs.",
+          "Compare forward error, backward error and condition estimates across a bounded family of scaled systems; document deterministic singular and ill-conditioned outcomes."
         ],
-        "scope": "Trusted Linux developer only; preserve versioned result semantics and all production holds."
+        "scope": "Fixed synthetic numerical trial. Numerical backend dispatch and production remain held."
       }
     },
     {
@@ -376,18 +379,18 @@
     }
   ],
   "verified_continuation": {
-    "pr": 33,
-    "tested_pr_head": "1367c527f2b5e753cda8808d12b3e553b2579556",
-    "main": "b9bda3721f46aa9369cbb56aaf0204aa1b805c62",
-    "tree": "48192f2cb61ec8d3959ef354e324e88fe71c777e",
+    "pr": 34,
+    "tested_pr_head": "c891d4258f7c8794bd8e709a40fcdcfd7c3d375c",
+    "main": "fb98f1dcdd652e9f887226a6aa0af4991edd4270",
+    "tree": "844911bc60a27b2f91468a740bad057661709b78",
     "ci_runs": [
-      48095025650,
-      48095025338,
-      48095576903,
-      48095576909
+      48100960047,
+      48100959957,
+      48101482534,
+      48101482486
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "Trusted Linux research reuse benchmark; Windows peer evidence not run."
+    "scope": "Linux scientific roadmap. First Ubuntu readiness timeout retained, same-head retry passed."
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -496,6 +499,8 @@
     "guide": "docs/SCIENTIFIC_ROADMAP.md",
     "priority": "LINUX_FIRST",
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
-    "next_stage": "ASC-SCI-F0"
+    "next_stage": "ASC-SCI-F1",
+    "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
+    "evidence": "state/workspace_construction.json#scientific_foundations"
   }
 }

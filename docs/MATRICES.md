@@ -78,3 +78,30 @@ Run `python tools/run_symbolic_trial.py` with the pinned CPython 3.14.10 runtime
 The matrix comparison checks 128 exact rational systems across all 16 supported shapes. For each shape, four coefficient matrices are paired with a constructed consistent right-hand side and one with its final entry shifted by 3/7. SymPy independently computes both ranks and the solution set with `linsolve`. Substituting zero for its free parameters gives the particular vector. Differentiating its affine expressions with respect to each parameter gives the corresponding basis vector. The trial compares the entire typed result, runs the ASC verifier and exits unsuccessfully on any mismatch.
 
 The fixed cases yield 25 unique, 60 affine and 43 inconsistent systems. The SHA-256 digest is `1398d68bebceb8756c5c41b274a6269a0d72b9222fb9e80a2993e3df81cb96e3` over newline-delimited canonical JSON arrays containing each fixture name, both typed inputs and its complete result. SymPy remains a trial-only dependency.
+
+## Inconsistency certificate in revision 2
+
+Select revision `"2"` of `math.matrix.solve_general` to obtain a constructive proof when a system has no solution. The result adds one required field, `inconsistency_witness`. It is null for `UNIQUE` and `AFFINE`. For `INCONSISTENT`, it contains an m×1 column vector of reduced rationals, one weight for each original equation. The weights satisfy
+
+\[
+y^\mathsf{T}A = 0, \qquad y^\mathsf{T}b = 1.
+\]
+
+If a solution existed, multiplying its equations by these weights and summing would give zero on the left and one on the right. For example, the equations `x = 1` and `2x = 3` produce the weights `[-2, 1]`.
+
+```python
+from asc.dev_matrix import compute_matrix, verify_matrix
+
+def column(values):
+    return {"type": "matrix", "rows": len(values), "columns": 1,
+            "values": [[{"type": "integer", "value": str(v)}] for v in values]}
+
+a, b = column([1, 2]), column([1, 3])
+result = compute_matrix("solve_general", a, b, revision="2")
+assert result["classification"] == "INCONSISTENT"
+assert verify_matrix("solve_general", a, b, result, revision="2")
+```
+
+The producer applies the same row operations to A, b and the m×m identity. It selects the first reduced row with zero coefficient entries and nonzero right-hand side c, then divides that row’s identity-block entries by c. The verifier recomputes both ranks by minors and evaluates the certificate against the original equations by direct dot products. Several normalized witnesses may exist. Each passes verification if it satisfies both identities and the output bounds.
+
+The augmented working array has at most four rows and nine columns. Each reduced witness component has the same 128-digit numerator and denominator limit as other rational output. If the selected witness exceeds this bound, execution returns `OUTPUT_LIMIT_EXCEEDED` and no partial result. The default revision `"1"` retains its original seven-field solution schema and independent rank proof.

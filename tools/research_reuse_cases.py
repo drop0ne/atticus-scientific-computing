@@ -1,16 +1,17 @@
-"""Six fixed, dimensionless ASC reuse cases and independent standard-library calculations.
+"""Fixed, dimensionless ASC reuse cases and independent standard-library calculations.
 
 Only run_workflow invokes the supplied ASC adapter. reference computes a baseline
 in the current process. expected contains hand-derived wire results. The affine
 certificate uses the known row dependency, a nonzero minor, and free coordinates.
 """
 from fractions import Fraction
-from math import gcd
+from math import comb, gcd
 
 
 POSITIVE_WORKFLOWS = ("polynomial_roundtrip", "affine_system", "scalar_chain")
 NEGATIVE_WORKFLOWS = ("polynomial_degree_limit", "inconsistent_system", "scalar_zero_divisor")
-WORKFLOWS = POSITIVE_WORKFLOWS + NEGATIVE_WORKFLOWS
+REVISION_COMPARISONS = ("affine_system_v2", "inconsistent_system_v2", "definite_degree_32")
+WORKFLOWS = POSITIVE_WORKFLOWS + NEGATIVE_WORKFLOWS + REVISION_COMPARISONS
 REJECTIONS = {"polynomial_degree_limit": "OUTPUT_LIMIT_EXCEEDED", "scalar_zero_divisor": "INVALID_OPERATION"}
 
 _POLYNOMIAL = ("7/3", "-2/5", "0", "5/4", "-3/7")  # ascending powers
@@ -60,9 +61,13 @@ def run_workflow(name, call):
     if name == "polynomial_roundtrip":
         slope = call("math.polynomial.differentiate", {"a": _poly(_POLYNOMIAL)})
         return call("math.polynomial.integrate", {"a": _intermediate(slope)})
-    if name in ("affine_system", "inconsistent_system"):
-        rhs = _B if name == "affine_system" else _CONTRADICTION
-        return call("math.matrix.solve_general", {"a": _matrix(_A), "b": _column(rhs)})
+    if name in ("affine_system", "inconsistent_system", "affine_system_v2", "inconsistent_system_v2"):
+        rhs = _B if name.startswith("affine_system") else _CONTRADICTION
+        revision = "2" if name.endswith("_v2") else "1"
+        return call("math.matrix.solve_general", {"a": _matrix(_A), "b": _column(rhs)}, revision)
+    if name == "definite_degree_32":
+        return call("math.polynomial.integrate_definite",
+                    {"a": _poly((0,) * 32 + (1,)), "lower": _integer(0), "upper": _integer(1)})
     if name == "scalar_chain":
         divisor = call("math.integer.gcd", {"a": _integer(-84), "b": _integer(30)})
         product = call("math.rational.multiply", {"a": _intermediate(divisor), "b": _rational("-7/15")})
@@ -84,6 +89,12 @@ def expected(name):
         return _solution(True, ("5/2", 0, "-1/3", 0), (("1/2", 1, 0, 0), ("-3/2", 0, "2/3", 1)))
     if name == "inconsistent_system":
         return _solution(False)
+    if name == "affine_system_v2":
+        return dict(expected("affine_system"), inconsistency_witness=None)
+    if name == "inconsistent_system_v2":
+        return dict(_solution(False), inconsistency_witness=_column((-2, -1, 1)))
+    if name == "definite_degree_32":
+        return _rational("1/33")
     if name == "scalar_chain":
         return _rational("7/15")
     if name in REJECTIONS:
@@ -128,6 +139,18 @@ def reference(name):
     """Compute the same fixed tasks in-process using fractions, gcd and Cramer's rule."""
     if name in ("affine_system", "inconsistent_system"):
         return _reference_system(_B if name == "affine_system" else _CONTRADICTION)
+    if name == "affine_system_v2":
+        return dict(_reference_system(_B), inconsistency_witness=None)
+    if name == "inconsistent_system_v2":
+        # The cross product of two independent columns is a left-null vector.
+        u, v = (tuple(row[j] for row in _A) for j in (0, 2))
+        normal = (u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0])
+        scale = sum(value * b for value, b in zip(normal, _CONTRADICTION))
+        return dict(_reference_system(_CONTRADICTION),
+                    inconsistency_witness=_column(Fraction(n, scale) for n in normal))
+    if name == "definite_degree_32":
+        # Substitute t=1-x and integrate the 33 terms of (1-t)^32 exactly.
+        return _rational(sum(Fraction((-1)**k * comb(32, k), k+1) for k in range(33)))
     if name == "polynomial_roundtrip":
         slope = [i * Fraction(c) for i, c in enumerate(_POLYNOMIAL) if i]
         return _poly([0] + [c/i for i, c in enumerate(slope, start=1)])
@@ -157,13 +180,13 @@ def _decode_rational(wire):
     return value
 
 
-def _decode_column(wire):
+def _decode_column(wire, rows=4):
     if (type(wire) is not dict or set(wire) != {"type", "rows", "columns", "values"} or wire["type"] != "matrix"
             or type(wire["columns"]) is not int or wire["columns"] != 1
-            or type(wire["rows"]) is not int or wire["rows"] != 4
-            or type(wire["values"]) is not list or len(wire["values"]) != 4
+            or type(wire["rows"]) is not int or wire["rows"] != rows
+            or type(wire["values"]) is not list or len(wire["values"]) != rows
             or not all(type(row) is list and len(row) == 1 for row in wire["values"])):
-        raise ValueError("Expected a rational four-by-one matrix")
+        raise ValueError("Expected a rational column of the specified size")
     return tuple(_decode_rational(row[0]) for row in wire["values"])
 
 
@@ -203,6 +226,19 @@ def verify_workflow(name, output):
             return output is None
         if name in ("affine_system", "inconsistent_system"):
             return _verify_system(_B if name == "affine_system" else _CONTRADICTION, output)
+        if name in ("affine_system_v2", "inconsistent_system_v2"):
+            if type(output) is not dict:
+                return False
+            result = output.copy()
+            witness = result.pop("inconsistency_witness")
+            if name == "affine_system_v2":
+                return witness is None and _verify_system(_B, result)
+            y = _decode_column(witness, rows=len(_A))
+            return (_verify_system(_CONTRADICTION, result)
+                    and all(sum(a*v for a, v in zip(column, y)) == 0 for column in zip(*_A))
+                    and sum(b*v for b, v in zip(_CONTRADICTION, y)) == 1)
+        if name == "definite_degree_32":
+            return 33 * _decode_rational(output) == 1
         if name == "scalar_chain":
             return 15 * _decode_rational(output) == 7
         # P(x) - P(0) is the unique normalized primitive of P'. Five

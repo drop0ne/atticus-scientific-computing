@@ -1,4 +1,4 @@
-"""Bounded exact rational matrices for development, operation revision 1."""
+"""Bounded exact rational matrices with versioned general-solve certificates."""
 from fractions import Fraction
 
 from .contracts import ContractError, MAX_DIGITS, fields, require
@@ -31,8 +31,9 @@ def _matrix(value, *, output=False):
     return data
 
 
-def _operands(operation, a, b):
+def _operands(operation, a, b, revision):
     require(type(operation) is str and operation in _UNARY + _BINARY, "Unknown matrix operation")
+    require(revision == "1" or (operation == "solve_general" and revision == "2"), "Unsupported matrix revision")
     left = _matrix(a)
     m, n = len(left), len(left[0])
     if operation in ("determinant", "inverse", "solve"):
@@ -92,15 +93,21 @@ def _eliminate(left, rhs):
     return rows, pivots, determinant if len(pivots) == n else Fraction(0)
 
 
-def _solve_general(reduced, pivots, n):
+def _solve_general(reduced, pivots, n, *, witness):
     """Describe every solution using the free variables of the reduced system."""
     rank = len(pivots)
     result = {"type": "linear_solution", "classification": "INCONSISTENT",
               "rank": rank, "augmented_rank": rank, "free_columns": [],
               "particular": None, "nullspace_basis": []}
-    # Remaining coefficient rows are zero. One nonzero RHS adds one to rank.
-    if any(row[n] for row in reduced[rank:]):
+    if witness:
+        result["inconsistency_witness"] = None
+    # A contradictory row of [A | b | I] has become [0 | c | zᵀ].
+    # The same row operations give zᵀA=0 and zᵀb=c, so y=z/c.
+    contradiction = next((row for row in reduced[rank:] if row[n]), None)
+    if contradiction is not None:
         result["augmented_rank"] = rank + 1
+        if witness:
+            result["inconsistency_witness"] = _encode([[v / contradiction[n]] for v in contradiction[n + 1:]])
         return result
     free = [j for j in range(n) if j not in pivots]
     particular = [[Fraction(0)] for _ in range(n)]
@@ -117,10 +124,12 @@ def _solve_general(reduced, pivots, n):
     return result
 
 
-def _decode_solution(value, n):
+def _decode_solution(value, m, n, revision):
     """Bound wire input and decode only canonical rational column vectors."""
-    fields(value, {"type", "classification", "rank", "augmented_rank", "free_columns",
-                   "particular", "nullspace_basis"})
+    keys = {"type", "classification", "rank", "augmented_rank", "free_columns", "particular", "nullspace_basis"}
+    if revision == "2":
+        keys.add("inconsistency_witness")
+    fields(value, keys)
     require(value["type"] == "linear_solution", "Expected a linear solution")
     require(value["classification"] in ("UNIQUE", "AFFINE", "INCONSISTENT"), "Unknown solution classification")
     for key in ("rank", "augmented_rank"):
@@ -131,24 +140,28 @@ def _decode_solution(value, n):
     basis = value["nullspace_basis"]
     require(type(basis) is list and len(basis) == len(free), "Invalid nullspace basis length")
 
-    def column(wire):
+    def column(wire, height):
         matrix = _matrix(wire, output=True)
-        require(len(matrix) == n and len(matrix[0]) == 1, "Invalid solution vector shape")
+        require(len(matrix) == height and len(matrix[0]) == 1, "Invalid solution vector shape")
         return matrix
 
-    particular = None if value["particular"] is None else column(value["particular"])
-    return dict(value, particular=particular, nullspace_basis=[column(v) for v in basis])
+    particular = None if value["particular"] is None else column(value["particular"], n)
+    decoded = dict(value, particular=particular, nullspace_basis=[column(v, n) for v in basis])
+    if revision == "2" and value["inconsistency_witness"] is not None:
+        decoded["inconsistency_witness"] = column(value["inconsistency_witness"], m)
+    return decoded
 
 
-def compute_matrix(operation, a, b=None):
+def compute_matrix(operation, a, b=None, *, revision="1"):
     """Compute a dimensionless exact scalar, matrix or general solution set.
 
     Accept explicit 1..4 shapes and canonical typed integer/rational cells.
     solve handles square invertible A and multiple RHS columns. solve_general
-    classifies a rectangular A and one RHS column. Raise ContractError for a domain
+    classifies a rectangular A and one RHS column. Revision "2" adds a normalized
+    left-nullspace certificate for inconsistent systems. Raise ContractError for a domain
     or shape failure and OutputLimitError for any oversized reduced result.
     """
-    left, right = _operands(operation, a, b)
+    left, right = _operands(operation, a, b, revision)
     if operation == "transpose":
         return _encode(list(zip(*left)))
     if operation in ("add", "subtract"):
@@ -160,9 +173,11 @@ def compute_matrix(operation, a, b=None):
         return _encode([[sum(x * y for x, y in zip(row, column)) for column in columns]
                         for row in left])
     rhs = _identity(len(left)) if operation == "inverse" else right
+    if revision == "2":
+        rhs = [b_row + unit for b_row, unit in zip(right, _identity(len(left)))]
     reduced, pivots, determinant = _eliminate(left, rhs)
     if operation == "solve_general":
-        return _solve_general(reduced, pivots, len(left[0]))
+        return _solve_general(reduced, pivots, len(left[0]), witness=revision == "2")
     rank = len(pivots)
     if operation == "rank":
         return {"type": "integer", "value": str(rank)}
@@ -172,16 +187,16 @@ def compute_matrix(operation, a, b=None):
     return _encode([row[len(left):] for row in reduced])
 
 
-def verify_matrix(operation, a, b, output):
+def verify_matrix(operation, a, b, output, *, revision="1"):
     """Return whether a typed candidate passes the independent bounded verifier.
 
     Malformed inputs, noncanonical outputs, singular solves and incorrect
     values return False. Producers and verifiers share wire validation only.
     """
     try:
-        left, right = _operands(operation, a, b)
+        left, right = _operands(operation, a, b, revision)
         if operation == "solve_general":
-            value = _decode_solution(output, len(left[0]))
+            value = _decode_solution(output, len(left), len(left[0]), revision)
         elif operation in ("determinant", "rank"):
             value = exact_fraction(output)
             if output["type"] != ("integer" if operation == "rank" else "rational"):

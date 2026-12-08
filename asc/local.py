@@ -10,7 +10,7 @@ import sysconfig
 
 from .contracts import ContractError, MAX_REQUEST_BYTES, decode_request, require, unique_object
 from .dev_worker import _check_math, _run, run_trusted
-from .local_kernel import SIGNATURES, VERSION, decode_local, validate_local_acceptance, verify
+from .local_kernel import ADDITIONAL_REVISIONS, SIGNATURES, VERSION, argument_names, decode_local, validate_local_acceptance, verify
 from .resources import MAX_RESULT_BYTES
 
 
@@ -50,16 +50,22 @@ def discover():
         family = name.split(".")[1]
         domain, method, guide = _FAMILIES[family]
         descriptor = {"id": name, "revision": "1", "domain": domain,
-                      "arguments": dict(zip(("a", "b"), arguments)), "output": output,
+                      "supported_revisions": ["1", *ADDITIONAL_REVISIONS.get(name, ())],
+                      "arguments": dict(zip(argument_names(name), arguments)), "output": output,
                       "precision": "exact", "reference_method": method, "guide": guide}
         if name == "math.polynomial.integrate":
             descriptor.update(description="Return the unique polynomial F with F′ = a and F(0) = 0.",
                               normalization="F(0)=0", max_output_degree=32,
                               reference_method="Zero constant plus integer derivative coefficient cross-products",
                               output_limit_error="OUTPUT_LIMIT_EXCEEDED")
+        elif name == "math.polynomial.integrate_definite":
+            descriptor.update(description="Return the exact oriented integral from lower to upper.",
+                              max_input_degree=32, output_limit_error="OUTPUT_LIMIT_EXCEEDED",
+                              reference_method="Independent exact rational integral check")
         elif name == "math.matrix.solve_general":
             descriptor.update(description="Classify A x = b and return its exact solution set.",
                               argument_shapes={"a": "m by n", "b": "m by 1"},
+                              revision_contracts={"1": "linear_solution", "2": "linear_solution_with_witness"},
                               reference_method="Minor ranks of A and [A|b], exact substitution and canonical free coordinates",
                               output_limit_error="OUTPUT_LIMIT_EXCEEDED")
         capabilities.append(descriptor)
@@ -87,6 +93,10 @@ def discover():
                     "particular": "n by 1 rational matrix or null for an inconsistent system",
                     "nullspace_basis": "one n by 1 rational matrix per free column for an affine family",
                 },
+                "linear_solution_with_witness": {
+                    "extends": "linear_solution", "inconsistency_witness":
+                    "m by 1 canonical rational matrix y with y^T A=0 and y^T b=1 for INCONSISTENT, otherwise null",
+                },
                 "polynomial": {"type": "polynomial", "coefficients": "1..33 scalars, constant first"},
                 "matrix": {"type": "matrix", "rows": "1..4", "columns": "1..4",
                            "values": "rectangular row-major arrays of scalars"},
@@ -95,11 +105,11 @@ def discover():
             "component_digits": 128, "assumptions": [], "units": "dimensionless"}
 
 
-def make_request(capability_id, arguments, *, request_id="local", policy="standard"):
+def make_request(capability_id, arguments, *, request_id="local", policy="standard", capability_revision="1"):
     """Serialize typed arguments into validated UTF-8 bytes for execute or the CLI."""
     require(type(policy) is str and policy in _POLICIES, "Unknown local resource policy")
     request = {"schema_version": VERSION, "request_id": request_id, "capability_id": capability_id,
-               "capability_revision": "1", "precision": {"mode": "exact"}, "assumptions": [],
+               "capability_revision": capability_revision, "precision": {"mode": "exact"}, "assumptions": [],
                "limits": {"wall_time_ms": _POLICIES[policy], "memory_bytes": 134217728}, "arguments": arguments}
     try:
         payload = json.dumps(request, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("ascii")

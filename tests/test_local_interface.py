@@ -22,11 +22,14 @@ ARGS = {"a": P, "b": ONE}
 class LocalInterfaceTests(unittest.TestCase):
     def test_discovery_policies(self):
         catalog = discover()
-        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 19)
+        self.assertEqual(len({s["id"] for s in catalog["capabilities"]}), 20)
         integral = next(op for op in catalog["capabilities"] if op["id"] == "math.polynomial.integrate")
         self.assertEqual((integral["normalization"], integral["max_output_degree"]), ("F(0)=0", 32))
         self.assertEqual(integral["arguments"], {"a": "polynomial"})
         general = next(op for op in catalog["capabilities"] if op["id"] == "math.matrix.solve_general")
+        self.assertEqual(general["supported_revisions"], ["1", "2"])
+        definite = next(op for op in catalog["capabilities"] if op["id"] == "math.polynomial.integrate_definite")
+        self.assertEqual(definite["arguments"], {"a": "polynomial", "lower": "scalar", "upper": "scalar"})
         self.assertEqual(general["output"], "linear_solution")
         self.assertEqual(general["argument_shapes"], {"a": "m by n", "b": "m by 1"})
         self.assertFalse(catalog["production_enabled"])
@@ -35,6 +38,46 @@ class LocalInterfaceTests(unittest.TestCase):
             self.assertEqual(json.loads(payload)["limits"], policy)
             with self.assertRaises(ContractError):
                 preview_request(payload)
+
+    def test_revision_and_definite_integral_keys_are_closed(self):
+        with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
+            for op, arguments, revision in (
+                    ("math.polynomial.evaluate", ARGS, "2"),
+                    ("math.matrix.solve_general", {}, "3"),
+                    ("math.polynomial.integrate_definite", {"a": P, "b": ONE}, "1"),
+                    ("math.polynomial.integrate_definite", {"a": P, "lower": P, "upper": ONE}, "1")):
+                with self.subTest(op=op, revision=revision), self.assertRaises(ContractError):
+                    make_request(op, arguments, capability_revision=revision)
+
+    @unittest.skipUnless(discover()["host_availability"] == "REQUIRES_PER_RUN_CONTROLS", "requires supported host")
+    def test_cli_runs_and_replays_both_new_contracts(self):
+        from tempfile import TemporaryDirectory
+        zero = {"type": "integer", "value": "0"}
+        a = {"type": "matrix", "rows": 1, "columns": 1, "values": [[zero]]}
+        b = dict(a, values=[[ONE]])
+        polynomial = {"type": "polynomial", "coefficients": [zero] * 32 + [ONE]}
+        cases = (("math.matrix.solve_general", {"a": a, "b": b}, "2"),
+                 ("math.polynomial.integrate_definite", {"a": polynomial, "lower": zero, "upper": ONE}, "1"))
+        with TemporaryDirectory() as tmp:
+            path, receipt_path = Path(tmp) / "request.json", Path(tmp) / "receipt.json"
+            for op, arguments, revision in cases:
+                with self.subTest(op=op):
+                    payload = make_request(op, arguments, capability_revision=revision)
+                    path.write_bytes(payload)
+                    run = subprocess.run([sys.executable, "-m", "asc.local", "run", str(path)],
+                                         cwd=ROOT, capture_output=True, timeout=15, check=True)
+                    receipt_path.write_bytes(run.stdout)
+                    receipt = json.loads(run.stdout)
+                    self.assertEqual(receipt["capability_revision"], revision)
+                    value = receipt["output"]
+                    if revision == "2":
+                        self.assertEqual(value["classification"], "INCONSISTENT")
+                        self.assertEqual(value["inconsistency_witness"]["values"][0][0]["numerator"], "1")
+                    else:
+                        self.assertEqual(value, {"type": "rational", "numerator": "1", "denominator": "33"})
+                    replay = subprocess.run([sys.executable, "-m", "asc.local", "verify", str(path), str(receipt_path)],
+                                            cwd=ROOT, capture_output=True, timeout=15, check=True)
+                    self.assertEqual(json.loads(replay.stdout)["mathematical"], "PASS")
 
     def test_invalid_input_denied_before_launch(self):
         with patch("asc.dev_worker.subprocess.Popen", side_effect=AssertionError):
@@ -57,6 +100,7 @@ class LocalInterfaceTests(unittest.TestCase):
         registry = json.loads((ROOT / "state/local_capabilities.json").read_text(encoding="utf-8"))
         validate_local_acceptance(registry)
         for update in ({"production_enabled": True}, {"supervised_platforms": ["windows_x64"]},
+                       {"additional_capability_revisions": {"math.rational.add": ["2"]}},
                        {"capability_revisions": {"math.matrix.unknown": "1"}}):
             with self.subTest(update=update), self.assertRaises(ContractError):
                 validate_local_acceptance({**registry, **update})

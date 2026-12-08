@@ -1,4 +1,5 @@
 """Metadata integrity tests; no scientific validation is implied."""
+import hashlib
 import json
 import shutil
 import sys
@@ -230,6 +231,26 @@ class FoundationTests(unittest.TestCase):
 
     def test_scientific_roadmap_does_not_approve_simulation(self):
         self.mutate("scientific_roadmap.json", lambda d: d.update(simulation_implemented=True))
+
+    def test_numerical_trial_requires_fixed_fixtures(self):
+        self.mutate("workspace_construction.json",
+                    lambda d: d["scientific_foundations"]["numerical_dense_trial"].update(fixed_fixture_only=False))
+
+    def test_hand_derived_examples_cover_every_advertised_revision(self):
+        from asc.local import discover
+        from run_local_math_examples import examples
+        catalog = discover()["capabilities"]
+        expected = [(entry["id"], rev) for entry in catalog for rev in entry["supported_revisions"]]
+        self.assertCountEqual([(name, rev) for name, rev, _, _ in examples()], expected)
+
+    def test_r33_recorded_evidence(self):
+        construction = json.loads((ROOT / "state/workspace_construction.json").read_bytes())
+        for key in ("exact_benchmark", "scalar_composition", "numerical_dense_trial"):
+            with self.subTest(trial=key):
+                pin = construction["scientific_foundations"][key]["evidence"]
+                data = (ROOT / pin["path"]).read_bytes()
+                self.assertEqual(len(data), pin["bytes"])
+                self.assertEqual(hashlib.sha256(data).hexdigest(), pin["sha256"])
 
     def test_scientific_roadmap_does_not_admit_windows(self):
         self.mutate("scientific_roadmap.json", lambda d: d["platforms"].update(windows_admission="PASS"))

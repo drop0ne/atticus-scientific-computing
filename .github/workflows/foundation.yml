@@ -66,6 +66,33 @@ jobs:
         run: |
           python tools/run_research_reuse.py --output "$RUNNER_TEMP/asc-reuse.json" --emit-evidence
           python tools/verify_research_reuse.py "$RUNNER_TEMP/asc-reuse.json" --revision "$(git rev-parse HEAD)"
+      - name: Compare sequential and single-worker exact scalar chains
+        if: runner.os == 'Linux'
+        run: |
+          python tools/run_scalar_chain_comparison.py --repeats 3 --output "$RUNNER_TEMP/asc-chain.json"
+          python tools/verify_scalar_chain_comparison.py "$RUNNER_TEMP/asc-chain.json" --expected-revision "$(git rev-parse HEAD)" --require-clean
+      - name: Reproduce the locked numerical dense solve
+        if: runner.os == 'Linux'
+        run: |
+          python tools/run_numerical_f1.py --output "$RUNNER_TEMP/asc-f1.json" || {
+            cat "$RUNNER_TEMP/asc-f1.json"
+            exit 1
+          }
+          python tools/verify_numerical_f1.py "$RUNNER_TEMP/asc-f1.json" --revision "$(git rev-parse HEAD)"
+      - name: Preserve exact Linux trial receipts
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import base64, hashlib, os
+          from pathlib import Path
+
+          for trial in ("chain", "f1"):
+              data = (Path(os.environ["RUNNER_TEMP"]) / f"asc-{trial}.json").read_bytes()
+              print("ASC_TRIAL_FILE", trial, len(data), hashlib.sha256(data).hexdigest())
+              for i in range(0, len(data), 3072):
+                  print("ASC_TRIAL_PART", trial, i // 3072, base64.b64encode(data[i:i+3072]).decode("ascii"))
+          PYTHON
       - name: Resume report
         run: python tools/resume.py
 

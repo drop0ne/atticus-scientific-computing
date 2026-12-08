@@ -1,6 +1,7 @@
 """Version 1 developer-local mathematical capabilities and exact input contracts."""
 from .contracts import ContractError, _decode_envelope, fields, require, validate_exact
 from .dev_arithmetic import _compute_validated
+from .dev_definite_integral import integrate_definite, verify_definite_integral
 from .dev_matrix import compute_matrix, verify_matrix
 from .dev_polynomial import compute_polynomial, verify_polynomial
 
@@ -18,6 +19,7 @@ SIGNATURES = {
     "math.polynomial.evaluate": (("polynomial", "scalar"), "rational"),
     "math.polynomial.differentiate": (("polynomial",), "polynomial"),
     "math.polynomial.integrate": (("polynomial",), "polynomial"),
+    "math.polynomial.integrate_definite": (("polynomial", "scalar", "scalar"), "rational"),
     "math.matrix.add": (("matrix", "matrix"), "matrix"),
     "math.matrix.subtract": (("matrix", "matrix"), "matrix"),
     "math.matrix.multiply": (("matrix", "matrix"), "matrix"),
@@ -30,12 +32,23 @@ SIGNATURES = {
 }
 
 
+ADDITIONAL_REVISIONS = {"math.matrix.solve_general": ["2"]}
+
+
+def argument_names(capability):
+    """Return the closed wire keys in signature order."""
+    if capability == "math.polynomial.integrate_definite":
+        return ("a", "lower", "upper")
+    return ("a", "b")[:len(SIGNATURES[capability][0])]
+
+
 def validate_local_acceptance(record):
     """Bind the versioned local-only registry to the exact reviewed operations."""
     require(record.get("decision") == "TRUSTED_LOCAL_DEVELOPER_ONLY"
             and record.get("interface") == VERSION
             and record.get("supervised_platforms") == ["linux_x86_64"]
             and record.get("capability_revisions") == dict.fromkeys(SIGNATURES, "1")
+            and record.get("additional_capability_revisions") == ADDITIONAL_REVISIONS
             and all(record.get(k) is False for k in ("production_enabled", "public_dispatch", "untrusted_execution")),
             "Local acceptance record disagrees with the implementation")
 
@@ -67,14 +80,15 @@ def _argument(value):
 def decode_local(payload):
     """Validate exact request bytes and the operation's argument signature."""
     request = _decode_envelope(payload, VERSION, _argument)
-    require(request["capability_revision"] == "1", "Unsupported capability revision")
     require(request["assumptions"] == [], "Local exact operations require empty assumptions")
     capability = request["capability_id"]
     if capability not in SIGNATURES:
         raise ContractError("Capability unavailable in this local interface")
+    revision = request["capability_revision"]
+    require(revision == "1" or revision in ADDITIONAL_REVISIONS.get(capability, ()), "Unsupported capability revision")
     signature, _ = SIGNATURES[capability]
     args = request["arguments"]
-    names = ("a", "b")[:len(signature)]
+    names = argument_names(capability)
     fields(args, names)
     for key, kind in zip(names, signature):
         actual = args[key]["type"]
@@ -91,9 +105,11 @@ def compute(request):
     _, family, operation = request["capability_id"].split(".")
     args = request["arguments"]
     if family == "polynomial":
+        if operation == "integrate_definite":
+            return integrate_definite(args["a"], args["lower"], args["upper"])
         return compute_polynomial(operation, args["a"], args.get("b"))
     if family == "matrix":
-        return compute_matrix(operation, args["a"], args.get("b"))
+        return compute_matrix(operation, args["a"], args.get("b"), revision=request["capability_revision"])
     return _compute_validated(request)
 
 
@@ -102,8 +118,10 @@ def verify(request, output):
     _, family, operation = request["capability_id"].split(".")
     args = request["arguments"]
     if family == "polynomial":
+        if operation == "integrate_definite":
+            return verify_definite_integral(args["a"], args["lower"], args["upper"], output)
         return verify_polynomial(operation, args["a"], args.get("b"), output)
     if family == "matrix":
-        return verify_matrix(operation, args["a"], args.get("b"), output)
+        return verify_matrix(operation, args["a"], args.get("b"), output, revision=request["capability_revision"])
     from .dev_worker import _check_math
     return _check_math(request, output)

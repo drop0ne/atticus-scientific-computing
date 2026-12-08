@@ -34,14 +34,15 @@ class ReuseSummaryTests(unittest.TestCase):
             report["samples"].extend(samples)
         with patch("asc.local.execute", side_effect=AssertionError("worker started")):
             data = summary.summarize(report)
-        self.assertEqual(data["total_calls"], 33)
-        self.assertEqual(data["distinct_operation_count"], 7)
+        self.assertEqual(data["total_calls"], 42)
+        self.assertEqual(data["distinct_operation_count"], 8)
+        self.assertEqual(data["distinct_operation_revision_count"], 9)
         self.assertEqual(data["setup_ns"], report["setup_ns"])
         self.assertEqual(data["shared_contract_operations"], {
             "math.rational.add": ["scalar_chain", "scalar_zero_divisor"],
             "math.rational.divide": ["scalar_chain", "scalar_zero_divisor"],
             "math.polynomial.integrate": ["polynomial_degree_limit", "polynomial_roundtrip"],
-            "math.matrix.solve_general": ["affine_system", "inconsistent_system"],
+            "math.matrix.solve_general": ["affine_system", "affine_system_v2", "inconsistent_system", "inconsistent_system_v2"],
         })
         poly = data["workflows"]["polynomial_roundtrip"]
         self.assertEqual((poly["calls_per_repeat"], poly["total_calls"], poly["distinct_operation_count"]), (2, 6, 2))
@@ -51,11 +52,19 @@ class ReuseSummaryTests(unittest.TestCase):
         self.assertEqual(poly["median_ns"]["workflow"], 1002)
         self.assertEqual(poly["median_ns"]["workflow_with_independent_verify"], 1006)
         self.assertEqual(poly["median_peak_worker_rss_bytes"], 14)
+        comparisons = data["comparisons"]
+        self.assertEqual(comparisons["affine_system"],
+                         {"revision_1_and_2_common_fields_equal": True, "revision_2_witness": None})
+        self.assertTrue(comparisons["inconsistent_system"]["revision_1_and_2_common_fields_equal"])
+        self.assertEqual(comparisons["degree_32"]["primitive_result_code"], "OUTPUT_LIMIT_EXCEEDED")
         rows = data["workflows"]
         self.assertEqual(rows["inconsistent_system"]["outcome"]["output"]["classification"], "INCONSISTENT")
         self.assertEqual(rows["scalar_zero_divisor"]["outcome"],
                          {"status": "ERROR", "code": "INVALID_OPERATION", "output": None, "mathematical": "NOT_RUN"})
         self.assertEqual(rows["scalar_chain"]["outcome"]["output"]["numerator"], "7")
+        self.assertEqual(rows["inconsistent_system_v2"]["operation_revisions"], [("math.matrix.solve_general", "2")])
+        self.assertEqual(rows["inconsistent_system"]["operation_revisions"], [("math.matrix.solve_general", "1")])
+        self.assertEqual(rows["definite_degree_32"]["outcome"]["output"]["denominator"], "33")
 
     def test_half_units_are_exact_above_float_precision(self):
         n = 2**60

@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R32",
-  "next_action": "Linux-first ASC-WP-005A / ASC-SCI-F0: R31 benchmark-driven exact foundations, then scoped numerical profile evaluation and evidence-gated simulation milestones. Verify Debian separately. Windows peer evidence stays conditional; all admission and production holds remain. See docs/SCIENTIFIC_ROADMAP.md.",
+  "checkpoint": "ASC-CP-20261208-R33",
+  "next_action": "Independently repeat the fixed dense numerical trial and extend bounded conditioning and scaling evidence under ASC-WP-005A. Prepare F2 time evolution against the analytic decay benchmark. Ordinary Windows execution, production and untrusted execution remain held.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -268,7 +268,8 @@
       "multiply",
       "differentiate",
       "evaluate",
-      "integrate"
+      "integrate",
+      "integrate_definite"
     ],
     "matrix_operations": [
       "add",
@@ -336,7 +337,19 @@
         "head": "eb5fec2fecb91189bd9d34f0e35677bfe29f74d2",
         "path": "evidence/construction_001/rectangular_linear_solve.json",
         "sha256_lf": "9d038017270825b9f872117ab5ccaf6ab937d1ed567c008e4b20d99709bbc536"
-      }
+      },
+      "capability_revisions": [
+        "1",
+        "2"
+      ]
+    },
+    "definite_integral": {
+      "capability": "math.polynomial.integrate_definite",
+      "revision": "1",
+      "output": "rational",
+      "max_input_degree": 32,
+      "example": "Integral of x^32 over [0,1] is 1/33",
+      "guide": "docs/POLYNOMIALS.md"
     }
   },
   "local_interface": {
@@ -347,7 +360,7 @@
     "examples": "python tools/run_local_math_examples.py",
     "reviewed_scalar_profile": "Seven explicitly selected v0.1 fixtures on Windows and Linux x64",
     "supervised_platform": "Linux x86-64 with verified controls",
-    "capabilities": 19,
+    "capabilities": 20,
     "production_enabled": false,
     "untrusted_execution": false,
     "verified_example": {
@@ -633,9 +646,97 @@
   "scientific_roadmap": {
     "registry": "state/scientific_roadmap.json",
     "guide": "docs/SCIENTIFIC_ROADMAP.md",
-    "status": "ADOPTED_DIRECTION_NOT_IMPLEMENTATION",
+    "status": "FOUNDATION_DEVELOPMENT",
     "platform_priority": "LINUX_FIRST",
     "production_enabled": false,
     "simulation_implemented": false
+  },
+  "scientific_foundations": {
+    "checkpoint": "ASC-CP-20261208-R33",
+    "packet": "ASC-WP-005A",
+    "scope": "TRUSTED_LOCAL_DEVELOPMENT_AND_SEPARATE_FIXED_TRIALS",
+    "exact_benchmark": {
+      "evidence": {
+        "path": "evidence/research_reuse_002/local.json",
+        "producer_revision": "3392d457d23c7a27381619d92cb5e0dc61245687",
+        "bytes": 233083,
+        "sha256": "d9e178b87ec2f6005a79a689cf730dece78796f639e1c446d5eb1d16184d21de"
+      },
+      "schema": "ASC-RESEARCH-REUSE-2",
+      "workflow_samples": 27,
+      "supervised_calls": 42,
+      "exact_successes": 36,
+      "expected_errors": 6,
+      "operation_ids": 8,
+      "operation_revision_pairs": 9,
+      "guide": "docs/RESEARCH_REUSE_BENCHMARK.md"
+    },
+    "scalar_composition": {
+      "evidence": {
+        "path": "evidence/scalar_chain_001/local.json",
+        "producer_revision": "b44a658c06171397e2f11d8b078fcf42012db127",
+        "bytes": 79560,
+        "sha256": "8fd1bf24db2bba33da5871a85ae898bc549d65b5ac20bd9378f69fe009fb60e5"
+      },
+      "ordinary_sdk_dispatch": false,
+      "comparison": {
+        "sequential_highest_child_rss_median_bytes": 20598784,
+        "sequential_median_ns": 342671992,
+        "sequential_verification_median_ns": 291570,
+        "sequential_worker_launches": 12,
+        "single_worker_launches": 3,
+        "single_worker_median_ns": 106968644,
+        "single_worker_peak_rss_median_bytes": 20598784,
+        "single_worker_verification_median_ns": 193672
+      },
+      "guide": "docs/SCALAR_CHAIN_TRIAL.md"
+    },
+    "numerical_dense_trial": {
+      "evidence": {
+        "path": "evidence/numerical_f1_001/local.json",
+        "producer_revision": "09ea275a05b1952d2e3b2a80121b0d0d3ca24111",
+        "bytes": 22420,
+        "sha256": "d5e7f82d4f4845379f23ff47f1d490b6c73ab13c24a3f7d6aff1b9373aa110fb"
+      },
+      "profile": "asc-python-numerical",
+      "fixed_fixture_only": true,
+      "successful_analytic_and_exact": 6,
+      "expected_rejections": 15,
+      "mutated_solution": "REJECTED_BY_FORWARD_AND_RESIDUAL_CHECKS",
+      "numpy_version": "2.5.5",
+      "scipy_installed": false,
+      "production_enabled": false,
+      "untrusted_execution": false,
+      "guide": "docs/NUMERICAL_F1_TRIAL.md"
+    },
+    "debian": {
+      "scope": "DEBIAN_13_7_USERLAND_SHARED_KERNEL_ONLY",
+      "guide": "docs/DEBIAN_FOUNDATION.md",
+      "manifest": "evidence/debian_foundation_001/index.json"
+    },
+    "production_enabled": false,
+    "untrusted_execution": false,
+    "premerge_failures": [
+      {
+        "revision": "89faf5347bb000ffb11282b7dc37c7c4974de687",
+        "foundation_run": 48107717813,
+        "linux_job": 147623920287,
+        "windows_job": 147623919464,
+        "criterion": "SDK_CATALOG_EXAMPLE_COVERAGE",
+        "observed": "Both platforms exercised 19 example IDs. The extended catalog contained 20.",
+        "correction": "Exercise all 20 IDs and 21 (ID, revision) pairs and compare them with discovery."
+      },
+      {
+        "revision": "71c9eae7950de29ddcbce971547f806faedb7aeb",
+        "foundation_run": 48107808196,
+        "linux_job": 147624229543,
+        "windows_foundation_job": 147624230130,
+        "windows_dedicated_job": 147624230087,
+        "linux_observation": "Child in a read wait before readiness; 3000 ms deadline exceeded.",
+        "windows_observation": "The catalog gate failed; the separate dedicated padded add exceeded 1000 ms, and the lifecycle section passed. Windows admission HOLD.",
+        "root_cause_of_deadlines": "UNKNOWN",
+        "production_enabled": false
+      }
+    ]
   }
 }

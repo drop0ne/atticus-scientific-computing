@@ -1,6 +1,7 @@
 """Independent observations of the fixed local worker and its Linux controls."""
 import errno
 import hashlib
+import io
 import json
 import os
 import platform
@@ -51,6 +52,38 @@ def encode(value):
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_pre_ready_read_reports_only_known_artifacts_with_stable_descriptor(self):
+        worker_dir = Path("/proc") / "999"
+        cases = ((str(ROOT / "asc/dev_worker_child.py"), "SOURCE_ASC_DEV_WORKER_CHILD_PY"),
+                 ("fixed-interpreter", "CPYTHON_EXECUTABLE"), (dev_worker.LAUNCHER, "RESOURCE_LAUNCHER"),
+                 (os.path.join("/reviewed-runtime", "libpython3.14.so.1.0"), "CPYTHON_SHARED_LIBRARY"),
+                 ("/unrelated/libpython3.14.so.1.0", "UNKNOWN"), ("/private/canary", "UNKNOWN"))
+        for target, label in cases:
+            with self.subTest(label=label, target=target):
+                calls = []
+                def readlink(path):
+                    calls.append(str(path))
+                    return target if path != "/proc/self/exe" else "fixed-interpreter"
+                call = b"0 0x11 0x1234 0xbeef 0x0"
+                def opened(path, mode):
+                    self.assertEqual(mode, "rb")
+                    return io.BytesIO(call if path.name == "syscall" else b"")
+                cfg = {"LIBDIR": "/reviewed-runtime", "LDLIBRARY": "libpython3.14.so", "INSTSONAME": "libpython3.14.so.1.0"}
+                with (patch.object(Path, "open", opened), patch.object(os, "readlink", side_effect=readlink),
+                      patch.object(sysconfig, "get_config_var", side_effect=cfg.get)):
+                    observed = dev_worker._bootstrap_readback(999)
+                self.assertEqual(observed, {"syscall_number": 0, "read_target": label})
+                self.assertEqual(calls, [str(worker_dir / "fd" / "17"), "/proc/self/exe"])
+        reads = iter((b"0 0x11 0x1234", b"0 0x14 0xbeef"))
+        def changed(path, mode):
+            return io.BytesIO(next(reads) if path.name == "syscall" else b"")
+        with patch.object(Path, "open", changed), patch.object(os, "readlink", return_value="fixed-interpreter"):
+            self.assertEqual(dev_worker._bootstrap_readback(999), {"syscall_number": 0, "read_target": "UNKNOWN"})
+        with patch.object(os, "readlink", side_effect=PermissionError):
+            self.assertEqual(dev_worker._read_target_label(worker_dir, 3), "UNKNOWN")
+        for sample in ("running", "-1", "0", "1 0x11", "0 0x0", "0 0xFFFFFFFFFFFFFFFF", "0 malformed"):
+            self.assertIsNone(dev_worker._read_fd(sample))
+
     def test_malformed_bytes_and_request_selected_execution_fields(self):
         for field in ("probe", "command", "environment", "backend_path"):
             with self.subTest(field=field):
@@ -322,5 +355,5 @@ class LinuxWorkerTests(unittest.TestCase):
         self.assertGreaterEqual(sample["Threads"], 1)
         self.assertIn(sample["State"], ("R", "S", "D", "T", "t", "Z", "X", "I"))
         self.assertLessEqual(sample.keys(), {"State", "Threads", "NoNewPrivs", "Seccomp", "Seccomp_filters",
-                                            "rchar", "wchar", "syscr", "syscw", "syscall_number", "wait_class"})
+                                            "rchar", "wchar", "syscr", "syscw", "syscall_number", "read_target", "wait_class"})
         self.assert_process_group_reaped(row)

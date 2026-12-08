@@ -23,7 +23,8 @@ REPORT_SOURCES = ("tools/run_research_reuse.py", "tools/research_reuse_cases.py"
                   "asc/local.py", "asc/local_kernel.py", "asc/dev_worker.py", "asc/dev_worker_child.py",
                   "state/local_capabilities.json")
 WORKER_SOURCES = (".python-version", "asc/__init__.py", "asc/contracts.py", "asc/dev_arithmetic.py",
-                  "asc/dev_matrix.py", "asc/dev_matrix_check.py", "asc/dev_polynomial.py", "asc/dev_worker.py",
+                  "asc/dev_matrix.py", "asc/dev_matrix_check.py", "asc/dev_polynomial.py", "asc/dev_definite_integral.py",
+                  "asc/dev_worker.py",
                   "asc/dev_worker_child.py", "asc/evidence.py", "asc/local_kernel.py", "asc/registry.py",
                   "asc/resources.py", "state/local_capabilities.json", "state/resource_policy.json")
 
@@ -74,6 +75,11 @@ def _worker_fields(receipt, request, elapsed, kernel, sources):
     _need(receipt["schema_version"] == "ASC-DEV-WORKER-1" and receipt["scope"] == "TRUSTED_DEVELOPMENT"
           and receipt["kind"] == "LOCAL_MATH" and receipt["interface_profile"] == "supervised"
           and receipt["probe"] is None and receipt["observations"] == {}, "receipt scope, profile or observations")
+    _worker_measurements(receipt, request, elapsed, kernel, sources)
+
+
+def _worker_measurements(receipt, request, elapsed, kernel, sources):
+    """Check common native controls, toolchain identity, resource usage and process exit."""
     limits = _plan_validated(request)["effective_limits"]
     _equal(receipt["limits"], limits, "effective resource ceilings")
     controls = {"memory_bytes": limits["memory_bytes"], "parent_death_signal": "SIGKILL", "no_new_privs": True,
@@ -112,7 +118,7 @@ def _replay_sample(sample, cases, kernel, sources, used_receipts):
     position = 0
     measured = 0
     rejected = False
-    def call(capability, arguments):
+    def call(capability, arguments, revision="1"):
         nonlocal position, measured, rejected
         _need(position < len(steps) and not rejected, "workflow step missing or follows terminal rejection")
         step = steps[position]
@@ -127,7 +133,8 @@ def _replay_sample(sample, cases, kernel, sources, used_receipts):
         _need(req["capability_id"] == capability and step["request_sha256"] == _sha(wire), "step request digest or capability")
         _equal(req["arguments"], arguments, "request arguments do not follow the preceding verified workflow outputs")
         request_id = f'reuse-{name.replace("_", "-")}-{position}'
-        _need(wire == make_request(capability, arguments, request_id=request_id, policy="standard"),
+        _need(wire == make_request(capability, arguments, capability_revision=revision,
+                                   request_id=request_id, policy="standard"),
               "noncanonical request bytes, policy or workflow step identifier")
         receipt = step["receipt"]
         digest = _sha(_canonical(receipt))
@@ -177,7 +184,9 @@ def verify_report(report, *, expected_revision=None):
         from tools import research_reuse_cases as cases
         _shape(report, "schema revision source_sha256 runtime platform profile catalog setup_ns repeats samples "
                "status scientific_checks holds", "report fields")
-        _need(report["schema"] == "ASC-RESEARCH-REUSE-1" and report["profile"] == "supervised", "report schema or profile")
+        if report["schema"] == "ASC-RESEARCH-REUSE-1":
+            raise ValueError("Use the archived R31 verifier and its bound source checkout; see docs/RESEARCH_REUSE_BENCHMARK.md")
+        _need(report["schema"] == "ASC-RESEARCH-REUSE-2" and report["profile"] == "supervised", "report schema or profile")
         revision = report["revision"]
         _need(type(revision) is str and re.fullmatch("[0-9a-f]{40}", revision) is not None
               and (expected_revision is None or revision == expected_revision), "producer revision mismatch")
@@ -189,7 +198,9 @@ def verify_report(report, *, expected_revision=None):
         platform = report["platform"]
         _need(platform["system"] == "Linux" and platform["machine"] == "x86_64" and type(platform["kernel"]) is str
               and 0 < len(platform["kernel"]) <= 256, "measurement platform scope")
-        _equal(report["catalog"], sorted(SIGNATURES), "disclosed SDK capability catalog")
+        catalog = {capability: ["1"] for capability in SIGNATURES}
+        catalog["math.matrix.solve_general"] = ["1", "2"]
+        _equal(report["catalog"], catalog, "disclosed SDK catalog and revisions")
         _timing(report["setup_ns"], "sdk_import catalog_discovery")
         repeats, samples = report["repeats"], report["samples"]
         _need(_integer(repeats, 1, 5) and type(samples) is list and len(samples) == len(cases.WORKFLOWS) * repeats,

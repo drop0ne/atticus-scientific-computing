@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+- R33 adds a versioned exact inconsistency certificate and scalar definite polynomial integration to the local SDK and CLI, plus source-bound research replay. A private four-step composition trial measures single-worker execution. A separately locked NumPy dense-solve trial checks analytic error, conditioning and residuals. Debian 13.7 userland verification and all original measurements are retained.
 - Establish proposed ASC foundation, contributor rules and independent resumption.
 - Add candidate upstream registry and scientific verification specification.
 - Add metadata validator, resume report and foundation tests/CI.

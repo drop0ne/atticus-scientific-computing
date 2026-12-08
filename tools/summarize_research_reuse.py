@@ -31,9 +31,12 @@ def summarize(report, *, expected_revision=None):
     for sample in report["samples"]:
         groups.setdefault(sample["workflow"], []).append(sample)
     workflows, consumers = {}, {}
+    used_revisions = set()
     for name, samples in sorted(groups.items()):
         steps = samples[0]["steps"]
         operations = sorted({step["capability"] for step in steps})
+        revisions = sorted({(step["capability"], step["receipt"]["capability_revision"]) for step in steps})
+        used_revisions.update(revisions)
         for capability in operations:
             consumers.setdefault(capability, []).append(name)
         timing = {key: _median(s["timing_ns"][field] for s in samples) for key, field in
@@ -46,14 +49,24 @@ def summarize(report, *, expected_revision=None):
         workflows[name] = {
             "calls_per_repeat": len(steps), "total_calls": sum(len(s["steps"]) for s in samples),
             "distinct_operation_count": len(operations), "distinct_operations": operations,
+            "operation_revisions": revisions,
             "median_ns": timing,
             "median_peak_worker_rss_bytes": _median(max(step["receipt"]["usage"]["peak_rss_bytes"]
                                                         for step in s["steps"]) for s in samples),
             "outcome": {"status": terminal["receipt"]["status"], "code": terminal["receipt"]["code"],
                         "mathematical": terminal["audit"]["mathematical"], "output": samples[0]["output"]},
         }
+    comparisons = {}
+    for name in ("affine_system", "inconsistent_system"):
+        original = workflows[name]["outcome"]["output"]
+        augmented = workflows[name + "_v2"]["outcome"]["output"].copy()
+        witness = augmented.pop("inconsistency_witness")
+        comparisons[name] = {"revision_1_and_2_common_fields_equal": augmented == original,
+                             "revision_2_witness": witness}
+    comparisons["degree_32"] = {"primitive_result_code": workflows["polynomial_degree_limit"]["outcome"]["code"],
+                                "definite_scalar": workflows["definite_degree_32"]["outcome"]["output"]}
     return {
-        "schema": "ASC-RESEARCH-REUSE-SUMMARY-1", "status": verification["status"], "revision": report["revision"],
+        "schema": "ASC-RESEARCH-REUSE-SUMMARY-2", "status": verification["status"], "revision": report["revision"],
         "execution_authenticity": verification["execution_authenticity"], "repeats": report["repeats"],
         "platform": report["platform"], "runtime": report["runtime"], "setup_ns": report["setup_ns"],
         "median_definition": "Arithmetic median across repeats. Half nanoseconds or bytes use exact decimal strings. "
@@ -62,8 +75,9 @@ def summarize(report, *, expected_revision=None):
                              "independent verification is included only in workflow_with_independent_verify.",
         "total_calls": sum(row["total_calls"] for row in workflows.values()),
         "distinct_operation_count": len(consumers), "distinct_operations": sorted(consumers),
+        "distinct_operation_revision_count": len(used_revisions), "operation_revisions": sorted(used_revisions),
         "shared_contract_operations": {cap: names for cap, names in sorted(consumers.items()) if len(names) > 1},
-        "workflows": workflows,
+        "comparisons": comparisons, "workflows": workflows,
     }
 
 

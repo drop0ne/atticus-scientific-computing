@@ -112,7 +112,9 @@ def run():
     if kind == "local_math":
         # Load the allowlisted implementations before the file-access filter.
         from asc.local_kernel import compute, decode_local
-    measured = measure_identity(local_math=kind == "local_math")
+    if kind == "scalar_chain":
+        from asc.dev_scalar_chain import compute_chain
+    measured = measure_identity(local_math=kind == "local_math", scalar_chain=kind == "scalar_chain")
     # Bootstrap imports and some Python builds open their own descriptors.
     # Close them too, even though Popen already closes inherited descriptors.
     with os.scandir("/proc/self/fd") as listing:
@@ -143,6 +145,8 @@ def run():
             output = compute_trusted(payload)
         elif kind == "local_math":
             output = compute(decode_local(payload))
+        elif kind == "scalar_chain":
+            output, code, observations = compute_chain(payload)
         elif kind == "timeout":
             # Acknowledge this exact request after confinement, immediately before waiting.
             emit({"probe_started": "timeout", "request_sha256": binding})

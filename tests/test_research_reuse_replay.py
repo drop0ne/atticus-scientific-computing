@@ -31,9 +31,9 @@ def fixture_report():
     samples = []
     for name in cases.WORKFLOWS:
         steps = []
-        def call(cap, args):
+        def call(cap, args, revision="1"):
             request_id = f'reuse-{name.replace("_", "-")}-{len(steps) + 1}'
-            wire = make_request(cap, args, request_id=request_id)
+            wire = make_request(cap, args, capability_revision=revision, request_id=request_id)
             sha = hashlib.sha256(wire).hexdigest()
             code, out = None, None
             try:
@@ -47,7 +47,7 @@ def fixture_report():
                 checks["mathematical"] = "PASS"
             receipt = {"schema_version": "ASC-DEV-WORKER-1", "scope": "TRUSTED_DEVELOPMENT", "kind": "LOCAL_MATH",
                        "probe": None, "request_id": request_id, "request_sha256": sha, "worker_request_sha256": sha,
-                       "capability_id": cap, "capability_revision": "1", "interface_profile": "supervised",
+                       "capability_id": cap, "capability_revision": revision, "interface_profile": "supervised",
                        "limits": {"wall_time_ms": 5000, "memory_bytes": 134217728, "result_bytes": 65536},
                        "usage": {"worker_pid": 7, "exit_code": 0, "wall_ns": 15, "peak_rss_bytes": 5000,
                                  "stdout_bytes": 4000, "stderr_bytes": 0, "user_cpu_s": 0.0, "system_cpu_s": 0.0},
@@ -65,10 +65,10 @@ def fixture_report():
                         "reference_output": cases.reference(name), "expected": cases.expected(name),
                         "workflow_verified": True, "baseline_verified": True,
                         "timing_ns": {"workflow": 40 * len(steps), "reference": 3, "independent_verify": 4}})
-    return {"schema": "ASC-RESEARCH-REUSE-1", "revision": "a" * 40,
+    return {"schema": "ASC-RESEARCH-REUSE-2", "revision": "a" * 40,
             "source_sha256": replay._source_hashes(replay.REPORT_SOURCES), "platform": {"system": "Linux",
             "machine": "x86_64", "kernel": "synthetic"}, "runtime": {"implementation": "CPython", "version": "3.14.10",
-            "free_threaded": False}, "catalog": sorted(SIGNATURES), "profile": "supervised", "holds": replay.HOLDS.copy(),
+            "free_threaded": False}, "catalog": {cap: ["1", "2"] if cap == "math.matrix.solve_general" else ["1"] for cap in SIGNATURES}, "profile": "supervised", "holds": replay.HOLDS.copy(),
             "setup_ns": {"sdk_import": 10, "catalog_discovery": 10}, "repeats": 1, "samples": samples,
             "status": "PASS", "scientific_checks": {"mathematical": "PASS", "physical": "NOT_APPLICABLE",
             "numerical": "NOT_APPLICABLE", "empirical": "NOT_APPLICABLE", "execution_authenticity": "UNKNOWN"}}
@@ -119,6 +119,32 @@ class ReuseReplayTests(unittest.TestCase):
         report = deepcopy(self.report)
         report["samples"][0]["steps"].pop()
         self.assertEqual(replay.verify_report(report)["status"], "INVALID")
+
+    def test_cannot_downgrade_witness_request_or_forge_definite_integral(self):
+        for name in ("inconsistent_system_v2", "definite_degree_32"):
+            with self.subTest(workflow=name):
+                report = deepcopy(self.report)
+                sample = next(s for s in report["samples"] if s["workflow"] == name)
+                step, = sample["steps"]
+                args = json.loads(step["request"])["arguments"]
+                old = step["receipt"]
+                if name == "inconsistent_system_v2":
+                    wire = make_request(step["capability"], args, capability_revision="1", request_id=old["request_id"])
+                    step["request"], step["request_sha256"] = wire.decode("ascii"), hashlib.sha256(wire).hexdigest()
+                    old.update(capability_revision="1", request_sha256=step["request_sha256"],
+                               worker_request_sha256=step["request_sha256"], output=cases.expected("inconsistent_system"))
+                else:
+                    wire = step["request"].encode("ascii")
+                    old["output"] = cases._rational("1/32")
+                step["receipt_sha256"], step["audit"] = _digest(old), verify_result(wire, old)
+                sample["output"] = old["output"]
+                self.assertEqual(replay.verify_report(report)["status"], "INVALID")
+
+    def test_archived_schema_requires_its_source_bound_verifier(self):
+        report = dict(self.report, schema="ASC-RESEARCH-REUSE-1")
+        result = replay.verify_report(report)
+        self.assertEqual(result["status"], "INVALID")
+        self.assertIn("archived R31 verifier", result["errors"][0])
 
     def test_duplicate_measurements_cannot_be_relabelled_as_independent_repeats(self):
         report = deepcopy(self.report)

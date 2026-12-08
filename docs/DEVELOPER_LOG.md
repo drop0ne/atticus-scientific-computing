@@ -1,5 +1,15 @@
 # Developer log
 
+## December 8, 2026 — R33 Linux scientific foundations
+
+R32 main was `fb98f1dcdd652e9f887226a6aa0af4991edd4270`. The R33 [exact changes](MATRICES.md) at `656eb82b36a16b9d0b0a985c4c817cef7791c789` preserve revision 1 and add scalar definite integration through degree 32. The [new benchmark](RESEARCH_REUSE_BENCHMARK.md) gave 36 independently checked exact values and six expected errors in 42 worker calls. The [fixed scalar composition](SCALAR_CHAIN_TRIAL.md) returned all four verified intermediates in one confined worker, with three paired cost samples and two terminal-error controls.
+
+The [F1 trial](NUMERICAL_F1_TRIAL.md) installed a single pinned NumPy wheel into a temporary environment, verified its publication evidence, and checked six successful numerical results, 15 expected rejections and a changed vector. Debian userland regression and worker-control measurements are preserved separately from Ubuntu CI. The earlier Ubuntu deadline hit a pre-readiness read wait; its underlying cause is unknown. Deadlines and fail-closed behavior are retained. [Readiness and deployment evidence](DEBIAN_FOUNDATION.md)
+
+In early PR #35 CI the catalog advertised the definite integral but the all-operations example runner still exercised 19 IDs. Both Linux and Windows rejected incomplete coverage. The corrected runner checks one hand-derived case for every advertised (ID, revision) pair, including both general-solver revisions and the degree-32 integral. A subsequent Ubuntu attempt also hit the original cancellation deadline before readiness; the separate hosted Windows padded-add diagnostic missed its deadline while the lifecycle section passed. Neither failure accepted an output. [PR verification history](https://github.com/drop0ne/atticus-scientific-computing/pull/35)
+
+The next scientific work is bounded conditioning and scaling coverage and native execution-profile review. The analytic F2 entry case is defined in the roadmap. The Windows peer lab, production, reference-data and untrusted-execution holds remain active. Exact PR/merged revision evidence and the public checkpoint are recorded on the merged work packet.
+
 ## 2026-12-07 — ASC-DEV-001 / foundation proposal
 Initial repository established with Apache-2.0, Python ignore rules and README. This change proposes public governance, architecture, candidate dependency inventory, scientific verification specification, continuity records, validation utilities and CI. Scientific runtime, physics checks, manuscript audit, dependency approval and private documentation synchronization remain incomplete. No private source data or private locators are included. Verify PR head and CI before acceptance; Git and CI are authoritative for actual status.
 
