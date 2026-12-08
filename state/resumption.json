@@ -177,9 +177,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "R26 adds known-block controls for the Windows loopback diagnostic on a disposable runner. Inspect deliberate control and unforced worker receipts individually.",
+      "progress": "Dedicated Windows verification matched Security event 5157 to both deliberately installed filter IDs. The separate unforced arithmetic process returned 1/6 with no corresponding drop for either protocol.",
       "remaining": [
-        "Reproduce the two fixed flows on an isolated Windows runner with per-worker filtering-drop telemetry available. Verify collection with a known blocked control and correlate the restricted attempts before broadening local Windows execution.",
+        "Apply the reviewed, temporary, executable-specific TCP/UDP block to an actual staged arithmetic worker in a separately labeled controlled trial. Verify its mathematical result, filter-specific 5157 evidence for each flow and cleanup. Keep unforced AppContainer and broader Windows admission separate.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },

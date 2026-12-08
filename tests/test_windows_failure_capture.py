@@ -1,7 +1,9 @@
 """Single-category audit setting, independent effective readback, and cleanup."""
 from contextlib import ExitStack
+import ctypes as ct
+import threading
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from asc import dev_windows_failure_capture as audit
 
@@ -36,6 +38,59 @@ class AuditCaptureTests(TestCase):
         stack.enter_context(patch.dict(audit.os.environ, {"GITHUB_JOB": "windows-failure-audit"}))
         stack.enter_context(patch.object(audit, "_Audit", return_value=api))
         return audit.failure_audit_capture(hosted_audit=True, evidence=row)
+
+    def test_each_native_setter_has_its_own_reverted_thread_token(self):
+        for assigned in (True, False):
+            with self.subTest(assigned=assigned):
+                manager = object.__new__(audit._Audit)
+                manager.privilege_windows = []
+                manager.guid = audit._GUID.from_buffer_copy(audit._CONNECTION)
+                manager.api, manager.kernel = Mock(), Mock()
+                manager.kernel.GetCurrentThread.return_value = 17
+                manager.kernel.CloseHandle.return_value = True
+                state = {"error": 0, "impersonating": False}
+                def open_token(thread, access, as_self, out):
+                    if not state["impersonating"]:
+                        state["error"] = 1008
+                        return False
+                    self.assertEqual(access, 0x28)
+                    ct.cast(out, ct.POINTER(ct.c_void_p)).contents.value = 411
+                    return True
+                def adjust(token, disable_all, new_state, size, previous, length):
+                    self.assertFalse(disable_all)
+                    request = ct.cast(new_state, ct.POINTER(audit._TokenPrivileges)).contents
+                    self.assertEqual((request.count, request.item.attributes), (1, 2))
+                    state["error"] = 0 if assigned else 1300
+                    return True
+                def check(token, requested, out):
+                    ct.cast(out, ct.POINTER(ct.c_int32)).contents.value = 1
+                    return True
+                def setter(policy, count):
+                    actual = ct.cast(policy, ct.POINTER(audit._AuditPolicy)).contents
+                    self.assertEqual((count, bytes(actual.subcategory), actual.flags), (1, audit._CONNECTION, 2))
+                    self.assertTrue(state["impersonating"])
+                    self.assertNotEqual(threading.get_ident(), main_thread)
+                    return True
+                manager.api.OpenThreadToken.side_effect = open_token
+                manager.api.ImpersonateSelf.side_effect = lambda level: state.update(impersonating=True) or True
+                manager.api.RevertToSelf.side_effect = lambda: state.update(impersonating=False) or True
+                manager.api.AdjustTokenPrivileges.side_effect = adjust
+                manager.api.PrivilegeCheck.side_effect = check
+                manager.api.AuditSetSystemPolicy.side_effect = setter
+                main_thread = threading.get_ident()
+                with (patch.object(ct, "set_last_error", side_effect=lambda e: state.update(error=e), create=True),
+                      patch.object(ct, "get_last_error", side_effect=lambda: state["error"], create=True)):
+                    if assigned:
+                        manager.set(2)
+                    else:
+                        with self.assertRaises(audit._CaptureError) as err:
+                            manager.set(2)
+                        self.assertEqual(err.exception.native_error, 1300)
+                self.assertFalse(state["impersonating"])
+                row, = manager.privilege_windows
+                self.assertTrue(row["original_thread_token_absent"] and row["thread_token_restored"] and row["thread_finished"])
+                self.assertEqual(row["enabled_verified"], assigned)
+                self.assertEqual(manager.api.AuditSetSystemPolicy.call_count, int(assigned))
 
     def test_wrong_job_cannot_even_read_system_policy(self):
         with (patch.object(audit, "_hosted", return_value=True), patch.dict(audit.os.environ, {"GITHUB_JOB": "foundation"}),
