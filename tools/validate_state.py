@@ -144,6 +144,32 @@ def _slice_file(path, max_bytes):
     return record, {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 
 
+def _replay_accepted_statistics(root, result, scored):
+    """Replay the registered raw draws, observed scale scores, fitted spectrum and directed events."""
+    from tools.synthetic_measurement_trial import score, verify_adapter, verify_measurement
+    from tools.verify_statistical_foundations import verify as verify_statistics
+
+    _, stats_identity = _slice_file(root/"trials/statistical_foundations_v1.json", 65536)
+    spec, score_identity = _slice_file(root/"trials/synthetic_measurement_v1.json", 65536)
+    if (stats_identity["sha256"] != result["fixture_sha256"]
+            or score_identity["sha256"] != scored["fixture_sha256"]):
+        raise ValueError("Statistical slice replay fixture does not match its registered identity")
+    try:
+        verify_statistics(result)
+        measured = scored["measurement"]
+        for split in ("train", "holdout"):
+            recomputed = [score(row, spec["scales"]) for row in spec[split]]
+            if binding(measured[split]) != binding(recomputed):
+                raise ValueError("Measured scores differ from registered item responses")
+        verify_measurement(measured, spec)
+        # The verifier above regenerated every Philox sample. Feed its actual first
+        # X values to the independent event and checkpoint replay.
+        uniforms = result["sampling"]["chunks"][0]["samples"]["values"][:16:2]
+        verify_adapter(scored["adapter"], uniforms, spec)
+    except (KeyError, TypeError, IndexError, ArithmeticError) as exc:
+        raise ValueError("Malformed evidence for statistical slice replay") from exc
+
+
 def validate_accepted_slices(root, record, tasks):
     """Bind bounded statistical transitions to the original two receipts and their shared producer."""
     construction = load("workspace_construction.json", root)
@@ -210,6 +236,7 @@ def validate_accepted_slices(root, record, tasks):
             or score.get("derivation_sha256") != "c1f3d08e2ed8368faa25c0eff2094bc4930f9b200caf231dc663c402a8d7dde6"
             or score.get("statistics_receipt_sha256") != accepted[FOUNDATION_SLICE]["receipt_sha256"]):
         raise ValueError("Invalid measurement slice source, scope or admission")
+    _replay_accepted_statistics(root, result, score)
 
     roadmap = load("statistical_roadmap.json", root)
     gates = roadmap.get("gates", {})

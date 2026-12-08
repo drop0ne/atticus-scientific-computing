@@ -24,6 +24,9 @@ class SliceReadinessTests(unittest.TestCase):
         self.archive.mkdir(parents=True)
         for filename in ("manifest.json", "statistics.json", "synthetic_measurement.json"):
             shutil.copyfile(ROOT/ARCHIVE/filename, self.archive/filename)
+        (self.root/"trials").mkdir()
+        for name in ("statistical_foundations_v1.json", "synthetic_measurement_v1.json"):
+            shutil.copyfile(ROOT/"trials"/name, self.root/"trials"/name)
         self.record = self.load("resumption")
         self.construction = self.load("workspace_construction")
         self.packets = {p["id"]:p for p in self.record["packets"]}
@@ -126,4 +129,37 @@ class SliceReadinessTests(unittest.TestCase):
     def test_rehashed_production_claim(self):
         self.mutate_receipt(lambda stats,measurement: measurement.update(production_enabled=True))
         with self.assertRaisesRegex(ValueError, "measurement slice"):
+            self.check()
+
+
+    def test_rehashed_negative_leading_eigenvalue(self):
+        self.mutate_receipt(lambda stats, score: score["measurement"].update(eigenvalue=-12.5))
+        with self.assertRaisesRegex(ValueError, "training-only covariance"):
+            self.check()
+
+    def test_rehashed_sample_vector_even_with_downstream_identity_rebound(self):
+        def corrupt(stats, score):
+            chunk = stats["result"]["sampling"]["chunks"][0]
+            chunk["samples"]["values"][0] = 0.125
+            chunk["sha256"] = binding(chunk["samples"])
+            score["uniforms"][0] = 0.125
+            score["chunk_sha256"] = chunk["sha256"]
+        self.mutate_receipt(corrupt)
+        with self.assertRaisesRegex(ValueError, "Philox sample identity"):
+            self.check()
+
+    def test_rehashed_adapter_event(self):
+        def corrupt(stats, score):
+            event = score["adapter"]["events"][0]
+            event["state"] *= -1
+        self.mutate_receipt(corrupt)
+        with self.assertRaisesRegex(ValueError, "directed probabilities or event order"):
+            self.check()
+
+    def test_altered_local_scoring_key(self):
+        path = self.root/"trials/synthetic_measurement_v1.json"
+        values = json.loads(path.read_bytes())
+        values["train"][0][0] = 1
+        path.write_text(json.dumps(values))
+        with self.assertRaisesRegex(ValueError, "slice replay fixture"):
             self.check()
