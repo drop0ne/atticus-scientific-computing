@@ -1,0 +1,369 @@
+"""Supervise and verify the Linux fixed dense and time-evolution trial envelopes."""
+import argparse
+import errno
+import io
+import os
+from pathlib import Path
+import platform
+import re
+import selectors
+import signal
+import subprocess
+import sys
+import sysconfig
+import tempfile
+import tarfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from trials.native_profile import (DIAGNOSTIC, FILE, MEMORY, OUTPUT, PROBES, REQUEST, SCHEMA, TARGETS,
+                                  canonical, decode, digest)
+
+CHILD = ROOT / "trials/native_profile.py"
+OPERATIONS = (*TARGETS, "controls")
+EXPECTED = {"traits": "OK", "memory": "OK", "file": "OK", "cpu": "CPU_LIMIT", "wait": "DEADLINE",
+            "cancel": "CANCELLED", "stdout": "OUTPUT_LIMIT", "stderr": "DIAGNOSTIC_LIMIT",
+            "malformed": "INVALID_REQUEST", "unsupported": "UNSUPPORTED_REQUEST", "oversized": "INVALID_REQUEST", "cancel_evolution": "CANCELLED"}
+SEQUENCE = (*PROBES, "traits")
+ENVELOPE = "ASC-NATIVE-TRIAL-1"
+
+
+def need(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def request(role):
+    if role == "oversized":
+        return b" " * (REQUEST + 1)
+    if role == "malformed":
+        return b'{"schema":'
+    return canonical({"schema": SCHEMA, "operation": "arbitrary" if role == "unsupported" else role})
+
+
+def ceilings(role):
+    return {"address_space": MEMORY, "cpu": 1 if role == "cpu" else 10, "regular_file": FILE,
+            "core": 0, "wall_ms": 1500 if role == "wait" else 25000,
+            "stdout": OUTPUT, "stderr": DIAGNOSTIC}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+# Bind the shared control/bootstrap closure, reviewed operation implementations,
+# their independent checks, the pinned interpreter and dependency installation.
+INPUTS = (
+    ".python-version", "state/runtime.json", "requirements/numerical-evolution-linux-x86_64.txt",
+    "asc/__init__.py", "asc/contracts.py", "asc/dev_arithmetic.py", "asc/dev_worker.py",
+    "asc/dev_worker_child.py", "asc/registry.py", "asc/resources.py", "asc/evidence.py",
+    "asc/numerical_arrays.py", "asc/dev_time_evolution.py", "trials/native_profile.py",
+    "trials/dense_scaled.py", "trials/dense_scaled_cases.py", "trials/time_evolution.py",
+    "trials/sparse_stencil.py", "tools/run_native_science.py", "tools/prepare_numerical_evolution.py",
+    "tools/check_runtime.py", "tools/validate_state.py", "evidence/numerical_evolution_001/artifacts.json",
+    "evidence/numerical_f1_001/pypi_provenance.json", "evidence/numerical_evolution_001/scipy_pypi_provenance.json",
+    "tools/verify_dense_scaled.py", "tools/verify_sparse_stencil.py", "tools/verify_time_evolution.py",
+)
+
+
+def source():
+    """Hash the fixed local closure at run time outside the supervised deadline."""
+    return {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+            "sha256": {p: digest((ROOT/p).read_bytes()) for p in INPUTS},
+            "clean": not git("status", "--porcelain", "--", *INPUTS)}
+
+
+def source_matches(sha, hashes):
+    """Check captured file digests against immutable producer Git contents without executing them."""
+    data = subprocess.check_output(["git", "archive", "--format=tar", sha, "--", *INPUTS], cwd=ROOT, timeout=30)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as tar:
+        expected = {name: digest(tar.extractfile(name).read()) for name in INPUTS}
+    return expected == hashes
+
+
+def check_ready(frame, role, caps):
+    need(type(frame) is dict and set(frame) == {"frame", "limits", "controls", "versions", "blas_threads",
+                                                 "native_import_ns", "bootstrap_ns"} and frame["frame"] == "READY", "readiness")
+    need(frame["limits"] == {k: [caps[k], caps[k]] for k in ("address_space", "cpu", "regular_file", "core")}, "kernel limits")
+    need(canonical(frame["controls"]) == canonical({"read_canary": True, "create_errno": errno.EPERM,
+         "fork_errno": errno.EPERM, "ipv4_socket_errno": errno.EPERM, "ipv6_socket_errno": errno.EPERM,
+         "Threads": 1, "Seccomp": 2, "NoNewPrivs": 1}), "worker control readback")
+    expected = {"numpy": "2.5.5"}
+    if role in {"evolution", "sparse", "cancel_evolution"}:
+        expected["scipy"] = "1.18.1"
+    need(frame["versions"] == expected and type(frame["native_import_ns"]) is int
+         and 0 < frame["native_import_ns"] <= frame["bootstrap_ns"], "native identity or clock")
+    blas = frame["blas_threads"]
+    need(type(blas) is dict and len(blas) == len(expected) and all(
+        re.fullmatch(r"libscipy_openblas(?:64_)?[-\w.]*\.so(?:\.[\d.]+)?", k)
+        and type(v) is int and v == 1 for k, v in blas.items()), "native thread query")
+
+
+def host():
+    os_info = platform.freedesktop_os_release()
+    return {"distribution": os_info.get("PRETTY_NAME"), "kernel": platform.release(), "machine": platform.machine(),
+            "libc": list(platform.libc_ver()), "python": platform.python_version()}
+
+
+def child_env():
+    env = {"PATH": os.defpath, "LC_ALL": "C", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+           "OMP_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}
+    lib, name = sysconfig.get_config_var("LIBDIR"), sysconfig.get_config_var("LDLIBRARY")
+    if lib and name and Path(lib).is_absolute() and (Path(lib)/name).is_file():
+        env["LD_LIBRARY_PATH"] = lib
+    return env
+
+
+def _supervise(python, role, raw, caps, directory, cancel=None):
+    binding = digest(raw)
+    started = time.monotonic_ns()
+    deadline = started + caps["wall_ms"] * 1_000_000
+    command = ["/usr/bin/prlimit", f"--as={MEMORY}:{MEMORY}", f"--cpu={caps['cpu']}:{caps['cpu']}",
+               f"--fsize={FILE}:{FILE}", "--core=0:0", "--", python, "-I", "-B", str(CHILD), role, str(os.getpid())]
+    proc = subprocess.Popen(command, cwd=directory, env=child_env(), stdin=subprocess.PIPE, bufsize=0,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True, close_fds=True)
+    record = {"operation": role, "request_sha256": binding, "limits": caps, "ready": None,
+              "bound_sha256": None, "rhs_observation": None, "terminal": None, "code": "BOOTSTRAP_FAILURE"}
+    pipes = {"stdout": 0, "stderr": 0}
+    fragments = bytearray()
+    count = 0
+    sampled_threads = 0
+    sampled_after_bind = 0
+    ready_at = None
+    code = None
+    try:
+        with selectors.DefaultSelector() as selector:
+            for name, pipe in (("stdout", proc.stdout), ("stderr", proc.stderr)):
+                selector.register(pipe.fileno(), selectors.EVENT_READ, name)
+            while not code:
+                now = time.monotonic_ns()
+                if cancel is not None and cancel.is_set():
+                    code = "CANCELLED"
+                    break
+                if now >= deadline:
+                    code = "DEADLINE"
+                    break
+                try:
+                    sampled = len(os.listdir(f"/proc/{proc.pid}/task"))
+                    sampled_threads = max(sampled_threads, sampled)
+                    if record["bound_sha256"]:
+                        sampled_after_bind = max(sampled_after_bind, sampled)
+                except FileNotFoundError:
+                    pass
+                # WNOWAIT keeps a finished leader's process ID reserved until group cleanup.
+                if not selector.get_map():
+                    if os.waitid(os.P_PID, proc.pid, os.WEXITED | os.WNOWAIT | os.WNOHANG) is not None:
+                        break
+                    time.sleep(0.001)
+                    continue
+                for key, _ in selector.select(min((deadline - now) / 1e9, 0.01)):
+                    name = key.data
+                    chunk = os.read(key.fd, min(16384, caps[name] - pipes[name] + 1))
+                    if not chunk:
+                        selector.unregister(key.fd)
+                        continue
+                    pipes[name] += len(chunk)
+                    if pipes[name] > caps[name]:
+                        code = "OUTPUT_LIMIT" if name == "stdout" else "DIAGNOSTIC_LIMIT"
+                        break
+                    if name == "stderr":
+                        continue
+                    fragments.extend(chunk)
+                    while b"\n" in fragments and not code:
+                        end = fragments.index(10)
+                        frame = decode(bytes(fragments[:end]))
+                        del fragments[:end+1]
+                        count += 1
+                        if count == 1:
+                            check_ready(frame, role, caps)
+                            record["ready"] = frame
+                            ready_at = time.monotonic_ns()
+                            if ready_at >= deadline:
+                                code = "DEADLINE"
+                                break
+                            need(proc.stdin.write(raw) == len(raw), "incomplete request transfer")
+                            proc.stdin.close()
+                        elif count == 2 and frame == {"frame": "BOUND", "request_sha256": binding}:
+                            record["bound_sha256"] = binding
+                            if role == "cancel":
+                                code = "CANCELLED"
+                        elif count == 2 and frame == {"frame": "REJECT", "request_sha256": binding, "code": EXPECTED.get(role)}:
+                            record["terminal"] = frame
+                        elif count == 3 and role == "cancel_evolution" and frame == {"frame": "RHS", "observation": [0.0, 1.0, -1.0]}:
+                            record["rhs_observation"] = frame["observation"]
+                            code = "CANCELLED"
+                        elif count == 3 and record["bound_sha256"] == binding and frame.get("frame") == "RESULT":
+                            record["terminal"] = frame
+                        else:
+                            raise ValueError("UNEXPECTED_FRAME")
+    except (TypeError, KeyError, ValueError, OSError, RecursionError):
+        code = "PROTOCOL_ERROR"
+    finally:
+        cleanup = time.monotonic_ns()
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        _, status, usage = os.wait4(proc.pid, 0)
+        proc.returncode = os.waitstatus_to_exitcode(status)
+        for pipe in (proc.stdin, proc.stdout, proc.stderr):
+            pipe.close()
+        try:
+            os.killpg(proc.pid, 0)
+        except ProcessLookupError:
+            gone = True
+        else:
+            gone = False
+        end = time.monotonic_ns()
+    if code is None:
+        if proc.returncode != 0:
+            code = "CPU_LIMIT" if role == "cpu" and proc.returncode == -signal.SIGKILL else "CHILD_EXIT"
+        elif fragments or pipes["stderr"] or record["terminal"] is None:
+            code = "PROTOCOL_ERROR"
+        else:
+            code = record["terminal"].get("code", "OK")
+    record.update(code=code, usage={"exit": proc.returncode, "wall_ns": end - started,
+                  "launch_to_checked_ready_ns": ready_at - started if ready_at else None,
+                  "exchange_ns": cleanup - ready_at if ready_at else None, "cleanup_ns": end - cleanup,
+                  "peak_rss_bytes": usage.ru_maxrss * 1024, "cpu_user_s": usage.ru_utime,
+                  "cpu_system_s": usage.ru_stime, "stdout_bytes": pipes["stdout"], "stderr_bytes": pipes["stderr"],
+                  "sampled_peak_threads": sampled_threads, "sampled_after_bind_peak_threads": sampled_after_bind,
+                  "process_group_absent": gone, "pipes_closed": all(p.closed for p in (proc.stdin, proc.stdout, proc.stderr))})
+    return record
+
+
+def check_case(row, role, result=None):
+    """Recompute request/response digests, readbacks, resource and expected failure invariants."""
+    caps = ceilings(role)
+    need(row["operation"] == role and canonical(row["limits"]) == canonical(caps), "policy")
+    binding = digest(request(role))
+    need(row["request_sha256"] == binding and row["code"] == EXPECTED.get(role, "OK"), "operation outcome")
+    check_ready(row["ready"], role, caps)
+    u = row["usage"]
+    need(u["process_group_absent"] is True and u["pipes_closed"] is True and
+         u["sampled_peak_threads"] == 1 and u["sampled_after_bind_peak_threads"] in (0, 1), "process control")
+    need(isinstance(u["wall_ns"], int) and u["wall_ns"] > 0 and
+         0 < u["launch_to_checked_ready_ns"] <= u["wall_ns"] and u["cleanup_ns"] >= 0 and
+         u["exchange_ns"] >= 0 and u["launch_to_checked_ready_ns"] + u["exchange_ns"] + u["cleanup_ns"] == u["wall_ns"]
+         and 0 < u["peak_rss_bytes"] <= MEMORY and u["cpu_user_s"] >= 0 and u["cpu_system_s"] >= 0,
+         "resource measurements")
+    need(0 < u["stdout_bytes"] <= caps["stdout"]+1 and 0 <= u["stderr_bytes"] <= caps["stderr"]+1, "channel count")
+    rejected = role in ("malformed", "unsupported", "oversized")
+    need(row["rhs_observation"] == ([0.0, 1.0, -1.0] if role == "cancel_evolution" else None), "numerical cancellation acknowledgement")
+    need(row["bound_sha256"] == (None if rejected else binding), "worker input binding")
+    frame = row["terminal"]
+    if role in ("cpu", "stdout", "stderr", "wait", "cancel", "cancel_evolution"):
+        need(frame is None and u["exit"] == -signal.SIGKILL, "negative lifecycle")
+        if role == "wait":
+            need(u["wall_ns"] >= caps["wall_ms"]*1_000_000, "premature deadline")
+        if role == "cpu":
+            need(u["cpu_user_s"] + u["cpu_system_s"] >= 0.9 * caps["cpu"], "CPU limit evidence")
+        if role == "stdout":
+            need(u["stdout_bytes"] == caps["stdout"]+1, "stdout ceiling evidence")
+        if role == "stderr":
+            need(u["stderr_bytes"] == caps["stderr"]+1, "stderr ceiling evidence")
+        return
+    need(u["exit"] == 0 and u["stderr_bytes"] == 0 and u["wall_ns"] - u["cleanup_ns"] < caps["wall_ms"]*1_000_000,
+         "completed within deadline")
+    if rejected:
+        need(frame == {"frame": "REJECT", "code": EXPECTED[role], "request_sha256": binding}, "worker rejection")
+        return
+    if role in TARGETS:
+        need("result" not in frame and type(result) is dict and result.get("status") == "PASS", "scientific fixture outcome")
+    else:
+        result = frame["result"]
+        expected = {"file": {"bytes": FILE, "overflow_errno": errno.EFBIG, "observed_file_size": FILE},
+                    "memory": {"allocation": "MEMORY_LIMIT"}, "traits": {"fixture": "COMPLETE"}}
+        need(result == expected[role], "probe evidence")
+    raw = canonical(result)
+    need(frame["frame"] == "RESULT" and frame["request_sha256"] == binding and
+         frame["result_sha256"] == digest(raw) and frame["result_bytes"] == len(raw)
+         and 0 <= frame["compute_verify_ns"] <= u["exchange_ns"] and
+         0 < frame["serialize_digest_ns"] <= u["exchange_ns"] and
+         frame["linux_threads"] == 1 and
+         canonical(frame["blas_threads"]) == canonical(row["ready"]["blas_threads"]), "terminal binding or measurements")
+
+
+def verify(report, revision=None):
+    """Offline envelope checks. Direct process observation and mathematics have separate evidence."""
+    op = report["operation"]
+    need(op in OPERATIONS and report["schema"] == ENVELOPE and report["admission"] == "HOLD"
+         and report["status"] == "PASS" and report["execution_authenticity"] == "UNKNOWN", "envelope")
+    identity = report["source"]
+    sha = identity["revision"]
+    need(type(sha) is str and re.fullmatch("[a-f0-9]{40}", sha) and
+         git("rev-parse", sha+"^{tree}") == identity["tree"], "producer tree")
+    if revision is not None:
+        need(revision == sha and identity["clean"] is True and source_matches(sha, identity["sha256"]),
+             "producer revision/clean source closure")
+    if op == "controls":
+        need(report["process"] is None and report["result"]["status"] == "PASS" and
+             len(report["result"]["cases"]) == len(SEQUENCE), "control suite")
+        for row, role in zip(report["result"]["cases"], SEQUENCE, strict=True):
+            check_case(row, role)
+    else:
+        check_case(report["process"], op, report["result"])
+    need(report["result_sha256"] == digest(canonical(report["result"])), "outer result binding")
+
+
+def run(python, operation, cancel=None):
+    if (operation not in OPERATIONS or sys.platform != "linux" or platform.machine() != "x86_64"
+            or platform.python_version() != "3.14.10" or sysconfig.get_config_var("Py_GIL_DISABLED")):
+        raise ValueError("UNSUPPORTED_PROFILE")
+    # Resolve relative paths without following the venv's interpreter symlink.
+    python = str(Path(python).absolute())
+    identity = source()
+    rows = []
+    for role in (SEQUENCE if operation == "controls" else [operation]):
+        with tempfile.TemporaryDirectory(prefix="asc-native-") as work:
+            (Path(work)/"read-canary").write_bytes(b"ASC PUBLIC SYNTHETIC\n")
+            rows.append(_supervise(python, role, request(role), ceilings(role), work, cancel))
+        if cancel is not None and cancel.is_set():
+            break
+    if operation == "controls":
+        result, proc = {"status": "PASS", "cases": rows}, None
+    else:
+        proc = rows[0]
+        result = (proc["terminal"] or {}).pop("result", None)
+    report = {"schema": ENVELOPE, "status": "PASS", "operation": operation, "source": identity, "platform": host(),
+              "admission": "HOLD", "execution_authenticity": "UNKNOWN", "process": proc, "result": result,
+              "result_sha256": digest(canonical(result))}
+    try:
+        verify(report)
+    except (ValueError, TypeError, KeyError) as exc:
+        report.update(status="FAIL", failure=str(exc)[:96])
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--verify", type=Path)
+    parser.add_argument("--revision")
+    parser.add_argument("--python", type=Path)
+    parser.add_argument("--operation", choices=OPERATIONS)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.verify:
+            need(not (args.output or args.python or args.operation), "incompatible arguments")
+            with args.verify.open("rb") as stream:
+                data = stream.read(3*OUTPUT + 1)
+            need(len(data) <= 3*OUTPUT, "envelope size")
+            verify(decode(data), args.revision)
+            print('{"status":"VERIFIED","execution_authenticity":"UNKNOWN"}')
+            return 0
+        need(args.output and args.python and args.operation and not args.revision, "measurement requires python, operation and output")
+        need(not args.output.exists(), "evidence destination already exists")
+        report = run(args.python, args.operation)
+        with args.output.open("xb") as out:
+            out.write(canonical(report) + b"\n")
+        print(canonical({"status": report["status"], "operation": args.operation, "revision": report["source"]["revision"]}).decode())
+        return 0 if report["status"] == "PASS" else 1
+    except (ValueError, TypeError, KeyError, OSError, subprocess.SubprocessError) as exc:
+        print(str(exc)[:150], file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

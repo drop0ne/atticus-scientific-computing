@@ -65,7 +65,8 @@ def run():
                       "index_widths_bytes": [operator.indptr.itemsize, operator.indices.itemsize],
                       "build_ns": {"csr": csr_build, "dense_from_csr": dense_build}})
     return {"schema": "ASC-SPARSE-STENCIL-1", "status": "PASS", "numpy": np.__version__, "scipy": scipy.__version__,
-            "scope": "FIXED_DIMENSIONLESS_OPERATOR", "physical": "NOT_APPLICABLE", "cases": cases}
+            "scope": "FIXED_DIMENSIONLESS_OPERATOR", "physical": "NOT_APPLICABLE",
+            "empirical": "NOT_APPLICABLE", "cases": cases}
 
 
 if __name__ == "__main__":
