@@ -22,7 +22,7 @@ R35_OPERATIONS = ("controls", "dense", "evolution", "sparse", "heat")
 R35_FILES = ("preparation.json", *(op + ".json" for op in R35_OPERATIONS), "startup.json")
 R36_OPERATIONS = (*R35_OPERATIONS, "asymmetric", "spatial_controls", *PLATE_OPERATIONS)
 R36_FILES = ("preparation.json", *(op + ".json" for op in R36_OPERATIONS), "startup.json")
-OPERATIONS = (*R36_OPERATIONS, *INTERFACE_OPERATIONS, "interface_controls", "statistics")
+OPERATIONS = (*R36_OPERATIONS, *INTERFACE_OPERATIONS, "interface_controls", "thermal_poisson", "statistics")
 FILES = ("preparation.json", *(op + ".json" for op in OPERATIONS), "synthetic_measurement.json", "readiness.json", "startup.json")
 MAX_CAPTURE_BYTES = 2 * 1024 * 1024
 
@@ -69,6 +69,10 @@ def verify_operation(directory, op, revision):
     if op in INTERFACE_OPERATIONS:
         from tools.verify_thermal_interface import verify as verify_interface
         verify_interface(receipt["result"], op)
+        return
+    if op == "thermal_poisson":
+        from tools.verify_thermal_poisson import verify as verify_poisson
+        verify_poisson(receipt["result"])
         return
     if op == "statistics":
         from tools.verify_statistical_foundations import verify as verify_statistics
@@ -140,10 +144,11 @@ def run(directory, python, prep):
     run_tool("prepare_numerical_evolution.py", "--verify", directory / "preparation.json", "--revision", revision,
              "--check-environment", python)
     for op in OPERATIONS:
+        if op == "thermal_poisson":
+            verify_spatial_studies(directory)
         path = directory / (op + ".json")
         run_tool("run_native_science.py", "--python", python, "--operation", op, "--output", path)
         verify_operation(directory, op, revision)
-    verify_spatial_studies(directory)
     run_tool("synthetic_measurement_trial.py", "run", "--statistics", directory / "statistics.json",
              "--revision", revision, "--output", directory / "synthetic_measurement.json")
     run_tool("measure_exact_readiness.py", "--output", directory / "readiness.json")

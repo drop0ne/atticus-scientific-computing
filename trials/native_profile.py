@@ -26,8 +26,8 @@ TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution",
            "heat": "trials.heat_rod", "asymmetric": "trials.asymmetric_rod",
            **dict.fromkeys(PLATE_OPERATIONS, "trials.heat_plate"),
            **dict.fromkeys(INTERFACE_OPERATIONS, "trials.thermal_interface"),
-           "statistics": "trials.statistical_foundations"}
-SPARSE_SOLVES = {"heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS, *INTERFACE_OPERATIONS, "cancel_interface"}
+           "statistics": "trials.statistical_foundations", "thermal_poisson": "trials.thermal_poisson"}
+SPARSE_SOLVES = {"thermal_poisson", "heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS, *INTERFACE_OPERATIONS, "cancel_interface"}
 SCIPY_ROLES = {"evolution", "sparse", "cancel_evolution", *SPARSE_SOLVES}
 PROBES = ("traits", "memory", "cpu", "file", "stdout", "stderr", "wait", "cancel", "malformed", "unsupported", "oversized", "cancel_evolution")
 MEMORY = 512 * 1024 * 1024

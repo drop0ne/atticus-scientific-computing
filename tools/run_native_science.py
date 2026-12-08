@@ -93,6 +93,9 @@ def input_paths(operation, schema):
     if operation in (*INTERFACE_OPERATIONS, "interface_controls"):
         paths += ("trials/thermal_interface.py", "trials/thermal_interface_v1.json", "asc/spatial_mesh.py",
                   "tools/verify_thermal_interface.py")
+    if operation == "thermal_poisson":
+        paths += ("asc/thermal_descriptor.py", "asc/spatial_mesh.py", "trials/thermal_interface.py",
+                  "trials/thermal_poisson.py", "trials/thermal_poisson_v1.json", "tools/verify_thermal_poisson.py")
     if operation == "statistics":
         paths += ("trials/statistical_foundations.py", "trials/statistical_foundations_v1.json",
                   "tools/verify_statistical_foundations.py", "asc/statistical_arrays.py", "asc/uncertainty.py",
