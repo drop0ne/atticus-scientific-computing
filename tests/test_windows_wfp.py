@@ -159,3 +159,22 @@ class WfpTests(TestCase):
                     self.assertEqual((row[key]["status"], row[key]["matched_filter_id"]), ("UNAVAILABLE", None))
             reader.assert_not_called()
             query.assert_not_called()
+
+    def test_dedicated_control_waits_for_ingestion_without_extending_its_match_window(self):
+        args = (r"C:\Temp\asc-cpython-123\python.exe", 9960, 6, 59926, 59924, 120000, 150000, 75450)
+        image = r"\Device\HarddiskVolume4\temp\asc-cpython-123\python.exe"
+        for final, expected in ((True, "MATCHED"), (False, "NOT_OBSERVED")):
+            with (self.subTest(expected=expected), patch.object(wfp.sys, "platform", "win32"),
+                  patch.object(wfp.time, "sleep") as sleep, patch.object(wfp, "_read", return_value=None) as native,
+                  patch.object(audit, "_device_image", return_value=image) as get_image,
+                  patch.object(audit, "_query", wraps=audit._query) as selector,
+                  patch.object(audit, "_has_match", side_effect=[False] * 4 + [final]) as query):
+                row = wfp.observe_calibration_drop(*args, wait_for_audit=True)
+            self.assertEqual(row["security_5157"]["status"], expected)
+            self.assertEqual(row["security_5157"]["matched_filter_id"], 75450 if final else None)
+            self.assertEqual(row["security_query_attempts"], 5)
+            self.assertEqual(native.call_count, 2)
+            get_image.assert_called_once()
+            selector.assert_called_once_with(9960, 59924, image, 120000, 150000, 59926, protocol=6, filter_id=75450)
+            self.assertEqual(len({call.args[0] for call in query.call_args_list}), 1)
+            self.assertEqual([call.args[0] for call in sleep.call_args_list], [0.35, 0.85, 1.8, 3.0])

@@ -408,7 +408,8 @@ def _filter_observations(row, controls, executable):
         telemetry = None
         if (attempted and positive is True and received is False and type(source) is int
                 and 0 < source <= 65535 and obs["loopback_policy"]["status"] == "NOT_EXEMPT"):
-            telemetry = observe_calibration_drop(executable, pid, protocol, source, destination, begin, end, filter_id)
+            telemetry = observe_calibration_drop(executable, pid, protocol, source, destination, begin, end, filter_id,
+                                                 wait_for_audit=True)
         flows[label] = {"query": query, "telemetry": telemetry}
 
 
