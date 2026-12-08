@@ -14,7 +14,7 @@ The discrete face gradients use adjacent interior and prescribed endpoint temper
 
 Registration commit `58e0f453b9582995b20c31a1d5c665baa4d56f41` fixes all methods, thresholds and five observation times (0, 250, 500, 750 and 1,000 s). Spatial refinement uses 7, 15 and 31 interior nodes with 512 timesteps. Temporal refinement holds 31 interior nodes and uses 32, 64 and 128 timesteps. The first comparison uses continuum fields, the second uses exact continuous-time evolution of the space-discretized modes. For each mode the semi-discrete rate μₘ is 4α sin²(mπ/[2(n+1)])/h². The time-stepped mode independently has multiplier gₘ = (1−μₘΔt/2)/(1+μₘΔt/2).
 
-The standard-library verifier reconstructs analytical references at each reported node, time and resolution. It independently predicts single-face discrete powers using sin(mπ/[n+1])/h and integrates each modal power sequence with the finite geometric sum Δt(1+gₘ)(1−gₘˢ)/(2(1−gₘ)) over s steps. The steady contribution integrates separately with its own sign. It checks per-face cumulants against these values, recomputes stored energy from the emitted absolute temperatures, and checks every interval. On the finest spatial grid an additional tolerance applies to the continuum fluxes and their continuum time integrals. The fixed case uses binary64 NumPy/SciPy arithmetic and independent binary64 scalar math for replay. These differ by bounded roundoff. All tolerances are fixed in the fixture.
+The standard-library verifier reconstructs analytical references at each reported node, time and resolution. It independently predicts single-face discrete powers using sin(mπ/[n+1])/h and integrates each modal power sequence with the finite geometric sum Δt(1+gₘ)(1−gₘˢ)/(2(1−gₘ)) over s steps. The steady contribution integrates separately with its own sign. It checks each face's cumulative heat against these values, recomputes stored energy from the emitted absolute temperatures, and checks every interval. On the finest spatial grid an additional tolerance applies to the continuum fluxes and their continuum time integrals. The fixed case uses binary64 NumPy/SciPy arithmetic and independent binary64 scalar math for replay. These differ by bounded roundoff. All tolerances are fixed in the fixture.
 
 ## Function reference
 
@@ -27,3 +27,15 @@ The standard-library verifier reconstructs analytical references at each reporte
 | `tools.verify_asymmetric_rod.verify` | Takes the unwrapped fixed result and returns per-case maximum errors, signed endpoint diagnostics and refinement orders. | Standard-library offline replay consumes all 790 field values, typed quantities and individual face histories. Rejects incorrect geometry, boundary identity, lift, modal fields, swapped histories, signs and balanced compensating corruption. A successful replay establishes the mathematical checks on those bytes. Experimental validation remains open. |
 
 For a live run, use the pinned developer environment and the native `asymmetric` and `spatial_controls` operations. For field-only replay, extract the envelope's `result` to a fresh JSON file and run `python -I -B tools/verify_asymmetric_rod.py result.json`. Use the cycle manifest and immutable producer checkout for source, process and byte-level verification.
+
+
+## Observed fixed-profile result
+
+At producer `448306e8a7f7b1098fa3f2ce38358f6e6cbb2556` on Debian 13.7 userland, the fixed worker returned 24,793 result bytes and used 25,734 bytes of its aggregate stdout allowance. All 790 field samples passed. Spatial halving orders were 1.94850 and 2.00432, and temporal orders were 2.00162 and 2.00040. Across all six cases the maximum interval imbalance was 7.03 × 10⁻¹⁰ J or less.
+
+| Finest spatial grid, 31 interior nodes | Computed | Independent continuum reference |
+| --- | ---: | ---: |
+| Left outward power at 1,000 s (W) | +26.94342 | +26.95145 |
+| Right outward power at 1,000 s (W) | −3.54457 | −3.53352 |
+
+The largest absolute temperature error on this grid over all five times was 0.0036393 K. Across those observations and both faces, the maximum continuum boundary-power error was 0.13104 W and the maximum continuum integrated-heat error was 36.250 J. The independent fully discrete face integrals matched that grid's original records within 6 × 10⁻¹¹ J.
