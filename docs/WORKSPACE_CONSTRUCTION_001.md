@@ -68,3 +68,7 @@ Run new targeted tests and document all required control/capability checks. Merg
 Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.
 
 The definition of done is actual verified computation and evidence for the supported scope, not a document asserting readiness. If any prerequisite cannot be met, checkpoint the real partial result, state HOLD and next verification. Do not invent a successful run, external proof, scientific certification or package release.
+
+## Windows continuation
+
+[Windows control construction](WINDOWS_WORKER_CONSTRUCTION.md) extends C001-C. Run fixed native control probes under the pinned Windows runtime. The versioned developer acceptance record requires Windows arithmetic refusal.

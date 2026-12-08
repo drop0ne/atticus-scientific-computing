@@ -197,6 +197,12 @@ class FoundationTests(unittest.TestCase):
         self.mutate("development.json",
                     lambda d: d.update(developer_arithmetic_status="PUBLIC_DISPATCH"))
 
+    def test_windows_job_trial_cannot_enable_arithmetic(self):
+        for change in ({"arithmetic_worker": "AVAILABLE"}, {"untrusted_execution": True},
+                       {"production_enabled": True}):
+            self.mutate("workspace_construction.json",
+                        lambda d: d["windows_job_trial"].update(change))
+
     def test_workspace_packet_requires_all_phases(self):
         self.mutate("workspace_construction.json", lambda d: d["phases"].pop())
 

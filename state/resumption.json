@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261207-R17",
+  "checkpoint_id": "ASC-CP-20261207-R18",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,8 +57,8 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R16.json",
-    "sha256": "f92c936137dac906fc52ab6dc32a03ef602b91650e6f50e86e14201527126424"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R17.json",
+    "sha256": "683b5e66479964ac9e296e2e7fef218c0fda278490cdb5e57d1df621d14fda2b"
   },
   "bootstrap": [
     "README.md",
@@ -135,7 +135,7 @@
       "id": "ASC-WP-006A",
       "task": "ASC-DEV-006",
       "status": "READY",
-      "title": "Implement versioned execution contract and non-executing registry",
+      "title": "Verify platform-specific worker controls and scoped execution",
       "depends_on": [],
       "read": [
         "docs/BACKEND_CONTRACT.md",
@@ -152,7 +152,8 @@
         "docs/DEVELOPER_ARITHMETIC.md",
         "docs/DEVELOPER_WORKER.md",
         "state/developer_acceptance.json",
-        "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md"
+        "docs/CONSTRUCTION_DEPENDENCY_REVIEW.md",
+        "docs/WINDOWS_WORKER_CONSTRUCTION.md"
       ],
       "deliverables": [
         "Define capability descriptors, strict request/result validation and typed exact integers/rationals; reject ambiguous serialization, malformed inputs, unknown revisions and extra fields.",
@@ -164,9 +165,9 @@
         "Both foundation and symbolic trial CI pass; update docs and state."
       ],
       "effort": "WORKSPACE_RECOMMENDED_FOR_ENFORCEMENT",
-      "progress": "C001-A/B merged and independently checked. C001-C/D deliver a Linux x86-64 developer worker with measured OS controls, per-run integer verification, receipts and explicit Windows refusal. Public execution remains held.",
+      "progress": "R17 verified the Linux worker. The fixed Windows Job Object trial measures native controls. Consult its exact-revision CI receipt for each observed outcome.",
       "remaining": [
-        "Review the latest exact-revision CI and Drive receipts. Continue ASC-WP-006A with a separately verified Windows worker if Windows isolation is needed. Reopen production acceptance only with evidence for its intended input and capability scope.",
+        "Read the Windows Job Object trial receipt for the current revision. Verify file and network confinement independently. Verify all controls together on the fixed arithmetic path before enabling a Windows worker.",
         "Resolve production dependencies and scientific capability acceptance explicitly; no silent state promotion."
       ]
     },
@@ -317,13 +318,13 @@
     }
   ],
   "verified_continuation": {
-    "main": "e935e9348979564114496aadbfec6a27334e6270",
-    "pr": 17,
+    "main": "25753f61b8390323f119e5c346754c55c1ceec53",
+    "pr": 18,
     "ci_runs": [
-      47964212812,
-      47964212680,
-      47964366705,
-      47964366708
+      47965064588,
+      47965064534,
+      47965221210,
+      47965221116
     ],
     "status": "MERGED_VERIFIED"
   },

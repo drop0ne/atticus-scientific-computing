@@ -26,3 +26,7 @@ From the repository root, run `python tools/run_arithmetic_examples.py` and `pyt
 ## Measured Linux worker
 
 Run `python tools/run_worker_examples.py` under the pinned interpreter. Compare request digests and exact values with the [recorded Linux sample](../evidence/construction_001/linux_worker_examples.json). Timings, RSS, kernel and binary identities depend on the host. The [worker documentation](DEVELOPER_WORKER.md) defines each control and measurement. Foundation CI prints a fresh receipt for its exact revision on both platforms. Windows records denial. Read both workflow matrices and the current public checkpoint before attributing a result to a particular commit.
+
+## Windows Job Object trial
+
+Run `python tools/run_windows_job_trial.py` from the repository root. Retrieve the receipt for the tested revision from the Windows foundation job log. [Trial scope and interpretation](WINDOWS_WORKER_CONSTRUCTION.md).
