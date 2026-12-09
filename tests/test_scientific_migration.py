@@ -53,6 +53,16 @@ class ScientificMigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "asc/spatial_mesh.py"):
             check_imports({role: set(paths) - {"asc/spatial_mesh.py"}})
 
+    def test_latest_checkpoint_rejects_changed_runtime_or_scientific_provenance(self):
+        construction = state.load("workspace_construction.json")
+        development = state.load("development.json")
+        stage = state.load("scientific_roadmap.json")["stages"][4]
+        for name in ("registration", "evidence", "source_binding", "verification"):
+            changed = copy.deepcopy(construction)
+            changed["unequal_diffusivity_student_t"][name]["sha256"] = "0" * 64
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "immutable evidence"):
+                state.validate_unequal_checkpoint(ROOT, development, changed, stage)
+
     def test_frozen_history_is_independent_of_current_route(self):
         construction = state.load("workspace_construction.json")
         development = state.load("development.json")

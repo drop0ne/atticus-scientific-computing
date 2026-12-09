@@ -1,5 +1,11 @@
 # Developer log
 
+## December 8, 2026 — R39 local scientific qualification
+
+The immutable registration `6ce8d915147114e2ae5ccf16cea72f370aa80932` fixed two fixtures and five verifier inputs. The local cycle archived 62 original captures and their manifest at producer `05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3`. The separate SDK verifier checked all 21 installed revision contracts. Hosted events and publication readback each require their own revision-bound receipt. [Thermal benchmark](../docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](../docs/STUDENT_T_COPULA.md) · [Local verification](../evidence/r39_verification/local.json) · [Original captures](../evidence/unequal_diffusivity_student_t_001/manifest.json)
+
+On the finest spatial mesh the continuum temperature error was 0.0391823 K. The spatial and temporal refinement orders were 1.7005, 1.9318 and 2.0010, 2.0002, respectively. At zero latent scatter, the registered same-tail count was 92 against a minimum of 71. Independent recovery and offline replay checked 182 original hosted files from R35 through R38. The original R37 synthetic scoring and four-tick simulation continue to use their historical receipts. Independent Debian boot, the Windows routed-peer lab, FEM, empirical validation, dependency admission, general native dispatch, untrusted execution, production and formal release retain their existing holds.
+
 ## P05 registration and construction branch
 
 Preregistration commit `6ce8d915147114e2ae5ccf16cea72f370aa80932` records the seven original P05 files. All 71 existing live source pins matched R38. Fresh replay at the eight original hosted producer revisions verified 182 R35–R38 captures. Each successor trial requires clean producer binding, native execution, local and hosted replay, and public archive readback. The prior scientific checkpoint remains R38 at this construction step. [Registered acceptance matrix](../state/unequal_student_preregistration.json)

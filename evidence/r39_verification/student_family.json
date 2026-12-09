@@ -1,0 +1,179 @@
+{
+  "producer_revision": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+  "rows": 6912,
+  "shards": 18,
+  "envelopes_sha256": {
+    "tcopula_negative_0": "715ef1fdd76536b042ac480eddeec1d621c2c1b8e9c95253beb2b91240124cd3",
+    "tcopula_negative_1": "561cfd6acbae972df46e19316b9ab08bec4c87eb611b51c2a2da84b1ed02aad1",
+    "tcopula_negative_2": "c370385aa6f0921e597ef7e5161f45bc60dad5c7b9271b353fbcdf72da41c821",
+    "tcopula_negative_3": "4b98d1e69f9a2ad5d6b7e2b38a9ac69f9e55cd4020fc1e1d8f778f57c6bb8459",
+    "tcopula_negative_4": "d473d5d90906b9492a94309b6f0ab25518101274c27720ef8c5194ad61bd399b",
+    "tcopula_negative_5": "acab85fb3edefaac15e2c56d1b736d29fa8197abbb9df28db15944d3b3313f5b",
+    "tcopula_zero_0": "c423e0493781cfa5c16ef53a1b4abf1bcd0c9ad9804c16cc2c7dbd2d15578ca8",
+    "tcopula_zero_1": "9ea509739ba1c4a8838c66905db3b7b277566862315135bc22d31cf9dba6c58d",
+    "tcopula_zero_2": "336893d9d73c8f7547d2c51d85e756614153c15dc2db781a73ace4b0667cd873",
+    "tcopula_zero_3": "1843473234e5462fad74d6842d7d229268e882e4e22ed754bd5d34b1cb54be79",
+    "tcopula_zero_4": "d171265d467bc9803a2af9a4812bead70293a649c6ab81143232ea89a95238a1",
+    "tcopula_zero_5": "2c116c32c037f4411cc518d85ee07de5c26fd1956b356162d325faac643035a5",
+    "tcopula_positive_0": "a4750006a091c3a69aa7a5a205a9d872be48c341cc16ff1bf75aa2e0bf811751",
+    "tcopula_positive_1": "792626b0a25bac6940fb2838c6e8985848ab8d98c0899e0d386714fe30fe3f9a",
+    "tcopula_positive_2": "44b1960414327fdc3d7b81e45134fb4dbb737fd7a48e7f015ce46f324dfdfb65",
+    "tcopula_positive_3": "824071ceddac8579e6747aa24922cb60b3a148dcb42d2dbe5e013531d3ee6a32",
+    "tcopula_positive_4": "d47a7f3373554b6c9a27fe0ce872176ca0999ece935e41589bba24167840ff5c",
+    "tcopula_positive_5": "5a04a65d60715d728c58d78c27c8eb9d6df6abf1aec82d3cb11bce8ede404f94"
+  },
+  "checks": [
+    {
+      "rho": -0.75,
+      "test": "LL",
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "rho": -0.75,
+      "test": "LU",
+      "observed": 139,
+      "pass": true
+    },
+    {
+      "rho": -0.75,
+      "test": "UL",
+      "observed": 126,
+      "pass": true
+    },
+    {
+      "rho": -0.75,
+      "test": "UU",
+      "observed": 8,
+      "pass": true
+    },
+    {
+      "rho": -0.75,
+      "test": "disjoint_concordance",
+      "observed": 251,
+      "pass": true
+    },
+    {
+      "rho": -0.75,
+      "test": "quadrant",
+      "observed": 271,
+      "pass": true
+    },
+    {
+      "rho": -0.75,
+      "test": "DKW_X",
+      "observed": 0.012498169131103576,
+      "pass": true
+    },
+    {
+      "rho": -0.75,
+      "test": "DKW_Y",
+      "observed": 0.015447763400993353,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "LL",
+      "observed": 48,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "LU",
+      "observed": 61,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "UL",
+      "observed": 47,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "UU",
+      "observed": 44,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "disjoint_concordance",
+      "observed": 571,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "quadrant",
+      "observed": 592,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "DKW_X",
+      "observed": 0.021398242779738896,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "DKW_Y",
+      "observed": 0.018421325842354702,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "LL",
+      "observed": 143,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "LU",
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "UL",
+      "observed": 7,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "UU",
+      "observed": 153,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "disjoint_concordance",
+      "observed": 891,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "quadrant",
+      "observed": 873,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "DKW_X",
+      "observed": 0.013091639509448028,
+      "pass": true
+    },
+    {
+      "rho": 0.75,
+      "test": "DKW_Y",
+      "observed": 0.013451072262223751,
+      "pass": true
+    },
+    {
+      "rho": 0,
+      "test": "counterfactual",
+      "observed": 92,
+      "pass": true
+    }
+  ],
+  "maximum_transform_absolute_error": 8.881784197001252e-16,
+  "status": "PASS"
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "offline independent geometric-source and initial-field comparison",
+  "cases": {
+    "unequal_equal_control": {
+      "capture_sha256": "2ee885f40b1136291a23ec3795ec4c5fc2e8f52cb4cd47533401d3c91f9c81db",
+      "source_values": 128,
+      "initial_cells": 64,
+      "max_source_error_J": 1.7053025658242404e-13,
+      "max_initial_error_K": 5.684341886080802e-14,
+      "result_bytes": 13647
+    },
+    "unequal_space_1": {
+      "capture_sha256": "346429469af236e6305ab886f49854a4e013332f8436970d9e97a5bb03fdce0b",
+      "source_values": 32,
+      "initial_cells": 16,
+      "max_source_error_J": 6.821210263296962e-13,
+      "max_initial_error_K": 5.684341886080802e-14,
+      "result_bytes": 6618
+    },
+    "unequal_space_2": {
+      "capture_sha256": "0ff8d13863670445c6ad441ab94144093e1a592451e381d54b260fdff7242ddb",
+      "source_values": 128,
+      "initial_cells": 64,
+      "max_source_error_J": 2.2737367544323206e-13,
+      "max_initial_error_K": 5.684341886080802e-14,
+      "result_bytes": 13626
+    },
+    "unequal_space_3": {
+      "capture_sha256": "20835d22589f29b0d25644fdece9e92975d32e83f948a6537130b9751dfdf8e5",
+      "source_values": 512,
+      "initial_cells": 256,
+      "max_source_error_J": 5.684341886080802e-14,
+      "max_initial_error_K": 5.684341886080802e-14,
+      "result_bytes": 40156
+    },
+    "unequal_time_1": {
+      "capture_sha256": "702d27afd6905d850705243e90c72fa1135fbc71776b882640dc3c3721683856",
+      "source_values": 512,
+      "initial_cells": 256,
+      "max_source_error_J": 2.842170943040401e-14,
+      "max_initial_error_K": 5.684341886080802e-14,
+      "result_bytes": 40181
+    },
+    "unequal_time_2": {
+      "capture_sha256": "cedb0cd68b065887eded2d751afd679e676bb0a0c91f7c5f13ee07d6ee6826a9",
+      "source_values": 512,
+      "initial_cells": 256,
+      "max_source_error_J": 2.842170943040401e-14,
+      "max_initial_error_K": 5.684341886080802e-14,
+      "result_bytes": 40146
+    },
+    "unequal_time_3": {
+      "capture_sha256": "a1daf5bdd8163fdb93ebfe85cc4a93677cdea1e5a27dfd4afa248441a064b8bf",
+      "source_values": 512,
+      "initial_cells": 256,
+      "max_source_error_J": 4.263256414560601e-14,
+      "max_initial_error_K": 5.684341886080802e-14,
+      "result_bytes": 40139
+    }
+  },
+  "deposit_count": 2336,
+  "cell_count": 1168
+}

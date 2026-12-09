@@ -1,0 +1,48 @@
+{
+  "altered_captures_rejected": {
+    "deadline": "unequal step acknowledgement or cancellation deadline",
+    "first_step_initial_field": "thermal first-step temperature",
+    "leftover_process": "process control",
+    "open_pipes": "process control",
+    "premature": "unequal step acknowledgement or cancellation deadline",
+    "terminal": "negative lifecycle",
+    "wire_count": "unequal control channel bytes",
+    "wrong_exit": "negative lifecycle"
+  },
+  "cancel_observed_ns": 638092144,
+  "cancel_usage": {
+    "cleanup_ns": 2211644,
+    "cpu_system_s": 0.032334999999999996,
+    "cpu_user_s": 0.600752,
+    "exchange_ns": 6451407,
+    "exit": -9,
+    "launch_to_checked_ready_ns": 636350330,
+    "peak_rss_bytes": 82247680,
+    "pipes_closed": true,
+    "process_group_absent": true,
+    "sampled_after_bind_peak_threads": 1,
+    "sampled_peak_threads": 1,
+    "stderr_bytes": 0,
+    "stdout_bytes": 1521,
+    "wall_ns": 645013381
+  },
+  "completed_steps": 1,
+  "errors": {
+    "contact_power_left_to_right": 1.7763568394002505e-15,
+    "temperature": 5.684341886080802e-14
+  },
+  "frame_order": [
+    "READY",
+    "BOUND",
+    "UNEQUAL_STEP"
+  ],
+  "input_sha256": "666d845609dc50cde027a33b4b4c769f8a37e6a1fc9b8f252c1c1eb8d54bfa30",
+  "observations": {
+    "oriented_strip_powers": 4,
+    "temperatures": 16
+  },
+  "producer": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+  "recovery": "OK",
+  "status": "PASS",
+  "time_s": 0.78125
+}

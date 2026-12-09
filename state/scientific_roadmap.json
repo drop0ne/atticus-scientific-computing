@@ -144,7 +144,7 @@
     {
       "id": "ASC-SCI-S2",
       "title": "Spatial PDE and finite element modeling",
-      "status": "VERIFIED_FIXED_NONSEPARABLE_LAYERED_TRANSIENT",
+      "status": "VERIFIED_FIXED_UNEQUAL_DIFFUSIVITY_TRANSIENT",
       "depends_on": [
         "ASC-SCI-S1"
       ],
@@ -180,12 +180,17 @@
         {
           "checkpoint": "ASC-CP-20261208-R38",
           "link": "state/workspace_construction.json#nonseparable_copula"
+        },
+        {
+          "checkpoint": "ASC-CP-20261208-R39",
+          "link": "state/workspace_construction.json#unequal_diffusivity_student_t"
         }
       ],
-      "latest_evidence": "state/workspace_construction.json#nonseparable_copula",
-      "next_work": "Preregister a face-aligned two-material transient with unequal thermal diffusivities. Derive independent coupled interface and time-evolution references before implementing the fixed solve.",
-      "previous_evidence": "state/workspace_construction.json#interface_statistics",
-      "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1"
+      "latest_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
+      "next_work": "Return control to the operator after exact-revision hosted verification and published archive readback.",
+      "previous_evidence": "state/workspace_construction.json#nonseparable_copula",
+      "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1",
+      "unequal_diffusivity_fixture": "ASC-S2-UNEQUAL-DIFFUSIVITY-1"
     },
     {
       "id": "ASC-SCI-S3",

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "id": "ASC-DOC-20261208-004",
+  "id": "ASC-DOC-20261208-005",
   "status": "CURRENT_SOURCE_MAP",
   "authority": "NOT_INFERRED_FROM_RECORD",
-  "last_scientific_checkpoint": "ASC-CP-20261208-R38",
+  "last_scientific_checkpoint": "ASC-CP-20261208-R39",
   "reviewed_registration": {
     "pr": 39,
     "revision": "45809cc1dd17610186e671f4713f4b00e985b81e",
@@ -39,7 +39,9 @@
         "docs/THERMAL_INTERFACE_BENCHMARK.md",
         "docs/STATISTICAL_FOUNDATIONS.md",
         "docs/NONSEPARABLE_HEAT.md",
-        "docs/GAUSSIAN_COPULA.md"
+        "docs/GAUSSIAN_COPULA.md",
+        "docs/UNEQUAL_DIFFUSIVITY.md",
+        "docs/STUDENT_T_COPULA.md"
       ]
     },
     {
@@ -70,7 +72,8 @@
         "docs/SYMBOLIC_CALCULUS_TRIAL.md",
         "docs/STATISTICAL_FOUNDATIONS.md",
         "docs/SYNTHETIC_MEASUREMENT_TRIAL.md",
-        "docs/GAUSSIAN_COPULA.md"
+        "docs/GAUSSIAN_COPULA.md",
+        "docs/STUDENT_T_COPULA.md"
       ]
     },
     {
@@ -85,7 +88,8 @@
         "docs/DOLFINX_BACKEND_REVIEW.md",
         "docs/THERMAL_INTERFACE_BENCHMARK.md",
         "docs/THERMAL_POISSON.md",
-        "docs/NONSEPARABLE_HEAT.md"
+        "docs/NONSEPARABLE_HEAT.md",
+        "docs/UNEQUAL_DIFFUSIVITY.md"
       ]
     },
     {
@@ -101,7 +105,9 @@
         "docs/STATISTICAL_FOUNDATIONS.md",
         "docs/SYNTHETIC_MEASUREMENT_TRIAL.md",
         "docs/NONSEPARABLE_HEAT.md",
-        "docs/GAUSSIAN_COPULA.md"
+        "docs/GAUSSIAN_COPULA.md",
+        "docs/UNEQUAL_DIFFUSIVITY.md",
+        "docs/STUDENT_T_COPULA.md"
       ]
     },
     {
@@ -176,7 +182,10 @@
         "docs/SYNTHETIC_MEASUREMENT_TRIAL.md",
         "docs/LINUX_DEVELOPER_PACKAGE.md",
         "docs/NONSEPARABLE_HEAT.md",
-        "docs/GAUSSIAN_COPULA.md"
+        "docs/GAUSSIAN_COPULA.md",
+        "docs/UNEQUAL_STUDENT_PREREGISTRATION.md",
+        "docs/UNEQUAL_DIFFUSIVITY.md",
+        "docs/STUDENT_T_COPULA.md"
       ]
     },
     {
@@ -243,5 +252,5 @@
   ],
   "archive_policy": "PRESERVE_HISTORICAL_SNAPSHOTS; REVISION_BOUND_CURRENT_COMPANION_AND_SOURCE_INDEX; NO_UNSUPPORTED_MIRROR_OR_SYNC_CLAIM",
   "production_enabled": false,
-  "previous_index_revision": "1e9254bc742764a75a9e5d6b942a87bd65aa891a"
+  "previous_index_revision": "1997d33963bc43ae645d4baa6b59478bb09f51d2"
 }

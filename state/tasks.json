@@ -26,7 +26,7 @@
       "id": "ASC-DEV-005",
       "title": "Scientific verification contracts and reference datasets",
       "status": "PARTIAL",
-      "progress": "Six fixed nonseparable two-material heat histories with tangentially varying contact flux, three-level spatial/temporal refinement, and per-cell and material heat balances."
+      "progress": "Seven fixed thermal histories verified unequal material diffusivities, convergence and the equal-diffusivity control. A separate worker completed its first step before cancellation."
     },
     {
       "id": "ASC-DEV-006",
@@ -38,7 +38,7 @@
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "R38 archives the fixed Linux cycle and retains R37 public predecessor hashes and original downstream acceptance. Verify the current revision, required hosted jobs and public archive readback separately."
+      "progress": "The R39 local verifier checked the complete 63-file cycle and separate original SDK qualification. Independently verify both hosted events and publication readback at their own revisions."
     },
     {
       "id": "ASC-DEV-008",
@@ -68,7 +68,7 @@
       "id": "ASC-DEV-011",
       "title": "Probability, statistical and stochastic mathematical foundations",
       "status": "PARTIAL",
-      "progress": "Three fixed Gaussian copulas with negative, zero and positive latent correlation; 512 actual sample pairs per case, independently replayed joint/rank dependence, marginal checks and stream restart."
+      "progress": "The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed."
     },
     {
       "id": "ASC-DEV-012",

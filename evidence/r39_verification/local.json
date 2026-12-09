@@ -1,0 +1,736 @@
+{
+  "schema": "ASC-R39-LOCAL-VERIFICATION-1",
+  "status": "PASS_LOCAL",
+  "revision": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+  "tree": "226a0a55259e26a58c2f137e8d09be305213736a",
+  "registration": "6ce8d915147114e2ae5ccf16cea72f370aa80932",
+  "thermal": {
+    "cases": {
+      "unequal_equal_control": {
+        "cell_balance_J": 1.1254996934439987e-10,
+        "continuum_K": 0.148933579860568,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "fully_discrete_comparisons": 575,
+        "material_balance_J": 4.2518877307884395e-11,
+        "operation": "unequal_equal_control",
+        "r38_comparisons": 575,
+        "result_bytes": 13647,
+        "semidiscrete_K": 8.366725410269282e-07,
+        "status": "PASS",
+        "total_balance_J": 4.638422979041934e-11
+      },
+      "unequal_space_1": {
+        "cell_balance_J": 3.992681740783155e-10,
+        "continuum_K": 0.48589840178277655,
+        "fully_discrete_K": 1.1368683772161603e-13,
+        "fully_discrete_comparisons": 195,
+        "material_balance_J": 4.3291947804391384e-10,
+        "operation": "unequal_space_1",
+        "result_bytes": 6618,
+        "semidiscrete_K": 5.31493299149588e-07,
+        "status": "PASS",
+        "total_balance_J": 4.0188297134591267e-10,
+        "traces": {
+          "integrated_strip_fraction": 0.026766855030728336,
+          "linear_normalized_gradient": 3.567592172631471,
+          "linear_trace_K": 2.563238789735692,
+          "midpoint_fraction": 0.02409269596546765,
+          "quadratic": "NOT_APPLICABLE",
+          "strip_fraction": 0.034439449468375044
+        }
+      },
+      "unequal_space_2": {
+        "cell_balance_J": 1.2249756764504127e-10,
+        "continuum_K": 0.14949577250553148,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "fully_discrete_comparisons": 575,
+        "material_balance_J": 1.6893864085432142e-10,
+        "operation": "unequal_space_2",
+        "result_bytes": 13626,
+        "semidiscrete_K": 8.361370760212594e-07,
+        "status": "PASS",
+        "total_balance_J": 2.0054358174093068e-10,
+        "traces": {
+          "integrated_strip_fraction": 0.009282354648246676,
+          "linear_normalized_gradient": 2.5866162812581144,
+          "linear_trace_K": 1.0443569804659774,
+          "midpoint_fraction": 0.008608986680098485,
+          "quadratic": {
+            "jump_K": 0.22868481639471838,
+            "normalized_gradient": 1.5265597299976454,
+            "trace_K": 0.7350155824427134
+          },
+          "strip_fraction": 0.010745488514013454
+        }
+      },
+      "unequal_space_3": {
+        "cell_balance_J": 1.169553343061125e-10,
+        "continuum_K": 0.039182301252537854,
+        "fully_discrete_K": 1.1368683772161603e-13,
+        "fully_discrete_comparisons": 2007,
+        "material_balance_J": 9.174527804134414e-11,
+        "negative_terminal_strips": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "operation": "unequal_space_3",
+        "result_bytes": 40156,
+        "semidiscrete_K": 1.0269506560689479e-06,
+        "status": "PASS",
+        "total_balance_J": 7.503331289626658e-11,
+        "traces": {
+          "integrated_strip_fraction": 0.002541464355189916,
+          "linear_normalized_gradient": 1.4033684030827553,
+          "linear_trace_K": 0.2865598800008229,
+          "midpoint_fraction": 0.002345269428776086,
+          "quadratic": {
+            "jump_K": 0.031513318911663646,
+            "normalized_gradient": 0.22674498926319844,
+            "trace_K": 0.06508176893044038
+          },
+          "strip_fraction": 0.0029044597739092083
+        }
+      },
+      "unequal_time_1": {
+        "cell_balance_J": 9.64277546700032e-11,
+        "continuum_K": 0.03813079370314654,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "fully_discrete_comparisons": 2007,
+        "material_balance_J": 9.777068044058979e-12,
+        "operation": "unequal_time_1",
+        "result_bytes": 40181,
+        "semidiscrete_K": 0.0010525345000473862,
+        "status": "PASS",
+        "total_balance_J": 7.73070496506989e-12,
+        "traces": {
+          "integrated_strip_fraction": 0.002636962075840478,
+          "linear_normalized_gradient": 1.4033684030827553,
+          "linear_trace_K": 0.2865598800008229,
+          "midpoint_fraction": 0.0024001640239925998,
+          "quadratic": {
+            "jump_K": 0.031513318911663646,
+            "normalized_gradient": 0.22674498926319844,
+            "trace_K": 0.06508176893044038
+          },
+          "strip_fraction": 0.0029181651936327547
+        }
+      },
+      "unequal_time_2": {
+        "cell_balance_J": 1.1473844097054098e-10,
+        "continuum_K": 0.038920370462562914,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "fully_discrete_comparisons": 2007,
+        "material_balance_J": 2.717115421546623e-11,
+        "operation": "unequal_time_2",
+        "result_bytes": 40146,
+        "semidiscrete_K": 0.0002629577406310091,
+        "status": "PASS",
+        "total_balance_J": 2.6830093702301383e-11,
+        "traces": {
+          "integrated_strip_fraction": 0.0025652738784803916,
+          "linear_normalized_gradient": 1.4033684030827553,
+          "linear_trace_K": 0.2865598800008229,
+          "midpoint_fraction": 0.0023590182177672496,
+          "quadratic": {
+            "jump_K": 0.031513318911663646,
+            "normalized_gradient": 0.22674498926319844,
+            "trace_K": 0.06508176893044038
+          },
+          "strip_fraction": 0.002907950301033924
+        }
+      },
+      "unequal_time_3": {
+        "cell_balance_J": 1.1387157883291366e-10,
+        "continuum_K": 0.03911759975875384,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "fully_discrete_comparisons": 2007,
+        "material_balance_J": 1.4779288903810084e-11,
+        "operation": "unequal_time_3",
+        "result_bytes": 40139,
+        "semidiscrete_K": 6.572844444008297e-05,
+        "status": "PASS",
+        "total_balance_J": 1.6484591469634324e-11,
+        "traces": {
+          "integrated_strip_fraction": 0.0025473470245165643,
+          "linear_normalized_gradient": 1.4033684030827553,
+          "linear_trace_K": 0.2865598800008229,
+          "midpoint_fraction": 0.002348670255956928,
+          "quadratic": {
+            "jump_K": 0.031513318911663646,
+            "normalized_gradient": 0.22674498926319844,
+            "trace_K": 0.06508176893044038
+          },
+          "strip_fraction": 0.002905326748656469
+        }
+      }
+    },
+    "empirical_validation": "NOT_RUN",
+    "orders": {
+      "space": [
+        1.7005499991916426,
+        1.9318306504742213
+      ],
+      "time": [
+        2.000964651959828,
+        2.0002412186758125
+      ]
+    },
+    "status": "PASS"
+  },
+  "student_t": {
+    "cases": [
+      {
+        "asymptotic_same_tail_lambda_reference": 0.01951125648871954,
+        "counts": {
+          "concordant_count": 251,
+          "quadrant_count": 271,
+          "tail_counts": {
+            "LL": 6,
+            "LU": 139,
+            "UL": 126,
+            "UU": 8
+          }
+        },
+        "dkw": [
+          0.012498169131103576,
+          0.015447763400993353
+        ],
+        "finite_same_tail_conditional_reference": 0.02632708938268609,
+        "rho": -0.75,
+        "sample_pairs": 2304
+      },
+      {
+        "asymptotic_same_tail_lambda_reference": 0.18169011381620936,
+        "counts": {
+          "concordant_count": 571,
+          "quadrant_count": 592,
+          "tail_counts": {
+            "LL": 48,
+            "LU": 61,
+            "UL": 47,
+            "UU": 44
+          }
+        },
+        "dkw": [
+          0.021398242779738896,
+          0.018421325842354758
+        ],
+        "finite_same_tail_conditional_reference": 0.21821370018178168,
+        "rho": 0,
+        "sample_pairs": 2304
+      },
+      {
+        "asymptotic_same_tail_lambda_reference": 0.5594043441634879,
+        "counts": {
+          "concordant_count": 891,
+          "quadrant_count": 873,
+          "tail_counts": {
+            "LL": 143,
+            "LU": 6,
+            "UL": 7,
+            "UU": 153
+          }
+        },
+        "dkw": [
+          0.013091639509448028,
+          0.013451072262223751
+        ],
+        "finite_same_tail_conditional_reference": 0.5974582563457763,
+        "rho": 0.75,
+        "sample_pairs": 2304
+      }
+    ],
+    "checks": [
+      {
+        "bound": 0.042992432088533955,
+        "observed": 0.012498169131103576,
+        "pass": true,
+        "rho": -0.75,
+        "test": "DKW_X"
+      },
+      {
+        "bound": 0.042992432088533955,
+        "observed": 0.015447763400993353,
+        "pass": true,
+        "rho": -0.75,
+        "test": "DKW_Y"
+      },
+      {
+        "bounds": [
+          0,
+          16
+        ],
+        "observed": 6,
+        "pass": true,
+        "rho": -0.75,
+        "test": "LL"
+      },
+      {
+        "bounds": [
+          99,
+          180
+        ],
+        "observed": 139,
+        "pass": true,
+        "rho": -0.75,
+        "test": "LU"
+      },
+      {
+        "bounds": [
+          99,
+          180
+        ],
+        "observed": 126,
+        "pass": true,
+        "rho": -0.75,
+        "test": "UL"
+      },
+      {
+        "bounds": [
+          0,
+          16
+        ],
+        "observed": 8,
+        "pass": true,
+        "rho": -0.75,
+        "test": "UU"
+      },
+      {
+        "bounds": [
+          216,
+          317
+        ],
+        "observed": 251,
+        "pass": true,
+        "rho": -0.75,
+        "test": "disjoint_concordance"
+      },
+      {
+        "bounds": [
+          212,
+          321
+        ],
+        "observed": 271,
+        "pass": true,
+        "rho": -0.75,
+        "test": "quadrant"
+      },
+      {
+        "bound": 0.042992432088533955,
+        "observed": 0.021398242779738896,
+        "pass": true,
+        "rho": 0,
+        "test": "DKW_X"
+      },
+      {
+        "bound": 0.042992432088533955,
+        "observed": 0.018421325842354758,
+        "pass": true,
+        "rho": 0,
+        "test": "DKW_Y"
+      },
+      {
+        "bounds": [
+          27,
+          77
+        ],
+        "observed": 48,
+        "pass": true,
+        "rho": 0,
+        "test": "LL"
+      },
+      {
+        "bounds": [
+          27,
+          77
+        ],
+        "observed": 61,
+        "pass": true,
+        "rho": 0,
+        "test": "LU"
+      },
+      {
+        "bounds": [
+          27,
+          77
+        ],
+        "observed": 47,
+        "pass": true,
+        "rho": 0,
+        "test": "UL"
+      },
+      {
+        "bounds": [
+          27,
+          77
+        ],
+        "observed": 44,
+        "pass": true,
+        "rho": 0,
+        "test": "UU"
+      },
+      {
+        "bounds": [
+          516,
+          636
+        ],
+        "observed": 571,
+        "pass": true,
+        "rho": 0,
+        "test": "disjoint_concordance"
+      },
+      {
+        "bounds": [
+          503,
+          651
+        ],
+        "observed": 592,
+        "pass": true,
+        "rho": 0,
+        "test": "quadrant"
+      },
+      {
+        "bound": 0.042992432088533955,
+        "observed": 0.013091639509448028,
+        "pass": true,
+        "rho": 0.75,
+        "test": "DKW_X"
+      },
+      {
+        "bound": 0.042992432088533955,
+        "observed": 0.013451072262223751,
+        "pass": true,
+        "rho": 0.75,
+        "test": "DKW_Y"
+      },
+      {
+        "bounds": [
+          99,
+          180
+        ],
+        "observed": 143,
+        "pass": true,
+        "rho": 0.75,
+        "test": "LL"
+      },
+      {
+        "bounds": [
+          0,
+          16
+        ],
+        "observed": 6,
+        "pass": true,
+        "rho": 0.75,
+        "test": "LU"
+      },
+      {
+        "bounds": [
+          0,
+          16
+        ],
+        "observed": 7,
+        "pass": true,
+        "rho": 0.75,
+        "test": "UL"
+      },
+      {
+        "bounds": [
+          99,
+          180
+        ],
+        "observed": 153,
+        "pass": true,
+        "rho": 0.75,
+        "test": "UU"
+      },
+      {
+        "bounds": [
+          835,
+          936
+        ],
+        "observed": 891,
+        "pass": true,
+        "rho": 0.75,
+        "test": "disjoint_concordance"
+      },
+      {
+        "bounds": [
+          805,
+          970
+        ],
+        "observed": 873,
+        "pass": true,
+        "rho": 0.75,
+        "test": "quadrant"
+      },
+      {
+        "minimum": 71,
+        "observed": 92,
+        "pass": true,
+        "rho": 0,
+        "test": "reject_gaussian_independence_counterfactual"
+      }
+    ],
+    "comparisons": 25,
+    "empirical_validation": "NOT_APPLICABLE",
+    "family_alpha": 0.01,
+    "latent_variance": "INFINITE",
+    "sample_pairs": 6912,
+    "scatter_semantics": "LATENT_SCATTER_NOT_COVARIANCE",
+    "scope": "FIXED_BIVARIATE_SYNTHETIC_ONLY",
+    "status": "PASS"
+  },
+  "sdk": {
+    "contracts": 21,
+    "execution_authenticity_on_replay": "UNKNOWN",
+    "status": "PASS",
+    "wheel_sha256": "ed8d20a7df4b7f22b2d18c80f31e45bff93367654a76aad9aa07d43dbca4770f"
+  },
+  "cycle": {
+    "status": "PASS",
+    "captures": 62
+  },
+  "historical": {
+    "status": "PASS",
+    "producer_checkouts": 8,
+    "hosted_originals": 182,
+    "groups": [
+      {
+        "event": "pull_request",
+        "checkpoint": 35,
+        "component": "science",
+        "revision": "96585889cffe5192c65edceb7bb1bd71904ff6a2",
+        "files": 8,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "76a15f6f2d1506db3edd065cc1bfe6df2e08c510e8341274704369040eb44913",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 1270,
+          "sha256": "e0447257213aeab141ef813f7362fe1f34c56628ac16908e1201db3e187c8fca"
+        }
+      },
+      {
+        "event": "push",
+        "checkpoint": 35,
+        "component": "science",
+        "revision": "5b71f118ad7df27e08b06f89445424f15ff9dab0",
+        "files": 8,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "737883694c1ed44941066e062ef5e0d4cea90e37cb76f492eb6ac8d0b2f23bb2",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 1262,
+          "sha256": "1da92fc1c171e45a74df3733d5c007493e5b311e0b6d134bbb21955c9f968ede"
+        }
+      },
+      {
+        "event": "pull_request",
+        "checkpoint": 36,
+        "component": "science",
+        "revision": "f1ce673f143b6f948c43cb9d15b441a355fa6379",
+        "files": 16,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "84603bc7a36f29b17629a1deb98c6e313b20c1d28732a5b155ac2e5b1b3df32c",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 2171,
+          "sha256": "94191dc4c799610ecb8e5d408847a46b1cdf58e41e31785288127b7af35cac9e"
+        }
+      },
+      {
+        "event": "push",
+        "checkpoint": 36,
+        "component": "science",
+        "revision": "c112cca94febf7439472dac9f30e4cdeadbd1b1c",
+        "files": 16,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "d05b66c1b29f00629b12b7b3f7d40154339389b186b466997fd608e04e4ed9f5",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 2163,
+          "sha256": "a71168335c42e5f14a12b2f6ebbe5009c6118d0fb5f3946bb0a3eaaad62fcfb9"
+        }
+      },
+      {
+        "event": "pull_request",
+        "checkpoint": 37,
+        "component": "science",
+        "revision": "ae0acf89d41768c85e8abd32d399276c61aab77a",
+        "files": 28,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "d916cced78880153fdcc8719624d854f7d2098ba57ea54587838d2d92fc36290",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 3562,
+          "sha256": "2e18a06a1c17a6172b8c5d0faf9c746a538602e68bed7a37caa49b8e35f9893c"
+        }
+      },
+      {
+        "event": "pull_request",
+        "checkpoint": 37,
+        "component": "devkit",
+        "revision": "ae0acf89d41768c85e8abd32d399276c61aab77a",
+        "files": 1,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "d0cb6f3c5f9428ab231b00ace304f9df5103ce80a9b7aed0ca9b457cbed875d7",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 526,
+          "sha256": "a154d7a4b77a72cb31fd932975acb6e3d82130b5267fd185acd983c0ad6d4247"
+        }
+      },
+      {
+        "event": "push",
+        "checkpoint": 37,
+        "component": "science",
+        "revision": "1e9254bc742764a75a9e5d6b942a87bd65aa891a",
+        "files": 28,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "6b7aa712f5926e9fb164b8e09eb51ce63e4313f4c31a8044f325454fcd4109d7",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 3554,
+          "sha256": "f8b767adf4d5654124f87fa15cd45f03ffbe86a744b43bf80976391dc38e0609"
+        }
+      },
+      {
+        "event": "push",
+        "checkpoint": 37,
+        "component": "devkit",
+        "revision": "1e9254bc742764a75a9e5d6b942a87bd65aa891a",
+        "files": 1,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "1486530e5f72496e745ebab6a52fc24827e7e2aa44175f7814c442c799d6e17a",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 518,
+          "sha256": "f228025c6d5c25338fe8b7c9c2431b01db77f2304cf3e86b3611e8f0e775c3fb"
+        }
+      },
+      {
+        "event": "pull_request",
+        "checkpoint": 38,
+        "component": "science",
+        "revision": "8658f877ca4392268ee54f0a7446e4aa7390a9ef",
+        "files": 37,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "46fdc23c86fe9bee211c3cf829b5f9ca3e2f4780ba541787c527187858073e4d",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 4591,
+          "sha256": "3339927a79dc585c41b4243e3dbd892381d5143739058f588f1a7556a441c7f8"
+        }
+      },
+      {
+        "event": "pull_request",
+        "checkpoint": 38,
+        "component": "devkit",
+        "revision": "8658f877ca4392268ee54f0a7446e4aa7390a9ef",
+        "files": 1,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "e6056c8186ce4422f4e976789756b72bc283a22362e379dadf46c6a677df92db",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 526,
+          "sha256": "4077e1e2143c03e3a0d3434ab55d23d3f2550540c841e81b953c44b6291a9ee8"
+        }
+      },
+      {
+        "event": "push",
+        "checkpoint": 38,
+        "component": "science",
+        "revision": "1997d33963bc43ae645d4baa6b59478bb09f51d2",
+        "files": 37,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "dfa5a29b1e5f3dbcca287edfc6fc462666fbeb3bf260f2a2304ca776e59accf9",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 4583,
+          "sha256": "8ccd34f6c23a51815b81f60a33de7049e0390a1ddcefdba75aef5ccd82c598cb"
+        }
+      },
+      {
+        "event": "push",
+        "checkpoint": 38,
+        "component": "devkit",
+        "revision": "1997d33963bc43ae645d4baa6b59478bb09f51d2",
+        "files": 1,
+        "original_producer_replay": "PASS",
+        "byte_integrity": "PASS",
+        "log_sha256": "3e3874a467588041a720bd1c4fcfe48ac8ee56bc4ff1a6384a82e42aee8aeb5b",
+        "successor_legacy_reader": "PASS",
+        "indexed_local_format_roundtrip": "PASS",
+        "publication": "NOT_RUN_TEST_LOCATOR_ONLY",
+        "local_test_index": {
+          "bytes": 518,
+          "sha256": "cabe3c5c975548d05f23215163adfa0679eac5fb39442d56e9b5c46061a9cc02"
+        }
+      }
+    ],
+    "readers": {
+      "tools/recover_numerical_checkpoint.py": "c0b00bba1ace7bc5663881ec16c6ff8363ea3040a34bf46b222b21919224e6e2",
+      "tools/indexed_science_archive.py": "dd2c547711c278dd4daa2bf59b18cac34645fb0fe6d44698aeea29c949e7ecb7",
+      "tools/numerical_cycle.py": "3445d9793299dcd5f167a5e0c61301b6f11fcd23d68b47c439886332ea638795"
+    }
+  },
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "independent_checks": {
+    "thermal_source": {
+      "path": "evidence/r39_verification/thermal_source.json",
+      "bytes": 2344,
+      "sha256": "02cacf1de852a210cde10a4cedfdc299e87d3ec88a6ca3303181a9bce2c834fe"
+    },
+    "thermal_cancellation": {
+      "path": "evidence/r39_verification/thermal_cancellation.json",
+      "bytes": 1444,
+      "sha256": "f7b1a11c61dc634032af3a973ae15fc4e2d9f5a1ea21af99df288765daef26f3"
+    },
+    "student_family": {
+      "path": "evidence/r39_verification/student_family.json",
+      "bytes": 4418,
+      "sha256": "7273c15cd7682a41d32ed62cdb8683d8bcd6283514da656d46dabee1145a7f5e"
+    },
+    "student_mutations": {
+      "path": "evidence/r39_verification/student_mutations.json",
+      "bytes": 1376,
+      "sha256": "337142c7aeec8ecc4ed00c0a2a0400f5ebaec134a5a077b9aa7580a1ab189698"
+    }
+  }
+}

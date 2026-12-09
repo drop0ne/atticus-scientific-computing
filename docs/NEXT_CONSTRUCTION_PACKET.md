@@ -1,18 +1,14 @@
-# ASC next construction cycle after R38
+# ASC operator handoff after the R39 local scientific milestone
 
-R38's complete 37-file archive (36 scientific and control captures plus their manifest) replayed at producer `7012cc263ebfdecca0b1b8062a742dfff79f2d69`. The previous merged checkpoint preserves the R37 synthetic statistics and dependent measurement receipts. Resolve live state, apply the maintainer's existing instructions and preregister each selected successor before execution. [R38 manifest](../evidence/nonseparable_copula_001/manifest.json) · [R37 checkpoint](https://drive.google.com/open?id=1bQr-icCmvp_tTIfT5fYqw2Dn6le5tFQ8) · [Work packets](../state/resumption.json)
+The local cycle archived 62 original captures and their manifest at producer `05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3`. The separate SDK verifier checked all 21 installed revision contracts. Hosted events and publication readback each require their own revision-bound receipt. [Thermal benchmark](../docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](../docs/STUDENT_T_COPULA.md) · [Local verification](../evidence/r39_verification/local.json) · [Original captures](../evidence/unequal_diffusivity_student_t_001/manifest.json)
 
-## Primary physical packet
+## Primary physical and parallel statistical packets
 
-The two R38 materials have unequal conductivity and volumetric heat capacity but equal thermal diffusivity. This lets a three-mode reference predict every recorded temperature, contact power and heat balance. ASC-WP-005A / ASC-SCI-S2 next proposes unequal diffusivities at the same aligned contact. [R38 physical benchmark](NONSEPARABLE_HEAT.md)
+Seven fixed thermal histories verified unequal material diffusivities, convergence and the equal-diffusivity control. A separate worker completed its first step before cancellation. On the finest spatial mesh the continuum temperature error was 0.0391823 K. The spatial and temporal refinement orders were 1.7005, 1.9318 and 2.0010, 2.0002, respectively. At zero latent scatter, the registered same-tail count was 92 against a minimum of 71. The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed. [Registration](../state/unequal_student_preregistration.json)
 
-1. Specify the two diffusivities, forcing, initial/exterior data, oriented contact transfer and independent coupled time-evolution reference. Establish reference accuracy and preregister the actual grid/time schedule, output partitions, error bounds and resource ceilings.
-2. Evolve the full cell-centered fields. Check local, material and total heat balances, time-varying one-sided contact traces, spatial and temporal convergence and the equal-diffusivity limit.
-3. Falsify the capacity/conductivity ratio, contact normal orientation and strip ordering. Retain the original field histories, control evidence and verifier results. Nonaligned geometry and FEM require separate discretization and execution reviews.
+The handoff sequence is exact submitted-head CI, authorized merge, exact merged-head CI, original receipt recovery, and public documentation readback. Return control to the operator after exact-revision hosted verification and published archive readback. A new construction cycle requires further operator direction.
 
-## Independent statistical packet
-
-ASC-WP-011A next proposes a fixed bivariate Student-t copula. Specify degrees of freedom, signed dependence, named marginal transforms, independent finite-threshold tail references and the sample count and uncertainty budget needed to distinguish the cases. Retain actual pairs and generator state, then test tail behavior, permutation, sign, degrees of freedom and restart faults. Use the R38 Gaussian copula results within their registered uniform and exponential marginal laws, signed latent correlations and joint checks. The original R37 scoring and four-tick adapter retain their source bindings and scoped acceptance. [R38 Gaussian trial](GAUSSIAN_COPULA.md) · [Statistical roadmap](STATISTICAL_BEHAVIORAL_ROADMAP.md) · [R37 derived evidence](SYNTHETIC_MEASUREMENT_TRIAL.md)
+Independent Debian boot, the Windows routed-peer lab, FEM, empirical validation, dependency admission, general native dispatch, untrusted execution, production and formal release retain their existing holds.
 
 ## Release and platform work
 

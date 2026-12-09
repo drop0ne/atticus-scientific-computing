@@ -1,6 +1,6 @@
 # ASC statistical sciences and synthetic behavioral simulation roadmap
 
-**ASC-SCI-STAT-ROADMAP-001.** The operator registered this additional objective at R36 on 2026-12-08. R37 supplied the first bounded results. R38 extended the fixed evidence to three bivariate Gaussian dependence cases. Primary physical development remains ASC-WP-005A / ASC-SCI-S2. [Machine-readable roadmap](../state/statistical_roadmap.json) · [Project maturity](PROJECT_STATUS.md)
+**ASC-SCI-STAT-ROADMAP-001.** The operator registered this additional objective at R36 on 2026-12-08. R37 supplied the first bounded results. R38 extended the fixed evidence to three bivariate Gaussian dependence cases, and R39 measured three Student-t scatter cases with independently replayed tails and generator states. Primary physical development remains ASC-WP-005A / ASC-SCI-S2. [Machine-readable roadmap](../state/statistical_roadmap.json) · [Project maturity](PROJECT_STATUS.md)
 
 ## Measured R37 slices
 
@@ -16,9 +16,9 @@ The downstream fixtures consume only the explicitly accepted predecessor slices.
 
 ASC-WP-011A completed three synthetic Gaussian copula cases with latent correlation −0.75, 0 and +0.75. Each retained 512 source pairs and paired uniform/exponential marginal outputs. Independent replay recovered the original streams and restart, assessed both margins, and checked the joint median quadrant and disjoint-pair concordance against analytic references. Twelve simultaneous checks used a preregistered family error budget of 0.01. The R37 synthetic measurement transitions still consume their exact original source and derived receipts. [Copula method and measurements](GAUSSIAN_COPULA.md) · [R38 archive](../evidence/nonseparable_copula_001/manifest.json) · [R37 transitions](../state/resumption.json)
 
-## Proposed next statistical gate
+## Measured R39 Student-t dependence
 
-Preregister a fixed bivariate Student-t copula with specified degrees of freedom, signed dependence and finite-threshold joint tail probabilities. Set sample counts and a multiplicity budget that resolve those probabilities before running the trial. Independently verify tails, marginals, actual pairs and resumed stream. Broader fitting, empirical parameterization, additional copula families and general dispatch retain separate prerequisites.
+The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed. The zero-scatter same-tail count was 92. Its preregistered counterfactual threshold was 71. Degrees of freedom were fixed at two, where latent variance is infinite. Return control to the operator after exact-revision hosted verification and published archive readback. [Methods](STUDENT_T_COPULA.md) · [Independent family replay](../evidence/r39_verification/student_family.json)
 
 ## R36 overlap and gaps
 
@@ -28,7 +28,7 @@ Preregister a fixed bivariate Student-t copula with specified degrees of freedom
 | STAT-02 | PARTIAL_REUSE: Covariance/correlation, estimation, validation, regularization and decomposition | Sample/population/weighted estimates, explicit missingness, zero variance, PSD tolerance and explicit repair |
 | STAT-03 | PLANNED: Univariate/multivariate distributions, conditional probability, Bayes, empirical marginals, inverse transforms | Typed supports, likelihood, log-space, CDF/quantile, conditional distributions, conjugate Bayes |
 | STAT-04 | PLANNED: Monte Carlo, reproducible sampling, uncertainty propagation and sensitivity | Explicit generator, seed, stream and state-restoration semantics; estimators and error budgets |
-| STAT-05 | Three fixed signed Gaussian copulas, marginal and joint checks, exact paired replay | Student-t and vine copulas, fitted parameters, tail and empirical acceptance |
+| STAT-05 | Three fixed Gaussian and three Student-t scatter cases, paired replay and 18 Student-t shard restorations | Vine copulas, additional degrees of freedom, fitted parameters and empirical acceptance |
 | STAT-06 | PARTIAL_REUSE: Markov processes, SDEs, Ornstein-Uhlenbeck and longitudinal dynamics | Finite transition kernels, exact scalar OU transition, then bounded SDE integration |
 | STAT-07 | PLANNED: Circular statistics, circumplex and weighted directed multidimensional graphs | Circular means/resultants; typed ordered graph edges, separate channels/time/unknown semantics |
 | STAT-08 | PLANNED: PCA, latent/hierarchical models, EFA/CFA, SEM and multilevel regression | Identification, rotation, score uncertainty, fit, invariance, parameter estimation |

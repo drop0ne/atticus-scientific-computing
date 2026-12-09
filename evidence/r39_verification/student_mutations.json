@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "revision": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+  "source_envelope": "tcopula_positive_0",
+  "refusals": {
+    "shared_scale": "Student-t transform",
+    "wrong_df4_transform": "Student-t transform",
+    "scatter_sign": "Student-t transform",
+    "shuffle_y": "Student-t transform",
+    "row_swap": "Philox word replay",
+    "word_rehash": "Philox word replay",
+    "offset": "Global chunk offset",
+    "duplicate_chunk": "Global chunk offset",
+    "reordered_chunk": "Global chunk offset",
+    "wrong_key": "Student-t identity: key_high",
+    "support": "Student-t marginal support",
+    "restored_state": "Philox state: restored_final",
+    "word_offset": "Philox state: checkpoint",
+    "original_suffix": "Original/restored suffix binding",
+    "restored_suffix": "Original/restored suffix binding",
+    "restart_flag": "Incorrect primitive type",
+    "wrong_schema": "Student-t identity: schema",
+    "invalid_zero_scatter": "Expected canonical binary64",
+    "false_variance": "Incorrect result fields",
+    "fabricated_independence": "Incorrect result fields",
+    "missing_shard": "Incomplete or unordered Student-t family",
+    "duplicate_shard": "Result status or selector",
+    "reversed_shards": "Incomplete or unordered Student-t family"
+  },
+  "source_sha256": "a4750006a091c3a69aa7a5a205a9d872be48c341cc16ff1bf75aa2e0bf811751"
+}
