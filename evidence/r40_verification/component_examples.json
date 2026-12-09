@@ -1,0 +1,100 @@
+{
+  "scope": "HAND_DERIVED_DEVELOPER_EXAMPLES",
+  "status": "PASS",
+  "revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "documentation_sha256": "41edb5259eaec852a8f49775725e3f9044e4e474c0b7a34906f18b028065562d",
+  "conductance_W_K": 5.0,
+  "face_power_W": [
+    25.0
+  ],
+  "row_shape": [
+    1
+  ],
+  "conditional": {
+    "remaining": [
+      1,
+      2
+    ],
+    "location": [
+      1.0,
+      0.0
+    ],
+    "schur": [
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        1.0
+      ]
+    ],
+    "scatter": [
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        1.0
+      ]
+    ],
+    "df": null,
+    "covariance": [
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        1.0
+      ]
+    ]
+  },
+  "named_conditional": {
+    "schema": "ASC-ELLIPTICAL-LAW-1",
+    "coordinates": [
+      "y",
+      "z"
+    ],
+    "units": "1",
+    "location": [
+      1.0,
+      0.0
+    ],
+    "scatter": [
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        1.0
+      ]
+    ],
+    "df": null,
+    "family": "GAUSSIAN",
+    "marginals": [
+      "IDENTITY",
+      "IDENTITY"
+    ],
+    "covariance": [
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        1.0
+      ]
+    ],
+    "scatter_convention": "ELLIPTICAL_SCALE_MATRIX",
+    "covariance_convention": "GAUSSIAN_EQUALS_SCATTER_OR_STUDENT_DF_OVER_DF_MINUS_TWO",
+    "conditioning": {
+      "coordinate": "x",
+      "value": 2.0,
+      "parent_df": null
+    }
+  },
+  "source_width": 2
+}

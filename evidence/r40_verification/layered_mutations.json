@@ -1,0 +1,252 @@
+{
+  "execution_authenticity_on_replay": "UNKNOWN",
+  "falsifications": {
+    "changed_completed_steps": "time schedule",
+    "changed_descriptor_sha256": "thermal result binding",
+    "changed_dt_s": "time schedule",
+    "changed_fixture_sha256": "thermal result binding",
+    "changed_scope": "thermal result binding",
+    "compensating_centers": "cell centers exceeds registered tolerance",
+    "compensating_cumulative_face_heat": "signed cumulative transfers exceeds registered tolerance",
+    "compensating_cumulative_source_heat": "material source integral exceeds registered tolerance",
+    "compensating_face_power": "signed boundary/contact/face power exceeds registered tolerance",
+    "compensating_faces": "ordered faces exceeds registered tolerance",
+    "compensating_interface_temperature": "two one-sided contact traces exceeds registered tolerance",
+    "compensating_interval_mean_temperature": "CN mean temperature exceeds registered tolerance",
+    "compensating_interval_source_heat": "integrated manufactured forcing exceeds registered tolerance",
+    "compensating_material_energy": "material enthalpy exceeds registered tolerance",
+    "compensating_temperature": "fully discrete temperature exceeds registered tolerance",
+    "first_step_completed_steps": "cancellation binding",
+    "first_step_operation": "cancellation binding",
+    "first_step_time_s": "cancellation binding",
+    "missing_equal_alpha": "complete thermal family",
+    "reversed_first_step_face_power": "cancellation first-step powers exceeds registered tolerance",
+    "reversed_first_step_temperature": "cancellation first-step temperature exceeds registered tolerance",
+    "swapped_refinement_receipts": "thermal result binding"
+  },
+  "independent_direct_source": {
+    "layered_equal_alpha": {
+      "cells": 12,
+      "observed_initial_error_K": 5.684341886080802e-14,
+      "observed_source_integral_error_J": 2.5011104298755527e-12
+    },
+    "layered_homogeneous": {
+      "cells": 12,
+      "observed_initial_error_K": 0.0,
+      "observed_source_integral_error_J": 2.0463630789890885e-12
+    },
+    "layered_space_1": {
+      "cells": 6,
+      "observed_initial_error_K": 5.684341886080802e-14,
+      "observed_source_integral_error_J": 9.094947017729282e-12
+    },
+    "layered_space_2": {
+      "cells": 12,
+      "observed_initial_error_K": 5.684341886080802e-14,
+      "observed_source_integral_error_J": 6.821210263296962e-12
+    },
+    "layered_space_3": {
+      "cells": 24,
+      "observed_initial_error_K": 5.684341886080802e-14,
+      "observed_source_integral_error_J": 5.002220859751105e-12
+    },
+    "layered_time_1": {
+      "cells": 24,
+      "observed_initial_error_K": 5.684341886080802e-14,
+      "observed_source_integral_error_J": 3.183231456205249e-12
+    },
+    "layered_time_2": {
+      "cells": 24,
+      "observed_initial_error_K": 5.684341886080802e-14,
+      "observed_source_integral_error_J": 3.637978807091713e-12
+    },
+    "layered_time_3": {
+      "cells": 24,
+      "observed_initial_error_K": 5.684341886080802e-14,
+      "observed_source_integral_error_J": 3.183231456205249e-12
+    }
+  },
+  "producer_revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "registered_study": {
+    "cases": {
+      "layered_equal_alpha": {
+        "cell_balance_J": 2.4263044906547293e-09,
+        "continuum_K": 0.016156906793526105,
+        "domain_balance_J": 2.312958713446278e-09,
+        "fully_discrete_K": 5.684341886080801e-13,
+        "material_balance_J": 2.8954900699318387e-09,
+        "max_face_power_error_W": 1.8740564655672642e-11,
+        "operation": "layered_equal_alpha",
+        "sampled_temperatures": 36,
+        "semidiscrete_K": 1.3636807238981419e-06,
+        "status": "PASS"
+      },
+      "layered_homogeneous": {
+        "cell_balance_J": 1.1079919204348698e-09,
+        "continuum_K": 0.016769024635436836,
+        "domain_balance_J": 8.544702723156661e-10,
+        "fully_discrete_K": 5.684341886080801e-13,
+        "material_balance_J": 1.2951204553246498e-09,
+        "max_face_power_error_W": 9.331202477369516e-12,
+        "operation": "layered_homogeneous",
+        "sampled_temperatures": 36,
+        "semidiscrete_K": 1.4119037814452895e-06,
+        "status": "PASS"
+      },
+      "layered_space_1": {
+        "cell_balance_J": 5.919559953326825e-09,
+        "continuum_K": 0.06174047230263113,
+        "domain_balance_J": 3.761101652344223e-09,
+        "fully_discrete_K": 9.663381206337363e-13,
+        "material_balance_J": 5.114884515933227e-09,
+        "max_face_power_error_W": 9.49995637711254e-12,
+        "operation": "layered_space_1",
+        "sampled_temperatures": 18,
+        "semidiscrete_K": 1.359699808745063e-06,
+        "status": "PASS"
+      },
+      "layered_space_2": {
+        "cell_balance_J": 4.29622559749987e-09,
+        "continuum_K": 0.016163306728401494,
+        "domain_balance_J": 6.165123522805516e-09,
+        "fully_discrete_K": 7.389644451905042e-13,
+        "material_balance_J": 6.782443051633891e-09,
+        "max_face_power_error_W": 2.4357404981856234e-11,
+        "operation": "layered_space_2",
+        "sampled_temperatures": 36,
+        "semidiscrete_K": 1.3655142083734972e-06,
+        "status": "PASS"
+      },
+      "layered_space_3": {
+        "cell_balance_J": 1.6384547052439302e-09,
+        "continuum_K": 0.004010827808997419,
+        "domain_balance_J": 2.6732323021860793e-09,
+        "fully_discrete_K": 3.979039320256561e-13,
+        "material_balance_J": 3.057039066334255e-09,
+        "max_face_power_error_W": 9.894307595459395e-12,
+        "operation": "layered_space_3",
+        "sampled_temperatures": 72,
+        "semidiscrete_K": 1.3635737445838458e-06,
+        "status": "PASS"
+      },
+      "layered_steady": {
+        "max_cell_imbalance_W": 2.842170943040401e-14,
+        "max_face_power_error_W": 2.842170943040401e-14,
+        "max_temperature_error_K": 5.684341886080802e-14,
+        "operation": "layered_steady",
+        "signed_power_W": -21.052631578947363,
+        "status": "PASS",
+        "thermal_resistance_K_W": 0.95
+      },
+      "layered_time_1": {
+        "cell_balance_J": 1.1073097994085401e-10,
+        "continuum_K": 0.0048658055699775105,
+        "domain_balance_J": 7.969447324285284e-11,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "material_balance_J": 6.582467904081568e-11,
+        "max_face_power_error_W": 4.938272013532696e-13,
+        "operation": "layered_time_1",
+        "sampled_temperatures": 72,
+        "semidiscrete_K": 0.005583833223283818,
+        "status": "PASS"
+      },
+      "layered_time_2": {
+        "cell_balance_J": 1.1050360626541078e-10,
+        "continuum_K": 0.0031228570871917327,
+        "domain_balance_J": 1.9667822925839573e-11,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "material_balance_J": 3.456079866737127e-11,
+        "max_face_power_error_W": 4.263256414560601e-13,
+        "operation": "layered_time_2",
+        "sampled_temperatures": 72,
+        "semidiscrete_K": 0.0013963654253643654,
+        "status": "PASS"
+      },
+      "layered_time_3": {
+        "cell_balance_J": 1.4813394955126569e-10,
+        "continuum_K": 0.0037917819533390684,
+        "domain_balance_J": 2.9035618354100734e-10,
+        "fully_discrete_K": 5.684341886080802e-14,
+        "material_balance_J": 2.6420821086503565e-10,
+        "max_face_power_error_W": 7.887024366937112e-13,
+        "operation": "layered_time_3",
+        "sampled_temperatures": 72,
+        "semidiscrete_K": 0.00034907895332025873,
+        "status": "PASS"
+      }
+    },
+    "empirical_validation": "NOT_RUN",
+    "orders": {
+      "space": [
+        1.9334941410048367,
+        2.0107504428485066
+      ],
+      "time": [
+        1.9995793114215734,
+        2.0000512590592914
+      ]
+    },
+    "status": "PASS"
+  },
+  "schema": "ASC-R40-INDEPENDENT-LAYERED-1",
+  "source_envelopes_sha256": {
+    "layered_controls": "546848392ed40a5d33cdc7d9a9e27a34cf83363de63657be0c2e0a36dbb453b2",
+    "layered_equal_alpha": "250c160e207f04ee23e2cf40e0fc38128e7b2b3434936009cd6709831bedf49a",
+    "layered_homogeneous": "1eacb22e2e1eae11b6fd0dd0769162f0b254c0ce882814d024d6e5f67ca64089",
+    "layered_space_1": "992c297a39454425cf390e0772bf7859ef976962b2572401ae2d6da8e9b6aebb",
+    "layered_space_2": "f2f2273156f77e92b4651367d4766f089d15e30070a02b814a3fe62059183014",
+    "layered_space_3": "11a19328100cce60e7937a78bd61bc8a6bdbfabc3b7621391f5e6c7a91b8d9cc",
+    "layered_steady": "c9403f0ce6e37902f4a7a8008f7bc57bea23d6e515f83ff13a4ac5ef0dc4143b",
+    "layered_time_1": "1b165c144d5bd48eef473b0c9e3929fd9ad79343d88c2a7880a461ba73336298",
+    "layered_time_2": "e7b30bda51b354a0a55de86edc48a401a61f7b50e5654da10c00a02e5bd72c7e",
+    "layered_time_3": "35b9b9f3f687ee840a9bfcf95f8774d17cff0227502ab427bca93f9f220f0514"
+  },
+  "status": "PASS",
+  "verified_cancel_observation": {
+    "completed_steps": 1,
+    "descriptor_sha256": "9cda7cd81d9db686e73d1e9826719d7a4ef967bd6768e0a9bf2a9e12104c64e9",
+    "face_power": {
+      "axes": [
+        "x"
+      ],
+      "dtype": "float64",
+      "schema": "ASC-SI-ARRAY-1",
+      "shape": [
+        7
+      ],
+      "units": "W",
+      "values": [
+        -37.25060353045253,
+        -33.83768113111629,
+        -25.68901429039793,
+        -17.045958114839657,
+        -10.226458749791023,
+        -6.05344066146705,
+        -4.673824670500096
+      ]
+    },
+    "fixture_sha256": "dafb8abfc4933b43fb1056ed79893223d57089149c5e25b6aeceec77435256bb",
+    "operation": "layered_space_1",
+    "schema": "ASC-LAYERED-STEP-1",
+    "temperature": {
+      "axes": [
+        "x"
+      ],
+      "dtype": "float64",
+      "schema": "ASC-SI-ARRAY-1",
+      "shape": [
+        6
+      ],
+      "units": "K",
+      "values": [
+        296.8750603530452,
+        303.6425965792685,
+        308.1381740800881,
+        310.6950677973141,
+        312.10120587541036,
+        312.85788595809373
+      ]
+    },
+    "time_s": 0.390625
+  }
+}

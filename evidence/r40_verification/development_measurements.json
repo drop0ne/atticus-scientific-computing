@@ -1,0 +1,112 @@
+{
+  "schema": "ASC-R40-DEVELOPMENT-MEASUREMENTS-1",
+  "producer": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "scope": "Observed integrated local milestone through offline verification",
+  "stage_intervals": {
+    "inventory_to_first_immutable_registration": {
+      "from_utc": "2026-12-09T20:29:59+00:00",
+      "through_utc": "2026-12-09T20:34:03+00:00",
+      "wall_seconds": 244.0,
+      "scope": "Local inventory marker to public initial registration; includes reference and contract preparation"
+    },
+    "first_registration_to_steady_producer": {
+      "from_utc": "2026-12-09T20:34:03+00:00",
+      "through_utc": "2026-12-09T20:37:11+00:00",
+      "wall_seconds": 188.0,
+      "scope": "Public commit timestamps"
+    },
+    "steady_producer_to_transient_registration": {
+      "from_utc": "2026-12-09T20:37:11+00:00",
+      "through_utc": "2026-12-09T20:40:59+00:00",
+      "wall_seconds": 228.0,
+      "scope": "Includes actual steady run, rejection tests, reference finalization and registration"
+    },
+    "transient_registration_to_integrated_producer": {
+      "from_utc": "2026-12-09T20:40:59+00:00",
+      "through_utc": "2026-12-09T20:44:49+00:00",
+      "wall_seconds": 230.0,
+      "scope": "Public commit timestamps; statistical implementation overlapped the steady and transient phases"
+    },
+    "source_audit_to_original_manifest": {
+      "from_utc": "2026-12-09T20:45:07.193805+00:00",
+      "through_utc": "2026-12-09T20:47:06.298584+00:00",
+      "wall_seconds": 119.105,
+      "scope": "Original publication-bound local file close times, including environment preparation and worker launches"
+    },
+    "end_to_end_through_local_replay": {
+      "from_utc": "2026-12-09T20:29:59+00:00",
+      "through_utc": "2026-12-09T20:47:19.758965+00:00",
+      "wall_seconds": 1040.759,
+      "scope": "Overlapping lanes counted once; excludes final PR, merged-main and Drive time"
+    }
+  },
+  "preproducer_regression": {
+    "tests": 697,
+    "skips": 26,
+    "seconds": 18.229,
+    "raw_sha256": "94385b6f8f21f7d710db78f7aa647aa29278f4d9577e535ef8d69bbf76c30b99"
+  },
+  "sdk_monotonic": {
+    "qualification": {
+      "wall_ns": 6601245755,
+      "exit": 0
+    },
+    "replay": {
+      "wall_ns": 136708534,
+      "exit": 0
+    }
+  },
+  "research_decision_count_scope": "Documented technical decisions with a dedicated independent derivation or verification; this is a minimum and does not estimate undocumented work.",
+  "documented_research_decisions": [
+    "Rod contact reference and normalized resistance manufacture",
+    "Conditional t scale, covariance and orthant identity",
+    "Finite-family error and power calculations",
+    "Modal interval-energy and refinement oracle"
+  ],
+  "documented_ambiguities": [
+    "Whether transient work could follow the proposal immediately. Registered and passed a separate steady producer before registering transient bytes.",
+    "Choice of accepted scale for Student conditioning. Fixed a t7 scatter of 10S/7 and covariance 2S, with a shared chi-square scale per joint observation.",
+    "Whether a restore at a block boundary exercises the Philox buffer. The pre-execution word schedule and split preserve a partial buffer for the registered conditional Student case.",
+    "Whether a registered native selector alone binds eager imports. Enumerated role-specific Python imports and checked Git blob identities on the clean producer.",
+    "Whether historical and current cumulative inventories share the same verifier. Preserved the exact predecessor inventories and bound original archive schemas separately."
+  ],
+  "ambiguity_count": 5,
+  "pre_candidate_rework": [
+    "Independent orthant script rounding assertion",
+    "Adjusted canonical conditional metadata evaluation order to match registered binary64 bytes",
+    "Removed unrelated in-progress documentation from unpublished registration draft",
+    "Closed eager-import paths in the native and readiness source lists"
+  ],
+  "observed_verification_attempt_failures": [
+    {
+      "scope": "INDEPENDENT_DESIGN_REFERENCE",
+      "attempt": 1,
+      "reason": "Compared binary64 orthant approximation to rounded 1/6 for exact equality. The rational identity was established before preregistration and a rounding-sized tolerance was used only for this trigonometric design cross-check.",
+      "evidence_sha256": "10f98e205ef05db3b51d3578793b9ef2a16b61c20c4d1e744cb9723c3d6013e2",
+      "candidate_draws": 0
+    }
+  ],
+  "completed_local_candidate_attempts": {
+    "separate_A2_steady": 1,
+    "integrated_scientific_cycle": 1,
+    "installed_sdk": 1
+  },
+  "component_reuse": {
+    "historical_executed_operations": 58,
+    "new_registered_native_operations": 42,
+    "new_registered_thermal_fields": 9,
+    "shared_cn_old_nonseparable": 6,
+    "shared_cn_old_unequal": 7,
+    "shared_cn_new_transients": 8,
+    "geometry_consumers_of_conductance_and_graph": 2,
+    "new_bounded_multivariate_laws": 4,
+    "bivariate_regression_family_tests": 25,
+    "new_registered_family_comparisons": 64,
+    "restored_synthetic_shards": 32,
+    "unchanged_exact_sdk_contracts": 21
+  },
+  "efficiency_interpretation": "Stage times include review, public commit latency and overlapping work. One milestone supplies no controlled estimate of savings. The initial exact-value, source-closure and mid-buffer checks justify keeping these preparation gates. Further planning depth needs prospective comparisons with similarly scoped milestones.",
+  "reasoning_token_count": null,
+  "execution_cost": null,
+  "usage_unavailable_reason": "No metered billing or model reasoning-token observation was available to this project."
+}

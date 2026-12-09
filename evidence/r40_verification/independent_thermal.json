@@ -1,0 +1,102 @@
+{
+  "cases": {
+    "layered_equal_alpha": {
+      "capture_sha256": "250c160e207f04ee23e2cf40e0fc38128e7b2b3434936009cd6709831bedf49a",
+      "face_power_values": 39,
+      "initial_cells": 12,
+      "max_cell_balance_J": 2.4263044906547293e-09,
+      "max_face_W": 7.087663789206999e-13,
+      "max_face_heat_J": 5.877609510207549e-11,
+      "max_initial_K": 5.684341886080802e-14,
+      "max_source_J": 2.5011104298755527e-12,
+      "source_intervals": 24
+    },
+    "layered_homogeneous": {
+      "capture_sha256": "1eacb22e2e1eae11b6fd0dd0769162f0b254c0ce882814d024d6e5f67ca64089",
+      "face_power_values": 39,
+      "initial_cells": 12,
+      "max_cell_balance_J": 1.1079919204348698e-09,
+      "max_face_W": 1.0587086762825493e-12,
+      "max_face_heat_J": 1.1368683772161603e-10,
+      "max_initial_K": 0.0,
+      "max_source_J": 1.3642420526593924e-12,
+      "source_intervals": 24
+    },
+    "layered_space_1": {
+      "capture_sha256": "992c297a39454425cf390e0772bf7859ef976962b2572401ae2d6da8e9b6aebb",
+      "face_power_values": 21,
+      "initial_cells": 6,
+      "max_cell_balance_J": 5.919559953326825e-09,
+      "max_face_W": 2.8421709430404007e-13,
+      "max_face_heat_J": 3.490185918053612e-11,
+      "max_initial_K": 5.684341886080802e-14,
+      "max_source_J": 1.000444171950221e-11,
+      "source_intervals": 12
+    },
+    "layered_space_2": {
+      "capture_sha256": "f2f2273156f77e92b4651367d4766f089d15e30070a02b814a3fe62059183014",
+      "face_power_values": 39,
+      "initial_cells": 12,
+      "max_cell_balance_J": 4.29622559749987e-09,
+      "max_face_W": 9.094947017729282e-13,
+      "max_face_heat_J": 6.45741238258779e-11,
+      "max_initial_K": 5.684341886080802e-14,
+      "max_source_J": 7.275957614183426e-12,
+      "source_intervals": 24
+    },
+    "layered_space_3": {
+      "capture_sha256": "11a19328100cce60e7937a78bd61bc8a6bdbfabc3b7621391f5e6c7a91b8d9cc",
+      "face_power_values": 75,
+      "initial_cells": 24,
+      "max_cell_balance_J": 1.6384547052439302e-09,
+      "max_face_W": 1.7053025658242404e-12,
+      "max_face_heat_J": 1.5756995708215982e-10,
+      "max_initial_K": 5.684341886080802e-14,
+      "max_source_J": 5.002220859751105e-12,
+      "source_intervals": 48
+    },
+    "layered_time_1": {
+      "capture_sha256": "1b165c144d5bd48eef473b0c9e3929fd9ad79343d88c2a7880a461ba73336298",
+      "face_power_values": 75,
+      "initial_cells": 24,
+      "max_cell_balance_J": 1.1073097994085401e-10,
+      "max_face_W": 1.3642420526593924e-12,
+      "max_face_heat_J": 1.2369127944111824e-10,
+      "max_initial_K": 5.684341886080802e-14,
+      "max_source_J": 2.7284841053187847e-12,
+      "source_intervals": 48
+    },
+    "layered_time_2": {
+      "capture_sha256": "e7b30bda51b354a0a55de86edc48a401a61f7b50e5654da10c00a02e5bd72c7e",
+      "face_power_values": 75,
+      "initial_cells": 24,
+      "max_cell_balance_J": 1.1050360626541078e-10,
+      "max_face_W": 1.3251622021925868e-12,
+      "max_face_heat_J": 1.5779733075760305e-10,
+      "max_initial_K": 5.684341886080802e-14,
+      "max_source_J": 3.183231456205249e-12,
+      "source_intervals": 48
+    },
+    "layered_time_3": {
+      "capture_sha256": "35b9b9f3f687ee840a9bfcf95f8774d17cff0227502ab427bca93f9f220f0514",
+      "face_power_values": 75,
+      "initial_cells": 24,
+      "max_cell_balance_J": 1.4813394955126569e-10,
+      "max_face_W": 1.3251622021925868e-12,
+      "max_face_heat_J": 1.6416379367001355e-10,
+      "max_initial_K": 5.684341886080802e-14,
+      "max_source_J": 2.7284841053187847e-12,
+      "source_intervals": 48
+    }
+  },
+  "first_step": {
+    "cancel_capture_sha256": "546848392ed40a5d33cdc7d9a9e27a34cf83363de63657be0c2e0a36dbb453b2",
+    "cells": 6,
+    "faces": 7,
+    "max_face_power_error_W": 2.7355895326763857e-13,
+    "max_lumped_CN_residual_J": 4.689795218837389e-10
+  },
+  "producer_revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "scope": "Independent scalar comparison with actual native fields and exact source trapezoids",
+  "status": "PASS"
+}

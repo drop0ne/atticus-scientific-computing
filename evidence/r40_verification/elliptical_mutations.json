@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "refusals": {
+    "t6_wrong_scale": "Elliptical scalar transform",
+    "t6_wrong_df": "Elliptical scalar transform",
+    "t6_coordinate_permutation": "Elliptical scalar transform",
+    "t6_sign_flip": "Elliptical scalar transform",
+    "t6_independent_scales": "Elliptical scalar transform",
+    "t6_lost_buffer": "Elliptical Philox state",
+    "t6_bad_covariance": "Elliptical identity",
+    "t6_bad_location": "Elliptical identity",
+    "t6_missing_chunk": "Elliptical chunk count",
+    "t6_key_alias": "Elliptical identity",
+    "t6_reordered_source": "Philox word diverges",
+    "t6_restored_digest": "Elliptical restart binding",
+    "t6_shared_scale_removed": "Elliptical scalar transform",
+    "t_cond_wrong_scale": "Elliptical scalar transform",
+    "t_cond_wrong_df": "Elliptical scalar transform",
+    "t_cond_coordinate_permutation": "Elliptical scalar transform",
+    "t_cond_sign_flip": "Elliptical scalar transform",
+    "t_cond_independent_scales": "Elliptical scalar transform",
+    "t_cond_lost_buffer": "Elliptical Philox state",
+    "t_cond_bad_covariance": "Elliptical identity",
+    "t_cond_bad_location": "Elliptical identity",
+    "t_cond_missing_chunk": "Elliptical chunk count",
+    "t_cond_key_alias": "Elliptical identity",
+    "t_cond_reordered_source": "Philox word diverges",
+    "t_cond_restored_digest": "Elliptical restart binding",
+    "t_cond_shared_scale_removed": "Elliptical scalar transform",
+    "misbound_downstream": "Elliptical identity",
+    "truncated_family": "Incomplete or reordered elliptical family"
+  }
+}
