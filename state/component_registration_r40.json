@@ -1,0 +1,74 @@
+{
+  "schema": "ASC-R40-COMPONENT-REGISTRATION-1",
+  "baseline": "eca689a76a57e138944b3f0ce896893015b6ba9f",
+  "baseline_tree": "e70a1c8f9d719a492c9edb3c2eeeaadef29caedd",
+  "files": [
+    {
+      "path": "trials/layered_thermal_v1.json",
+      "bytes": 2077,
+      "sha256": "4b1274f91878c6284d46b3cf626b17721c4d8157ded115fe1f11557764671b21",
+      "role": "STEADY_FIXTURE",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "trials/layered_steady_reference_v1.json",
+      "bytes": 1525,
+      "sha256": "4d174756adc084873691bf4a233cd8c1b71bfd90bd8d29b9549b1994a229251d",
+      "role": "INDEPENDENT_STEADY_REFERENCE",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "trials/elliptical_conditioning_v1.json",
+      "bytes": 12277,
+      "sha256": "f8986cd0fc45fbc5d286cf3ee66b6e71822b41ab7d3bb45718ce99e408a4892b",
+      "role": "STOCHASTIC_FIXTURE",
+      "read_limit_bytes": 32768
+    },
+    {
+      "path": "docs/ELLIPTICAL_CONDITIONING_CONTRACT.md",
+      "bytes": 7084,
+      "sha256": "17dbde21f132da85e62ba0b2cba1bb9097fe022159d9d790b634b83866609fe1",
+      "role": "STOCHASTIC_ACCEPTANCE",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "docs/LAYERED_THERMAL_CONTRACT.md",
+      "bytes": 4971,
+      "sha256": "a1699a010baa1a6f2e9061ce06e19514001a8aad3c1c9302bb432dc648661396",
+      "role": "STEADY_ACCEPTANCE_AND_TRANSIENT_PROPOSAL",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "state/component_native_archive_contract.json",
+      "bytes": 11055,
+      "sha256": "a7abdd6b1a1c35d1e1ce92943dee66c62b4d9e68475cc640d554c860286c3780",
+      "role": "NATIVE_ARCHIVE_LIMITS",
+      "read_limit_bytes": 32768
+    },
+    {
+      "path": "state/component_developer_acceptance_proposal.json",
+      "bytes": 3451,
+      "sha256": "448cfc8251b074f9bc4f836b6e2d51cc390b3db63ac098c23d8f091bc290223d",
+      "role": "DEVELOPER_DIAGNOSTIC_CONTRACT",
+      "read_limit_bytes": 8192
+    },
+    {
+      "path": "trials/component_exact_design_reference.json",
+      "bytes": 1212,
+      "sha256": "6cbea3de9ff26c8bc440ecd0885fb4d2a605f9fe03685f5ca78fbf097e888acc",
+      "role": "INDEPENDENT_FIXED_CONSTANTS",
+      "read_limit_bytes": 4096
+    }
+  ],
+  "scope": "FIXED_TRUSTED_SYNTHETIC_DEVELOPER",
+  "stages": [
+    "A2_STEADY",
+    "B_MULTIVARIATE_UNCONDITIONAL_AND_CONDITIONAL",
+    "C_DEVELOPER_EVIDENCE"
+  ],
+  "ordering": "A2 steady acceptance and its independent receipt precede transient registration, execution and acceptance. Statistical results must retain all 64 preregistered comparisons.",
+  "registration_record": "Git commit that first introduced these exact bytes",
+  "threshold_changes_after_observation": false,
+  "ordinary_native_dispatch": false,
+  "production_enabled": false
+}

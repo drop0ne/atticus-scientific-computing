@@ -1,0 +1,77 @@
+{
+  "centers_m": [
+    {
+      "binary64": 0.05,
+      "exact": "1/20"
+    },
+    {
+      "binary64": 0.15,
+      "exact": "3/20"
+    },
+    {
+      "binary64": 0.275,
+      "exact": "11/40"
+    },
+    {
+      "binary64": 0.425,
+      "exact": "17/40"
+    },
+    {
+      "binary64": 0.625,
+      "exact": "5/8"
+    },
+    {
+      "binary64": 0.875,
+      "exact": "7/8"
+    }
+  ],
+  "coordinate_unit": "m",
+  "fixture_sha256": "4b1274f91878c6284d46b3cf626b17721c4d8157ded115fe1f11557764671b21",
+  "interface_temperature_K": [
+    {
+      "binary64": 301.57105263157894,
+      "exact": "114597/380"
+    },
+    {
+      "binary64": 307.88684210526316,
+      "exact": "116997/380"
+    }
+  ],
+  "orientation": "positive increasing x",
+  "provenance": "exact rational resistance and half-cell center temperatures, zero source; preregistration only",
+  "resistance_K_W": {
+    "binary64": 0.95,
+    "exact": "19/20"
+  },
+  "schema": "ASC-R40-A2-INDEPENDENT-REFERENCE-1",
+  "temperature_K": [
+    {
+      "binary64": 295.2552631578947,
+      "exact": "112197/380"
+    },
+    {
+      "binary64": 299.4657894736842,
+      "exact": "113797/380"
+    },
+    {
+      "binary64": 303.15,
+      "exact": "6063/20"
+    },
+    {
+      "binary64": 306.3078947368421,
+      "exact": "116397/380"
+    },
+    {
+      "binary64": 309.2026315789474,
+      "exact": "117497/380"
+    },
+    {
+      "binary64": 311.8342105263158,
+      "exact": "118497/380"
+    }
+  ],
+  "x_power_W": {
+    "binary64": -21.05263157894737,
+    "exact": "-400/19"
+  }
+}

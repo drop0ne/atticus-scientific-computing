@@ -37,3 +37,14 @@ state/unequal_student_preregistration.json text eol=lf
 evidence/unequal_diffusivity_student_t_001/** -text
 evidence/r39_linux_devkit_001/** -text
 evidence/r39_verification/** -text
+
+# Preserve the exact R40 preregistration and scientific reference bytes.
+trials/layered_thermal_v1.json text eol=lf
+trials/layered_steady_reference_v1.json text eol=lf
+trials/elliptical_conditioning_v1.json text eol=lf
+docs/ELLIPTICAL_CONDITIONING_CONTRACT.md text eol=lf
+docs/LAYERED_THERMAL_CONTRACT.md text eol=lf
+state/component_native_archive_contract.json text eol=lf
+state/component_developer_acceptance_proposal.json text eol=lf
+trials/component_exact_design_reference.json text eol=lf
+state/component_registration_r40.json text eol=lf
