@@ -1,0 +1,404 @@
+{
+  "schema": "ASC-UNEQUAL-STUDENT-PREREGISTRATION-1",
+  "preparation": "ASC-PREP-20261208-R38-P05",
+  "preparation_sha256": "6bc019043e88cc5c16f509e0293270b9d2d8d926c1db1e0d1c0084424a2dc680",
+  "baseline": "1997d33963bc43ae645d4baa6b59478bb09f51d2",
+  "baseline_tree": "af10a46f37fecd2099017cff86951ebd2dcc71e2",
+  "primary": "ASC-WP-005A",
+  "parallel": "ASC-WP-011A",
+  "stage": "REGISTERED_BEFORE_CANDIDATE_EXECUTION",
+  "files": [
+    {
+      "bytes": 4257,
+      "destination": "trials/unequal_diffusivity_v1.json",
+      "file": "unequal_diffusivity_v1.json",
+      "read_limit_bytes": 65536,
+      "scope": "FIXTURE",
+      "sha256": "7710a4627ada2d2083b8674f9d60dd73163faf0eab5124c2c22adc91c10cb11f"
+    },
+    {
+      "bytes": 5718,
+      "destination": "trials/student_t_copula_v1.json",
+      "file": "student_t_copula_v1.json",
+      "read_limit_bytes": 65536,
+      "scope": "FIXTURE",
+      "sha256": "b2297599a47000d341a6c81cfadcbd1dd40ee9c99012d718941bac512ce7ea85"
+    },
+    {
+      "bytes": 331397,
+      "destination": "trials/unequal_diffusivity_reference_v1.json",
+      "file": "unequal_diffusivity_reference_v1.json",
+      "read_limit_bytes": 524288,
+      "scope": "VERIFIER_ONLY_REFERENCE_OR_STRUCTURE",
+      "sha256": "80583944445fccfb16fafc425169c633cb68a71bd04cb1d1416c89113719f069"
+    },
+    {
+      "bytes": 8998,
+      "destination": "trials/unequal_cancel_reference_v1.json",
+      "file": "unequal_cancel_reference_v1.json",
+      "read_limit_bytes": 65536,
+      "scope": "VERIFIER_ONLY_REFERENCE_OR_STRUCTURE",
+      "sha256": "fda607cb2d27f16cd9a7113e3a6e8a0355c031753b9cdf07ca3681f81360761c"
+    },
+    {
+      "bytes": 138803,
+      "destination": "trials/unequal_diffusivity_aux_reference_v1.json",
+      "file": "unequal_diffusivity_aux_reference_v1.json",
+      "read_limit_bytes": 262144,
+      "scope": "VERIFIER_ONLY_REFERENCE_OR_STRUCTURE",
+      "sha256": "3551abd49996a064936e871b0c7bad339361feacf2338323b2589892739b9ab1"
+    },
+    {
+      "bytes": 21697,
+      "destination": "trials/unequal_equal_control_r38_capture.json",
+      "file": "unequal_equal_control_r38_capture.json",
+      "read_limit_bytes": 32768,
+      "scope": "VERIFIER_ONLY_REFERENCE_OR_STRUCTURE",
+      "sha256": "0288529f4ac06cd59734511bedfddef8a5e40ce79e85ef24aaaadbb0e1241e45"
+    },
+    {
+      "bytes": 22939,
+      "destination": "trials/unequal_copula_result_shapes_v1.json",
+      "file": "unequal_copula_result_shapes_v1.json",
+      "read_limit_bytes": 65536,
+      "scope": "VERIFIER_ONLY_REFERENCE_OR_STRUCTURE",
+      "sha256": "addf4c7660699cc8b8a805149ba8aece5ede9e9b87407900c0c6d8622e378ab6"
+    }
+  ],
+  "reference_budget_bytes": 524288,
+  "order": {
+    "archive": "lexicographic filename, independent of scientific case index",
+    "cycle": [
+      "controls",
+      "dense",
+      "evolution",
+      "sparse",
+      "heat",
+      "asymmetric",
+      "spatial_controls",
+      "plate_space_1",
+      "plate_space_2",
+      "plate_space_3",
+      "plate_time_1",
+      "plate_time_2",
+      "plate_time_3",
+      "interface_space_1",
+      "interface_space_2",
+      "interface_space_3",
+      "interface_time_1",
+      "interface_time_2",
+      "interface_time_3",
+      "interface_homogeneous",
+      "interface_controls",
+      "thermal_poisson",
+      "statistics",
+      "nonsep_space_1",
+      "nonsep_space_2",
+      "nonsep_space_3",
+      "nonsep_time_1",
+      "nonsep_time_2",
+      "nonsep_time_3",
+      "copula_negative",
+      "copula_independent",
+      "copula_positive",
+      "unequal_equal_control",
+      "unequal_space_1",
+      "unequal_space_2",
+      "unequal_space_3",
+      "unequal_time_1",
+      "unequal_time_2",
+      "unequal_time_3",
+      "tcopula_negative_0",
+      "tcopula_negative_1",
+      "tcopula_negative_2",
+      "tcopula_negative_3",
+      "tcopula_negative_4",
+      "tcopula_negative_5",
+      "tcopula_positive_0",
+      "tcopula_positive_1",
+      "tcopula_positive_2",
+      "tcopula_positive_3",
+      "tcopula_positive_4",
+      "tcopula_positive_5",
+      "tcopula_zero_0",
+      "tcopula_zero_1",
+      "tcopula_zero_2",
+      "tcopula_zero_3",
+      "tcopula_zero_4",
+      "tcopula_zero_5",
+      "unequal_controls"
+    ],
+    "family": [
+      "tcopula_negative_0",
+      "tcopula_negative_1",
+      "tcopula_negative_2",
+      "tcopula_negative_3",
+      "tcopula_negative_4",
+      "tcopula_negative_5",
+      "tcopula_zero_0",
+      "tcopula_zero_1",
+      "tcopula_zero_2",
+      "tcopula_zero_3",
+      "tcopula_zero_4",
+      "tcopula_zero_5",
+      "tcopula_positive_0",
+      "tcopula_positive_1",
+      "tcopula_positive_2",
+      "tcopula_positive_3",
+      "tcopula_positive_4",
+      "tcopula_positive_5"
+    ]
+  },
+  "acceptance_matrix": [
+    {
+      "case": "descriptor invalid coefficient, schema, schedule, material/order swap",
+      "expected": "REFUSE_BEFORE_LAUNCH",
+      "id": "H01",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "every field and interval mean matches independent coupled reference",
+      "expected": "PASS_IF_WITHIN_PREREGISTERED_LIMITS",
+      "id": "H02",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "actual cell source and capacity/conductivity ratio changed or balanced",
+      "expected": "REJECT",
+      "id": "H03",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "strip sign/identity/permutation preserving total",
+      "expected": "REJECT",
+      "id": "H04",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "each cell, layer, domain energy and interval contact heat",
+      "expected": "PASS_IF_WITHIN_LIMITS",
+      "id": "H05",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "three spatial and temporal refinements and contamination",
+      "expected": "PASS_IF_WITHIN_LIMITS",
+      "id": "H06",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "equal diffusivity new control vs R38 receipt",
+      "expected": "PASS_IF_WITHIN_LIMITS",
+      "id": "H07",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "one-sided trace comparison, coarse quadratic not applicable, fine thresholds",
+      "expected": "PASS_IF_WITHIN_LIMITS",
+      "id": "H08",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "cancellation after acknowledged computation and fresh recovery",
+      "expected": "CANCELLED_THEN_SUCCESS",
+      "id": "H09",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "altered output axes, missing values, overlimit receipt or malformed request",
+      "expected": "REJECT",
+      "id": "H10",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "18 exact named shards, 6912 pairs, all source words and transform",
+      "expected": "PASS_IF_COMPLETE_AND_MATCHING",
+      "id": "S01",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "shared scale replaced independently or wrong df or correlation sign",
+      "expected": "REJECT",
+      "id": "S02",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "marginal preserving shuffle and pair reorder, rehashed raw words",
+      "expected": "REJECT",
+      "id": "S03",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "all 24 ideal-model comparisons and one counterfactual at rho0",
+      "expected": "PASS_IF_ALL_PREREGISTERED_CRITERIA",
+      "id": "S04",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "checkpoint offset, buffer position, suffix and final state alteration",
+      "expected": "REJECT",
+      "id": "S05",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "duplicate/missing/reordered shards/chunks",
+      "expected": "REJECT",
+      "id": "S06",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "W=0, nonfinite, invalid support, threshold ambiguity, unresolved tie",
+      "expected": "REJECT_NO_REDRAW",
+      "id": "S07",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "df2 variance not reported as finite, zero rho not independence",
+      "expected": "REJECT_FALSE_SEMANTICS",
+      "id": "S08",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "receipt and aggregate stdout caps, canonical binding and controls",
+      "expected": "PASS_IF_WITHIN_LIMITS",
+      "id": "S09",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "immutable preregistration before candidate run; unchanged old fixtures and recovery",
+      "expected": "PASS_IF_SOURCE_BOUND",
+      "id": "C01",
+      "lane": "both",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "all exact-head CI and merged CI, preserve failed attempts",
+      "expected": "PASS_IF_ALL_REQUIRED_GATES",
+      "id": "C02",
+      "lane": "both",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "offline recovery with new and old capture manifests, documentation parity",
+      "expected": "PASS_IF_ALL_BYTES_AND_SCOPE_VERIFIED",
+      "id": "C03",
+      "lane": "both",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "independent Debian boot and exact devkit clean install/rebuild/uninstall",
+      "expected": "HOLD_EXTERNAL_ENVIRONMENT",
+      "id": "R01",
+      "lane": "release",
+      "status": "HOLD"
+    },
+    {
+      "case": "readiness root cause and bounded diagnostic without weakened deadline",
+      "expected": "HOLD_UNRESOLVED",
+      "id": "R02",
+      "lane": "release",
+      "status": "HOLD"
+    },
+    {
+      "case": "Windows routed peer, FEM lock/native execution, empirical/production acceptance",
+      "expected": "HOLD_SEPARATE_GATES",
+      "id": "R03",
+      "lane": "release",
+      "status": "HOLD"
+    },
+    {
+      "case": "frozen R35\u2013R38 inventories and source closures plus strict new archive index and volumes",
+      "expected": "REJECT_MALFORMED_OR_MISSING_AND_RESTORE_EXACT_ORIGINAL_BYTES",
+      "id": "C04",
+      "lane": "both",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "old R37/R38 immutable evidence checks independent of current checkpoint pointer",
+      "expected": "PASS_OLD_EVIDENCE_AND_REJECT_MUTATION",
+      "id": "C05",
+      "lane": "both",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "Verify exact auxiliary continuum/semi-discrete/strip reference bytes, all seven selectors, fixed schedule, equal-limit original R38 receipt identity and direct 575-value regression; reject wrong auxiliary input or substitution of old/native reference as computed output",
+      "expected": "PASS_IF_INDEPENDENT_REFERENCES_AND_ACTUAL_NEW_FIELDS_VERIFIED",
+      "id": "H11",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "UNEQUAL_STEP must be complete actual first-step field and four strip powers, bound READY/BOUND, strict observed deadline and lifecycle; finest terminal signs and strip locations",
+      "expected": "PASS_IF_REAL_CONTROL_CANCELLED_THEN_FRESH_RECOVERY_AND_SIGN_CHECKS",
+      "id": "H12",
+      "lane": "heat",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "Original and actual restored raw/transformed suffix digests, restored final state and literal restart equality; reject forged/missing fields and state mismatch",
+      "expected": "PASS_IF_ACTUAL_NATIVE_RESTART_VERIFIED",
+      "id": "S10",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "Strict shape and exact canonical integer vs float rho metadata, uint64 fields and no bool; parse and validate all nested records, status, identity, domain and complete family",
+      "expected": "REJECT_MALFORMED_OR_UNBOUND",
+      "id": "S11",
+      "lane": "copula",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "Reject duplicate keys, nonfinite, wrong types, negative zero, noncanonical encoding, oversize raw result, missing/extra fields; preserve v1-v4 historical semantics",
+      "expected": "REJECT_NEW_MALFORMED_SCHEMA",
+      "id": "C06",
+      "lane": "both",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "Exact P05 reference per-file digest and aggregate budget; actual complete role-specific producer source closure including transitive imports; fail if wrong revision or omitted dependency",
+      "expected": "PASS_IF_COMPLETE_AND_SOURCE_BOUND",
+      "id": "C07",
+      "lane": "both",
+      "status": "NOT_RUN"
+    },
+    {
+      "case": "Anchored index and independent original capture manifest before bounded restore; fully rehashed altered input or missing independent anchor",
+      "expected": "REJECT_ALTERED_OR_UNBOUND",
+      "id": "C08",
+      "lane": "both",
+      "status": "NOT_RUN"
+    }
+  ],
+  "preparation_contracts": {
+    "ASC-PREP-20261208-R38-P01/02_HEAT_CONTRACT.md": "da3435aebaa021b5c8bfd7f53a9c6af6919c55906fd8dfc949e9cc5d4e0f2e3c",
+    "ASC-PREP-20261208-R38-P01/03_COPULA_CONTRACT.md": "fb1fff4de30d614fb2392ab7a100844fffff5554ccb43797b18b88d2d9bec9b4",
+    "ASC-PREP-20261208-R38-P01/heat_reference_60.json": "32db705b774225fc5b6e03ca6c0e444a01bb3091abfde2e887268f9ebe0770bd",
+    "ASC-PREP-20261208-R38-P02/01_CONTRACT_COMPATIBILITY.md": "722133c9ac3ac5948da479d83f048c9e4492a6becaf02f34e411fd1e5cc225b0",
+    "ASC-PREP-20261208-R38-P02/family_contract.json": "992843bdd8d2010bf917fc3e0f843467ca00b31568075536da5989f90e8f3258",
+    "ASC-PREP-20261208-R38-P02/independent_heat_check.json": "f19ecac37fcb9046403950240869cb21b5a1232d9ac911de0cfb6a6c07c06669",
+    "ASC-PREP-20261208-R38-P03/cancel_step_contract.json": "fda607cb2d27f16cd9a7113e3a6e8a0355c031753b9cdf07ca3681f81360761c",
+    "ASC-PREP-20261208-R38-P05/01_IMPLEMENTATION_SEQUENCE.md": "5847fc7e012bc34f232d263cc5812602079fddb643df001b9bad3433d5d657d2",
+    "ASC-PREP-20261208-R38-P05/verification_matrix_resolved.json": "36036073b264a00e7b82c0c38d9bb28d7c5f528532ac7552953dbfbf7ab70730",
+    "ASC-PREP-20261208-R38-P05/source_closure_resolved.json": "4d60f8244090ac411f886965c11ad61a110bde2d01ca2919566355d31533df94"
+  }
+}
