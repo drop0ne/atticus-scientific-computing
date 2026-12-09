@@ -23,7 +23,7 @@ def _keys(obj, *keys):
 
 
 def _number(value, label, *, positive=False):
-    _check(type(value) is float and math.isfinite(value) and (not positive or value > 0), label)
+    _check(type(value) is float and math.isfinite(value) and (value != 0 or math.copysign(1.,value) > 0) and (not positive or value > 0), label)
 
 
 def _count(value, maximum, label):
@@ -36,6 +36,31 @@ def _word(value, supported, label):
         raise UnsupportedThermalProblem(label)
 
 
+def _json_domain(root):
+    # Bound direct programmatic inputs before hashing or passing them to a legacy validator.
+    # Python JSON encoders otherwise silently turn tuple fields into lists.
+    stack = [(root, 0)]
+    visited = 0
+    while stack:
+        node, depth = stack.pop()
+        visited += 1
+        _check(depth <= 12 and visited <= 4096, "thermal descriptor size")
+        if type(node) is dict:
+            _check(len(node) <= 64 and all(type(k) is str and len(k) <= 80 for k in node), "thermal object keys")
+            stack.extend((value,depth+1) for value in node.values())
+        elif type(node) is list:
+            _check(len(node) <= 64, "thermal array size")
+            stack.extend((value,depth+1) for value in node)
+        elif type(node) is str:
+            _check(len(node) <= 128, "thermal text size")
+        elif type(node) is int:
+            _check(node.bit_length() <= 1023, "thermal integer range")
+        elif type(node) is float:
+            _number(node, "noncanonical thermal number")
+        else:
+            raise InvalidThermalProblem("non-JSON or boolean thermal descriptor value")
+
+
 def validate_problem(problem):
     """Return a canonical digest for a versioned internal thermal descriptor.
 
@@ -45,11 +70,12 @@ def validate_problem(problem):
     This function validates a description. Native execution uses fixed selectors.
     """
     _check(type(problem) is dict and type(problem.get("schema")) is str, "thermal descriptor version")
+    _json_domain(problem)
     if problem["schema"] in ("ASC-THERMAL-PROBLEM-1", "ASC-THERMAL-PROBLEM-2", "ASC-THERMAL-PROBLEM-3"):
         from asc.thermal_descriptor import validate
         try:
             return validate(problem)
-        except (ValueError, TypeError, OverflowError) as exc:
+        except (KeyError, ValueError, TypeError, OverflowError) as exc:
             raise InvalidThermalProblem(str(exc)) from exc
     _word(problem["schema"], ("ASC-THERMAL-CONTROL-VOLUME-1",), "thermal descriptor version")
     d = problem
@@ -111,12 +137,30 @@ def validate_problem(problem):
         _number(side["temperature_K"], "absolute boundary temperature", positive=True)
     physics = d["physics"]
     _check(type(physics) is dict and "mode" in physics, "thermal physics")
-    _word(physics["mode"], ("STEADY",), "thermal evolution mode")
-    _keys(physics, "mode", "initial", "source")
-    _word(physics["source"], ("ZERO",), "steady source")
-    _check(physics["initial"] == "NOT_APPLICABLE", "steady initial condition")
+    _word(physics["mode"], ("STEADY", "TRANSIENT"), "thermal evolution mode")
     schedule = d["schedule"]
     _keys(schedule, "observations_s", "steps")
-    _check(schedule["observations_s"] == [] and type(schedule["steps"]) is int and schedule["steps"] == 0,
-           "steady schedule")
+    if physics["mode"] == "STEADY":
+        _keys(physics, "mode", "initial", "source")
+        _word(physics["source"], ("ZERO",), "steady source")
+        _check(physics["initial"] == "NOT_APPLICABLE", "steady initial condition")
+        _check(schedule["observations_s"] == [] and type(schedule["steps"]) is int and schedule["steps"] == 0,
+               "steady schedule")
+    else:
+        _keys(physics, "mode", "initial", "source", "amplitude_K", "decay_rate_per_s")
+        _word(physics["source"], ("PIECEWISE_RESISTANCE_SINE_DECAY",), "transient source")
+        _word(physics["initial"], ("RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",), "transient initial condition")
+        _number(physics["amplitude_K"], "temperature amplitude")
+        _number(physics["decay_rate_per_s"], "source decay", positive=True)
+        steps = schedule["steps"]
+        _count(steps, limits["max_steps"], "transient step schedule")
+        times = schedule["observations_s"]
+        _check(type(times) is list and 2 <= len(times) <= min(64, steps + 1), "observation budget")
+        for time in times:
+            _number(time, "observation time")
+        _check(times[0] == 0.0 and all(a < b for a,b in zip(times,times[1:])), "increasing observation times")
+        for time in times:
+            step = steps * (time / times[-1])
+            _check(abs(round(step) - step) <= 1e-12, "observation outside the integration grid")
+        _check(times[-1] / steps > 0, "unrepresentable timestep")
     return binding(d)

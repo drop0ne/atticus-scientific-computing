@@ -3,7 +3,7 @@ from pathlib import Path
 
 from asc.numerical_arrays import quantity_array
 from asc.registered_results import checked_json
-from asc.thermal_descriptor import validate
+from asc.thermal_problem import validate_problem
 from trials.nonseparable_heat import cell_observables
 
 FIXTURE = Path(__file__).with_name("unequal_diffusivity_v1.json")
@@ -16,7 +16,7 @@ def _case(operation):
         raise ValueError("unknown fixed thermal selector")
     entry = spec["operations"][operation]
     descriptor = spec[entry["descriptor"]]
-    return spec, descriptor, entry["index"], validate(descriptor)
+    return spec, descriptor, entry["index"], validate_problem(descriptor)
 
 
 def validate_case(operation):

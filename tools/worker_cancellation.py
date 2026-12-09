@@ -11,14 +11,19 @@ def diagnostic(row):
     return {field: row[field] for field in fields}
 
 
-def cancel_wait_probe(payload, *, on_acknowledged=None, on_launch=None):
+def cancel_wait_probe(payload, *, on_acknowledged=None, on_launch=None, on_requested=None):
     """Return (receipt, acknowledged, cancellation_requested) for one real timeout probe.
 
     Start the independent cancellation controller only when the supervisor has
     validated the worker's ready frame and exact-input acknowledgement.
     """
     cancel = threading.Event()
-    controller = threading.Thread(target=cancel.set, name="asc-caller-cancellation")
+    def request_cancellation():
+        if on_requested is not None:
+            on_requested()
+        cancel.set()
+
+    controller = threading.Thread(target=request_cancellation, name="asc-caller-cancellation")
 
     class Acknowledgement(threading.Event):
         def set(self):

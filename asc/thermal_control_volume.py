@@ -1,10 +1,31 @@
 """Finite-volume conductance and time advancement for fixed, source-bound thermal trials."""
 import math
+from numbers import Real
+
+
+def _positive(value):
+    if isinstance(value, bool) or not isinstance(value, Real):
+        return False
+    try:
+        return math.isfinite(value) and value > 0
+    except OverflowError:
+        return False
+
+
+def _vector(values):
+    """Accept real numeric scalar sequences and arrays, refusing implicit bool/string conversion."""
+    import numpy as np
+    if isinstance(values, (list, tuple)) and any(isinstance(x, bool) or not isinstance(x, Real) for x in values):
+        raise ValueError("expected numeric thermal vector")
+    raw = np.asarray(values)
+    if raw.ndim != 1 or raw.dtype.kind not in "fiu":
+        raise ValueError("expected numeric thermal vector")
+    return raw.astype(float, copy=False)
 
 
 def face_conductance(area, d_left, k_left, d_right, k_right):
     """Perfect-contact W/K for two half cells with positive SI distances, area and conductivities."""
-    if any(not math.isfinite(v) or v <= 0 for v in (area, d_left, k_left, d_right, k_right)):
+    if not all(_positive(v) for v in (area, d_left, k_left, d_right, k_right)):
         raise ValueError("positive finite face geometry and conductivity required")
     resistance = d_left/k_left + d_right/k_right
     if not math.isfinite(resistance) or resistance <= 0:
@@ -24,7 +45,7 @@ def conduction_matrix(cell_count, first, second, conductances):
     if type(n) is not int or not 1 <= n <= 4096:
         raise ValueError("finite-volume cell budget")
     a, b = np.asarray(first), np.asarray(second)
-    g = np.asarray(conductances, dtype=float)
+    g = _vector(conductances)
     if (a.ndim != 1 or b.shape != a.shape or g.shape != a.shape or a.size > 3*n or
             a.dtype.kind not in "iu" or b.dtype.kind not in "iu" or
             np.any(a < 0) or np.any(b >= n) or np.any(a >= b) or not np.isfinite(g).all() or np.any(g <= 0)):
@@ -41,19 +62,29 @@ def conduction_matrix(cell_count, first, second, conductances):
 def crank_nicolson(capacity_J_K, conduction_W_K, dt_s):
     """Factor mass + dt*K/2 once; advance a cell field with an integrated source vector in J."""
     import numpy as np
-    from scipy.sparse import diags_array
+    from scipy.sparse import diags_array, issparse
     from scipy.sparse.linalg import splu
 
-    cap = np.asarray(capacity_J_K, dtype=float)
+    cap = _vector(capacity_J_K)
     if (cap.ndim != 1 or not 1 <= cap.size <= 4096 or np.any(cap <= 0) or not np.isfinite(cap).all() or
-            conduction_W_K.shape != (cap.size,cap.size) or not math.isfinite(dt_s) or dt_s <= 0):
+            not issparse(conduction_W_K) or conduction_W_K.shape != (cap.size,cap.size) or not _positive(dt_s)):
+        raise ValueError("thermal mass, operator or timestep")
+    matrix = conduction_W_K.tocsr()
+    if matrix.dtype.kind not in "fiu" or matrix.nnz > 7*cap.size or not np.isfinite(matrix.data).all():
+        raise ValueError("invalid finite sparse thermal operator")
+    graph = matrix.tocoo()
+    if (matrix != matrix.T).nnz or np.any(graph.data[graph.row != graph.col] > 0) or np.any(matrix.diagonal() < 0):
+        raise ValueError("thermal operator sign or symmetry")
+    imbalance = np.asarray(matrix.sum(axis=1)).ravel()
+    absolute_sum = np.asarray(abs(matrix).sum(axis=1)).ravel()
+    if np.any(imbalance < -16*np.finfo(float).eps*absolute_sum):
         raise ValueError("thermal mass, operator or timestep")
     mass = diags_array(cap, format="csr")
     solve = splu((mass + dt_s/2 * conduction_W_K).tocsc()).solve
     right = mass - dt_s/2 * conduction_W_K
 
     def advance(previous_K, added_J):
-        u, q = np.asarray(previous_K), np.asarray(added_J)
+        u, q = _vector(previous_K), _vector(added_J)
         if u.shape != cap.shape or q.shape != cap.shape or not np.isfinite(u).all() or not np.isfinite(q).all():
             raise ValueError("thermal step field or source dimensions")
         return solve(right @ u + q)
@@ -66,9 +97,11 @@ class LayeredRod:
     def __init__(self, descriptor):
         import numpy as np
         from scipy.sparse import diags_array
-        from asc.thermal_problem import validate_problem
+        from asc.thermal_problem import UnsupportedThermalProblem, validate_problem
 
         validate_problem(descriptor)
+        if descriptor["schema"] != "ASC-THERMAL-CONTROL-VOLUME-1":
+            raise UnsupportedThermalProblem("layered rod requires one-dimensional face coordinates")
         geom = descriptor["geometry"]
         area = geom["area_m2"]
         self.faces = np.asarray(geom["faces_m"], dtype=float)
@@ -101,9 +134,16 @@ class LayeredRod:
     def powers(self, excess_K):
         """Return all oriented +x face powers (W), using supplied cell excess above the left end."""
         import numpy as np
-        full = np.r_[0., excess_K, self.right_K-self.left_K]
+        u = _vector(excess_K)
+        if u.shape != self.centers.shape or not np.isfinite(u).all():
+            raise ValueError("layered rod face field")
+        full = np.r_[0., u, self.right_K-self.left_K]
         return -self.g * np.diff(full)
 
     def contacts(self, excess_K, powers):
         """Absolute interface temperatures from the upstream cell and signed half-cell drop."""
-        return [float(self.left_K + excess_K[i-1] - powers[i]*self.half_resistance[i-1]) for i in self.contact_faces]
+        import numpy as np
+        u, p = _vector(excess_K), _vector(powers)
+        if u.shape != self.centers.shape or p.shape != self.faces.shape or not np.isfinite(u).all() or not np.isfinite(p).all():
+            raise ValueError("layered rod contact observables")
+        return [float(self.left_K + u[i-1] - p[i]*self.half_resistance[i-1]) for i in self.contact_faces]

@@ -53,3 +53,27 @@ class LayeredSteadyVerification(unittest.TestCase):
         result["temperature_sha256"]=binding(result["temperature"])
         with self.assertRaisesRegex(ValueError, "closed-form cell temperatures"):
             verifier.verify(result)
+
+
+class LayeredTransientVerification(unittest.TestCase):
+    def test_first_step_oracle_requires_one_step_and_all_faces(self):
+        fixture, cases = verifier._transient_inputs()
+        op = "layered_space_1"
+        first = cases[op]["first_step"]
+        payload = {"schema": "ASC-LAYERED-STEP-1", "operation": op,
+                   "fixture_sha256": verifier.TRANSIENT_SHA,
+                   "descriptor_sha256": binding(fixture["operations"][op]),
+                   "completed_steps": 1, "time_s": 0.390625,
+                   "temperature": quantity_array([6], ["x"], first["full_K"], "K"),
+                   "face_power": quantity_array([7], ["x"], first["all_face_power_W"], "W")}
+        verifier.check_cancel_sample(payload)
+        initial = cases[op]["observations"][0]["full_K"]
+        for key,changed in (("temperature",quantity_array([6],["x"],initial,"K")),
+                            ("face_power",quantity_array([7],["x"],first["all_face_power_W"][::-1],"W")),
+                            ("completed_steps",True),("time_s",0.0)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verifier.check_cancel_sample({**payload, key:changed})
+
+    def test_exact_family_membership_precedes_individual_verification(self):
+        with self.assertRaisesRegex(ValueError, "complete thermal family"):
+            verifier.verify_study({"layered_steady": {}})

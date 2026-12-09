@@ -16,15 +16,25 @@ HISTORICAL = (
     ("ASC-NATIVE-TRIAL-2", cycle.R36_FILES, 16, "a33f2349055cdd5532384a174b8e80f9ac643318fb0375d75ad8a9f67c49d31f"),
     ("ASC-NATIVE-TRIAL-3", cycle.R37_FILES, 28, "9409253e107cccb7461e3c9981a2884c35a27fb11611ada960f71ecf8207938d"),
     ("ASC-NATIVE-TRIAL-4", cycle.R38_FILES, 37, "ca400f86c57189cf631fe596117aa8ae675ca6d59062e2b173eb1c918e2c804b"),
+    ("ASC-NATIVE-TRIAL-5", cycle.R39_FILES, 63, "91e954394dda6da9b497f812dee11704e8f9bf443e830243ac73ce24af59e6df"),
 )
 
 
 class ScientificMigrationTests(unittest.TestCase):
+    def test_r40_cycle_order_and_frozen_r39_input_contract(self):
+        contract = json.loads((ROOT / "state/component_native_archive_contract.json").read_bytes())
+        self.assertEqual(list(cycle.OPERATIONS), contract["cycle_operations"])
+        self.assertEqual([*cycle.FILES, "manifest.json"], contract["science_files_in_cycle_order"])
+        self.assertEqual(len(set(cycle.OPERATIONS)), 100)
+        names = json.dumps(sorted((*cycle.R39_FILES, "manifest.json")), separators=(",", ":")).encode("ascii")
+        self.assertEqual(hashlib.sha256(names).hexdigest(),
+                         "bebf73e8766f37a9cffaa4ad3a2d08103227509fe5de2853cb7661c2035878cf")
+
     def test_source_and_capture_versions_remain_distinct(self):
         for _, files, count, _ in HISTORICAL:
             self.assertEqual(len(set(files)) + 1, count)
-        self.assertEqual(len(set(cycle.FILES)) + 1, 63)
-        self.assertTrue(set(cycle.R38_FILES) < set(cycle.FILES))
+        self.assertEqual(len(set(cycle.FILES)) + 1, 105)
+        self.assertTrue(set(cycle.R38_FILES) < set(cycle.R39_FILES) < set(cycle.FILES))
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             (path / "manifest.json").write_text(json.dumps({"schema": "ASC-NUMERICAL-CYCLE-5"}))
@@ -39,7 +49,10 @@ class ScientificMigrationTests(unittest.TestCase):
                 paths = {op: sorted(input_paths(op, schema)) for op in SCHEMA_OPERATIONS[schema]}
                 raw = json.dumps(paths, sort_keys=True, separators=(",", ":")).encode("ascii")
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), anchor)
-                for operation in ("unequal_space_1", "tcopula_zero_0", "unequal_controls"):
+                later = ("layered_steady", "elliptic_t6_0", "layered_controls")
+                if schema != "ASC-NATIVE-TRIAL-5":
+                    later += ("unequal_space_1", "tcopula_zero_0", "unequal_controls")
+                for operation in later:
                     with self.assertRaisesRegex(ValueError, "envelope or operation"):
                         input_paths(operation, schema)
 

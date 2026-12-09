@@ -1,4 +1,6 @@
 """Independent checks for fixed, positive-x, face-aligned thermal rod captures."""
+from functools import lru_cache
+import math
 from pathlib import Path
 
 from asc.contracts import fields, require
@@ -85,9 +87,153 @@ def _steady(result):
             "signed_power_W": power[0], "thermal_resistance_K_W": result["thermal_resistance_K_W"]}
 
 
+TRANSIENT_SHA = "dafb8abfc4933b43fb1056ed79893223d57089149c5e25b6aeceec77435256bb"
+TRANSIENT_REFERENCE = "522227934aaaebef267b9024853983a25d754e6bf5ddd2e2652b37b90e1ab9b5"
+TRANSIENT_FIELDS = COMMON | {"times", "dt_s", "completed_steps", "interval_mean_temperature",
+                             "interval_source_heat", "cumulative_face_heat", "material_energy", "cumulative_source_heat"}
+
+
+@lru_cache(maxsize=1)
+def _transient_inputs():
+    fixture = checked_json(TRIALS/"layered_transient_v1.json", 17848, TRANSIENT_SHA)
+    refs = checked_json(TRIALS/"layered_transient_reference_v1.json", 74766, TRANSIENT_REFERENCE)
+    require(refs["schema"] == "ASC-LAYERED-TRANSIENT-REFERENCE-1" and
+            refs["cases"].keys() == fixture["operations"].keys(), "registered reference selectors")
+    return fixture, refs["cases"]
+
+
+def _matrix(result, key, unit, axis, rows, columns):
+    values = _values(result, key, unit, ["time", axis], [rows, columns])
+    return [values[i:i+columns] for i in range(0, len(values), columns)]
+
+
+def _observe(result, ref, desc, limits):
+    """Compare every original SI field, including independent fully and semi-discrete references."""
+    n = len(ref["centers_m"])
+    per_region = ref["n_per_region"]
+    faces = _values(result, "faces", "m", ["x"], [n+1])
+    centers = _values(result, "centers", "m", ["x"], [n])
+    _compare(faces, desc["geometry"]["faces_m"], limits["coordinate_m"], "ordered faces")
+    _compare(centers, ref["centers_m"], limits["coordinate_m"], "cell centers")
+    region = result["cell_region"]
+    require(type(region) is list and region == [i//per_region for i in range(n)] and
+            all(type(j) is int for j in region), "transient material identity")
+    times = _values(result, "times", "s", ["time"], [3])
+    require(times == desc["schedule"]["observations_s"] and type(result["completed_steps"]) is int and
+            result["completed_steps"] == desc["schedule"]["steps"] == ref["steps"] and
+            type(result["dt_s"]) is float and result["dt_s"] == ref["dt_s"], "time schedule")
+    temperature = _matrix(result, "temperature", "K", "x", 3, n)
+    power = _matrix(result, "face_power", "W", "x", 3, n+1)
+    trace = _matrix(result, "interface_temperature", "K", "component", 3, 2)
+    stored = _matrix(result, "material_energy", "J", "component", 3, 3)
+    area = desc["geometry"]["area_m2"]
+    full, spatial, temporal, max_power = [], [], [], []
+    for t, sample in enumerate(ref["observations"]):
+        field, flux = temperature[t], power[t]
+        full.append(_compare(field, sample["full_K"], limits["fully_discrete_K"], "fully discrete temperature"))
+        spatial.append(max(abs(x-y) for x,y in zip(field, sample["continuum_K"], strict=True)))
+        temporal.append(max(abs(x-y) for x,y in zip(field, sample["semi_K"], strict=True)))
+        max_power.append(_compare(flux, sample["all_face_power_W"], limits["power_W"], "signed boundary/contact/face power"))
+        ext = [desc["boundaries"]["left"]["temperature_K"], *field, desc["boundaries"]["right"]["temperature_K"]]
+        from_field = [g*(ext[i]-ext[i+1]) for i,g in enumerate(ref["conductances_W_K"])]
+        _compare(flux, from_field, limits["power_W"], "face powers reconstructed from temperatures")
+        for j in range(3):
+            lo, hi = per_region*j, per_region*(j+1)
+            energy = math.fsum(ref["mass_capacity_J_K"][i]*(field[i]-293.15) for i in range(lo,hi))
+            _compare([stored[t][j]], [energy], limits["heat_J"], "material enthalpy")
+            if j < 2:
+                left = field[hi-1] - flux[hi]*(faces[hi]-centers[hi-1])/(area*desc["regions"][j]["k_W_m_K"])
+                right = field[hi] + flux[hi]*(centers[hi]-faces[hi])/(area*desc["regions"][j+1]["k_W_m_K"])
+                _compare([left,right], [trace[t][j]]*2, limits["trace_K"], "two one-sided contact traces")
+    require(spatial[0] <= limits["initial_K"], "analytic initial temperatures")
+    return temperature, stored, times, {"fully_discrete_K":max(full), "continuum_K":max(spatial),
+                                         "semidiscrete_K":max(temporal), "max_face_power_error_W":max(max_power)}
+
+
+def _integrals(result, ref, descriptor, limits, temperature, stored, times):
+    """Reconstruct interval face heat and local, layer and domain energy balance."""
+    n = len(ref["centers_m"])
+    per_region = ref["n_per_region"]
+    means = _matrix(result, "interval_mean_temperature", "K", "x", 2, n)
+    source = _matrix(result, "interval_source_heat", "J", "x", 2, n)
+    cumulative = _matrix(result, "cumulative_face_heat", "J", "x", 3, n+1)
+    layer_source = _matrix(result, "cumulative_source_heat", "J", "component", 3, 3)
+    require(all(x == 0 for x in cumulative[0] + layer_source[0]), "initial integrated heat")
+    local = material = domain = 0.
+    for t, iv in enumerate(ref["intervals"]):
+        duration = times[t+1] - times[t]
+        face_heat = [b-a for a,b in zip(cumulative[t], cumulative[t+1], strict=True)]
+        _compare(means[t], iv["mean_temperature_K"], limits["interval_mean_K"], "CN mean temperature")
+        _compare(source[t], iv["source_heat_J"], limits["heat_J"], "integrated manufactured forcing")
+        _compare(face_heat, iv["face_heat_J"], limits["heat_J"], "signed cumulative transfers")
+        mean_ext = [descriptor["boundaries"]["left"]["temperature_K"], *means[t], descriptor["boundaries"]["right"]["temperature_K"]]
+        derived = [duration*g*(mean_ext[i]-mean_ext[i+1]) for i,g in enumerate(ref["conductances_W_K"])]
+        _compare(face_heat, derived, limits["heat_J"], "integrated face constitutive law")
+        for i, mass in enumerate(ref["mass_capacity_J_K"]):
+            delta = mass*(temperature[t+1][i]-temperature[t][i])
+            local = max(local,abs(delta-source[t][i]-face_heat[i]+face_heat[i+1]))
+        for j in range(3):
+            lo, hi = per_region*j, per_region*(j+1)
+            deposited = layer_source[t+1][j] - layer_source[t][j]
+            _compare([deposited], [math.fsum(source[t][lo:hi])], limits["heat_J"], "material source integral")
+            delta = stored[t+1][j] - stored[t][j]
+            material = max(material,abs(delta-deposited-face_heat[lo]+face_heat[hi]))
+        residual = (math.fsum(stored[t+1])-math.fsum(stored[t])-math.fsum(source[t])-face_heat[0]+face_heat[-1])
+        domain = max(domain,abs(residual))
+    require(local <= limits["cell_balance_J"] and material <= limits["material_balance_J"] and
+            domain <= limits["total_balance_J"], "transient energy closure")
+    return {"cell_balance_J":local, "material_balance_J":material, "domain_balance_J":domain}
+
+
 def verify(result, operation=None):
-    """Verify the exact registered selector, units, placement, closed-form field and balances."""
+    """Verify one fixed selector against the corresponding registered physical and SI contracts."""
     require(type(result) is dict, "thermal result must be an object")
     op = result.get("operation") if operation is None else operation
-    require(op == "layered_steady", "unknown registered thermal selector")
-    return _steady(result)
+    if op == "layered_steady":
+        return _steady(result)
+    fixture, refs = _transient_inputs()
+    require(type(op) is str and op in refs, "unknown registered thermal selector")
+    fields(result, TRANSIENT_FIELDS)
+    descriptor, ref, limits = fixture["operations"][op], refs[op], fixture["limits"]
+    _metadata(result, op, fixture, TRANSIENT_SHA, descriptor)
+    temp, stored, times, errors = _observe(result, ref, descriptor, limits)
+    balance = _integrals(result, ref, descriptor, limits, temp, stored, times)
+    return {"status":"PASS","operation":op,"sampled_temperatures":sum(map(len,temp)),**errors,**balance}
+
+
+def verify_study(results):
+    """Check the full family, control comparisons and independent spatial and temporal orders."""
+    fixture, refs = _transient_inputs()
+    require(type(results) is dict and results.keys() == set(refs) | {"layered_steady"}, "complete thermal family")
+    cases = {op:verify(result, op) for op,result in results.items()}
+    orders = {}
+    limits = fixture["limits"]
+    for group, error, bound in (("space","continuum_K","space_max_continuum_K"),
+                                ("time","semidiscrete_K","time_max_semidiscrete_K")):
+        family = [cases[f"layered_{group}_{i}"] for i in (1,2,3)]
+        errors = [row[error] for row in family]
+        require(all(0 < a <= b for a,b in zip(errors,limits[bound],strict=True)), "refinement error bound")
+        if group == "space":
+            require(all(r["semidiscrete_K"] <= limits["space_time_error_fraction"]*r["continuum_K"]
+                        for r in family), "space-study temporal error")
+        orders[group] = [math.log2(x/y) for x,y in zip(errors,errors[1:])]
+        low, high = limits[group+"_order"]
+        require(all(low <= order <= high for order in orders[group]), "refinement order")
+    return {"status":"PASS", "cases":cases, "orders":orders, "empirical_validation":"NOT_RUN"}
+
+
+def check_cancel_sample(observation):
+    """Inspect the actual first completed coarse step, independently of the worker's solver."""
+    fixture, refs = _transient_inputs()
+    control, limits = fixture["cancel"], fixture["limits"]
+    op = control["operation"]
+    expected = {"schema":control["schema"], "operation":op, "fixture_sha256":TRANSIENT_SHA,
+                "descriptor_sha256":binding(fixture["operations"][op]),
+                "completed_steps":control["completed_steps"], "time_s":control["time_s"]}
+    fields(observation, set(expected) | {"temperature","face_power"})
+    require(canonical({k:observation[k] for k in expected}) == canonical(expected), "cancellation binding")
+    ref = refs[op]["first_step"]
+    _compare(_values(observation,"temperature","K",["x"],[6]),ref["full_K"],limits["fully_discrete_K"],
+             "cancellation first-step temperature")
+    _compare(_values(observation,"face_power","W",["x"],[7]),ref["all_face_power_W"],limits["power_W"],
+             "cancellation first-step powers")

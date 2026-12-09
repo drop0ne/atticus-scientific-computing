@@ -6,7 +6,8 @@ from pathlib import Path
 
 from asc.numerical_arrays import binding, quantity_array
 from asc.spatial_mesh import RectangularMesh
-from asc.thermal_descriptor import validate
+from asc.thermal_problem import validate_problem
+from asc.thermal_control_volume import crank_nicolson
 from trials.thermal_interface import assemble_conduction, face_conductance
 
 FIXTURE = Path(__file__).with_name("nonseparable_heat_v1.json")
@@ -36,8 +37,6 @@ def _sample_modes(descriptor, mesh, x, y, k, capacity):
 def cell_observables(d, case, first_step=None):
     """Solve the full 2D cell balance and integrate signed contact heat at every internal timestep."""
     import numpy as np
-    from scipy.sparse import diags_array
-    from scipy.sparse.linalg import splu
 
     geometry = d["geometry"]
     nx, ny = d["meshes"][case]
@@ -59,10 +58,8 @@ def cell_observables(d, case, first_step=None):
     steps = d["time"]["step_counts"][case]
     dt = times[-1]/steps
     sample_steps = {round(t/dt) for t in times}
-    mass = diags_array(np.tile(cell_capacity, ny), format="csr")
     diffusion = assemble_conduction(mesh, depth, k)
-    solve = splu((mass + dt/2 * diffusion).tocsc()).solve
-    right_matrix = mass - dt/2 * diffusion
+    advance = crank_nicolson(np.tile(cell_capacity, ny), diffusion, dt)
     reference = d["model"]["reference_K"]
     u = mode_fields.sum(axis=0)
     src = modes_W.sum(axis=0)
@@ -80,7 +77,7 @@ def cell_observables(d, case, first_step=None):
         if step:
             next_src = (np.exp(-decays*time)[:, None, None] * modes_W).sum(axis=0)
             added = dt/2*(src + next_src)
-            updated = solve(right_matrix @ u.ravel() + added.ravel()).reshape(ny, nx)
+            updated = advance(u.ravel(), added.ravel()).reshape(ny, nx)
             next_power = conductance*(updated[:, cut-1] - updated[:, cut])
             interval_source += added
             interval_u += dt/2*(u + updated)
@@ -140,7 +137,7 @@ def run(operation):
     spec = json.loads(raw)
     if type(operation) is not str or operation not in spec["operations"]:
         raise ValueError("unknown nonseparable partition")
-    descriptor_hash = validate(spec["descriptor"])
+    descriptor_hash = validate_problem(spec["descriptor"])
     result = {
         "schema": "ASC-S2-NONSEPARABLE-HEAT-RESULT-1", "operation": operation, "status": "PASS",
         "empirical_validation": "NOT_RUN", "fixture": spec, "fixture_sha256": REGISTERED,

@@ -531,7 +531,7 @@ def validate_nonseparable_checkpoint(root, development, construction, stage):
 
 def validate_unequal_checkpoint(root, development, construction, stage):
     """Bind the fixed thermal and statistical claims to independently replayed, immutable captures."""
-    from tools.numerical_cycle import FILES, OPERATIONS, R38_OPERATIONS, identity
+    from tools.numerical_cycle import R39_FILES as FILES, R39_OPERATIONS as OPERATIONS, R38_OPERATIONS, identity
     from tools.verify_student_t_copula import verify_study as verify_student
     from tools.verify_unequal_diffusivity import verify_study as verify_heat
     from trials.unequal_copula_operations import STUDENT_T_FAMILY_OPERATIONS, UNEQUAL_OPERATIONS

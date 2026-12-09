@@ -10,8 +10,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.numerical_cycle import OPERATIONS
-from tools.run_native_science import ENVELOPE, SCHEMA_OPERATIONS, input_paths, source_matches
+from tools.numerical_cycle import R39_OPERATIONS as OPERATIONS
+from tools.run_native_science import R39_ENVELOPE as ENVELOPE, SCHEMA_OPERATIONS, input_paths, source_matches
 from trials.unequal_copula_operations import STUDENT_T_FAMILY_OPERATIONS
 
 REGISTRATION = "state/unequal_student_preregistration.json"

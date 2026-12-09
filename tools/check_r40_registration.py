@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from asc.contracts import unique_object
-from tools.check_p05_registration import check_imports
+from tools.check_p05_registration import REGISTRATION as R39_REGISTRATION, REGISTRATION_SHA256 as R39_SHA, check_imports
 from tools.run_native_science import ENVELOPE, OPERATIONS, git, input_paths, need, source_matches
 from trials.layered_elliptical_operations import ELLIPTICAL_OPERATIONS, LAYERED_TRANSIENT_OPERATIONS
 
@@ -18,6 +18,8 @@ REGISTRATION = "state/component_registration_r40.json"
 INITIAL_REVISION = "bf62c22d21fdd36148cea88b2dc63bbafb5ddf6b"
 INITIAL_SHA = "585c50e7686509ad5d6c525d203a79478b4bfc2a1eff66976082718a67b9f1b2"
 TRANSIENT = "state/layered_transient_registration.json"
+TRANSIENT_REVISION = "f1f1b8c87b9c220bf1b857e17f644946c4c8a1e8"
+TRANSIENT_SHA = "892a641aa940b0e59c82c54b0c268a16f345432e7a008317c25b360299927cf3"
 
 
 def checked_file(path, maximum, expected_sha):
@@ -47,17 +49,40 @@ def check(revision, selector=None):
     need(selector in (*OPERATIONS, None, "statistics-family"), "unregistered selector")
     operations = OPERATIONS if selector is None else (ELLIPTICAL_OPERATIONS if selector == "statistics-family" else (selector,))
     registration = checked_record(REGISTRATION, INITIAL_REVISION, INITIAL_SHA, revision)
+    if selector is None:
+        prior = json.loads(checked_file(R39_REGISTRATION, 65536, R39_SHA), object_pairs_hook=unique_object)
+        historical_reference_bytes = 0
+        for item in prior["files"]:
+            data = checked_file(item["destination"], item["read_limit_bytes"], item["sha256"])
+            need(len(data) == item["bytes"], "historical registered size mismatch")
+            if item["scope"] == "VERIFIER_ONLY_REFERENCE_OR_STRUCTURE":
+                historical_reference_bytes += len(data)
+        need(historical_reference_bytes == 523834 <= prior["reference_budget_bytes"], "historical reference budget")
+        contract = json.loads((ROOT / "state/component_native_archive_contract.json").read_bytes())
+        need(list(operations) == contract["cycle_operations"], "cycle order differs from registration")
     need(registration["production_enabled"] is False and registration["ordinary_native_dispatch"] is False,
          "incorrect registration scope")
-    if any(op in (*LAYERED_TRANSIENT_OPERATIONS, "layered_controls") for op in operations):
-        # A2 must be measured and its public A3 registration pinned before the integrated cycle can run.
-        raise ValueError("transient stage awaits registered steady acceptance")
+    transient = any(op in (*LAYERED_TRANSIENT_OPERATIONS, "layered_controls") for op in operations)
+    if transient:
+        later = checked_record(TRANSIENT, TRANSIENT_REVISION, TRANSIENT_SHA, revision)
+        anchor = later["steady_acceptance"]
+        steady_producer = anchor["producer"]
+        need(anchor["registration"] == INITIAL_REVISION and later["threshold_changes_after_observation"] is False,
+             "uncertain steady acceptance or changed transient criteria")
+        subprocess.run(["git", "merge-base", "--is-ancestor", steady_producer, TRANSIENT_REVISION], cwd=ROOT, check=True)
+        receipt = json.loads(checked_file(anchor["evidence"], 196608, anchor["sha256"]), object_pairs_hook=unique_object)
+        need(receipt["source"]["revision"] == steady_producer and receipt["operation"] == "layered_steady"
+             and receipt["status"] == "PASS" and receipt["source"]["clean"] is True, "steady gate binding")
+        from tools.run_native_science import verify
+        verify(receipt, steady_producer)
     paths_by_role = {op: sorted(input_paths(op, ENVELOPE)) for op in operations}
     check_imports(paths_by_role)
     paths = sorted(set().union(*paths_by_role.values()))
     hashes = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in paths}
     need(source_matches(revision, hashes, paths), "dirty or missing producer source")
-    return {"schema": "ASC-R40-PRODUCER-SOURCE-AUDIT-1", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
+    return {"transient_registration": TRANSIENT_REVISION if transient else None,
+            "transient_registration_sha256": TRANSIENT_SHA if transient else None,
+            "schema": "ASC-R40-PRODUCER-SOURCE-AUDIT-1", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
             "registration": INITIAL_REVISION, "registration_sha256": INITIAL_SHA, "paths_by_operation": paths_by_role,
             "sha256": hashes, "status": "VERIFIED_BEFORE_CANDIDATE_EXECUTION"}
 

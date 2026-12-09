@@ -147,19 +147,27 @@ def input_paths(operation, schema):
     if schema == ENVELOPE:
         paths += ("trials/layered_elliptical_operations.py", "tools/check_r40_registration.py",
                   "state/component_registration_r40.json", "state/component_native_archive_contract.json")
+        if "trials/thermal_interface.py" in paths:
+            paths += ("asc/thermal_control_volume.py",)
+        if "trials/nonseparable_heat.py" in paths:
+            paths += ("asc/thermal_problem.py",)
         if operation in (*LAYERED_OPERATIONS, "layered_controls"):
             paths += ("asc/thermal_control_volume.py", "asc/thermal_problem.py", "asc/registered_results.py",
                       "trials/layered_thermal.py", "tools/verify_layered_thermal.py", "trials/layered_thermal_v1.json",
                       "trials/layered_steady_reference_v1.json", "docs/LAYERED_THERMAL_CONTRACT.md")
         if operation in (*LAYERED_TRANSIENT_OPERATIONS, "layered_controls"):
             paths += ("state/layered_transient_registration.json", "trials/layered_transient_v1.json",
-                      "trials/layered_transient_reference_v1.json", "evidence/r40_steady_gate/layered_steady.json")
+                      "trials/layered_transient_reference_v1.json", "docs/LAYERED_TRANSIENT_VERIFICATION.md",
+                      "evidence/r40_steady_gate/layered_steady.json", "evidence/r40_steady_gate/independent_steady.json",
+                      "evidence/r40_steady_gate/steady_falsification.json", "evidence/r40_steady_gate/source_audit.json",
+                      "evidence/r40_steady_gate/preparation.json", "evidence/r40_steady_gate/independent_reference_generator.py")
         if operation in ELLIPTICAL_OPERATIONS:
             paths += ("asc/elliptical.py", "asc/registered_results.py", "asc/statistical_arrays.py",
                       "trials/elliptical_conditioning.py", "tools/verify_elliptical_conditioning.py",
                       "trials/elliptical_conditioning_v1.json", "docs/ELLIPTICAL_CONDITIONING_CONTRACT.md",
                       "trials/statistical_foundations.py", "tools/verify_statistical_foundations.py",
-                      "asc/uncertainty.py", "asc/verification.py")
+                      "tools/elliptical_synthetic_bridge.py", "tools/synthetic_measurement_trial.py",
+                      "trials/synthetic_measurement_v1.json", "asc/uncertainty.py", "asc/verification.py")
     return tuple(sorted(set(paths)))
 
 
@@ -365,7 +373,7 @@ def check_thermal_step(role, observation):
     check_cancel_sample(observation)
 
 
-def check_unequal_cancellation(row, binding, caps):
+def check_step_cancellation(row, binding, caps):
     """Verify observed frame order, exact channel use and the pre-deadline cancellation."""
     usage = row["usage"]
     ready = usage["launch_to_checked_ready_ns"]
@@ -373,13 +381,13 @@ def check_unequal_cancellation(row, binding, caps):
     ack = row.get("step_observation_elapsed_ns")
     need(all(type(ns) is int for ns in (ready, ack, exchange, usage["cleanup_ns"], usage["wall_ns"]))
          and 0 < ready < ack <= ready + exchange < caps["wall_ms"] * 1_000_000,
-         "unequal step acknowledgement or cancellation deadline")
+         "thermal step acknowledgement or cancellation deadline")
     frames = [row["ready"], {"frame": "BOUND", "request_sha256": binding},
               {"frame": THERMAL_CHECKPOINT[row["operation"]], "observation": row["step_observation"]}]
     wire = sum(len(canonical(frame)) + 1 for frame in frames)
-    need(canonical(row.get("frames")) == canonical(frames), "unequal control frame sequence")
+    need(canonical(row.get("frames")) == canonical(frames), "thermal control frame sequence")
     need(usage["stdout_bytes"] == wire <= caps["stdout"] and usage["stderr_bytes"] == 0,
-         "unequal control channel bytes")
+         "thermal control channel bytes")
 
 
 def check_case(row, role, result=None):
@@ -409,7 +417,7 @@ def check_case(row, role, result=None):
     rejected = role in ("malformed", "unsupported", "oversized")
     need(row["rhs_observation"] == ([0.0, 1.0, -1.0] if role == "cancel_evolution" else None), "numerical cancellation acknowledgement")
     if role in ("cancel_unequal", "cancel_layered"):
-        check_unequal_cancellation(row, binding, caps)
+        check_step_cancellation(row, binding, caps)
     else:
         need("step_observation_elapsed_ns" not in row, "unexpected thermal acknowledgement time")
     if role in THERMAL_CHECKPOINT:
@@ -508,10 +516,12 @@ def run(python, operation, cancel=None):
         raise ValueError("UNSUPPORTED_PROFILE")
     # Resolve relative paths without following the venv's interpreter symlink.
     python = os.path.abspath(python)
-    identity = source(operation)
     if operation in (*LAYERED_OPERATIONS, "layered_controls", *ELLIPTICAL_OPERATIONS):
         from tools.check_r40_registration import check
-        check(identity["revision"], operation)
+        audit = check(git("rev-parse", "HEAD"), operation)
+        identity = {"revision": audit["revision"], "tree": audit["tree"], "sha256": audit["sha256"], "clean": True}
+    else:
+        identity = source(operation)
     if operation in (*LAYERED_OPERATIONS, "layered_controls"):
         from trials.layered_thermal import validate_case
         validate_case("layered_space_1" if operation == "layered_controls" else operation)
@@ -556,6 +566,8 @@ def main():
                 data = stream.read(3*OUTPUT + 1)
             need(len(data) <= 3*OUTPUT, "envelope size")
             report = decode(data)
+            if report.get("schema") == ENVELOPE:
+                need(args.revision is not None, "v6 replay requires independent producer revision")
             if report.get("schema") in (R39_ENVELOPE, ENVELOPE):
                 need(data == canonical(report) + b"\n", "noncanonical native envelope")
             verify(report, args.revision)

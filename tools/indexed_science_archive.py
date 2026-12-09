@@ -21,7 +21,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from asc.contracts import bounded_json_int, fields, identifier, reject_number, require, unique_object
-from tools.numerical_cycle import FILES, MAX_CAPTURE_BYTES, R35_FILES, R36_FILES, R37_FILES, R38_FILES
+from tools.numerical_cycle import FILES, MAX_CAPTURE_BYTES, R35_FILES, R36_FILES, R37_FILES, R38_FILES, R39_FILES
 
 MAX_DOCUMENT = 2 * 1024 * 1024
 TARGET = 1536 * 1024
@@ -31,7 +31,7 @@ MAX_FILES = 128
 MAX_VOLUMES = 64
 META = ('checkpoint', 'event', 'component', 'producer_revision', 'tree')
 DIGEST = r'[0-9a-f]{64}'
-HISTORICAL = {35: R35_FILES, 36: R36_FILES, 37: R37_FILES, 38: R38_FILES}
+HISTORICAL = {35: R35_FILES, 36: R36_FILES, 37: R37_FILES, 38: R38_FILES, 39: R39_FILES}
 
 
 def canonical(obj):
@@ -85,9 +85,10 @@ def check_inventory(inventory):
     fields(inventory, ('schema', *META, 'files'))
     require(inventory['schema'] == 'ASC-ORIGINAL-CAPTURE-INVENTORY-1', 'unknown capture manifest')
     meta = {k: inventory[k] for k in META}
-    identifier(meta['checkpoint'], r'ASC-CP-[0-9]{8}-R(?:35|36|37|38|39)')
+    identifier(meta['checkpoint'], r'ASC-CP-[0-9]{8}-R(?:35|36|37|38|39|40)')
     number = int(meta['checkpoint'].rsplit('R', 1)[1])
-    require(number == 39 or meta['checkpoint'] == f'ASC-CP-20261208-R{number}', 'unknown historical checkpoint')
+    date = '20261209' if number == 40 else '20261208'
+    require(meta['checkpoint'] == f'ASC-CP-{date}-R{number}', 'unknown checkpoint')
     require(meta['event'] in ('pull_request', 'push'), 'unknown event')
     identifier(meta['producer_revision'], r'[0-9a-f]{40}')
     identifier(meta['tree'], r'[0-9a-f]{40}')

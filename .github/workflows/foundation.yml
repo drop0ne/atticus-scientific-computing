@@ -125,7 +125,7 @@ jobs:
           allow-prereleases: false
           freethreaded: false
       - name: Verify registered inputs and actual producer sources
-        run: python -I -B tools/check_p05_registration.py --revision "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/asc-producer-sources.json"
+        run: python -I -B tools/check_r40_registration.py --revision "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/asc-producer-sources.json"
       - name: Create the locked numerical environment
         run: python -I -B tools/prepare_numerical_evolution.py --venv "$RUNNER_TEMP/numerical-venv" --output "$RUNNER_TEMP/science-prep.json"
       - name: Execute and replay registered heat, copula, readiness and control fixtures

@@ -1,5 +1,6 @@
 """Descriptor, shared thermal assembly and compatibility checks independent of candidate execution."""
 import copy
+import importlib.util
 import json
 from pathlib import Path
 import unittest
@@ -62,7 +63,43 @@ class InternalThermalTests(unittest.TestCase):
             with self.assertRaises(UnsupportedThermalProblem):
                 validate_problem(bad)
 
+    def test_transient_descriptors_and_time_budget(self):
+        root = Path(__file__).resolve().parents[1] / "trials"
+        cases = json.loads((root / "layered_transient_v1.json").read_bytes())["operations"]
+        for selector, descriptor in cases.items():
+            validate_case(selector)
+            self.assertEqual(binding(descriptor), validate_problem(descriptor))
+        for key, value in (("steps", 513), ("observations_s", [0.,1.1,200.]),
+                           ("observations_s", [0.,True,200.])):
+            bad = copy.deepcopy(cases["layered_space_1"])
+            bad["schedule"][key] = value
+            with self.assertRaises(InvalidThermalProblem):
+                validate_problem(bad)
+
+    def test_legacy_call_rejects_non_json_layout_equivalence(self):
+        original = json.loads((Path(__file__).resolve().parents[1] / "trials/unequal_diffusivity_v1.json").read_bytes())
+        d = original["descriptor"]
+        d["materials"] = tuple(d["materials"])
+        with self.assertRaises(InvalidThermalProblem):
+            validate_problem(d)
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy") and importlib.util.find_spec("numpy"), "native libraries unavailable")
+    def test_internal_integrator_rejects_nonthermal_operators(self):
+        import numpy as np
+        from scipy.sparse import csr_array
+        from asc.thermal_control_volume import crank_nicolson
+        # Synthetic two-cell direct API inputs only; no registered measured selector.
+        ok = csr_array([[2.,-1.],[-1.,2.]])
+        for mass, operator, dt in (([True,1.],ok,0.1), ([1.,1.],ok,True),
+                ([1.,1.],csr_array([[1.,1.],[1.,1.]]),0.1),
+                ([1.,1.],csr_array([[1.,-1.],[-3.,1.]]),0.1),
+                ([1.,1.],csr_array([[1.,-3.],[-3.,1.]]),0.1),
+                ([1.,1.],np.asarray([[1.,0.],[0.,1.]]),0.1)):
+            with self.assertRaises(ValueError):
+                crank_nicolson(mass, operator, dt)
+
     def test_asymmetric_half_cell_resistances(self):
         self.assertAlmostEqual(face_conductance(0.5,0.02,8.,0.4,50.), 0.5/(0.02/8. + 0.4/50.))
-        with self.assertRaises(ValueError):
-            face_conductance(0.5,0.02,0.,0.4,50.)
+        for value in (0., True, "10", float("nan")):
+            with self.assertRaises(ValueError):
+                face_conductance(0.5,0.02,value,0.4,50.)

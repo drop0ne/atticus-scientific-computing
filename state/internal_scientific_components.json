@@ -1,0 +1,128 @@
+{
+  "schema": "ASC-INTERNAL-SCIENCE-1",
+  "revision": 1,
+  "scope": "TRUSTED_DEVELOPER_CHECKOUT",
+  "ordinary_dispatch": false,
+  "production_enabled": false,
+  "exact_sdk": {
+    "interface": "ASC-LOCAL-1",
+    "registry": "state/local_capabilities.json",
+    "operation_ids": 20,
+    "revision_contracts": 21,
+    "wheel_inventory": "tools/build_linux_devkit.py",
+    "qualification": "tools/qualify_linux_devkit.py",
+    "guide": "docs/LINUX_DEVELOPER_PACKAGE.md"
+  },
+  "dependencies": {
+    "standard_library": {
+      "runtime": "CPython 3.14.10, standard GIL",
+      "third_party": []
+    },
+    "native_linear_algebra": {
+      "runtime": "CPython 3.14.10, standard GIL, Linux x86-64",
+      "requirements": "requirements/numerical-evolution-linux-x86_64.txt",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scope": "FIXED_TRUSTED_TRIAL_ONLY"
+    }
+  },
+  "components": [
+    {
+      "id": "thermal.problem",
+      "revision": 1,
+      "module": "asc/thermal_problem.py",
+      "functions": [
+        "validate_problem"
+      ],
+      "input": "Finite ordered 1D isotropic layer and face-aligned mesh descriptor with explicit SI coefficients, source, endpoint temperatures, time schedule and budgets. Also accepts historical ASC-THERMAL-PROBLEM-1, -2 and -3 via their original validation.",
+      "output": "Canonical descriptor SHA-256 after validation.",
+      "refusals": "Malformed metadata and recognized unsupported physics have distinct validation failures.",
+      "dependency": "standard_library",
+      "guide": "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
+    },
+    {
+      "id": "thermal.control_volume",
+      "revision": 1,
+      "module": "asc/thermal_control_volume.py",
+      "functions": [
+        "face_conductance",
+        "conduction_matrix",
+        "crank_nicolson"
+      ],
+      "input": "Positive finite SI face area, half-cell distances and conductivities; bounded adjacent cell indices; positive cell heat capacities, conductance graph and fixed time step.",
+      "output": "Conductance in W/K; sparse positive graph Laplacian in W/K; an advance callable mapping the old temperature field and interval source energy to the new field in K. LayeredRod assembles cell geometry, capacities, a Dirichlet-boundary operator and face/contact observations.",
+      "refusals": "The problem descriptor constrains geometry and budgets before assembly; the numerical worker must satisfy its resource and lifecycle contract.",
+      "dependency": "native_linear_algebra",
+      "guide": "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md",
+      "classes": [
+        "LayeredRod"
+      ]
+    },
+    {
+      "id": "statistics.elliptical",
+      "revision": 1,
+      "module": "asc/elliptical.py",
+      "functions": [
+        "classify_scatter",
+        "factor_scatter",
+        "covariance",
+        "condition",
+        "make_law",
+        "condition_law",
+        "source_width",
+        "stream_descriptor"
+      ],
+      "input": "Dimensionless one-to-three-coordinate exactly symmetric scatter, finite exactly representable numerical inputs. Condition a strict positive-definite model on one coordinate of a two- or three-coordinate location. Conditioning uses df=None or integer 1..999. Individual covariance accepts df=None or 1..1000.",
+      "output": "Classification by exact principal minors of the binary64 entries, finite lower factor for positive-definite scatter, covariance (None for t degrees of freedom <=2), or a conditioning record with remaining axes, location, Schur complement, scaled scatter, degrees of freedom and covariance. Versioned ASC-ELLIPTICAL-LAW-1 named coordinates and ASC-ELLIPTICAL-PHILOX-SCHEDULE-1 bounded row/restart schedule.",
+      "refusals": "Malformed or asymmetric matrices, unsupported degrees of freedom, out-of-range axis index and unresolved or singular factors are refused. The classifier reports singular PSD and indefinite matrices separately.",
+      "dependency": "standard_library",
+      "guide": "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
+    },
+    {
+      "id": "arrays.si",
+      "revision": 1,
+      "module": "asc/numerical_arrays.py",
+      "functions": [
+        "quantity_array",
+        "unpack_quantity"
+      ],
+      "input": "SI unit, row-major finite binary64 values, bounded shape, and distinct named axes.",
+      "output": "ASC-SI-ARRAY-1; unpack checks requested axes and units before delivering data.",
+      "refusals": "Invalid axis, unit, shape, product, length or value.",
+      "dependency": "standard_library",
+      "guide": "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
+    },
+    {
+      "id": "arrays.statistical",
+      "revision": 1,
+      "module": "asc/statistical_arrays.py",
+      "functions": [
+        "statistical_array",
+        "unpack_statistical"
+      ],
+      "input": "Dimensionless row-major finite statistical values and bounded shape with statistical-axis vocabulary.",
+      "output": "ASC-STAT-F64-1 with the registered axes and dimensions.",
+      "refusals": "Invalid axis, shape, product, length or value.",
+      "dependency": "standard_library",
+      "guide": "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
+    },
+    {
+      "id": "statistics.elliptical_sampling",
+      "revision": 1,
+      "module": "asc/elliptical.py",
+      "functions": [
+        "sample_from_uniforms"
+      ],
+      "input": "Validated ASC-ELLIPTICAL-LAW-1 and a rectangular array of open-interval finite binary64 uniforms. Width equals the coordinate count for a Gaussian law; add three uniforms for t6 or four for t7 to construct one common scale per row.",
+      "output": "Dimensionless row-major samples for the named Gaussian or Student-t law. Source words and restart states are recorded separately by the fixed producer.",
+      "refusals": "Closed endpoints, nonfinite input, data width mismatch, unsupported law or failed factor.",
+      "dependency": "native_linear_algebra",
+      "guide": "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
+    }
+  ],
+  "verification": {
+    "profile": "tools/run_native_science.py",
+    "science_cycle": "tools/numerical_cycle.py",
+    "alpha_proposal": "docs/RELEASE_ACCEPTANCE.md"
+  }
+}

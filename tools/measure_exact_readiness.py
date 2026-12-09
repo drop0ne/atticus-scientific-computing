@@ -19,7 +19,14 @@ from tools.verify_research_reuse import _source_hashes, _worker_measurements
 from tools.worker_cancellation import cancel_wait_probe
 
 SOURCES = (*dev_worker._BASE_SOURCES, "tools/measure_exact_readiness.py", "tools/worker_cancellation.py",
-           "tools/run_worker_examples.py", "tools/verify_research_reuse.py", "tools/numerical_cycle.py")
+           "tools/run_worker_examples.py", "tools/verify_research_reuse.py", "tools/numerical_cycle.py",
+           "tools/check_runtime.py", "tools/resume.py", "tools/run_arithmetic_examples.py", "tools/validate_state.py",
+           "asc/dev_definite_integral.py", "asc/dev_matrix.py", "asc/dev_matrix_check.py", "asc/dev_polynomial.py",
+           "asc/developer_acceptance.py", "asc/local.py", "asc/local_kernel.py", "asc/numerical_arrays.py",
+           "asc/reference_acceptance.py", "asc/reference_artifacts.py", "asc/references.py", "asc/verification.py",
+           "trials/interface_operations.py", "trials/spatial_operations.py", "trials/r38_operations.py",
+           "trials/unequal_copula_operations.py", "trials/layered_elliptical_operations.py",
+           "state/component_registration_r40.json")
 SCHEMA = "ASC-EXACT-READINESS-1"
 REQUEST = {"schema_version": "0.1", "request_id": "worker-oracle-01", "capability_id": "math.rational.add",
            "capability_revision": "1", "arguments": {
@@ -30,7 +37,10 @@ REQUEST = {"schema_version": "0.1", "request_id": "worker-oracle-01", "capabilit
 PAYLOAD = json.dumps(REQUEST, separators=(",", ":")).encode("ascii")
 MAX_SAMPLES = 130
 INTEGER_METRICS = {"Threads", "NoNewPrivs", "Seccomp", "Seccomp_filters", "rchar", "wchar", "syscr", "syscw",
-                   "syscall_number", "scheduler_cpu_ns", "runqueue_ns", "block_read_bytes"}
+                   "syscall_number", "scheduler_cpu_ns", "runqueue_ns", "block_read_bytes",
+                   "minor_faults", "major_faults"}
+CLEAN = {"worker_reaped": True, "process_group_absent": True}
+EXACT_OUTPUT = {"type": "rational", "numerator": "-9", "denominator": "35"}
 READ_TARGETS = {"UNKNOWN", "CPYTHON_EXECUTABLE", "CPYTHON_SHARED_LIBRARY", "RESOURCE_LAUNCHER",
                 "STDLIB_MATH", "STDLIB_FRACTIONS"}
 READ_TARGETS.update("SOURCE_" + name.lstrip(".").upper().replace(".", "_").replace("/", "_").replace("-", "_")
@@ -50,6 +60,12 @@ def observe(pid):
                 observation["block_read_bytes"] = int(value)
     except (OSError, ValueError):
         pass  # Missing kernel counters remain absent.
+    try:
+        # /proc/PID/stat fields 10 and 12 are minflt and majflt; comm may contain spaces.
+        fields = (root / "stat").read_text().rsplit(")", 1)[1].split()
+        observation.update(minor_faults=int(fields[7]), major_faults=int(fields[9]))
+    except (OSError, ValueError, IndexError):
+        pass
     return observation
 
 
@@ -58,12 +74,17 @@ def measure_pair():
     observed_pid = None
     stopped = threading.Event()
     snapshots = []
-    launch_offset = ack_offset = None
+    sampler_failed = threading.Event()
+    launch_offset = ack_offset = request_offset = None
 
     def sample():
         while not stopped.is_set() and len(snapshots) < MAX_SAMPLES:
             if observed_pid is not None:
-                metrics = observe(observed_pid)
+                try:
+                    metrics = observe(observed_pid)
+                except (OSError, ValueError):
+                    sampler_failed.set()
+                    return
                 if metrics:
                     snapshots.append((time.monotonic_ns() - start, metrics))
             stopped.wait(0.025)
@@ -78,26 +99,81 @@ def measure_pair():
         ack_offset = time.monotonic_ns() - start
         stopped.set()
 
+    def requesting():
+        nonlocal request_offset
+        request_offset = time.monotonic_ns() - start
+
     start = time.monotonic_ns()
     sampler = threading.Thread(target=sample, name="asc-readiness-sampler")
     sampler.start()
+    probe_error = None
     try:
-        cancelled, ack, requested = cancel_wait_probe(PAYLOAD, on_acknowledged=acknowledged, on_launch=launched)
+        cancelled, ack, requested = cancel_wait_probe(PAYLOAD, on_acknowledged=acknowledged, on_launch=launched,
+                                                      on_requested=requesting)
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
+        probe_error = type(exc).__name__
+        cancelled, ack, requested = {}, False, False
     finally:
         stopped.set()
         sampler.join()
     elapsed = time.monotonic_ns() - start
-    pid = cancelled["usage"]["worker_pid"]
+    pid = cancelled.get("usage", {}).get("worker_pid")
     snapshots = [{"elapsed_ns": offset, "metrics": values} for offset, values in snapshots
-                 if observed_pid == pid and (ack_offset is None or offset <= ack_offset)]
-    cleanup = cleanup_observations(pid)
+                 if ack_offset is None or offset <= ack_offset]
+    cleanup = cleanup_observations(observed_pid)
+    trial = {"cancelled": cancelled, "launch_pid": observed_pid, "launch_elapsed_ns": launch_offset,
+             "cancel_request_elapsed_ns": request_offset, "cleanup_checked_elapsed_ns": time.monotonic_ns() - start,
+             "acknowledged": ack,
+             "requested": requested, "ack_elapsed_ns": ack_offset, "cancel_elapsed_ns": elapsed,
+             "pre_ack_samples": snapshots, "cancel_cleanup": cleanup, "recovery": None,
+             "recovery_elapsed_ns": None, "recovery_cleanup": None}
+    if probe_error:
+        return {**trial, "stop_disposition": "HOLD_OBSERVER_EXCEPTION", "error_type": probe_error}
+    if type(pid) is not int or pid <= 0 or pid != observed_pid:
+        return {**trial, "stop_disposition": "HOLD_PROCESS_IDENTITY"}
+    if cleanup != CLEAN:
+        return {**trial, "stop_disposition": "HOLD_CLEANUP_FAILURE"}
+    if cancelled.get("output") is not None:
+        return {**trial, "stop_disposition": "HOLD_UNEXPECTED_OUTPUT"}
+    if sampler_failed.is_set():
+        return {**trial, "stop_disposition": "HOLD_INSTRUMENTATION"}
+    if snapshots:
+        try:
+            check_samples(snapshots, launch_offset, ack_offset if ack else elapsed)
+        except (ValueError, KeyError, TypeError):
+            # Retain only the public shape. A malformed label can contain a private path.
+            return {**trial, "pre_ack_samples": [], "rejected_sample_count": len(snapshots),
+                    "stop_disposition": "HOLD_INSTRUMENTATION"}
     start = time.monotonic_ns()
-    fresh = dev_worker.run_trusted(PAYLOAD)
+    try:
+        fresh = dev_worker.run_trusted(PAYLOAD)
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
+        return {**trial, "stop_disposition": "HOLD_RECOVERY_OBSERVER", "error_type": type(exc).__name__}
     recovery_elapsed = time.monotonic_ns() - start
-    return {"cancelled": cancelled, "launch_elapsed_ns": launch_offset, "acknowledged": ack, "requested": requested, "ack_elapsed_ns": ack_offset,
-            "cancel_elapsed_ns": elapsed, "pre_ack_samples": snapshots, "cancel_cleanup": cleanup,
-            "recovery": fresh, "recovery_elapsed_ns": recovery_elapsed,
-            "recovery_cleanup": cleanup_observations(fresh["usage"]["worker_pid"])}
+    fresh_pid = fresh.get("usage", {}).get("worker_pid")
+    trial.update(recovery=fresh, recovery_elapsed_ns=recovery_elapsed, recovery_cleanup=cleanup_observations(fresh_pid))
+    if type(fresh_pid) is not int or fresh_pid <= 0 or fresh_pid == pid:
+        trial["stop_disposition"] = "HOLD_PROCESS_IDENTITY"
+    elif trial["recovery_cleanup"] != CLEAN:
+        trial["stop_disposition"] = "HOLD_CLEANUP_FAILURE"
+    elif fresh.get("status") != "SUCCESS" or fresh.get("output") != EXACT_OUTPUT:
+        trial["stop_disposition"] = "HOLD_UNEXPECTED_OUTPUT"
+    return trial
+
+
+def measure_block():
+    """Retain original pairs and stop scheduling after a safety or identity failure."""
+    rows = []
+    for _ in range(3):
+        try:
+            trial = measure_pair()
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
+            # No unsafe path or exception message is exported.
+            trial = {"stop_disposition": "HOLD_OBSERVER_EXCEPTION", "error_type": type(exc).__name__}
+        rows.append(trial)
+        if "stop_disposition" in trial:
+            break
+    return rows
 
 
 def check_samples(rows, launched, ack_elapsed):
@@ -129,11 +205,18 @@ def verify(report, revision):
             and not git("status", "--porcelain", "--", *SOURCES) and report["source_sha256"] == _source_hashes(SOURCES)
             and report["request_ascii"] == PAYLOAD.decode() and len(report["trials"]) == 3, "readiness scope/source")
     digest = hashlib.sha256(PAYLOAD).hexdigest()
-    clean = {"worker_reaped": True, "process_group_absent": True}
     used = set()
     for trial in report["trials"]:
+        require("stop_disposition" not in trial, "readiness block stopped")
         c, r = trial["cancelled"], trial["recovery"]
-        require(trial["cancel_cleanup"] == clean == trial["recovery_cleanup"]
+        if "launch_pid" in trial:
+            require(type(trial["launch_pid"]) is int and trial["launch_pid"] == c["usage"]["worker_pid"],
+                    "observed launch identity")
+            require(type(trial.get("cancel_request_elapsed_ns")) is int
+                    and type(trial.get("cleanup_checked_elapsed_ns")) is int
+                    and trial["ack_elapsed_ns"] <= trial["cancel_request_elapsed_ns"] <= trial["cancel_elapsed_ns"]
+                    <= trial["cleanup_checked_elapsed_ns"], "observed cancellation/cleanup timing")
+        require(trial["cancel_cleanup"] == CLEAN == trial["recovery_cleanup"]
                 and trial["acknowledged"] is True and trial["requested"] is True
                 and 0 < trial["launch_elapsed_ns"] < trial["ack_elapsed_ns"] <= trial["cancel_elapsed_ns"]
                 and trial["ack_elapsed_ns"] - trial["launch_elapsed_ns"] < 3_000_000_000,
@@ -156,7 +239,7 @@ def verify(report, revision):
                 and 0 < c["usage"]["stdout_bytes"] <= c["limits"]["result_bytes"], "cancellation readback")
         require(r["status"] == "SUCCESS" and r["code"] is None and r["kind"] == "ARITHMETIC" and r["probe"] is None
                 and r["worker_request_sha256"] == digest and r["checks"]["mathematical"] == "PASS"
-                and r["output"] == {"type": "rational", "numerator": "-9", "denominator": "35"}, "fresh exact result")
+                and r["output"] == EXACT_OUTPUT, "fresh exact result")
 
 
 def main():
@@ -174,7 +257,7 @@ def main():
     revision = git("rev-parse", "HEAD")
     report = {"schema": SCHEMA, "status": "PASS", "revision": revision, "source_sha256": _source_hashes(SOURCES),
               "request_ascii": PAYLOAD.decode(), "kernel": os.uname().release, "delay_cause": "UNKNOWN",
-              "execution_authenticity": "UNKNOWN", "trials": [measure_pair() for _ in range(3)]}
+              "execution_authenticity": "UNKNOWN", "trials": measure_block()}
     try:
         verify(report, revision)
     except (ValueError, KeyError, TypeError) as exc:
