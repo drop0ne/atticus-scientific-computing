@@ -660,5 +660,13 @@
       "manifest_sha256": "c0bc27d851a37dd74cb53fbf5cbd2acfe4b9c99b8df66ad77796fd09b710a036",
       "receipt_sha256": "be664ecd6716f7d4e800eb6c3f53548781ded1f0c67a6fce455c483216fe5e7a"
     }
+  },
+  "active_preparation": {
+    "preparation": "ASC-PREP-20261208-R38-P05",
+    "registration": "state/unequal_student_preregistration.json",
+    "registration_revision": "6ce8d915147114e2ae5ccf16cea72f370aa80932",
+    "branch": "asc/construction-r39",
+    "disposition": "REGISTERED_AWAITING_NATIVE_ACCEPTANCE",
+    "after_milestone": "RETURN_TO_OPERATOR"
   }
 }

@@ -1,5 +1,10 @@
 # Developer log
 
+## P05 registration and construction branch
+
+Preregistration commit `6ce8d915147114e2ae5ccf16cea72f370aa80932` records the seven original P05 files. All 71 existing live source pins matched R38. Fresh replay at the eight original hosted producer revisions verified 182 R35–R38 captures. Each successor trial requires clean producer binding, native execution, local and hosted replay, and public archive readback. The prior scientific checkpoint remains R38 at this construction step. [Registered acceptance matrix](../state/unequal_student_preregistration.json)
+
+
 ## December 8, 2026 — R38 nonseparable conduction and Gaussian dependence
 
 R38 resumed from verified PR #41 main `1e9254bc742764a75a9e5d6b942a87bd65aa891a`. Debian 13.7 userland on a shared kernel produced the 37-file scientific cycle at `7012cc263ebfdecca0b1b8062a742dfff79f2d69`. Independent replay checked 3,312 cell temperatures across six partitions. The finest spatial error was 0.0390849 K, and final power on the individual contact strips ranged from −0.382953 to +0.927913 W on that grid. The maximum fully discrete temperature difference over the study was 1.71 × 10⁻¹³ K. [R38 archive](../evidence/nonseparable_copula_001/manifest.json) · [Heat model and verification](NONSEPARABLE_HEAT.md)

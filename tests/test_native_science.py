@@ -89,6 +89,72 @@ class NativeScienceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "native identity"):
                     profile.check_ready(readiness, role, profile.ceilings(role))
 
+    def test_failed_source_or_descriptor_prevents_child_launch(self):
+        from unittest.mock import patch
+        identity = {"revision": "a" * 40, "sha256": {}, "clean": True}
+        with (patch.object(profile.platform, "machine", return_value="x86_64"),
+              patch.object(profile.platform, "python_version", return_value="3.14.10"),
+              patch.object(profile.sysconfig, "get_config_var", return_value=0),
+              patch.object(profile, "source", return_value=identity, side_effect=ValueError("dirty producer")) as source,
+              patch.object(profile, "_supervise") as launch,
+              patch("trials.unequal_diffusivity.validate_case", side_effect=ValueError("descriptor refused")) as preflight):
+            with self.assertRaisesRegex(ValueError, "dirty producer"):
+                profile.run("/unused", "unequal_controls")
+            preflight.assert_not_called()
+            source.side_effect = None
+            with self.assertRaisesRegex(ValueError, "descriptor refused"):
+                profile.run("/unused", "unequal_controls")
+            preflight.assert_called_once_with("unequal_space_1")
+            launch.assert_not_called()
+
+    def test_unequal_cancel_ack_order_wire_and_deadline(self):
+        # Fabricated protocol/timing values test only the supervisor's replay checks.
+        from unittest.mock import patch
+        role = "cancel_unequal"
+        row = self.sample(role)
+        ready, usage = row["ready"], row["usage"]
+        ready["versions"]["scipy"] = "1.18.1"
+        ready["blas_threads"]["libscipy_openblas-4321.so"] = 1
+        binding = row["request_sha256"]
+        obs = {"completed_steps": 1}
+        row.update(code="CANCELLED", terminal=None, step_observation=obs,
+                   step_observation_elapsed_ns=500, frames=[
+                       ready, {"frame": "BOUND", "request_sha256": binding},
+                       {"frame": "UNEQUAL_STEP", "observation": obs}])
+        usage.update(exit=-9, stdout_bytes=sum(len(profile.canonical(frame)) + 1 for frame in row["frames"]))
+        with patch.object(profile, "check_thermal_step") as oracle:
+            profile.check_case(row, role)
+            oracle.assert_called_once_with(role, obs)
+            mutations = [
+                (("step_observation_elapsed_ns",), 100),
+                (("step_observation_elapsed_ns",), 981),
+                (("step_observation_elapsed_ns",), True),
+                (("step_observation_elapsed_ns",), 25_000_000_000),
+                (("usage", "stdout_bytes"), usage["stdout_bytes"] - 1),
+                (("usage", "stderr_bytes"), 1),
+                (("usage", "cpu_user_s"), 11.0),
+                (("usage", "cpu_system_s"), float("inf")),
+                (("usage", "sampled_peak_threads"), True),
+                (("usage", "pipes_closed"), False),
+                (("usage", "process_group_absent"), False),
+                (("usage", "exit"), 0),
+                (("bound_sha256",), "0" * 64),
+                (("terminal",), {"frame": "RESULT"}),
+                (("frames",), list(reversed(row["frames"]))),
+            ]
+            for path, value in mutations:
+                altered = copy.deepcopy(row)
+                parent = altered
+                for name in path[:-1]:
+                    parent = parent[name]
+                parent[path[-1]] = value
+                with self.subTest(path=path, value=value), self.assertRaises(ValueError):
+                    profile.check_case(altered, role)
+            delayed = copy.deepcopy(row)
+            delayed["usage"].update(exchange_ns=24_999_999_900, wall_ns=25_000_000_020)
+            with self.assertRaisesRegex(ValueError, "cancellation deadline"):
+                profile.check_case(delayed, role)
+
     def test_exposed_dispatch_is_finite(self):
         self.assertEqual(set(profile.OPERATIONS), {"controls", "dense", "evolution", "sparse", "heat",
                          "asymmetric", "spatial_controls", "plate_space_1", "plate_space_2", "plate_space_3",
@@ -98,6 +164,12 @@ class NativeScienceTests(unittest.TestCase):
                          "interface_homogeneous", "interface_controls", "thermal_poisson", "statistics",
                          "nonsep_space_1", "nonsep_space_2", "nonsep_space_3",
                          "nonsep_time_1", "nonsep_time_2", "nonsep_time_3",
-                         "copula_negative", "copula_independent", "copula_positive"})
+                         "copula_negative", "copula_independent", "copula_positive",
+                         "unequal_controls", "unequal_equal_control", "unequal_space_1", "unequal_space_2",
+                         "unequal_space_3", "unequal_time_1", "unequal_time_2", "unequal_time_3",
+                         *(f"tcopula_{label}_{shard}" for label in ("negative", "zero", "positive")
+                           for shard in range(6))})
+        self.assertEqual(profile.CONTROL_SUITES["unequal_controls"], ("cancel_unequal", "traits"))
+        self.assertNotIn("cancel_unequal", profile.OPERATIONS)
         with self.assertRaisesRegex(ValueError, "UNSUPPORTED_PROFILE"):
             profile.run("/unused", "arbitrary")

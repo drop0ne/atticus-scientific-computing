@@ -7,14 +7,14 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.numerical_cycle import FILES, R35_FILES, R36_FILES, R37_FILES
+from tools.numerical_cycle import R35_FILES, R36_FILES, R37_FILES, R38_FILES
 from tools.recover_numerical_checkpoint import recover
 
 
 class HeatCheckpointTests(unittest.TestCase):
     def checkpoint(self, revision="R35"):
         files = {}
-        inventory = {"R35": R35_FILES, "R36": R36_FILES, "R37": R37_FILES, "R38": FILES}[revision]
+        inventory = {"R35": R35_FILES, "R36": R36_FILES, "R37": R37_FILES, "R38": R38_FILES}[revision]
         for name in (*inventory, "manifest.json"):
             data = name.encode("ascii")
             packed = gzip.compress(data, mtime=0)

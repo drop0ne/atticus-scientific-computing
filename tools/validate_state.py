@@ -327,6 +327,27 @@ def validate_release_decision(root, development):
         raise ValueError("Missing production hold or next verification")
     return len(record["gates"])
 
+S2_HISTORY = (
+    ("ASC-CP-20261208-R36", "spatial_heat"),
+    ("ASC-CP-20261208-R37", "interface_statistics"),
+    ("ASC-CP-20261208-R38", "nonseparable_copula"),
+)
+
+
+def validate_s2_route(construction, stage):
+    """Bind the current route to the last accepted run and each historical record to its own checkpoint."""
+    history = [{"checkpoint": checkpoint, "link": "state/workspace_construction.json#" + key}
+               for checkpoint, key in S2_HISTORY]
+    if (stage.get("evidence_history") != history
+            or any(construction.get(key, {}).get("checkpoint") != checkpoint for checkpoint, key in S2_HISTORY)):
+        raise ValueError("S2 immutable evidence history mismatch")
+    if (construction.get("checkpoint") != history[-1]["checkpoint"]
+            or stage.get("status") != "VERIFIED_FIXED_NONSEPARABLE_LAYERED_TRANSIENT"
+            or stage.get("latest_evidence") != history[-1]["link"]
+            or stage.get("previous_evidence") != history[-2]["link"]):
+        raise ValueError("S2 current checkpoint or evidence pointer mismatch")
+
+
 def validate_interface_checkpoint(root, development, construction, stage):
     """Check the R37 inventory, preregistrations, producer identity and limits of the recorded results."""
     from tools.numerical_cycle import R37_FILES as FILES, identity
@@ -337,7 +358,7 @@ def validate_interface_checkpoint(root, development, construction, stage):
     checkpoint = "ASC-CP-20261208-R37"
     link = "state/workspace_construction.json#interface_statistics"
     if (run.get("checkpoint") != checkpoint
-            or development.get("interface_statistics") != link or stage.get("previous_evidence") != link
+            or development.get("interface_statistics") != link
             or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
             or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES"
             or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
@@ -414,8 +435,7 @@ def validate_nonseparable_checkpoint(root, development, construction, stage):
     archive = Path("evidence/nonseparable_copula_001")
     operations = (*NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS)
     expected_files = set(R37_FILES) | {op+".json" for op in operations}
-    if (construction.get("checkpoint") != checkpoint or run.get("checkpoint") != checkpoint
-            or development.get("nonseparable_copula") != link or stage.get("latest_evidence") != link
+    if (run.get("checkpoint") != checkpoint or development.get("nonseparable_copula") != link
             or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
             or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES" or run.get("new_operations") != list(operations)
             or run.get("original_downstream_transitions") != "evidence/interface_statistics_001/manifest.json"
@@ -598,7 +618,6 @@ def validate(root=ROOT):
             or roadmap["stages"][2].get("production_enabled") is not False
             or roadmap["stages"][2].get("ordinary_dispatch") is not False
             or roadmap["stages"][3]["status"] != "VERIFIED_FIXED_ROD_BENCHMARK"
-            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_NONSEPARABLE_LAYERED_TRANSIENT"
             or roadmap["stages"][5]["status"] != "PLANNED"):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
@@ -649,6 +668,7 @@ def validate(root=ROOT):
             or any(spatial.get(k) is not False for k in ("ordinary_dispatch", "production_enabled", "untrusted_execution"))
             or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
         raise ValueError("Spatial heat benchmark scope mismatch")
+    validate_s2_route(construction, stage)
     validate_interface_checkpoint(root, d, construction, stage)
     validate_nonseparable_checkpoint(root, d, construction, stage)
     prior_stages = set()

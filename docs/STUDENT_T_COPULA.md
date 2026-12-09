@@ -1,0 +1,17 @@
+# Fixed Student-t copula trial
+
+ASC-WP-011A registers a dimensionless bivariate synthetic sampling experiment. The three scatter parameters are −0.75, 0 and +0.75. Each case has six 384-row shards. The two latent Student-t variables have two degrees of freedom and infinite variance. Even at zero scatter they share a random scale. The observed marginals are uniform on [−2,2] and exponential with rate 1.
+
+## Produce one shard
+
+The native profile accepts only the 18 selectors in the Student-t registry. For each shard the producer constructs a fresh Philox generator with low key 20261208, the exact unsigned high key in the fixture and initial counter zero. Each row consumes three binary64 uniforms, in order. The first two produce independent standard normals by Box–Muller. The third supplies a single exponential draw through `-log1p(-W)`. Both correlated normal components are divided by the square root of that draw. A zero or nonfinite scale rejects the shard. SciPy's `stdtr` evaluates the small t2 tails before stable conversion to the two marginals.
+
+After 193 rows the producer serializes the entire Philox state, including the partially consumed buffer. It records 191 further rows on the original generator. A fresh generator restores the serialized state and independently emits its suffix. Acceptance requires byte equality of both raw and transformed suffixes and equality of both terminal states. The result contains separate original and restored hashes, terminal states, and six chunks preserving every draw. Chunk offsets are global within the case. No stream may be resampled.
+
+## Replay and family decision
+
+The host verifier needs only the Python standard library. It reconstructs every uniform from Philox integer rounds, then computes the t2 survival function by the rationalized analytic identity. It rechecks both marginals, support, CDF classifications, consecutive-pair order, both suffix hashes and all four state records. Result fields, compact ASCII JSON, primitive types, axes, units, and fixture bytes have fixed contracts. Probability values within 1e−11 of a decision boundary and unresolved disjoint ties reject the trial.
+
+The cycle captures negative, positive, then zero scatter. The family verifier takes an explicitly ordered mapping of negative, zero, then positive shards. For each complete 2,304-row case it examines both sides of each marginal empirical CDF step, the median quadrant, disjoint concordance, and all four 0.1/0.9 tail combinations. Each count must lie in its registered inclusive binomial interval. The 25th decision requires at least 71 combined same-tail events at zero scatter to reject Gaussian independence under the specified test. Each disposition retains its observation and bound. If any comparison fails, the family result is `FAIL_OR_INCONCLUSIVE`. Finite-threshold conditional tail probabilities and limiting tail dependence are distinct analytic references.
+
+The source fixture `trials/student_t_copula_v1.json` fixes all seeds, schedules, thresholds and mathematical tolerances. Candidate rows originate only from the producer. Replay a canonical raw shard with `python tools/verify_student_t_copula.py PAYLOAD`. The numerical cycle separately authenticates native supervision, producer sources and archived receipts. Runtime costs grow linearly with rows for per-shard generation and replay. Sorting the two marginals for each DKW check costs O(n log n) time. This trial supplies no empirical model validation or production qualification.

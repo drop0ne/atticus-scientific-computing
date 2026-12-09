@@ -33,14 +33,12 @@ def _sample_modes(descriptor, mesh, x, y, k, capacity):
     return np.asarray(initial), np.asarray(source), np.asarray(decays)
 
 
-def _solve(spec, operation, descriptor_hash):
+def cell_observables(d, case, first_step=None):
     """Solve the full 2D cell balance and integrate signed contact heat at every internal timestep."""
     import numpy as np
     from scipy.sparse import diags_array
     from scipy.sparse.linalg import splu
 
-    d = spec["descriptor"]
-    case = spec["operations"][operation]
     geometry = d["geometry"]
     nx, ny = d["meshes"][case]
     mesh = RectangularMesh(geometry["length_x_m"], geometry["length_y_m"], nx, ny)
@@ -88,6 +86,8 @@ def _solve(spec, operation, descriptor_hash):
             interval_u += dt/2*(u + updated)
             strip_heat += dt/2*(power + next_power)
             u, src, power = updated, next_src, next_power
+            if step == 1 and first_step is not None:
+                first_step(time, reference + u, power)
         if step in sample_steps:
             fields.extend((reference + u).ravel().tolist())
             contact_w.extend(power.tolist())
@@ -114,9 +114,7 @@ def _solve(spec, operation, descriptor_hash):
     temperature = cells(fields, count, "K")
     sides = ("left", "right", "bottom", "top")
     return {
-        "schema": "ASC-S2-NONSEPARABLE-HEAT-RESULT-1", "operation": operation, "status": "PASS",
-        "empirical_validation": "NOT_RUN", "fixture": spec, "fixture_sha256": REGISTERED,
-        "descriptor_sha256": descriptor_hash, "vertices": mesh.as_record(),
+        "vertices": mesh.as_record(),
         "x_centers": quantity_array([nx], ["x"], x.tolist(), "m"),
         "y_centers": quantity_array([ny], ["y"], y.tolist(), "m"),
         "times": series(times, "s"), "dt_s": dt, "completed_steps": steps,
@@ -143,7 +141,12 @@ def run(operation):
     if type(operation) is not str or operation not in spec["operations"]:
         raise ValueError("unknown nonseparable partition")
     descriptor_hash = validate(spec["descriptor"])
-    result = _solve(spec, operation, descriptor_hash)
+    result = {
+        "schema": "ASC-S2-NONSEPARABLE-HEAT-RESULT-1", "operation": operation, "status": "PASS",
+        "empirical_validation": "NOT_RUN", "fixture": spec, "fixture_sha256": REGISTERED,
+        "descriptor_sha256": descriptor_hash,
+        **cell_observables(spec["descriptor"], spec["operations"][operation]),
+    }
     size = len(json.dumps(result, sort_keys=True, separators=(",",":"), allow_nan=False).encode("ascii"))
     if size > spec["descriptor"]["outputs"]["max_result_bytes"]:
         raise ValueError("nonseparable partition exceeds registered quota")
