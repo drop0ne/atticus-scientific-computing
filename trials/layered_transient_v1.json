@@ -1,0 +1,822 @@
+{
+  "cancel": {
+    "completed_steps": 1,
+    "frame": "LAYERED_STEP",
+    "operation": "layered_space_1",
+    "role": "cancel_layered",
+    "schema": "ASC-LAYERED-STEP-1",
+    "time_s": 0.390625
+  },
+  "empirical_validation": "NOT_RUN",
+  "energy_reference_K": 293.15,
+  "id": "ASC-S2-LAYERED-TRANSIENT-1",
+  "limits": {
+    "cell_balance_J": 2e-06,
+    "coordinate_m": 1e-14,
+    "fully_discrete_K": 1e-08,
+    "heat_J": 2e-06,
+    "initial_K": 3e-12,
+    "interval_mean_K": 1e-08,
+    "material_balance_J": 8e-06,
+    "power_W": 1e-08,
+    "space_max_continuum_K": [
+      0.062,
+      0.0163,
+      0.0041
+    ],
+    "space_order": [
+      1.85,
+      2.1
+    ],
+    "space_time_error_fraction": 0.01,
+    "time_max_semidiscrete_K": [
+      0.00565,
+      0.00142,
+      0.00036
+    ],
+    "time_order": [
+      1.85,
+      2.1
+    ],
+    "total_balance_J": 2.4e-05,
+    "trace_K": 1e-08
+  },
+  "operations": {
+    "layered_equal_alpha": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.275,
+          0.35,
+          0.425,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 500000.0,
+          "id": "left",
+          "k_W_m_K": 50.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 2000000.0,
+          "id": "right",
+          "k_W_m_K": 200.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 512
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    },
+    "layered_homogeneous": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.275,
+          0.35,
+          0.425,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "left",
+          "k_W_m_K": 100.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "right",
+          "k_W_m_K": 100.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 512
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    },
+    "layered_space_1": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 500000.0,
+          "id": "left",
+          "k_W_m_K": 50.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 4000000.0,
+          "id": "right",
+          "k_W_m_K": 200.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 512
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    },
+    "layered_space_2": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.275,
+          0.35,
+          0.425,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 500000.0,
+          "id": "left",
+          "k_W_m_K": 50.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 4000000.0,
+          "id": "right",
+          "k_W_m_K": 200.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 512
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    },
+    "layered_space_3": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.025,
+          0.05,
+          0.075,
+          0.1,
+          0.125,
+          0.15,
+          0.175,
+          0.2,
+          0.2375,
+          0.275,
+          0.3125,
+          0.35,
+          0.3875,
+          0.425,
+          0.4625,
+          0.5,
+          0.5625,
+          0.625,
+          0.6875,
+          0.75,
+          0.8125,
+          0.875,
+          0.9375,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 500000.0,
+          "id": "left",
+          "k_W_m_K": 50.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 4000000.0,
+          "id": "right",
+          "k_W_m_K": 200.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 512
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    },
+    "layered_time_1": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.025,
+          0.05,
+          0.075,
+          0.1,
+          0.125,
+          0.15,
+          0.175,
+          0.2,
+          0.2375,
+          0.275,
+          0.3125,
+          0.35,
+          0.3875,
+          0.425,
+          0.4625,
+          0.5,
+          0.5625,
+          0.625,
+          0.6875,
+          0.75,
+          0.8125,
+          0.875,
+          0.9375,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 500000.0,
+          "id": "left",
+          "k_W_m_K": 50.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 4000000.0,
+          "id": "right",
+          "k_W_m_K": 200.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 8
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    },
+    "layered_time_2": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.025,
+          0.05,
+          0.075,
+          0.1,
+          0.125,
+          0.15,
+          0.175,
+          0.2,
+          0.2375,
+          0.275,
+          0.3125,
+          0.35,
+          0.3875,
+          0.425,
+          0.4625,
+          0.5,
+          0.5625,
+          0.625,
+          0.6875,
+          0.75,
+          0.8125,
+          0.875,
+          0.9375,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 500000.0,
+          "id": "left",
+          "k_W_m_K": 50.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 4000000.0,
+          "id": "right",
+          "k_W_m_K": 200.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 16
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    },
+    "layered_time_3": {
+      "axes": [
+        "x"
+      ],
+      "boundaries": {
+        "interfaces": "PERFECT_CONTACT",
+        "lateral": "INSULATED",
+        "left": {
+          "kind": "DIRICHLET",
+          "temperature_K": 293.15
+        },
+        "right": {
+          "kind": "DIRICHLET",
+          "temperature_K": 313.15
+        }
+      },
+      "budgets": {
+        "max_cells": 24,
+        "max_result_bytes": 62000,
+        "max_steps": 512
+      },
+      "dimensions": 1,
+      "geometry": {
+        "area_m2": 0.01,
+        "faces_m": [
+          0.0,
+          0.025,
+          0.05,
+          0.075,
+          0.1,
+          0.125,
+          0.15,
+          0.175,
+          0.2,
+          0.2375,
+          0.275,
+          0.3125,
+          0.35,
+          0.3875,
+          0.425,
+          0.4625,
+          0.5,
+          0.5625,
+          0.625,
+          0.6875,
+          0.75,
+          0.8125,
+          0.875,
+          0.9375,
+          1.0
+        ],
+        "length_m": 1.0
+      },
+      "grid_location": "CELL_CENTERS",
+      "physics": {
+        "amplitude_K": 5.0,
+        "decay_rate_per_s": 0.006,
+        "initial": "RESISTANCE_LIFT_PLUS_SINE_AT_ZERO",
+        "mode": "TRANSIENT",
+        "source": "PIECEWISE_RESISTANCE_SINE_DECAY"
+      },
+      "regions": [
+        {
+          "C_J_m3_K": 500000.0,
+          "id": "left",
+          "k_W_m_K": 50.0,
+          "left_m": 0.0,
+          "right_m": 0.2
+        },
+        {
+          "C_J_m3_K": 1000000.0,
+          "id": "middle",
+          "k_W_m_K": 100.0,
+          "left_m": 0.2,
+          "right_m": 0.5
+        },
+        {
+          "C_J_m3_K": 4000000.0,
+          "id": "right",
+          "k_W_m_K": 200.0,
+          "left_m": 0.5,
+          "right_m": 1.0
+        }
+      ],
+      "schedule": {
+        "observations_s": [
+          0.0,
+          100.0,
+          200.0
+        ],
+        "steps": 32
+      },
+      "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+      "units": {
+        "area": "m2",
+        "capacity": "J/(m3 K)",
+        "conductivity": "W/(m K)",
+        "coordinates": "m",
+        "temperature": "K",
+        "time": "s",
+        "volumetric_source": "W/m3"
+      }
+    }
+  },
+  "orientation": "POSITIVE_INCREASING_X",
+  "production_enabled": false,
+  "result_schema": "ASC-LAYERED-TRANSIENT-RESULT-1",
+  "schema": "ASC-LAYERED-TRANSIENT-FIXTURE-1",
+  "scope": "FIXED_SYNTHETIC_ONLY",
+  "time_stepping": "CELL_CENTERED_FINITE_VOLUME_CRANK_NICOLSON"
+}

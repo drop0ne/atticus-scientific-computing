@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "operation": "layered_steady",
+  "max_temperature_error_K": 5.684341886080802e-14,
+  "max_face_power_error_W": 2.842170943040401e-14,
+  "max_cell_imbalance_W": 2.842170943040401e-14,
+  "signed_power_W": -21.052631578947363,
+  "thermal_resistance_K_W": 0.95
+}
