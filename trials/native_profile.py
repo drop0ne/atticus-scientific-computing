@@ -19,12 +19,15 @@ sys.path.insert(0, str(ROOT))
 
 from asc.contracts import unique_object
 from asc.dev_worker_child import Filter, Instruction, checked_prctl
+from trials.layered_elliptical_operations import ELLIPTICAL_OPERATIONS, LAYERED_OPERATIONS
 from trials.interface_operations import INTERFACE_OPERATIONS
 from trials.r38_operations import COPULA_OPERATIONS, NONSEPARABLE_OPERATIONS
 from trials.spatial_operations import PLATE_OPERATIONS
 from trials.unequal_copula_operations import STUDENT_T_OPERATIONS, UNEQUAL_OPERATIONS
 
-TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution", "sparse": "trials.sparse_stencil",
+TARGETS = {**dict.fromkeys(LAYERED_OPERATIONS, "trials.layered_thermal"),
+           **dict.fromkeys(ELLIPTICAL_OPERATIONS, "trials.elliptical_conditioning"),
+           "dense": "trials.dense_scaled", "evolution": "trials.time_evolution", "sparse": "trials.sparse_stencil",
            "heat": "trials.heat_rod", "asymmetric": "trials.asymmetric_rod",
            **dict.fromkeys(PLATE_OPERATIONS, "trials.heat_plate"),
            **dict.fromkeys(INTERFACE_OPERATIONS, "trials.thermal_interface"),
@@ -33,9 +36,9 @@ TARGETS = {"dense": "trials.dense_scaled", "evolution": "trials.time_evolution",
            **dict.fromkeys(UNEQUAL_OPERATIONS, "trials.unequal_diffusivity"),
            **dict.fromkeys(STUDENT_T_OPERATIONS, "trials.student_t_copula"),
            "statistics": "trials.statistical_foundations", "thermal_poisson": "trials.thermal_poisson"}
-SPARSE_SOLVES = {"thermal_poisson", "heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS, *INTERFACE_OPERATIONS,
+SPARSE_SOLVES = {*LAYERED_OPERATIONS, "cancel_layered", "thermal_poisson", "heat", "asymmetric", "cancel_asymmetric", *PLATE_OPERATIONS, *INTERFACE_OPERATIONS,
                 *NONSEPARABLE_OPERATIONS, *UNEQUAL_OPERATIONS, "cancel_interface", "cancel_unequal"}
-SCIPY_ROLES = {"evolution", "sparse", "cancel_evolution", *SPARSE_SOLVES, *COPULA_OPERATIONS, *STUDENT_T_OPERATIONS}
+SCIPY_ROLES = {*ELLIPTICAL_OPERATIONS, "evolution", "sparse", "cancel_evolution", *SPARSE_SOLVES, *COPULA_OPERATIONS, *STUDENT_T_OPERATIONS}
 PROBES = ("traits", "memory", "cpu", "file", "stdout", "stderr", "wait", "cancel", "malformed", "unsupported", "oversized", "cancel_evolution")
 MEMORY = 512 * 1024 * 1024
 FILE = 65536
@@ -43,7 +46,8 @@ OUTPUT = 65536
 DIAGNOSTIC = 8192
 REQUEST = 512
 SCHEMA = "ASC-NATIVE-FIXTURE-1"
-RESULT_LIMITS = {**dict.fromkeys(UNEQUAL_OPERATIONS, 62000),
+RESULT_LIMITS = {**dict.fromkeys(LAYERED_OPERATIONS, 62000), **dict.fromkeys(ELLIPTICAL_OPERATIONS, 60000),
+                 **dict.fromkeys(UNEQUAL_OPERATIONS, 62000),
                  **dict.fromkeys(STUDENT_T_OPERATIONS, 60000)}
 
 
@@ -145,11 +149,16 @@ def blas_readers(packages):
 def fixed_probe(operation, fd):
     if operation in {"wait", "cancel"}:
         time.sleep(65)
-    elif operation == "cancel_unequal":
-        from trials.unequal_diffusivity import cancel_probe
+    elif operation in ("cancel_unequal", "cancel_layered"):
+        if operation == "cancel_unequal":
+            from trials.unequal_diffusivity import cancel_probe
+            frame = "UNEQUAL_STEP"
+        else:
+            from trials.layered_thermal import cancel_probe
+            frame = "LAYERED_STEP"
 
         def acknowledge_step(observation):
-            emit({"frame": "UNEQUAL_STEP", "observation": observation})
+            emit({"frame": frame, "observation": observation})
             time.sleep(65)  # Block inside the solver callback until supervised cancellation.
 
         cancel_probe(acknowledge_step)
@@ -207,7 +216,7 @@ def fixed_probe(operation, fd):
 def child():
     start = time.monotonic_ns()
     role, parent = sys.argv[1:]
-    if role not in (*TARGETS, *PROBES, "cancel_asymmetric", "cancel_interface", "cancel_unequal") or platform.machine() != "x86_64" or sys.platform != "linux":
+    if role not in (*TARGETS, *PROBES, "cancel_asymmetric", "cancel_interface", "cancel_unequal", "cancel_layered") or platform.machine() != "x86_64" or sys.platform != "linux":
         return 61
     libc = ct.CDLL(None, use_errno=True)
     checked_prctl(libc, 1, signal.SIGKILL)
@@ -221,14 +230,14 @@ def child():
     load_start = time.monotonic_ns()
     import numpy as np
     versions = {"numpy": np.__version__}
-    if role == "statistics" or role in (*COPULA_OPERATIONS, *STUDENT_T_OPERATIONS):
+    if role == "statistics" or role in (*COPULA_OPERATIONS, *STUDENT_T_OPERATIONS, *ELLIPTICAL_OPERATIONS):
         import numpy.random
     packages = [(np, "scipy_openblas_get_num_threads64_")]
     if role in SCIPY_ROLES:
         import scipy
         if role in SPARSE_SOLVES:
             import scipy.sparse.linalg
-        elif role in (*COPULA_OPERATIONS, *STUDENT_T_OPERATIONS):
+        elif role in (*COPULA_OPERATIONS, *STUDENT_T_OPERATIONS, *ELLIPTICAL_OPERATIONS):
             import scipy.special
         elif role == "sparse":
             import scipy.sparse
@@ -236,6 +245,8 @@ def child():
             import scipy.integrate
         versions["scipy"] = scipy.__version__
         packages.append((scipy, "scipy_openblas_get_num_threads"))
+    if role == "cancel_layered":
+        import trials.layered_thermal
     if role == "cancel_unequal":
         import trials.unequal_diffusivity  # Load the same fixed producer as the full solve.
     mod = importlib.import_module(TARGETS[role]) if role in TARGETS else None
@@ -272,7 +283,7 @@ def child():
     emit({"frame": "BOUND", "request_sha256": binding})
     before = time.monotonic_ns()
     if role in (*PLATE_OPERATIONS, *INTERFACE_OPERATIONS, *NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS,
-                *UNEQUAL_OPERATIONS, *STUDENT_T_OPERATIONS):
+                *UNEQUAL_OPERATIONS, *STUDENT_T_OPERATIONS, *LAYERED_OPERATIONS, *ELLIPTICAL_OPERATIONS):
         result = mod.run(role)
     elif mod:
         result = mod.run()
