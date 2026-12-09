@@ -2,6 +2,7 @@
 import argparse
 import errno
 import io
+import math
 import os
 from pathlib import Path
 import platform
@@ -19,26 +20,33 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from trials.native_profile import (DIAGNOSTIC, FILE, MEMORY, OUTPUT, PROBES, REQUEST, SCHEMA, SCIPY_ROLES,
                                   COPULA_OPERATIONS, INTERFACE_OPERATIONS, NONSEPARABLE_OPERATIONS,
-                                  PLATE_OPERATIONS, TARGETS,
+                                  PLATE_OPERATIONS, RESULT_LIMITS, TARGETS,
                                   canonical, decode, digest)
+
+from trials.unequal_copula_operations import STUDENT_T_OPERATIONS, UNEQUAL_OPERATIONS
 
 CHILD = ROOT / "trials/native_profile.py"
 R35_OPERATIONS = ("controls", "dense", "evolution", "sparse", "heat")
 R36_OPERATIONS = (*R35_OPERATIONS, "asymmetric", "spatial_controls", *PLATE_OPERATIONS)
 R37_OPERATIONS = (*R36_OPERATIONS, *INTERFACE_OPERATIONS, "interface_controls", "thermal_poisson", "statistics")
-OPERATIONS = (*TARGETS, "controls", "spatial_controls", "interface_controls")
+R38_OPERATIONS = (*R37_OPERATIONS, *NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS)
+OPERATIONS = (*TARGETS, "controls", "spatial_controls", "interface_controls", "unequal_controls")
 EXPECTED = {"traits": "OK", "memory": "OK", "file": "OK", "cpu": "CPU_LIMIT", "wait": "DEADLINE",
             "cancel": "CANCELLED", "stdout": "OUTPUT_LIMIT", "stderr": "DIAGNOSTIC_LIMIT",
             "malformed": "INVALID_REQUEST", "unsupported": "UNSUPPORTED_REQUEST", "oversized": "INVALID_REQUEST", "cancel_evolution": "CANCELLED",
-            "cancel_asymmetric": "CANCELLED", "cancel_interface": "CANCELLED"}
+            "cancel_asymmetric": "CANCELLED", "cancel_interface": "CANCELLED", "cancel_unequal": "CANCELLED"}
 SEQUENCE = (*PROBES, "traits")
 CONTROL_SUITES = {"controls": SEQUENCE, "spatial_controls": ("cancel_asymmetric", "traits"),
-                  "interface_controls": ("cancel_interface", "traits")}
+                  "interface_controls": ("cancel_interface", "traits"), "unequal_controls": ("cancel_unequal", "traits")}
 LEGACY_ENVELOPE = "ASC-NATIVE-TRIAL-1"
 SPATIAL_ENVELOPE = "ASC-NATIVE-TRIAL-2"
 INTERFACE_ENVELOPE = "ASC-NATIVE-TRIAL-3"
-ENVELOPE = "ASC-NATIVE-TRIAL-4"
-THERMAL_CHECKPOINT = {"cancel_asymmetric": "ROD_STEP", "cancel_interface": "INTERFACE_STEP"}
+R38_ENVELOPE = "ASC-NATIVE-TRIAL-4"
+ENVELOPE = "ASC-NATIVE-TRIAL-5"
+SCHEMA_OPERATIONS = {LEGACY_ENVELOPE: R35_OPERATIONS, SPATIAL_ENVELOPE: R36_OPERATIONS,
+                     INTERFACE_ENVELOPE: R37_OPERATIONS, R38_ENVELOPE: R38_OPERATIONS, ENVELOPE: OPERATIONS}
+THERMAL_CHECKPOINT = {"cancel_asymmetric": "ROD_STEP", "cancel_interface": "INTERFACE_STEP",
+                      "cancel_unequal": "UNEQUAL_STEP"}
 
 
 def need(condition, reason):
@@ -82,6 +90,7 @@ INPUTS = (
 
 def input_paths(operation, schema):
     """Return the reviewed, version-specific source closure for one finite operation."""
+    need(operation in SCHEMA_OPERATIONS.get(schema, ()), "unknown envelope or operation")
     if schema == LEGACY_ENVELOPE:
         return INPUTS
     paths = (*INPUTS, "trials/spatial_operations.py")
@@ -91,9 +100,9 @@ def input_paths(operation, schema):
     if operation in PLATE_OPERATIONS:
         paths += ("trials/heat_plate.py", "trials/heat_plate_v1.json",
                   "asc/spatial_mesh.py", "tools/verify_heat_plate.py")
-    if schema in (INTERFACE_ENVELOPE, ENVELOPE):
+    if schema in (INTERFACE_ENVELOPE, R38_ENVELOPE, ENVELOPE):
         paths += ("trials/interface_operations.py",)
-    if schema == ENVELOPE:
+    if schema in (R38_ENVELOPE, ENVELOPE):
         paths += ("trials/r38_operations.py",)
     if operation in (*INTERFACE_OPERATIONS, "interface_controls"):
         paths += ("trials/thermal_interface.py", "trials/thermal_interface_v1.json", "asc/spatial_mesh.py",
@@ -111,15 +120,36 @@ def input_paths(operation, schema):
         paths += ("trials/statistical_foundations.py", "trials/statistical_foundations_v1.json",
                   "tools/verify_statistical_foundations.py", "asc/statistical_arrays.py", "asc/uncertainty.py",
                   "asc/verification.py")
-    return paths
+    if schema != ENVELOPE:
+        return paths
+    # Common eager imports of the bound preparation/state validators.
+    paths += ("trials/unequal_copula_operations.py", "tools/check_p05_registration.py", "state/unequal_student_preregistration.json",
+              "asc/developer_acceptance.py", "asc/reference_acceptance.py", "asc/reference_artifacts.py",
+              "asc/references.py", "asc/verification.py")
+    if operation in (*UNEQUAL_OPERATIONS, "unequal_controls"):
+        paths += ("asc/spatial_mesh.py", "asc/thermal_descriptor.py", "asc/registered_results.py",
+                  "trials/nonseparable_heat.py", "trials/thermal_interface.py", "tools/verify_thermal_interface.py",
+                  "trials/unequal_diffusivity_v1.json", "trials/unequal_diffusivity.py",
+                  "tools/verify_unequal_diffusivity.py", "trials/unequal_diffusivity_reference_v1.json",
+                  "trials/unequal_diffusivity_aux_reference_v1.json", "trials/unequal_equal_control_r38_capture.json",
+                  "trials/unequal_cancel_reference_v1.json", "trials/unequal_copula_result_shapes_v1.json")
+    if operation in STUDENT_T_OPERATIONS:
+        paths += ("asc/registered_results.py", "trials/student_t_copula.py", "trials/student_t_copula_v1.json",
+                  "tools/verify_student_t_copula.py", "trials/unequal_copula_result_shapes_v1.json",
+                  "trials/statistical_foundations.py", "trials/statistical_foundations_v1.json",
+                  "tools/verify_statistical_foundations.py", "asc/statistical_arrays.py",
+                  "asc/uncertainty.py", "asc/verification.py")
+    return tuple(sorted(set(paths)))
 
 
 def source(operation):
     """Hash the fixed local closure at run time outside the supervised deadline."""
     paths = input_paths(operation, ENVELOPE)
-    return {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
-            "sha256": {p: digest((ROOT/p).read_bytes()) for p in paths},
-            "clean": not git("status", "--porcelain", "--", *paths)}
+    revision = git("rev-parse", "HEAD")
+    need(not git("status", "--porcelain", "--untracked-files=all"), "dirty producer checkout")
+    hashes = {p: digest((ROOT / p).read_bytes()) for p in paths}
+    need(source_matches(revision, hashes, paths), "worktree differs from immutable producer source")
+    return {"revision": revision, "tree": git("rev-parse", revision + "^{tree}"), "sha256": hashes, "clean": True}
 
 
 def source_matches(sha, hashes, paths):
@@ -173,6 +203,8 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True, close_fds=True)
     record = {"operation": role, "request_sha256": binding, "limits": caps, "ready": None,
               "bound_sha256": None, "rhs_observation": None, "terminal": None, "code": "BOOTSTRAP_FAILURE"}
+    if role == "cancel_unequal":
+        record["frames"] = []
     pipes = {"stdout": 0, "stderr": 0}
     fragments = bytearray()
     count = 0
@@ -220,7 +252,12 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
                     fragments.extend(chunk)
                     while b"\n" in fragments and not code:
                         end = fragments.index(10)
-                        frame = decode(bytes(fragments[:end]))
+                        encoded = bytes(fragments[:end])
+                        frame = decode(encoded)
+                        if role == "cancel_unequal" or role in RESULT_LIMITS:
+                            need(canonical(frame) == encoded, "noncanonical worker frame")
+                        if role == "cancel_unequal":
+                            record["frames"].append(frame)
                         del fragments[:end+1]
                         count += 1
                         if count == 1:
@@ -239,7 +276,10 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
                         elif count == 2 and frame == {"frame": "REJECT", "request_sha256": binding, "code": EXPECTED.get(role)}:
                             record["terminal"] = frame
                         elif count == 3 and role in THERMAL_CHECKPOINT and frame.get("frame") == THERMAL_CHECKPOINT[role]:
-                            need(set(frame) == {"frame", "observation"}, "rod checkpoint frame")
+                            need(record["bound_sha256"] == binding and set(frame) == {"frame", "observation"},
+                                 "thermal checkpoint frame")
+                            if role == "cancel_unequal":
+                                record["step_observation_elapsed_ns"] = time.monotonic_ns() - started
                             check_thermal_step(role, frame["observation"])
                             record["step_observation"] = frame["observation"]
                             code = "CANCELLED"
@@ -260,6 +300,11 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
             pass
         _, status, usage = os.wait4(proc.pid, 0)
         proc.returncode = os.waitstatus_to_exitcode(status)
+        if role == "cancel_unequal":
+            # The child is reaped. Count any trailing diagnostic or result bytes it wrote
+            # before the kill, even if the selector had returned only the step frame.
+            for name, pipe in (("stdout", proc.stdout), ("stderr", proc.stderr)):
+                pipes[name] += len(pipe.read(max(0, caps[name] + 1 - pipes[name])))
         for pipe in (proc.stdin, proc.stdout, proc.stderr):
             pipe.close()
         try:
@@ -288,11 +333,30 @@ def _supervise(python, role, raw, caps, directory, cancel=None):
 
 def check_thermal_step(role, observation):
     """Check the completed CN step and its physical temperature using the independent oracle."""
-    if role == "cancel_interface":
+    if role == "cancel_unequal":
+        from tools.verify_unequal_diffusivity import check_cancel_sample
+    elif role == "cancel_interface":
         from tools.verify_thermal_interface import check_cancel_sample
     else:
         from tools.verify_asymmetric_rod import check_cancel_sample
     check_cancel_sample(observation)
+
+
+def check_unequal_cancellation(row, binding, caps):
+    """Verify observed frame order, exact channel use and the pre-deadline cancellation."""
+    usage = row["usage"]
+    ready = usage["launch_to_checked_ready_ns"]
+    exchange = usage["exchange_ns"]
+    ack = row.get("step_observation_elapsed_ns")
+    need(all(type(ns) is int for ns in (ready, ack, exchange, usage["cleanup_ns"], usage["wall_ns"]))
+         and 0 < ready < ack <= ready + exchange < caps["wall_ms"] * 1_000_000,
+         "unequal step acknowledgement or cancellation deadline")
+    frames = [row["ready"], {"frame": "BOUND", "request_sha256": binding},
+              {"frame": "UNEQUAL_STEP", "observation": row["step_observation"]}]
+    wire = sum(len(canonical(frame)) + 1 for frame in frames)
+    need(canonical(row.get("frames")) == canonical(frames), "unequal control frame sequence")
+    need(usage["stdout_bytes"] == wire <= caps["stdout"] and usage["stderr_bytes"] == 0,
+         "unequal control channel bytes")
 
 
 def check_case(row, role, result=None):
@@ -311,8 +375,20 @@ def check_case(row, role, result=None):
          and 0 < u["peak_rss_bytes"] <= MEMORY and u["cpu_user_s"] >= 0 and u["cpu_system_s"] >= 0,
          "resource measurements")
     need(0 < u["stdout_bytes"] <= caps["stdout"]+1 and 0 <= u["stderr_bytes"] <= caps["stderr"]+1, "channel count")
+    if role in RESULT_LIMITS or role == "cancel_unequal":
+        integer_fields = ("wall_ns", "launch_to_checked_ready_ns", "exchange_ns", "cleanup_ns", "exit",
+                          "peak_rss_bytes", "stdout_bytes", "stderr_bytes", "sampled_peak_threads",
+                          "sampled_after_bind_peak_threads")
+        cpu_times = (u["cpu_user_s"], u["cpu_system_s"])
+        need(all(type(u[name]) is int for name in integer_fields)
+             and all(type(t) in (float, int) and math.isfinite(t) and t >= 0 for t in cpu_times)
+             and sum(cpu_times) <= caps["cpu"], "registered resource measurements")
     rejected = role in ("malformed", "unsupported", "oversized")
     need(row["rhs_observation"] == ([0.0, 1.0, -1.0] if role == "cancel_evolution" else None), "numerical cancellation acknowledgement")
+    if role == "cancel_unequal":
+        check_unequal_cancellation(row, binding, caps)
+    else:
+        need("step_observation_elapsed_ns" not in row, "unexpected thermal acknowledgement time")
     if role in THERMAL_CHECKPOINT:
         check_thermal_step(role, row["step_observation"])
     else:
@@ -343,6 +419,11 @@ def check_case(row, role, result=None):
                     "memory": {"allocation": "MEMORY_LIMIT"}, "traits": {"fixture": "COMPLETE"}}
         need(result == expected[role], "probe evidence")
     raw = canonical(result)
+    if role in RESULT_LIMITS:
+        from asc.registered_results import check_result_shape, decode_result
+        check_result_shape(decode_result(raw, RESULT_LIMITS[role]), role)
+        need(set(frame) == {"frame", "request_sha256", "result_sha256", "result_bytes", "compute_verify_ns",
+                            "serialize_digest_ns", "blas_threads", "linux_threads"}, "scientific frame fields")
     if role in TARGETS:
         bound = {"frame": "BOUND", "request_sha256": binding}
         wire = (row["ready"], bound, {**frame, "result": result})
@@ -360,9 +441,7 @@ def verify(report, revision=None):
     """Offline envelope checks. Direct process observation and mathematics have separate evidence."""
     op = report["operation"]
     schema = report["schema"]
-    allowed = {LEGACY_ENVELOPE: R35_OPERATIONS, SPATIAL_ENVELOPE: R36_OPERATIONS,
-               INTERFACE_ENVELOPE: R37_OPERATIONS, ENVELOPE: OPERATIONS}
-    need(op in allowed.get(schema, ()) and report["admission"] == "HOLD"
+    need(op in SCHEMA_OPERATIONS.get(schema, ()) and report["admission"] == "HOLD"
          and report["status"] == "PASS" and report["execution_authenticity"] == "UNKNOWN", "envelope")
     identity = report["source"]
     sha = identity["revision"]
@@ -375,6 +454,8 @@ def verify(report, revision=None):
             need(not git("ls-tree", "--name-only", sha, "--", "trials/interface_operations.py"), "spatial producer")
         if schema == INTERFACE_ENVELOPE:
             need(not git("ls-tree", "--name-only", sha, "--", "trials/r38_operations.py"), "interface producer")
+        if schema == R38_ENVELOPE:
+            need(not git("ls-tree", "--name-only", sha, "--", "trials/unequal_copula_operations.py"), "R38 producer")
         need(revision == sha and identity["clean"] is True and source_matches(sha, identity["sha256"], input_paths(op, schema)),
              "producer revision/clean source closure")
     if op in CONTROL_SUITES:
@@ -393,8 +474,11 @@ def run(python, operation, cancel=None):
             or platform.python_version() != "3.14.10" or sysconfig.get_config_var("Py_GIL_DISABLED")):
         raise ValueError("UNSUPPORTED_PROFILE")
     # Resolve relative paths without following the venv's interpreter symlink.
-    python = str(Path(python).absolute())
+    python = os.path.abspath(python)
     identity = source(operation)
+    if operation in UNEQUAL_OPERATIONS or operation == "unequal_controls":
+        from trials.unequal_diffusivity import validate_case
+        validate_case("unequal_space_1" if operation == "unequal_controls" else operation)
     rows = []
     for role in CONTROL_SUITES.get(operation, (operation,)):
         with tempfile.TemporaryDirectory(prefix="asc-native-") as work:
@@ -412,6 +496,7 @@ def run(python, operation, cancel=None):
               "result_sha256": digest(canonical(result))}
     try:
         verify(report)
+        need(len(canonical(report)) + 1 <= 3 * OUTPUT, "envelope size")
     except (ValueError, TypeError, KeyError) as exc:
         report.update(status="FAIL", failure=str(exc)[:96])
     return report
@@ -431,7 +516,10 @@ def main():
             with args.verify.open("rb") as stream:
                 data = stream.read(3*OUTPUT + 1)
             need(len(data) <= 3*OUTPUT, "envelope size")
-            verify(decode(data), args.revision)
+            report = decode(data)
+            if report.get("schema") == ENVELOPE:
+                need(data == canonical(report) + b"\n", "noncanonical native envelope")
+            verify(report, args.revision)
             print('{"status":"VERIFIED","execution_authenticity":"UNKNOWN"}')
             return 0
         need(args.output and args.python and args.operation and not args.revision, "measurement requires python, operation and output")

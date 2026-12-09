@@ -113,6 +113,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - name: Record tested revision
         run: git rev-parse HEAD
@@ -123,9 +124,11 @@ jobs:
           check-latest: false
           allow-prereleases: false
           freethreaded: false
+      - name: Verify registered inputs and actual producer sources
+        run: python -I -B tools/check_p05_registration.py --revision "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/asc-producer-sources.json"
       - name: Create the locked numerical environment
         run: python -I -B tools/prepare_numerical_evolution.py --venv "$RUNNER_TEMP/numerical-venv" --output "$RUNNER_TEMP/science-prep.json"
-      - name: Execute and replay fixed layered heat, copula, readiness and control fixtures
+      - name: Execute and replay registered heat, copula, readiness and control fixtures
         run: |
           python -I -B tools/numerical_cycle.py run --directory "$RUNNER_TEMP/science" --python "$RUNNER_TEMP/numerical-venv/bin/python" --preparation "$RUNNER_TEMP/science-prep.json"
           python -I -B tools/numerical_cycle.py verify --directory "$RUNNER_TEMP/science" --revision "$(git rev-parse HEAD)"

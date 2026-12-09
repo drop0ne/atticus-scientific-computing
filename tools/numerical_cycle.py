@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT))
 from trials.interface_operations import INTERFACE_OPERATIONS
 from trials.r38_operations import COPULA_OPERATIONS, NONSEPARABLE_OPERATIONS
 from trials.spatial_operations import PLATE_OPERATIONS
+from trials.unequal_copula_operations import (STUDENT_T_FAMILY_OPERATIONS, STUDENT_T_OPERATIONS,
+                                             UNEQUAL_OPERATIONS)
 
 R35_OPERATIONS = ("controls", "dense", "evolution", "sparse", "heat")
 R35_FILES = ("preparation.json", *(op + ".json" for op in R35_OPERATIONS), "startup.json")
@@ -26,7 +28,9 @@ R36_FILES = ("preparation.json", *(op + ".json" for op in R36_OPERATIONS), "star
 R37_OPERATIONS = (*R36_OPERATIONS, *INTERFACE_OPERATIONS, "interface_controls", "thermal_poisson", "statistics")
 SUPPLEMENTAL_FILES = ("synthetic_measurement.json", "readiness.json", "startup.json")
 R37_FILES = ("preparation.json", *(op + ".json" for op in R37_OPERATIONS), *SUPPLEMENTAL_FILES)
-OPERATIONS = (*R37_OPERATIONS, *NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS)
+R38_OPERATIONS = (*R37_OPERATIONS, *NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS)
+R38_FILES = ("preparation.json", *(op + ".json" for op in R38_OPERATIONS), *SUPPLEMENTAL_FILES)
+OPERATIONS = (*R38_OPERATIONS, *UNEQUAL_OPERATIONS, *STUDENT_T_OPERATIONS, "unequal_controls")
 FILES = ("preparation.json", *(op + ".json" for op in OPERATIONS), *SUPPLEMENTAL_FILES)
 MAX_CAPTURE_BYTES = 2 * 1024 * 1024
 
@@ -68,7 +72,15 @@ def verify_operation(directory, op, revision):
             receipt.get("source", {}).get("revision") != revision):
         raise ValueError(f"wrong disposition, operation or producer: {op}")
     run_tool("run_native_science.py", "--verify", path, "--revision", revision)
-    if op in ("controls", "spatial_controls", "interface_controls"):
+    if op in ("controls", "spatial_controls", "interface_controls", "unequal_controls"):
+        return
+    if op in UNEQUAL_OPERATIONS:
+        from tools.verify_unequal_diffusivity import verify as verify_unequal
+        verify_unequal(receipt["result"], op)
+        return
+    if op in STUDENT_T_OPERATIONS:
+        from tools.verify_student_t_copula import verify as verify_student_t
+        verify_student_t(receipt["result"], op)
         return
     if op in NONSEPARABLE_OPERATIONS:
         from tools.verify_nonseparable_heat import verify as verify_heat
@@ -109,7 +121,10 @@ def verify_operation(directory, op, revision):
 def verify_study(directory, name, operations, verifier):
     """Require the complete independently bound partition set for one fixed study."""
     results = {op: read(directory / (op + ".json"))["result"] for op in operations}
-    print(json.dumps({name + "_study": verifier(results)}, sort_keys=True, allow_nan=False))
+    report = verifier(results)
+    print(json.dumps({name + "_study": report}, sort_keys=True, allow_nan=False))
+    if report.get("status") != "PASS":
+        raise ValueError(f"{name}: {report.get('status')}")
 
 
 def verify_spatial_studies(directory):
@@ -128,6 +143,14 @@ def verify_r38_studies(directory):
     verify_study(directory, "copula", COPULA_OPERATIONS, copula)
 
 
+def verify_successor_studies(directory):
+    """Apply the registered full-study criteria after independently verifying each receipt."""
+    from tools.verify_student_t_copula import verify_study as student_t
+    from tools.verify_unequal_diffusivity import verify_study as unequal
+    verify_study(directory, "unequal_diffusivity", UNEQUAL_OPERATIONS, unequal)
+    verify_study(directory, "student_t_copula", STUDENT_T_FAMILY_OPERATIONS, student_t)
+
+
 def verify(directory, revision):
     """Check original bytes, producer tree and all scientific and control verifiers."""
     if not re.fullmatch("[0-9a-f]{40}", revision):
@@ -140,7 +163,7 @@ def verify(directory, revision):
             set(manifest) != {"schema", "revision", "tree", "system", "architecture", "captures",
                               "ordinary_dispatch", "execution_authenticity_on_replay"} or
             (manifest["system"], manifest["architecture"]) != ("Linux", "x86_64") or
-            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-5" or manifest.get("revision") != revision or
+            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-6" or manifest.get("revision") != revision or
             manifest.get("tree") != tree or manifest.get("ordinary_dispatch") is not False or
             manifest.get("execution_authenticity_on_replay") != "UNKNOWN" or
             manifest.get("captures") != {name: identity(directory / name) for name in FILES}):
@@ -150,6 +173,7 @@ def verify(directory, revision):
         verify_operation(directory, op, revision)
     verify_spatial_studies(directory)
     verify_r38_studies(directory)
+    verify_successor_studies(directory)
     run_tool("synthetic_measurement_trial.py", "verify", "--statistics", directory / "statistics.json",
              "--revision", revision, "--input", directory / "synthetic_measurement.json")
     run_tool("measure_exact_readiness.py", "--verify", directory / "readiness.json", "--revision", revision)
@@ -166,6 +190,12 @@ def run(directory, python, prep):
         raise ValueError("a clean producer checkout is required")
     directory.mkdir(parents=True, exist_ok=False)
     revision = git("rev-parse", "HEAD")
+    from tools.check_p05_registration import check
+    producer = check(revision)
+    print(json.dumps({"producer": revision, "registration": producer["registration"],
+                      "source_manifest_sha256": hashlib.sha256(
+                          json.dumps(producer, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()},
+                     sort_keys=True), flush=True)
     shutil.copyfile(prep, directory / "preparation.json")
     run_tool("prepare_numerical_evolution.py", "--verify", directory / "preparation.json", "--revision", revision,
              "--check-environment", python)
@@ -176,12 +206,13 @@ def run(directory, python, prep):
         run_tool("run_native_science.py", "--python", python, "--operation", op, "--output", path)
         verify_operation(directory, op, revision)
     verify_r38_studies(directory)
+    verify_successor_studies(directory)
     run_tool("synthetic_measurement_trial.py", "run", "--statistics", directory / "statistics.json",
              "--revision", revision, "--output", directory / "synthetic_measurement.json")
     run_tool("measure_exact_readiness.py", "--output", directory / "readiness.json")
     run_tool("measure_runtime_startup.py", "--output", directory / "startup.json", python=python)
     manifest = {
-        "schema": "ASC-NUMERICAL-CYCLE-5", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
+        "schema": "ASC-NUMERICAL-CYCLE-6", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
         "system": platform.system(), "architecture": platform.machine(),
         "captures": {name: identity(directory / name) for name in FILES},
         "ordinary_dispatch": False, "execution_authenticity_on_replay": "UNKNOWN",
@@ -192,10 +223,15 @@ def run(directory, python, prep):
     return manifest
 
 
-def emit(directory, *, devkit=False):
+def emit(directory, *, devkit=False, cycle="R39"):
     """Publish lossless bounded fragments for independent recovery from CI job logs."""
-    names = ("qualification.json",) if devkit else (*FILES, "manifest.json")
-    label = "ASC_R38_DEVKIT" if devkit else "ASC_R38"
+    inventories = {"R38": (R38_FILES, "ASC-NUMERICAL-CYCLE-5"), "R39": (FILES, "ASC-NUMERICAL-CYCLE-6")}
+    inventory, schema = inventories[cycle]
+    if not devkit and (directory / "manifest.json").is_file():
+        if read(directory / "manifest.json")["schema"] != schema:
+            raise ValueError("emission label and cycle schema disagree")
+    names = ("qualification.json",) if devkit else (*inventory, "manifest.json")
+    label = "ASC_" + cycle + ("_DEVKIT" if devkit else "")
     for name in names:
         path = directory / name
         if not path.exists():
@@ -214,6 +250,8 @@ def main():
     for command in ("run", "verify", "emit", "emit-devkit"):
         sub = commands.add_parser(command, allow_abbrev=False)
         sub.add_argument("--directory", type=Path, required=True)
+        if command in ("emit", "emit-devkit"):
+            sub.add_argument("--cycle", choices=("R38", "R39"), default="R39")
         if command == "run":
             sub.add_argument("--python", type=Path, required=True, help="prepared interpreter; preserve venv symlink")
             sub.add_argument("--preparation", type=Path, required=True)
@@ -222,7 +260,7 @@ def main():
     args = parser.parse_args()
     directory = args.directory.resolve()
     if args.command in ("emit", "emit-devkit"):
-        emit(directory, devkit=args.command == "emit-devkit")
+        emit(directory, devkit=args.command == "emit-devkit", cycle=args.cycle)
         return
     start = time.perf_counter_ns()
     if args.command == "run":

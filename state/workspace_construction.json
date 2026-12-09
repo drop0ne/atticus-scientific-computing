@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R38",
-  "next_action": "Preregister a face-aligned two-material transient with unequal thermal diffusivities. Derive independent coupled interface and time-evolution references before implementing the fixed solve.",
+  "checkpoint": "ASC-CP-20261208-R39",
+  "next_action": "Return control to the operator after exact-revision hosted verification and published archive readback.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -1069,5 +1069,84 @@
         "sha256": "a9d5f1595b4b58f26eaa818928bd9c7e65b0c9824fc8fdb6c4fb73ead45fed78"
       }
     }
+  },
+  "unequal_diffusivity_student_t": {
+    "checkpoint": "ASC-CP-20261208-R39",
+    "scientific_packet": "ASC-WP-005A",
+    "statistics_packet": "ASC-WP-011A",
+    "scope": "FIXED_TRUSTED_SYNTHETIC_FIXTURES",
+    "registration": {
+      "revision": "6ce8d915147114e2ae5ccf16cea72f370aa80932",
+      "path": "state/unequal_student_preregistration.json",
+      "bytes": 14064,
+      "sha256": "ca57a927d0dfcb80063f73dc6d1150a6d10ce1b0dac0d045429a4a3d86928346"
+    },
+    "evidence": {
+      "path": "evidence/unequal_diffusivity_student_t_001/manifest.json",
+      "producer_revision": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+      "tree": "226a0a55259e26a58c2f137e8d09be305213736a",
+      "bytes": 9067,
+      "sha256": "67718d817278cfa162fd4538dbcbf8373a159cdb5ff0d82fade98f9eef4a70ab"
+    },
+    "linux_installation": {
+      "path": "evidence/r39_linux_devkit_001/qualification.json",
+      "revision": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+      "wheel_sha256": "ed8d20a7df4b7f22b2d18c80f31e45bff93367654a76aad9aa07d43dbca4770f",
+      "bytes": 127395,
+      "sha256": "801826d45b8f23bf40a9bcae69f348069b2e3bd768387f7ccba9d3aa130a9909"
+    },
+    "verification": {
+      "path": "evidence/r39_verification/local.json",
+      "bytes": 22302,
+      "sha256": "ba0262573d90f24cd2559c578f266786b7a120a0d6b94207152b1ff36e387ab2"
+    },
+    "source_binding": {
+      "path": "evidence/r39_verification/producer_sources.json",
+      "bytes": 97062,
+      "sha256": "b19621848fd8adeac85c6ec08353a1d163111c9dbdb6af21b132aa6e8fffdf57"
+    },
+    "receipt_count_including_manifest": 63,
+    "new_operations": [
+      "unequal_equal_control",
+      "unequal_space_1",
+      "unequal_space_2",
+      "unequal_space_3",
+      "unequal_time_1",
+      "unequal_time_2",
+      "unequal_time_3",
+      "tcopula_negative_0",
+      "tcopula_negative_1",
+      "tcopula_negative_2",
+      "tcopula_negative_3",
+      "tcopula_negative_4",
+      "tcopula_negative_5",
+      "tcopula_positive_0",
+      "tcopula_positive_1",
+      "tcopula_positive_2",
+      "tcopula_positive_3",
+      "tcopula_positive_4",
+      "tcopula_positive_5",
+      "tcopula_zero_0",
+      "tcopula_zero_1",
+      "tcopula_zero_2",
+      "tcopula_zero_3",
+      "tcopula_zero_4",
+      "tcopula_zero_5",
+      "unequal_controls"
+    ],
+    "original_downstream_transitions": "evidence/interface_statistics_001/manifest.json",
+    "readiness_deadline_ms": 3000,
+    "readiness_root_cause": "UNKNOWN",
+    "execution_authenticity_on_replay": "UNKNOWN",
+    "formal_alpha_release": false,
+    "production_enabled": false,
+    "dependency_admission": false,
+    "ordinary_native_dispatch": false,
+    "untrusted_execution": false,
+    "empirical_validation": "NOT_RUN",
+    "separately_booted_debian": "NOT_RUN",
+    "fem_execution": "NOT_RUN",
+    "offline_windows_peer": "NOT_RUN",
+    "scope_of_verification": "ORIGINAL_LOCAL_PRODUCER"
   }
 }

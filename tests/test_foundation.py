@@ -33,7 +33,8 @@ class FoundationTests(unittest.TestCase):
             shutil.copytree(ROOT / "requirements", root / "requirements")
             # Keep the normal validator's scientific inputs available so a mutation
             # cannot pass a rejection test through an unrelated missing file.
-            for archive in ("interface_statistics_001", "nonseparable_copula_001"):
+            for archive in ("interface_statistics_001", "nonseparable_copula_001", "unequal_diffusivity_student_t_001",
+                            "r39_verification", "r39_linux_devkit_001"):
                 evidence = Path("evidence") / archive
                 shutil.copytree(ROOT / evidence, root / evidence)
             (root/"trials").mkdir()
@@ -41,6 +42,10 @@ class FoundationTests(unittest.TestCase):
                             "nonseparable_heat", "gaussian_copula"):
                 filename = fixture + "_v1.json"
                 shutil.copyfile(ROOT/"trials"/filename, root/"trials"/filename)
+            registration = json.loads((root / "state/unequal_student_preregistration.json").read_bytes())
+            for item in registration["files"]:
+                fixture = item["destination"]
+                shutil.copyfile(ROOT / fixture, root / fixture)
             for original in ("interface_gate_001/manifest.json", "statistics_gate_001/manifest.json",
                              "thermal_poisson_001_gate/manifest.json", "exact_readiness_001_attempts/manifest.json",
                              "linux_exact_devkit_001/published_debian_userland.json",

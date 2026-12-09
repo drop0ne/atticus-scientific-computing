@@ -327,6 +327,28 @@ def validate_release_decision(root, development):
         raise ValueError("Missing production hold or next verification")
     return len(record["gates"])
 
+S2_HISTORY = (
+    ("ASC-CP-20261208-R36", "spatial_heat"),
+    ("ASC-CP-20261208-R37", "interface_statistics"),
+    ("ASC-CP-20261208-R38", "nonseparable_copula"),
+    ("ASC-CP-20261208-R39", "unequal_diffusivity_student_t"),
+)
+
+
+def validate_s2_route(construction, stage):
+    """Bind the current route to the last accepted run and each historical record to its own checkpoint."""
+    history = [{"checkpoint": checkpoint, "link": "state/workspace_construction.json#" + key}
+               for checkpoint, key in S2_HISTORY]
+    if (stage.get("evidence_history") != history
+            or any(construction.get(key, {}).get("checkpoint") != checkpoint for checkpoint, key in S2_HISTORY)):
+        raise ValueError("S2 immutable evidence history mismatch")
+    if (construction.get("checkpoint") != history[-1]["checkpoint"]
+            or stage.get("status") != "VERIFIED_FIXED_UNEQUAL_DIFFUSIVITY_TRANSIENT"
+            or stage.get("latest_evidence") != history[-1]["link"]
+            or stage.get("previous_evidence") != history[-2]["link"]):
+        raise ValueError("S2 current checkpoint or evidence pointer mismatch")
+
+
 def validate_interface_checkpoint(root, development, construction, stage):
     """Check the R37 inventory, preregistrations, producer identity and limits of the recorded results."""
     from tools.numerical_cycle import R37_FILES as FILES, identity
@@ -337,7 +359,7 @@ def validate_interface_checkpoint(root, development, construction, stage):
     checkpoint = "ASC-CP-20261208-R37"
     link = "state/workspace_construction.json#interface_statistics"
     if (run.get("checkpoint") != checkpoint
-            or development.get("interface_statistics") != link or stage.get("previous_evidence") != link
+            or development.get("interface_statistics") != link
             or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
             or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES"
             or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
@@ -414,8 +436,7 @@ def validate_nonseparable_checkpoint(root, development, construction, stage):
     archive = Path("evidence/nonseparable_copula_001")
     operations = (*NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS)
     expected_files = set(R37_FILES) | {op+".json" for op in operations}
-    if (construction.get("checkpoint") != checkpoint or run.get("checkpoint") != checkpoint
-            or development.get("nonseparable_copula") != link or stage.get("latest_evidence") != link
+    if (run.get("checkpoint") != checkpoint or development.get("nonseparable_copula") != link
             or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
             or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES" or run.get("new_operations") != list(operations)
             or run.get("original_downstream_transitions") != "evidence/interface_statistics_001/manifest.json"
@@ -508,6 +529,103 @@ def validate_nonseparable_checkpoint(root, development, construction, stage):
         raise ValueError("R38 installation or platform qualification mismatch")
 
 
+def validate_unequal_checkpoint(root, development, construction, stage):
+    """Bind the fixed thermal and statistical claims to independently replayed, immutable captures."""
+    from tools.numerical_cycle import FILES, OPERATIONS, R38_OPERATIONS, identity
+    from tools.verify_student_t_copula import verify_study as verify_student
+    from tools.verify_unequal_diffusivity import verify_study as verify_heat
+    from trials.unequal_copula_operations import STUDENT_T_FAMILY_OPERATIONS, UNEQUAL_OPERATIONS
+
+    producer, tree = "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3", "226a0a55259e26a58c2f137e8d09be305213736a"
+    preregistration = "6ce8d915147114e2ae5ccf16cea72f370aa80932"
+    base = Path("evidence/unequal_diffusivity_student_t_001")
+    run = construction.get("unequal_diffusivity_student_t", {})
+    link = "state/workspace_construction.json#unequal_diffusivity_student_t"
+    if (run.get("checkpoint") != "ASC-CP-20261208-R39" or development.get("unequal_diffusivity_student_t") != link
+            or stage.get("unequal_diffusivity_fixture") != "ASC-S2-UNEQUAL-DIFFUSIVITY-1"
+            or run.get("scientific_packet") != "ASC-WP-005A" or run.get("statistics_packet") != "ASC-WP-011A"
+            or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES"
+            or run.get("scope_of_verification") != "ORIGINAL_LOCAL_PRODUCER"
+            or run.get("new_operations") != [op for op in OPERATIONS if op not in R38_OPERATIONS]
+            or run.get("original_downstream_transitions") != "evidence/interface_statistics_001/manifest.json"
+            or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
+            or run.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or any(run.get(key) != "NOT_RUN" for key in
+                   ("empirical_validation", "separately_booted_debian", "fem_execution", "offline_windows_peer"))
+            or any(run.get(key) is not False for key in
+                   ("formal_alpha_release", "production_enabled", "dependency_admission", "ordinary_native_dispatch",
+                    "untrusted_execution"))):
+        raise ValueError("R39 checkpoint, registration or qualification scope mismatch")
+
+    def fixed(key, path, anchor, **extra):
+        record, measured = _slice_file(root / path, 2*1024*1024)
+        if (measured["sha256"] != anchor
+                or run.get(key) != {"path": Path(path).as_posix(), **measured, **extra}):
+            raise ValueError(f"R39 {key} differs from immutable evidence")
+        return record
+
+    registration = fixed("registration", "state/unequal_student_preregistration.json",
+                         "ca57a927d0dfcb80063f73dc6d1150a6d10ce1b0dac0d045429a4a3d86928346", revision=preregistration)
+    manifest = fixed("evidence", base / "manifest.json", "67718d817278cfa162fd4538dbcbf8373a159cdb5ff0d82fade98f9eef4a70ab", producer_revision=producer, tree=tree)
+    sources = fixed("source_binding", "evidence/r39_verification/producer_sources.json", "b19621848fd8adeac85c6ec08353a1d163111c9dbdb6af21b132aa6e8fffdf57")
+    local = fixed("verification", "evidence/r39_verification/local.json", "ba0262573d90f24cd2559c578f266786b7a120a0d6b94207152b1ff36e387ab2")
+    if (manifest.get("schema") != "ASC-NUMERICAL-CYCLE-6" or manifest.get("revision") != producer
+            or manifest.get("tree") != tree or manifest.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or manifest.get("ordinary_dispatch") is not False or run.get("receipt_count_including_manifest") != 63
+            or (manifest.get("system"), manifest.get("architecture")) != ("Linux", "x86_64")
+            or set(manifest.get("captures", {})) != set(FILES)
+            or (sources.get("schema"), sources.get("status")) != (
+                "ASC-P05-PRODUCER-SOURCE-AUDIT-1", "VERIFIED_BEFORE_CANDIDATE_EXECUTION")
+            or sources.get("revision") != producer or sources.get("tree") != tree
+            or sources.get("registration") != preregistration
+            or sources.get("registration_sha256") != run["registration"]["sha256"]
+            or set(sources.get("paths_by_operation", {})) != set(OPERATIONS)
+            or (local.get("schema"), local.get("status")) != ("ASC-R39-LOCAL-VERIFICATION-1", "PASS_LOCAL")
+            or local.get("revision") != producer or local.get("tree") != tree or local.get("registration") != preregistration):
+        raise ValueError("R39 source audit, fixed manifest or local verification identity mismatch")
+    for extra in local["independent_checks"].values():
+        if identity(root / extra["path"]) != {"bytes": extra["bytes"], "sha256": extra["sha256"]}:
+            raise ValueError("R39 independent diagnostic file differs from its measured identity")
+    for fixture in registration["files"]:
+        name = fixture["destination"]
+        if identity(root / name) != {"bytes": fixture["bytes"], "sha256": fixture["sha256"]}:
+            raise ValueError(f"R39 immutable fixture mismatch: {name}")
+    results = {}
+    for filename, expected in manifest["captures"].items():
+        if identity(root / base / filename) != expected:
+            raise ValueError(f"Missing or changed R39 capture: {filename}")
+    for op in OPERATIONS:
+        receipt, _ = _slice_file(root / base / (op + ".json"), 192 * 1024)
+        hashes = {name: sources["sha256"][name] for name in sources["paths_by_operation"][op]}
+        if (receipt.get("schema") != "ASC-NATIVE-TRIAL-5" or receipt.get("operation") != op
+                or receipt.get("admission") != "HOLD" or receipt.get("status") != "PASS"
+                or receipt.get("source") != {"revision": producer, "tree": tree, "sha256": hashes, "clean": True}
+                or receipt.get("result_sha256") != binding(receipt.get("result"))):
+            raise ValueError(f"R39 native receipt or producer dependency mismatch: {op}")
+        results[op] = receipt["result"]
+
+    heat = verify_heat({op: results[op] for op in UNEQUAL_OPERATIONS})
+    student = verify_student({op: results[op] for op in STUDENT_T_FAMILY_OPERATIONS})
+    if (heat["status"] != "PASS" or student["status"] != "PASS"
+            or (student["sample_pairs"], student["comparisons"]) != (6912, 25)
+            or student["empirical_validation"] != "NOT_APPLICABLE" or heat["empirical_validation"] != "NOT_RUN"):
+        raise ValueError("R39 independent study acceptance failed")
+    registered = load("statistical_roadmap.json", root)["student_t_copula_trial"]
+    if (registered.get("status") != "VERIFIED_FIXED_SYNTHETIC_SLICE" or registered.get("registration") != preregistration
+            or registered.get("evidence") != link or registered.get("operations") != list(STUDENT_T_FAMILY_OPERATIONS)
+            or registered.get("sample_pairs") != 6912 or registered.get("comparisons") != 25
+            or registered.get("restored_shards") != 18 or registered.get("production_enabled") is not False
+            or registered.get("empirical_validation") != "NOT_APPLICABLE"):
+        raise ValueError("R39 statistical roadmap exceeds the fixed synthetic trial")
+    package = fixed("linux_installation", "evidence/r39_linux_devkit_001/qualification.json", "801826d45b8f23bf40a9bcae69f348069b2e3bd768387f7ccba9d3aa130a9909",
+                    revision=producer, wheel_sha256="ed8d20a7df4b7f22b2d18c80f31e45bff93367654a76aad9aa07d43dbca4770f")
+    if (package.get("schema") != "ASC-DEVKIT-QUALIFICATION-1" or package.get("revision") != producer
+            or package.get("status") != "PASS" or package.get("release") != "UNRELEASED"
+            or package.get("identical_builds") != 2 or package.get("uninstall_checked") is not True
+            or package["platform"].get("separate_debian_boot") != "NOT_QUALIFIED"):
+        raise ValueError("R39 offline SDK verification scope mismatch")
+
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -581,7 +699,7 @@ def validate(root=ROOT):
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
             or roadmap.get("simulation_implemented") is not True
-            or d.get("simulation_status") != "FIXED_SPATIAL_HEAT_LAYERED_POISSON_AND_NONSEPARABLE_INTERFACE"
+            or d.get("simulation_status") != "FIXED_SPATIAL_HEAT_LAYERED_POISSON_NONSEPARABLE_AND_UNEQUAL_INTERFACE"
             or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
             or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
             or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
@@ -598,7 +716,6 @@ def validate(root=ROOT):
             or roadmap["stages"][2].get("production_enabled") is not False
             or roadmap["stages"][2].get("ordinary_dispatch") is not False
             or roadmap["stages"][3]["status"] != "VERIFIED_FIXED_ROD_BENCHMARK"
-            or roadmap["stages"][4]["status"] != "VERIFIED_FIXED_NONSEPARABLE_LAYERED_TRANSIENT"
             or roadmap["stages"][5]["status"] != "PLANNED"):
         raise ValueError("Unexpected roadmap implementation claim")
     foundations = construction.get("scientific_foundations", {})
@@ -649,8 +766,10 @@ def validate(root=ROOT):
             or any(spatial.get(k) is not False for k in ("ordinary_dispatch", "production_enabled", "untrusted_execution"))
             or stage.get("production_enabled") is not False or stage.get("ordinary_dispatch") is not False):
         raise ValueError("Spatial heat benchmark scope mismatch")
+    validate_s2_route(construction, stage)
     validate_interface_checkpoint(root, d, construction, stage)
     validate_nonseparable_checkpoint(root, d, construction, stage)
+    validate_unequal_checkpoint(root, d, construction, stage)
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:

@@ -44,6 +44,13 @@ def validate(descriptor):
     """Validate the SI model, face-aligned grids and declared output bounds and return its SHA-256."""
     d = descriptor
     _keys(d,"schema id geometry materials model boundaries coordinates meshes time outputs limits")
+    if d["schema"] == "ASC-THERMAL-PROBLEM-3":
+        # Version 3 admits one preregistered model. Canonical hashing binds the
+        # ordered coefficients, JSON types, geometry, refinements and all limits.
+        digest = binding(d)
+        if digest != "54f016808839fac5dc1cadee5abce0eb07ab54130bd011cf2f29de4d3bc24947":
+            raise ValueError("unregistered unequal-diffusivity descriptor")
+        return digest
     if d["schema"] not in ("ASC-THERMAL-PROBLEM-1", "ASC-THERMAL-PROBLEM-2") or type(d["id"]) is not str or not 0 < len(d["id"]) <= 80:
         raise ValueError("thermal descriptor identity")
     geometry = d["geometry"]

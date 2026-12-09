@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R38",
+  "checkpoint_id": "ASC-CP-20261208-R39",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,12 +57,12 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R37.json",
-    "drive_id": "1bQr-icCmvp_tTIfT5fYqw2Dn6le5tFQ8",
-    "bytes": 683275,
-    "sha256": "31388b13c2801cce59326f6c897f08540cb44e9fef9d9c715304eba9fde3a05a",
-    "digest_scope": "Original R37 public checkpoint, including 28 complete scientific captures and a separate installed-package receipt per hosted event.",
-    "main": "1e9254bc742764a75a9e5d6b942a87bd65aa891a",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R38.json",
+    "drive_id": "1tjCiXNK5hWf6y_FwZGvqxRvQTRDNKbQM",
+    "bytes": 1221377,
+    "sha256": "4e5f40e93236e477213e2291d1924d7371c0cb3d939b9037ad4f5e9f20d8b958",
+    "digest_scope": "Original R38 checkpoint including 37 science captures and one SDK receipt per hosted event.",
+    "main": "1997d33963bc43ae645d4baa6b59478bb09f51d2",
     "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
@@ -256,7 +256,9 @@
         "state/dolfinx_review.json",
         "docs/THERMAL_INTERFACE_BENCHMARK.md",
         "docs/THERMAL_POISSON.md",
-        "docs/NONSEPARABLE_HEAT.md"
+        "docs/NONSEPARABLE_HEAT.md",
+        "docs/UNEQUAL_DIFFUSIVITY.md",
+        "docs/UNEQUAL_STUDENT_PREREGISTRATION.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -267,9 +269,9 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Six fixed nonseparable two-material heat histories with tangentially varying contact flux, three-level spatial/temporal refinement, and per-cell and material heat balances.",
+      "progress": "Seven fixed thermal histories verified unequal material diffusivities, convergence and the equal-diffusivity control. A separate worker completed its first step before cancellation.",
       "remaining": [
-        "Preregister a face-aligned two-material transient with unequal thermal diffusivities. Derive independent coupled interface and time-evolution references before implementing the fixed solve.",
+        "Return control to the operator after exact-revision hosted verification and published archive readback.",
         "Independently qualify a booted Debian target when available. Preserve Windows routed evidence and dependency holds.",
         "External model, dataset, rights and formal-proof acceptance continue separately."
       ],
@@ -277,10 +279,10 @@
       "local_receipt": "evidence/research_reuse_002/local.json",
       "next_subtask": {
         "id": "ASC-SCI-S2",
-        "status": "READY_TO_SPECIFY_UNEQUAL_DIFFUSIVITY_INTERFACE",
+        "status": "RETURN_TO_OPERATOR",
         "scope": "Fixed benign two-material finite volume development",
         "deliverables": [
-          "Preregister a face-aligned two-material transient with unequal thermal diffusivities. Derive independent coupled interface and time-evolution references before implementing the fixed solve."
+          "Return control to the operator after exact-revision hosted verification and published archive readback."
         ]
       }
     },
@@ -411,7 +413,9 @@
         "state/backend_profiles.json",
         "state/reference_acceptance.json",
         "docs/STATISTICAL_FOUNDATIONS.md",
-        "docs/GAUSSIAN_COPULA.md"
+        "docs/GAUSSIAN_COPULA.md",
+        "docs/STUDENT_T_COPULA.md",
+        "docs/UNEQUAL_STUDENT_PREREGISTRATION.md"
       ],
       "deliverables": [
         "Preregister and implement bounded covariance, probability and reproducible sampling slice; reuse exact/numerical checks.",
@@ -423,9 +427,9 @@
         "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Three fixed Gaussian copulas with negative, zero and positive latent correlation; 512 actual sample pairs per case, independently replayed joint/rank dependence, marginal checks and stream restart.",
+      "progress": "The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed.",
       "remaining": [
-        "Preregister a bounded bivariate Student-t copula with specified degrees of freedom, signed dependence, tail-probability references and stream restart. Verify family-specific tails independently before fitting or widening dispatch.",
+        "Return control to the operator after exact-revision hosted verification and published archive readback.",
         "Extend distributions, circular statistics, graphs and stochastic models as separately registered bounded slices."
       ]
     },
@@ -509,18 +513,18 @@
     }
   ],
   "verified_continuation": {
-    "pr": 41,
-    "tested_pr_head": "ae0acf89d41768c85e8abd32d399276c61aab77a",
-    "main": "1e9254bc742764a75a9e5d6b942a87bd65aa891a",
-    "tree": "b9096b9924ec2c4024702c1554a3a47f79f11280",
+    "pr": 42,
+    "tested_pr_head": "8658f877ca4392268ee54f0a7446e4aa7390a9ef",
+    "main": "1997d33963bc43ae645d4baa6b59478bb09f51d2",
+    "tree": "af10a46f37fecd2099017cff86951ebd2dcc71e2",
     "ci_runs": [
-      48140900479,
-      48140900482,
-      48141343432,
-      48141343479
+      48151695468,
+      48151695403,
+      48152142966,
+      48152142878
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "R37 verified interface, statistical, synthetic measurement and installed Linux exact SDK construction"
+    "scope": "R38 nonseparable transient, Gaussian copula and installed Linux exact SDK"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -631,7 +635,7 @@
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#nonseparable_copula"
+    "evidence": "state/workspace_construction.json#unequal_diffusivity_student_t"
   },
   "supplementary_roadmap": {
     "id": "ASC-SCI-STAT-ROADMAP-001",
@@ -639,9 +643,10 @@
     "registration": "ASC-REG-20261208-STAT-001",
     "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
     "scientific_evidence": "evidence/interface_statistics_001/statistics.json",
-    "previous_verified_merged_checkpoint": "ASC-CP-20261208-R37",
-    "checkpoint": "ASC-CP-20261208-R38",
-    "gaussian_copula_evidence": "state/workspace_construction.json#nonseparable_copula"
+    "previous_verified_merged_checkpoint": "ASC-CP-20261208-R38",
+    "checkpoint": "ASC-CP-20261208-R39",
+    "gaussian_copula_evidence": "state/workspace_construction.json#nonseparable_copula",
+    "student_t_copula_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t"
   },
   "documentation_index": "state/documentation.json",
   "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",
@@ -660,5 +665,15 @@
       "manifest_sha256": "c0bc27d851a37dd74cb53fbf5cbd2acfe4b9c99b8df66ad77796fd09b710a036",
       "receipt_sha256": "be664ecd6716f7d4e800eb6c3f53548781ded1f0c67a6fce455c483216fe5e7a"
     }
+  },
+  "active_preparation": {
+    "preparation": "ASC-PREP-20261208-R38-P05",
+    "registration": "state/unequal_student_preregistration.json",
+    "registration_revision": "6ce8d915147114e2ae5ccf16cea72f370aa80932",
+    "branch": "asc/construction-r39",
+    "disposition": "LOCAL_NATIVE_ACCEPTANCE_VERIFIED",
+    "after_milestone": "RETURN_TO_OPERATOR",
+    "producer_revision": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+    "evidence": "evidence/r39_verification/local.json"
   }
 }

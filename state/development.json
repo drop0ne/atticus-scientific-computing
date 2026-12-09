@@ -87,7 +87,7 @@
   "scientific_platform_priority": "LINUX_FIRST",
   "preferred_linux_distribution": "Debian",
   "debian_compatibility": "SCOPED_DEBIAN_13_7_CONTAINER",
-  "simulation_status": "FIXED_SPATIAL_HEAT_LAYERED_POISSON_AND_NONSEPARABLE_INTERFACE",
+  "simulation_status": "FIXED_SPATIAL_HEAT_LAYERED_POISSON_NONSEPARABLE_AND_UNEQUAL_INTERFACE",
   "numerical_cycle": "state/workspace_construction.json#numerical_cycle",
   "heat_benchmark": "state/workspace_construction.json#heat_benchmark",
   "spatial_heat": "state/workspace_construction.json#spatial_heat",
@@ -98,5 +98,6 @@
   "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",
   "interface_statistics": "state/workspace_construction.json#interface_statistics",
   "linux_developer_package": "QUALIFIED_FIXED_EXACT_SDK_UNRELEASED",
-  "nonseparable_copula": "state/workspace_construction.json#nonseparable_copula"
+  "nonseparable_copula": "state/workspace_construction.json#nonseparable_copula",
+  "unequal_diffusivity_student_t": "state/workspace_construction.json#unequal_diffusivity_student_t"
 }

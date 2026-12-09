@@ -2,7 +2,7 @@
 
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, numerical modeling, physical consistency testing, formal verification, statistical sciences and reproducible research.
 
-**Unreleased scientific research prototype.** The Linux SDK supports 20 exact operation IDs and 21 capability-revision contracts. R38 rebuilt the offline developer wheel and exercised all 21 installed contracts on Debian 13.7 userland with a shared kernel. R38 extends the fixed Linux trials to a nonseparable heat field and three signed Gaussian copula cases. The proposed release target is `0.1.0-alpha.1`. Independent Debian boot, six Windows routed-peer cells and the external repeat, production dependencies and untrusted execution remain open or held. [Project maturity](docs/PROJECT_STATUS.md) · [Developer package](docs/LINUX_DEVELOPER_PACKAGE.md)
+**Unreleased scientific research prototype.** The Linux SDK supports 20 exact operation IDs and 21 capability-revision contracts. R39 verified all 21 installed contracts in the offline developer kit. Its synthetic benchmarks add heat transfer across an unequal-diffusivity contact and three signed or zero-scatter Student-t copula cases. The proposed release target is `0.1.0-alpha.1`. Independent Debian boot, six Windows routed-peer cells and the external repeat, production dependencies and untrusted execution remain open or held. [Project maturity](docs/PROJECT_STATUS.md) · [Developer package](docs/LINUX_DEVELOPER_PACKAGE.md)
 
 ASC is designed to reuse established scientific software through provider-neutral contracts, preserve reproducible evidence, and distinguish mathematical validity from physical consistency and empirical confirmation. It does not require ATTICUS or any particular AI provider.
 
@@ -17,6 +17,8 @@ The fixed heat benchmark evolves a homogeneous rod with both ends held at 293.15
 Two further fixed Linux benchmarks solve heat conduction with sparse Crank–Nicolson stepping. A rod with unequal end temperatures verifies a reversal of heat flow at one end. A rectangular plate records complete nodal fields at three times, heat transfer at each of four edges and interval energy balance. Independent continuum and discrete references check both refinement studies. [Asymmetric rod](docs/ASYMMETRIC_ROD_BENCHMARK.md) · [Rectangular plate](docs/HEAT_PLATE_BENCHMARK.md) · [Finite element candidate review](docs/DOLFINX_BACKEND_REVIEW.md)
 
 ## Scientific direction
+
+R39 extends the two-material benchmark to unequal diffusivities and adds a synthetic Student-t copula. On the finest spatial mesh the continuum temperature error was 0.0391823 K. The spatial and temporal refinement orders were 1.7005, 1.9318 and 2.0010, 2.0002, respectively. At zero latent scatter, the registered same-tail count was 92 against a minimum of 71. [Thermal benchmark](docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](docs/STUDENT_T_COPULA.md) · [Local verification](evidence/r39_verification/local.json) · [Original captures](evidence/unequal_diffusivity_student_t_001/manifest.json)
 
 R38 solved a two-material plate whose contact carries heat in opposite directions along different strips. Six full field histories contained 3,312 cell temperatures. The finest spatial grid matched the manufactured continuum solution within 0.039085 K. R37 also verified a steady layered Poisson problem and a transient with uniform contact flux. [Nonseparable interface](docs/NONSEPARABLE_HEAT.md) · [Steady Poisson](docs/THERMAL_POISSON.md) · [Earlier transient](docs/THERMAL_INTERFACE_BENCHMARK.md)
 
