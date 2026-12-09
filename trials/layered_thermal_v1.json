@@ -1,0 +1,98 @@
+{
+  "descriptor": {
+    "axes": [
+      "x"
+    ],
+    "boundaries": {
+      "interfaces": "PERFECT_CONTACT",
+      "lateral": "INSULATED",
+      "left": {
+        "kind": "DIRICHLET",
+        "temperature_K": 293.15
+      },
+      "right": {
+        "kind": "DIRICHLET",
+        "temperature_K": 313.15
+      }
+    },
+    "budgets": {
+      "max_cells": 24,
+      "max_result_bytes": 62000,
+      "max_steps": 512
+    },
+    "dimensions": 1,
+    "geometry": {
+      "area_m2": 0.01,
+      "faces_m": [
+        0.0,
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "length_m": 1.0
+    },
+    "grid_location": "CELL_CENTERS",
+    "physics": {
+      "initial": "NOT_APPLICABLE",
+      "mode": "STEADY",
+      "source": "ZERO"
+    },
+    "regions": [
+      {
+        "C_J_m3_K": 500000.0,
+        "id": "left",
+        "k_W_m_K": 50.0,
+        "left_m": 0.0,
+        "right_m": 0.2
+      },
+      {
+        "C_J_m3_K": 1000000.0,
+        "id": "middle",
+        "k_W_m_K": 100.0,
+        "left_m": 0.2,
+        "right_m": 0.5
+      },
+      {
+        "C_J_m3_K": 4000000.0,
+        "id": "right",
+        "k_W_m_K": 200.0,
+        "left_m": 0.5,
+        "right_m": 1.0
+      }
+    ],
+    "schedule": {
+      "observations_s": [],
+      "steps": 0
+    },
+    "schema": "ASC-THERMAL-CONTROL-VOLUME-1",
+    "units": {
+      "area": "m2",
+      "capacity": "J/(m3 K)",
+      "conductivity": "W/(m K)",
+      "coordinates": "m",
+      "temperature": "K",
+      "time": "s",
+      "volumetric_source": "W/m3"
+    }
+  },
+  "empirical_validation": "NOT_RUN",
+  "id": "ASC-S2-LAYERED-ROD-1",
+  "limits": {
+    "cell_balance_W": 1e-08,
+    "coordinate_m": 1e-14,
+    "material_balance_W": 2e-08,
+    "power_W": 1e-08,
+    "resistance_K_W": 1e-12,
+    "temperature_K": 1e-09,
+    "total_balance_W": 3e-08
+  },
+  "operation": "layered_steady",
+  "orientation": "POSITIVE_INCREASING_X",
+  "production_enabled": false,
+  "result_schema": "ASC-LAYERED-STEADY-RESULT-1",
+  "schema": "ASC-LAYERED-STEADY-FIXTURE-1",
+  "scope": "FIXED_SYNTHETIC_ONLY"
+}

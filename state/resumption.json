@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261208-R39",
+  "checkpoint_id": "ASC-CP-20261209-R40",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,12 +57,12 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R38.json",
-    "drive_id": "1tjCiXNK5hWf6y_FwZGvqxRvQTRDNKbQM",
-    "bytes": 1221377,
-    "sha256": "4e5f40e93236e477213e2291d1924d7371c0cb3d939b9037ad4f5e9f20d8b958",
-    "digest_scope": "Original R38 checkpoint including 37 science captures and one SDK receipt per hosted event.",
-    "main": "1997d33963bc43ae645d4baa6b59478bb09f51d2",
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R39.json",
+    "drive_id": "11Au5l3lIr-6HaXzDQrBqHtSWvPxDDRxi",
+    "bytes": 30073,
+    "sha256": "47103628d81adb9f5f546321483749f4bcddc53cb3c07b313271e9d4c0053c86",
+    "digest_scope": "R39 indexed public checkpoint; restored and replayed both hosted events.",
+    "main": "eca689a76a57e138944b3f0ce896893015b6ba9f",
     "disposition": "MERGED_VERIFIED"
   },
   "bootstrap": [
@@ -90,7 +90,10 @@
     "state/local_capabilities.json",
     "state/scientific_roadmap.json",
     "state/statistical_roadmap.json",
-    "state/documentation.json"
+    "state/documentation.json",
+    "state/internal_scientific_components.json",
+    "state/component_registration_r40.json",
+    "state/layered_transient_registration.json"
   ],
   "next_packet": "ASC-WP-005A",
   "parallel_ready": [
@@ -258,7 +261,9 @@
         "docs/THERMAL_POISSON.md",
         "docs/NONSEPARABLE_HEAT.md",
         "docs/UNEQUAL_DIFFUSIVITY.md",
-        "docs/UNEQUAL_STUDENT_PREREGISTRATION.md"
+        "docs/UNEQUAL_STUDENT_PREREGISTRATION.md",
+        "docs/LAYERED_THERMAL_CONTRACT.md",
+        "docs/LAYERED_TRANSIENT_VERIFICATION.md"
       ],
       "deliverables": [
         "Define per-check status, applicability, reference editions, assumptions, units, precision/tolerance, evidence and uncertainty.",
@@ -269,9 +274,9 @@
         "Verify contract and negative cases; defer actual physics datasets until reviewed and pinned."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "Seven fixed thermal histories verified unequal material diffusivities, convergence and the equal-diffusivity control. A separate worker completed its first step before cancellation.",
+      "progress": "One shared finite-volume assembly and Crank–Nicolson advance passed the R39 regressions and the new three-material rod. Separate spatial and temporal series, two limiting controls and supervised first-step cancellation passed.",
       "remaining": [
-        "Return control to the operator after exact-revision hosted verification and published archive readback.",
+        "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment.",
         "Independently qualify a booted Debian target when available. Preserve Windows routed evidence and dependency holds.",
         "External model, dataset, rights and formal-proof acceptance continue separately."
       ],
@@ -282,7 +287,7 @@
         "status": "RETURN_TO_OPERATOR",
         "scope": "Fixed benign two-material finite volume development",
         "deliverables": [
-          "Return control to the operator after exact-revision hosted verification and published archive readback."
+          "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment."
         ]
       }
     },
@@ -365,7 +370,8 @@
       "read": [
         "RESUME.md",
         "AGENTS.md",
-        "state/resumption.json"
+        "state/resumption.json",
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
       ],
       "deliverables": [
         "Reconcile live Git and CI with public Drive checkpoints; update current bootstrap, developer/change logs and affected docs at material milestones.",
@@ -374,7 +380,8 @@
       "acceptance": [
         "Current entry points, immutable revision links, verified destination and hashes; no private disclosure."
       ],
-      "effort": "BOUNDED_REVIEW"
+      "effort": "BOUNDED_REVIEW",
+      "progress": "Replayed 105 local science files and 310 earlier hosted originals. Exact submitted and merged hosted measurements have separate public checkpoint records."
     },
     {
       "id": "ASC-WP-010A",
@@ -387,7 +394,8 @@
         "NOTICE",
         "docs/DEPENDENCY_ACCEPTANCE.md",
         "docs/REPRODUCIBILITY.md",
-        "docs/LINUX_DEVELOPER_PACKAGE.md"
+        "docs/LINUX_DEVELOPER_PACKAGE.md",
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
       ],
       "deliverables": [
         "Maintain citation metadata, attribution and third-party notices as approved components enter the software; prepare reproducibility instructions for actual releases."
@@ -396,7 +404,7 @@
         "No invented DOI, ORCID, release or replication evidence."
       ],
       "effort": "BOUNDED_REVIEW",
-      "progress": "Built reproducible SPDX-attributed Linux exact developer wheel, compared two clean builds and tested offline install, all capability contracts, malformed refusals, CLI and uninstall. Formal release and independent Debian qualification remain open."
+      "progress": "Qualified two byte-identical developer wheels, offline installation, all 21 exposed revision contracts and uninstall. Internal catalogue and scoped developer-alpha proposal are documented."
     },
     {
       "id": "ASC-WP-011A",
@@ -415,7 +423,8 @@
         "docs/STATISTICAL_FOUNDATIONS.md",
         "docs/GAUSSIAN_COPULA.md",
         "docs/STUDENT_T_COPULA.md",
-        "docs/UNEQUAL_STUDENT_PREREGISTRATION.md"
+        "docs/UNEQUAL_STUDENT_PREREGISTRATION.md",
+        "docs/ELLIPTICAL_CONDITIONING_CONTRACT.md"
       ],
       "deliverables": [
         "Preregister and implement bounded covariance, probability and reproducible sampling slice; reuse exact/numerical checks.",
@@ -427,9 +436,9 @@
         "No unsupported empirical validation, diagnostic or individual-risk claim; exact-head existing CI, scope/privacy/license review and separate execution acceptance remain mandatory."
       ],
       "effort": "BOUNDED_CODE",
-      "progress": "The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed.",
+      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models.",
       "remaining": [
-        "Return control to the operator after exact-revision hosted verification and published archive readback.",
+        "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment.",
         "Extend distributions, circular statistics, graphs and stochastic models as separately registered bounded slices."
       ]
     },
@@ -513,18 +522,18 @@
     }
   ],
   "verified_continuation": {
-    "pr": 42,
-    "tested_pr_head": "8658f877ca4392268ee54f0a7446e4aa7390a9ef",
-    "main": "1997d33963bc43ae645d4baa6b59478bb09f51d2",
-    "tree": "af10a46f37fecd2099017cff86951ebd2dcc71e2",
+    "pr": 43,
+    "tested_pr_head": "3acb579a0d03d9994ed19d998184faf3ff12ec8e",
+    "main": "eca689a76a57e138944b3f0ce896893015b6ba9f",
+    "tree": "e70a1c8f9d719a492c9edb3c2eeeaadef29caedd",
     "ci_runs": [
-      48151695468,
-      48151695403,
-      48152142966,
-      48152142878
+      48218656248,
+      48218656385,
+      48219019212,
+      48219019171
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "R38 nonseparable transient, Gaussian copula and installed Linux exact SDK"
+    "scope": "R39 unequal-diffusivity conduction, df=2 copula, and installed Linux exact SDK"
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -635,7 +644,7 @@
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#unequal_diffusivity_student_t"
+    "evidence": "state/workspace_construction.json#reusable_components"
   },
   "supplementary_roadmap": {
     "id": "ASC-SCI-STAT-ROADMAP-001",
@@ -643,10 +652,11 @@
     "registration": "ASC-REG-20261208-STAT-001",
     "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
     "scientific_evidence": "evidence/interface_statistics_001/statistics.json",
-    "previous_verified_merged_checkpoint": "ASC-CP-20261208-R38",
-    "checkpoint": "ASC-CP-20261208-R39",
+    "previous_verified_merged_checkpoint": "ASC-CP-20261208-R39",
+    "checkpoint": "ASC-CP-20261209-R40",
     "gaussian_copula_evidence": "state/workspace_construction.json#nonseparable_copula",
-    "student_t_copula_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t"
+    "student_t_copula_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
+    "elliptical_conditioning_evidence": "state/workspace_construction.json#reusable_components"
   },
   "documentation_index": "state/documentation.json",
   "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",

@@ -1,0 +1,76 @@
+{
+  "schema": "ASC-R40-LAYERED-TRANSIENT-REGISTRATION-1",
+  "files": [
+    {
+      "path": "trials/layered_transient_v1.json",
+      "bytes": 17848,
+      "sha256": "dafb8abfc4933b43fb1056ed79893223d57089149c5e25b6aeceec77435256bb",
+      "role": "TRANSIENT_FIXTURE",
+      "read_limit_bytes": 32768
+    },
+    {
+      "path": "trials/layered_transient_reference_v1.json",
+      "bytes": 74766,
+      "sha256": "522227934aaaebef267b9024853983a25d754e6bf5ddd2e2652b37b90e1ab9b5",
+      "role": "INDEPENDENT_MODAL_REFERENCE",
+      "read_limit_bytes": 98304
+    },
+    {
+      "path": "docs/LAYERED_TRANSIENT_VERIFICATION.md",
+      "bytes": 5336,
+      "sha256": "b91d5d122ccb6691bd851e1fd922e22104c1eadbcef6b7ad1d2ed20d7a28ece2",
+      "role": "REFERENCE_AND_ACCEPTANCE",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "evidence/r40_steady_gate/independent_reference_generator.py",
+      "bytes": 4743,
+      "sha256": "e0a405bb8b7046cbbe0ea366cfb386e30e956eb902490a604d01001a172bede9",
+      "role": "A2_ORIGINAL_OR_REFERENCE_METHOD",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "evidence/r40_steady_gate/independent_steady.json",
+      "bytes": 283,
+      "sha256": "db742b563014d75d430b5eb73d89d407f0e225cd1f9356e794586e859c7cc73c",
+      "role": "A2_ORIGINAL_OR_REFERENCE_METHOD",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "evidence/r40_steady_gate/layered_steady.json",
+      "bytes": 9218,
+      "sha256": "bd8b6d58b5a30bb6b7965bdcee5ea1166dfd09cce90eefd67c919dfb2827031a",
+      "role": "A2_ORIGINAL_OR_REFERENCE_METHOD",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "evidence/r40_steady_gate/preparation.json",
+      "bytes": 3462,
+      "sha256": "3339ba41aca225dda3b166816e18415afcec88a3d6596178980e996e1fd7c0d7",
+      "role": "A2_ORIGINAL_OR_REFERENCE_METHOD",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "evidence/r40_steady_gate/source_audit.json",
+      "bytes": 7445,
+      "sha256": "3cbbe62af51eade84f12ec7da897d6fe14f844a206f112ec371e9c40dce90a02",
+      "role": "A2_ORIGINAL_OR_REFERENCE_METHOD",
+      "read_limit_bytes": 16384
+    },
+    {
+      "path": "evidence/r40_steady_gate/steady_falsification.json",
+      "bytes": 1440,
+      "sha256": "7c6eb1fb3f53dc6e700abcbeefeef86a03be6657842fc2a8066fa2cb57e03891",
+      "role": "A2_ORIGINAL_OR_REFERENCE_METHOD",
+      "read_limit_bytes": 16384
+    }
+  ],
+  "steady_acceptance": {
+    "producer": "b2546b6f7d6c4040391f3d700d2bc8ee93217c3b",
+    "registration": "bf62c22d21fdd36148cea88b2dc63bbafb5ddf6b",
+    "evidence": "evidence/r40_steady_gate/layered_steady.json",
+    "sha256": "bd8b6d58b5a30bb6b7965bdcee5ea1166dfd09cce90eefd67c919dfb2827031a"
+  },
+  "ordering": "Actual signed steady acceptance precedes this immutable registration; transient candidate implementation and execution follow it.",
+  "threshold_changes_after_observation": false
+}

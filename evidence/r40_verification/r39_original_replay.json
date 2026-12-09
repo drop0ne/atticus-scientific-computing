@@ -1,0 +1,71 @@
+{
+  "schema": "ASC-R39-SUCCESSOR-ARCHIVE-READ-1",
+  "status": "PASS",
+  "files": 128,
+  "reader_revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "reader_sha256": "e6f759ae0df3fc884247cf53f1bc1966d610acf121c687d5de2c5a5c50066704",
+  "original_index_sha256": "47103628d81adb9f5f546321483749f4bcddc53cb3c07b313271e9d4c0053c86",
+  "groups": [
+    {
+      "event": "pull_request",
+      "component": "devkit",
+      "producer_revision": "3acb579a0d03d9994ed19d998184faf3ff12ec8e",
+      "captures": 1,
+      "original_inventory_sha256": "cd7a984158d3ee5f296f38bf207805b87ddc48b9ec85b4198ecf5fd63bf49d55",
+      "publication_sha256": "4f4cbf9513394543d80162077efbb767d33880caeca5a5096565a741a0521a1d",
+      "offline_replay": "PASS",
+      "replay_log_sha256": "b9c567afdca57bf5f03f786b240c85f354134cbada8aba2179145e98fa5a7be4",
+      "restore_summary": {
+        "recovered_captures": 1,
+        "byte_identity": "MATCH",
+        "execution_authenticity_on_replay": "UNKNOWN"
+      }
+    },
+    {
+      "event": "pull_request",
+      "component": "science",
+      "producer_revision": "3acb579a0d03d9994ed19d998184faf3ff12ec8e",
+      "captures": 63,
+      "original_inventory_sha256": "ddcd6620a83b2bddf6b83c73187509f9f8efff7c906cc065b7892992830247bf",
+      "publication_sha256": "aeee5a70f60537ec643cb1382f1aa8ddedbf321042f549048bc2f6086d0e4374",
+      "offline_replay": "PASS",
+      "replay_log_sha256": "cf7a43b486b3f4b7ca54e5ad1a54310a17f7c0f3462a879fcaad279c20558451",
+      "restore_summary": {
+        "recovered_captures": 63,
+        "byte_identity": "MATCH",
+        "execution_authenticity_on_replay": "UNKNOWN"
+      }
+    },
+    {
+      "event": "push",
+      "component": "devkit",
+      "producer_revision": "eca689a76a57e138944b3f0ce896893015b6ba9f",
+      "captures": 1,
+      "original_inventory_sha256": "595987012d9b76c9ad39f90cb11b4f3e9e4c33533c71c0164bf8740e7e2784b5",
+      "publication_sha256": "4d0c382b0966da391a52e113ed69676777411424a111d34ccd467b8cb42baaa2",
+      "offline_replay": "PASS",
+      "replay_log_sha256": "1c4dce07d4ee24501787050ea168f7dda08468688af30a93ce9e76714a55caaf",
+      "restore_summary": {
+        "recovered_captures": 1,
+        "byte_identity": "MATCH",
+        "execution_authenticity_on_replay": "UNKNOWN"
+      }
+    },
+    {
+      "event": "push",
+      "component": "science",
+      "producer_revision": "eca689a76a57e138944b3f0ce896893015b6ba9f",
+      "captures": 63,
+      "original_inventory_sha256": "ce3936f4f7896cdcc1e19fd69f87e601ee9d16ec2a0950be017e5b7ae1c07990",
+      "publication_sha256": "7e7e4af33a669d6042b24489e4e9ef8e53844267701bb22c4af58d854cd13df8",
+      "offline_replay": "PASS",
+      "replay_log_sha256": "d59f6249b9545bfb26a0cc1258ba8bd1176e0c07517a40d78e1b2dee2ce8a9c4",
+      "restore_summary": {
+        "recovered_captures": 63,
+        "byte_identity": "MATCH",
+        "execution_authenticity_on_replay": "UNKNOWN"
+      }
+    }
+  ],
+  "execution_authenticity_on_replay": "UNKNOWN"
+}

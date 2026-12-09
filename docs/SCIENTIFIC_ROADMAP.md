@@ -56,6 +56,10 @@ R38 introduced three independent spatial modes with normal contact power varying
 
 Acceptance: Independent spatial/time refinement, residual, convergence, units and physical-balance checks on public benchmarks.
 
+#### R40 reusable thermal components
+
+The steady three-layer reference began with a nonuniform six-cell rod and two material interfaces. Eight transient histories covered spatial and temporal refinement, a homogeneous control and an equal-diffusivity control. The finest spatial maximum continuum error was 0.004010828 K. The two observed spatial orders were 1.9335, 2.0108 and the temporal orders were 1.9996, 2.0001. The descriptor routes the existing 2D plate inputs to their historical checks. New one-dimensional descriptors carry ordered regions, face coordinates, units, endpoint temperatures and budgets. Independent checks cover signed face powers, half-cell contact temperatures, each cell balance and the refined space and time histories. [Steady contract](../docs/LAYERED_THERMAL_CONTRACT.md) · [Transient verification](../docs/LAYERED_TRANSIENT_VERIFICATION.md) · [Component catalogue](../state/internal_scientific_components.json)
+
 ### 6. Coupled multiphysics and scientific exploration — planned
 
 - Extend to independently verified coupled material, thermal, mechanical, electromagnetic and other applicable models through benign public benchmarks.

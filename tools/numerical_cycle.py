@@ -15,6 +15,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from trials.layered_elliptical_operations import ELLIPTICAL_OPERATIONS, LAYERED_OPERATIONS
 from trials.interface_operations import INTERFACE_OPERATIONS
 from trials.r38_operations import COPULA_OPERATIONS, NONSEPARABLE_OPERATIONS
 from trials.spatial_operations import PLATE_OPERATIONS
@@ -30,7 +31,9 @@ SUPPLEMENTAL_FILES = ("synthetic_measurement.json", "readiness.json", "startup.j
 R37_FILES = ("preparation.json", *(op + ".json" for op in R37_OPERATIONS), *SUPPLEMENTAL_FILES)
 R38_OPERATIONS = (*R37_OPERATIONS, *NONSEPARABLE_OPERATIONS, *COPULA_OPERATIONS)
 R38_FILES = ("preparation.json", *(op + ".json" for op in R38_OPERATIONS), *SUPPLEMENTAL_FILES)
-OPERATIONS = (*R38_OPERATIONS, *UNEQUAL_OPERATIONS, *STUDENT_T_OPERATIONS, "unequal_controls")
+R39_OPERATIONS = (*R38_OPERATIONS, *UNEQUAL_OPERATIONS, *STUDENT_T_OPERATIONS, "unequal_controls")
+R39_FILES = ("preparation.json", *(op + ".json" for op in R39_OPERATIONS), *SUPPLEMENTAL_FILES)
+OPERATIONS = (*R39_OPERATIONS, *LAYERED_OPERATIONS, "layered_controls", *ELLIPTICAL_OPERATIONS)
 FILES = ("preparation.json", *(op + ".json" for op in OPERATIONS), *SUPPLEMENTAL_FILES)
 MAX_CAPTURE_BYTES = 2 * 1024 * 1024
 
@@ -72,7 +75,15 @@ def verify_operation(directory, op, revision):
             receipt.get("source", {}).get("revision") != revision):
         raise ValueError(f"wrong disposition, operation or producer: {op}")
     run_tool("run_native_science.py", "--verify", path, "--revision", revision)
-    if op in ("controls", "spatial_controls", "interface_controls", "unequal_controls"):
+    if op in ("controls", "spatial_controls", "interface_controls", "unequal_controls", "layered_controls"):
+        return
+    if op in LAYERED_OPERATIONS:
+        from tools.verify_layered_thermal import verify as verify_layered
+        verify_layered(receipt["result"], op)
+        return
+    if op in ELLIPTICAL_OPERATIONS:
+        from tools.verify_elliptical_conditioning import verify as verify_elliptical
+        verify_elliptical(receipt["result"], op)
         return
     if op in UNEQUAL_OPERATIONS:
         from tools.verify_unequal_diffusivity import verify as verify_unequal
@@ -149,6 +160,10 @@ def verify_successor_studies(directory):
     from tools.verify_unequal_diffusivity import verify_study as unequal
     verify_study(directory, "unequal_diffusivity", UNEQUAL_OPERATIONS, unequal)
     verify_study(directory, "student_t_copula", STUDENT_T_FAMILY_OPERATIONS, student_t)
+    from tools.verify_elliptical_conditioning import verify_study as elliptical
+    from tools.verify_layered_thermal import verify_study as layered
+    verify_study(directory, "layered_thermal", LAYERED_OPERATIONS, layered)
+    verify_study(directory, "elliptical_conditioning", ELLIPTICAL_OPERATIONS, elliptical)
 
 
 def verify(directory, revision):
@@ -163,7 +178,7 @@ def verify(directory, revision):
             set(manifest) != {"schema", "revision", "tree", "system", "architecture", "captures",
                               "ordinary_dispatch", "execution_authenticity_on_replay"} or
             (manifest["system"], manifest["architecture"]) != ("Linux", "x86_64") or
-            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-6" or manifest.get("revision") != revision or
+            manifest.get("schema") != "ASC-NUMERICAL-CYCLE-7" or manifest.get("revision") != revision or
             manifest.get("tree") != tree or manifest.get("ordinary_dispatch") is not False or
             manifest.get("execution_authenticity_on_replay") != "UNKNOWN" or
             manifest.get("captures") != {name: identity(directory / name) for name in FILES}):
@@ -190,7 +205,7 @@ def run(directory, python, prep):
         raise ValueError("a clean producer checkout is required")
     directory.mkdir(parents=True, exist_ok=False)
     revision = git("rev-parse", "HEAD")
-    from tools.check_p05_registration import check
+    from tools.check_r40_registration import check
     producer = check(revision)
     print(json.dumps({"producer": revision, "registration": producer["registration"],
                       "source_manifest_sha256": hashlib.sha256(
@@ -212,7 +227,7 @@ def run(directory, python, prep):
     run_tool("measure_exact_readiness.py", "--output", directory / "readiness.json")
     run_tool("measure_runtime_startup.py", "--output", directory / "startup.json", python=python)
     manifest = {
-        "schema": "ASC-NUMERICAL-CYCLE-6", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
+        "schema": "ASC-NUMERICAL-CYCLE-7", "revision": revision, "tree": git("rev-parse", "HEAD^{tree}"),
         "system": platform.system(), "architecture": platform.machine(),
         "captures": {name: identity(directory / name) for name in FILES},
         "ordinary_dispatch": False, "execution_authenticity_on_replay": "UNKNOWN",
@@ -223,9 +238,10 @@ def run(directory, python, prep):
     return manifest
 
 
-def emit(directory, *, devkit=False, cycle="R39"):
+def emit(directory, *, devkit=False, cycle="R40"):
     """Publish lossless bounded fragments for independent recovery from CI job logs."""
-    inventories = {"R38": (R38_FILES, "ASC-NUMERICAL-CYCLE-5"), "R39": (FILES, "ASC-NUMERICAL-CYCLE-6")}
+    inventories = {"R38": (R38_FILES, "ASC-NUMERICAL-CYCLE-5"), "R39": (R39_FILES, "ASC-NUMERICAL-CYCLE-6"),
+                   "R40": (FILES, "ASC-NUMERICAL-CYCLE-7")}
     inventory, schema = inventories[cycle]
     if not devkit and (directory / "manifest.json").is_file():
         if read(directory / "manifest.json")["schema"] != schema:
@@ -251,7 +267,7 @@ def main():
         sub = commands.add_parser(command, allow_abbrev=False)
         sub.add_argument("--directory", type=Path, required=True)
         if command in ("emit", "emit-devkit"):
-            sub.add_argument("--cycle", choices=("R38", "R39"), default="R39")
+            sub.add_argument("--cycle", choices=("R38", "R39", "R40"), default="R40")
         if command == "run":
             sub.add_argument("--python", type=Path, required=True, help="prepared interpreter; preserve venv symlink")
             sub.add_argument("--preparation", type=Path, required=True)

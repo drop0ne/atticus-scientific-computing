@@ -1,0 +1,96 @@
+{
+  "schema": "ASC-R40-COMPONENT-AND-READINESS-PLAN-1",
+  "baseline": "eca689a76a57e138944b3f0ce896893015b6ba9f",
+  "catalogue": {
+    "interface": "ASC-INTERNAL-SCIENCE-1",
+    "scope": "TRUSTED_CHECKOUT_COMPONENTS_ONLY",
+    "exact_inventory": "state/local_capabilities.json",
+    "exact_ids": 20,
+    "exact_revision_contracts": 21,
+    "native_dispatch": false,
+    "require": [
+      "versioned component IDs, source entry points, input types, output types, units, limits, errors and dependencies",
+      "named actual consuming code and developer examples",
+      "exact SDK wheel inventory excludes trial modules",
+      "separate independent scientific and resource receipts"
+    ]
+  },
+  "devkit": {
+    "builder": "tools/qualify_linux_devkit.py",
+    "verifier": "tools/verify_linux_devkit.py",
+    "clean_producer": true,
+    "identical_wheel_builds": 2,
+    "valid_revisions": 21,
+    "invalid_requests": 21,
+    "installed_cli_examples": 5,
+    "offline_no_deps": true,
+    "uninstall_required": true
+  },
+  "native_limits": {
+    "automated_scientific_worker_only": true,
+    "cpu_s": 10,
+    "wall_ms": 25000,
+    "address_space_bytes": 536870912,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 8192,
+    "file_bytes": 65536,
+    "core_bytes": 0,
+    "linux_threads": 1,
+    "blas_threads": 1,
+    "request_bytes": 512,
+    "envelope_bytes": 196608
+  },
+  "diagnostic": {
+    "source": "P03 section 3 of 02_READINESS_AND_MIGRATION.md",
+    "exact_worker_wall_ms": 3000,
+    "pair_count": 3,
+    "max_samples_per_pair": 130,
+    "max_blocks_per_environment": 2,
+    "max_pairs_per_environment": 6,
+    "max_pairs_total": 12,
+    "eligible_environments": [
+      "hosted Ubuntu",
+      "independently booted Debian"
+    ],
+    "block_1": "Reuse existing clean producer readiness.json and startup.json, beginning with first R40 eligible hosted job; record all failures including absent/incomplete capture.",
+    "block_2": "Optional only after first-block observer defect, separately recorded correction without changing runtime or deadline; mandatory PR and main evidence retained. No discretionary reruns to obtain pass.",
+    "stop_on": [
+      "missing cleanup",
+      "incorrect output",
+      "lost process identity",
+      "unsafe instrumentation"
+    ],
+    "pre_ready_timeout": "PRE_READINESS_DEADLINE",
+    "missing_samples": "DIAGNOSTIC_INCOMPLETE",
+    "cache_state": "UNKNOWN",
+    "historical_delay_cause": "UNKNOWN",
+    "disallowed": [
+      "cache dropping",
+      "state D as causal proof",
+      "substitute shared-kernel Debian",
+      "raising wall deadline"
+    ]
+  },
+  "release": {
+    "proposal_only": true,
+    "target": "0.1.0-alpha.1",
+    "scope": "explicit Linux developer exact wheel; checkout-only experimental scientific components independently described",
+    "operator_release_decision": "REQUIRED_SEPARATE",
+    "production_dependencies": false,
+    "public_dispatch": false,
+    "empirical_qualification": false,
+    "immutable_evidence": [
+      "exact producer, tree, event, wheel hash, requirements, LICENSE and NOTICE",
+      "exact-head tests; matched submitted/merged events; archive readback; independent Debian install and lifecycle where required"
+    ],
+    "holds": [
+      "independent Debian guest/host",
+      "Windows routed peer",
+      "FEM/PETSc/MPI",
+      "empirical data",
+      "dependency admission",
+      "arbitrary or untrusted execution",
+      "formal release"
+    ]
+  }
+}

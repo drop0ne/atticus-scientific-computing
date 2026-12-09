@@ -1,0 +1,41 @@
+{
+  "revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "timings": {
+    "qualification": {
+      "wall_ns": 6601245755,
+      "exit": 0
+    },
+    "replay": {
+      "wall_ns": 136708534,
+      "exit": 0
+    }
+  },
+  "file_sha256": "73a3ef62601d57d2584bd72416cb16fab785c4a341f7c442a668e853b824b4a5",
+  "file_bytes": 127457,
+  "wheel": {
+    "bytes": 190063,
+    "filename": "atticus_scientific_devkit-0.0.0.dev0+g19aee8d3bac4-cp314-none-linux_x86_64.whl",
+    "sha256": "0b9b16871302e3103118820d47c86ac57d23b0cad9e9126aff986712038540bc"
+  },
+  "status": "PASS",
+  "identical_builds": 2,
+  "contracts": 21,
+  "cli": {
+    "held_profile": true,
+    "malformed": true,
+    "replay": true,
+    "success": true,
+    "zero_divisor": true
+  },
+  "uninstalled": true,
+  "platform": {
+    "debian_version": "13.7",
+    "distribution": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "kvm_device_present": false,
+    "machine": "x86_64",
+    "python": "3.14.10",
+    "separate_debian_boot": "NOT_QUALIFIED",
+    "virtualization_observed": "container-other"
+  }
+}

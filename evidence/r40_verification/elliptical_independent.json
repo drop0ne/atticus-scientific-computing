@@ -1,0 +1,428 @@
+{
+  "status": "PASS",
+  "checks": [
+    [
+      "g3",
+      "dkw_0",
+      0.017936826290970487,
+      true
+    ],
+    [
+      "g3",
+      "dkw_1",
+      0.02892471538412672,
+      true
+    ],
+    [
+      "g3",
+      "dkw_2",
+      0.018824232988630674,
+      true
+    ],
+    [
+      "g3",
+      "orthant",
+      257,
+      true
+    ],
+    [
+      "g3",
+      "radial",
+      919,
+      true
+    ],
+    [
+      "g3",
+      "sign_0_1",
+      1025,
+      true
+    ],
+    [
+      "g3",
+      "sign_0_2",
+      682,
+      true
+    ],
+    [
+      "g3",
+      "sign_1_2",
+      879,
+      true
+    ],
+    [
+      "g3",
+      "tail_0",
+      87,
+      true
+    ],
+    [
+      "g3",
+      "tail_1",
+      82,
+      true
+    ],
+    [
+      "g3",
+      "tail_2",
+      62,
+      true
+    ],
+    [
+      "g3",
+      "mean_0",
+      0.0067533923256482475,
+      true
+    ],
+    [
+      "g3",
+      "mean_1",
+      -0.013144468108050748,
+      true
+    ],
+    [
+      "g3",
+      "mean_2",
+      -0.025744330659081924,
+      true
+    ],
+    [
+      "g3",
+      "moment_0_0",
+      1.0176710745598767,
+      true
+    ],
+    [
+      "g3",
+      "moment_0_1",
+      0.5270741007525629,
+      true
+    ],
+    [
+      "g3",
+      "moment_0_2",
+      -0.22723585778659441,
+      true
+    ],
+    [
+      "g3",
+      "moment_1_1",
+      1.0670242812946504,
+      true
+    ],
+    [
+      "g3",
+      "moment_1_2",
+      0.25593570031077334,
+      true
+    ],
+    [
+      "g3",
+      "moment_2_2",
+      0.9644358055126978,
+      true
+    ],
+    [
+      "g_cond",
+      "dkw_0",
+      0.04076829407281901,
+      true
+    ],
+    [
+      "g_cond",
+      "dkw_1",
+      0.021570554314580548,
+      true
+    ],
+    [
+      "g_cond",
+      "orthant",
+      257,
+      true
+    ],
+    [
+      "g_cond",
+      "radial",
+      959,
+      true
+    ],
+    [
+      "g_cond",
+      "sign_0_1",
+      546,
+      true
+    ],
+    [
+      "g_cond",
+      "tail_0",
+      85,
+      true
+    ],
+    [
+      "g_cond",
+      "tail_1",
+      74,
+      true
+    ],
+    [
+      "g_cond",
+      "mean_0",
+      0.9569586087408747,
+      true
+    ],
+    [
+      "g_cond",
+      "mean_1",
+      0.5203673628606924,
+      true
+    ],
+    [
+      "g_cond",
+      "moment_0_0",
+      0.8035739424961655,
+      true
+    ],
+    [
+      "g_cond",
+      "moment_0_1",
+      -0.4064450089994736,
+      true
+    ],
+    [
+      "g_cond",
+      "moment_1_1",
+      0.9639622269619433,
+      true
+    ],
+    [
+      "t6",
+      "dkw_0",
+      0.017552222506398985,
+      true
+    ],
+    [
+      "t6",
+      "dkw_1",
+      0.025266215446104412,
+      true
+    ],
+    [
+      "t6",
+      "dkw_2",
+      0.03236297228028079,
+      true
+    ],
+    [
+      "t6",
+      "orthant",
+      271,
+      true
+    ],
+    [
+      "t6",
+      "radial",
+      827,
+      true
+    ],
+    [
+      "t6",
+      "sign_0_1",
+      1024,
+      true
+    ],
+    [
+      "t6",
+      "sign_0_2",
+      663,
+      true
+    ],
+    [
+      "t6",
+      "sign_1_2",
+      895,
+      true
+    ],
+    [
+      "t6",
+      "tail_0",
+      161,
+      true
+    ],
+    [
+      "t6",
+      "tail_1",
+      174,
+      true
+    ],
+    [
+      "t6",
+      "tail_2",
+      163,
+      true
+    ],
+    [
+      "t6",
+      "mean_0",
+      -0.034991091385272656,
+      true
+    ],
+    [
+      "t6",
+      "mean_1",
+      -0.011572191540094765,
+      true
+    ],
+    [
+      "t6",
+      "mean_2",
+      0.07453430733085323,
+      true
+    ],
+    [
+      "t6",
+      "moment_0_0",
+      1.5884610238282668,
+      true
+    ],
+    [
+      "t6",
+      "moment_0_1",
+      0.7997095047468252,
+      true
+    ],
+    [
+      "t6",
+      "moment_0_2",
+      -0.31937179560293116,
+      true
+    ],
+    [
+      "t6",
+      "moment_1_1",
+      1.5118302162543784,
+      true
+    ],
+    [
+      "t6",
+      "moment_1_2",
+      0.4008845694178696,
+      true
+    ],
+    [
+      "t6",
+      "moment_2_2",
+      1.6341822050764394,
+      true
+    ],
+    [
+      "t_cond",
+      "dkw_0",
+      0.021951292508088582,
+      true
+    ],
+    [
+      "t_cond",
+      "dkw_1",
+      0.010955022594431263,
+      true
+    ],
+    [
+      "t_cond",
+      "orthant",
+      279,
+      true
+    ],
+    [
+      "t_cond",
+      "radial",
+      911,
+      true
+    ],
+    [
+      "t_cond",
+      "sign_0_1",
+      573,
+      true
+    ],
+    [
+      "t_cond",
+      "tail_0",
+      110,
+      true
+    ],
+    [
+      "t_cond",
+      "tail_1",
+      131,
+      true
+    ],
+    [
+      "t_cond",
+      "mean_0",
+      1.0012195454251038,
+      true
+    ],
+    [
+      "t_cond",
+      "mean_1",
+      0.521110953352299,
+      true
+    ],
+    [
+      "t_cond",
+      "moment_0_0",
+      1.3451932847856147,
+      true
+    ],
+    [
+      "t_cond",
+      "moment_0_1",
+      -0.6327298530698956,
+      true
+    ],
+    [
+      "t_cond",
+      "moment_1_1",
+      1.8548656073610301,
+      true
+    ]
+  ],
+  "shards": 32,
+  "rows": 6144,
+  "restores": 32,
+  "max_scipy_transform_discrepancy": 1.7763568394002505e-15,
+  "revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "sha256": {
+    "elliptic_g3_0": "9ac1ae5b84000b38de643a1fbf8a8562f7c6f937e88e247f5157ffa03bed41a6",
+    "elliptic_g3_1": "8f9a53b1b6d2b2a6dc4c6d1b7f6b8a5f6921508976331c15af9e3459c944239b",
+    "elliptic_g3_2": "aa2d0c48a7e88f69baa2d3f24d9a1dafa23eb0bcb59c73634461b113a3b467a7",
+    "elliptic_g3_3": "dfdff4bd079d9c0c3c7e254e4eb5185aaa1d9585eb043e68e231c57beb726168",
+    "elliptic_g3_4": "fb8a766311da9900043771edcf5b84291834f68f82207f6fb26b3b9cbd70a66b",
+    "elliptic_g3_5": "03f108cd4677cdb7d38803b6db117714ad20bfc6731543ebdb7f18b941def1fc",
+    "elliptic_g3_6": "fff8da60db897cf94354fe0a53bd2dab2ccd21911619674257d7ac322fc18a67",
+    "elliptic_g3_7": "1c51abcadeb74e18b22721bdbfb6c099209908c7ee0d896aaa39f7767222ec7d",
+    "elliptic_g_cond_0": "63275947e5562cc2eb66c1b9271aeacb633c59f082a82cf88de0beae59d4c973",
+    "elliptic_g_cond_1": "4a9eb4fd39ed26b06e5f13b1e2edc810e793173591e340760ac47456770c6f1a",
+    "elliptic_g_cond_2": "90545ebc30b73ecfbefb3886400225b1686df330f0509343dd5a5ce62e1f054d",
+    "elliptic_g_cond_3": "263a6957dbacbef57e07cc71f2743bf43f0fb30bfc7e943f8cb9e35b77ef9d8b",
+    "elliptic_g_cond_4": "6686e85839d1603239ff5691ea7598d07cc477724f54b5885d1b40f1618fe11a",
+    "elliptic_g_cond_5": "6cca67ceeb2491561c34518e50affcd02b0119cbe5ff72b55abcc8ceb980e475",
+    "elliptic_g_cond_6": "750944e46700abb879e553221c3123b4f7976a6b85a3b86f522209fb7ab140c9",
+    "elliptic_g_cond_7": "4cdb71494136fc1e951865c8103a46ae7d7097c62402220a1dff2d6b894cad2b",
+    "elliptic_t6_0": "51e3372f8e4d3eb74cff53048241ed77fbbf794d59eb706ff9401d92943567d0",
+    "elliptic_t6_1": "dac051793d0660e1896def9586706678db05d7bff12b8f40e9eab14aaa929424",
+    "elliptic_t6_2": "439a06d598825819a40be08d96a918afb07531c4862b497572316b36bf049edb",
+    "elliptic_t6_3": "7ffd7b095bebbe7a9417e169e69d239fb98bcc66ea4485d7c31630912f211990",
+    "elliptic_t6_4": "df01cfab91b69705380eb78808262621221858bbaf297539978d72e5ed44a7a6",
+    "elliptic_t6_5": "05a6f028225533efa1797d444a9af19a1492de36a9f887401ea51f1466636418",
+    "elliptic_t6_6": "d3a597c95cc655ea90efd9bf092e51709b0f22ba579ac00833ebf8b52ef06ec8",
+    "elliptic_t6_7": "25c6397085bb662b85ad0030d2b1bd228bafcb402565e0602d41a50333ea41c3",
+    "elliptic_t_cond_0": "b74a9c5b5c9076a28cbc611d878057c6e93eafe973b19ed5009bfc142d1f91b0",
+    "elliptic_t_cond_1": "62b730e921cc8cafcba3548836980d9ed27132a405f4436848fc78deb798d866",
+    "elliptic_t_cond_2": "c68820e89ac82f70f6687d68b9b3ff414eaa461b7c6bef8537850286ddad6e00",
+    "elliptic_t_cond_3": "9167537b2ced319115c25f62c2bcc6675f7bc2e2678d6ac6239c6ba37d52fa06",
+    "elliptic_t_cond_4": "e19495cabe1ed8414dbcd5519efed828e37ae5420aad01bf2414d4e0ca2e1268",
+    "elliptic_t_cond_5": "eff96058b336594d372aaee340950826af176513ffecd61d653b3215c075b49b",
+    "elliptic_t_cond_6": "4f7250b7437ee50e7029e77fdf25d420f476df6204bc260e1527b5e9e74bac01",
+    "elliptic_t_cond_7": "16d8fe2f099a92d20ca3bc9b6a88f0a354e2ec364dae0376bea8579d92f66ef5"
+  }
+}

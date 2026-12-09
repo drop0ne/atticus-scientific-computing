@@ -26,7 +26,7 @@
       "id": "ASC-DEV-005",
       "title": "Scientific verification contracts and reference datasets",
       "status": "PARTIAL",
-      "progress": "Seven fixed thermal histories verified unequal material diffusivities, convergence and the equal-diffusivity control. A separate worker completed its first step before cancellation."
+      "progress": "One shared finite-volume assembly and Crank–Nicolson advance passed the R39 regressions and the new three-material rod. Separate spatial and temporal series, two limiting controls and supervised first-step cancellation passed."
     },
     {
       "id": "ASC-DEV-006",
@@ -38,7 +38,7 @@
       "id": "ASC-DEV-007",
       "title": "Dynamic resumption and documentation synchronization",
       "status": "PARTIAL",
-      "progress": "The R39 local verifier checked the complete 63-file cycle and separate original SDK qualification. Independently verify both hosted events and publication readback at their own revisions."
+      "progress": "Replayed 105 local science files and 310 earlier hosted originals. Exact submitted and merged hosted measurements have separate public checkpoint records."
     },
     {
       "id": "ASC-DEV-008",
@@ -62,13 +62,13 @@
       "id": "ASC-DEV-010",
       "title": "Academic attribution and reproducibility",
       "status": "PARTIAL",
-      "progress": "Built reproducible SPDX-attributed Linux exact developer wheel, compared two clean builds and tested offline install, all capability contracts, malformed refusals, CLI and uninstall. Formal release and independent Debian qualification remain open."
+      "progress": "Qualified two byte-identical developer wheels, offline installation, all 21 exposed revision contracts and uninstall. Internal catalogue and scoped developer-alpha proposal are documented."
     },
     {
       "id": "ASC-DEV-011",
       "title": "Probability, statistical and stochastic mathematical foundations",
       "status": "PARTIAL",
-      "progress": "The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed."
+      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models."
     },
     {
       "id": "ASC-DEV-012",

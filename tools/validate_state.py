@@ -332,6 +332,7 @@ S2_HISTORY = (
     ("ASC-CP-20261208-R37", "interface_statistics"),
     ("ASC-CP-20261208-R38", "nonseparable_copula"),
     ("ASC-CP-20261208-R39", "unequal_diffusivity_student_t"),
+    ("ASC-CP-20261209-R40", "reusable_components"),
 )
 
 
@@ -343,7 +344,7 @@ def validate_s2_route(construction, stage):
             or any(construction.get(key, {}).get("checkpoint") != checkpoint for checkpoint, key in S2_HISTORY)):
         raise ValueError("S2 immutable evidence history mismatch")
     if (construction.get("checkpoint") != history[-1]["checkpoint"]
-            or stage.get("status") != "VERIFIED_FIXED_UNEQUAL_DIFFUSIVITY_TRANSIENT"
+            or stage.get("status") != "VERIFIED_FIXED_REUSABLE_LAYERED_THERMAL"
             or stage.get("latest_evidence") != history[-1]["link"]
             or stage.get("previous_evidence") != history[-2]["link"]):
         raise ValueError("S2 current checkpoint or evidence pointer mismatch")
@@ -531,7 +532,7 @@ def validate_nonseparable_checkpoint(root, development, construction, stage):
 
 def validate_unequal_checkpoint(root, development, construction, stage):
     """Bind the fixed thermal and statistical claims to independently replayed, immutable captures."""
-    from tools.numerical_cycle import FILES, OPERATIONS, R38_OPERATIONS, identity
+    from tools.numerical_cycle import R39_FILES as FILES, R39_OPERATIONS as OPERATIONS, R38_OPERATIONS, identity
     from tools.verify_student_t_copula import verify_study as verify_student
     from tools.verify_unequal_diffusivity import verify_study as verify_heat
     from trials.unequal_copula_operations import STUDENT_T_FAMILY_OPERATIONS, UNEQUAL_OPERATIONS
@@ -626,6 +627,116 @@ def validate_unequal_checkpoint(root, development, construction, stage):
         raise ValueError("R39 offline SDK verification scope mismatch")
 
 
+def validate_component_checkpoint(root, development, construction, stage):
+    """Check the R40 stage ordering, native source closure, complete original cycle and independent studies."""
+    from tools.numerical_cycle import FILES, OPERATIONS, R39_OPERATIONS, identity
+    from trials.layered_elliptical_operations import ELLIPTICAL_OPERATIONS, LAYERED_OPERATIONS
+    from tools.verify_elliptical_conditioning import verify_study as verify_elliptical
+    from tools.verify_layered_thermal import verify_study as verify_layered
+
+    run = construction.get("reusable_components", {})
+    link = "state/workspace_construction.json#reusable_components"
+    initial = "bf62c22d21fdd36148cea88b2dc63bbafb5ddf6b"
+    steady = "b2546b6f7d6c4040391f3d700d2bc8ee93217c3b"
+    transient = "f1f1b8c87b9c220bf1b857e17f644946c4c8a1e8"
+    producer = "19aee8d3bac46e9794591beb63f9e2b8880243f3"
+    tree = "10b380be8f2662e215b40ee43b2af61ed0c002dd"
+    if (run.get("checkpoint") != "ASC-CP-20261209-R40" or development.get("reusable_components") != link
+            or run.get("scope") != "FIXED_TRUSTED_SYNTHETIC_FIXTURES"
+            or run.get("scope_of_verification") != "ORIGINAL_LOCAL_PRODUCER"
+            or (run.get("scientific_packet"), run.get("statistics_packet")) != ("ASC-WP-005A", "ASC-WP-011A")
+            or run.get("new_operations") != [op for op in OPERATIONS if op not in R39_OPERATIONS]
+            or run.get("receipt_count_including_manifest") != 105
+            or run.get("readiness_deadline_ms") != 3000 or run.get("readiness_root_cause") != "UNKNOWN"
+            or run.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or run.get("original_downstream_transitions") != "evidence/interface_statistics_001/manifest.json"
+            or any(run.get(k) != "NOT_RUN" for k in
+                   ("empirical_validation", "separately_booted_debian", "fem_execution", "offline_windows_peer"))
+            or any(run.get(k) is not False for k in
+                   ("dependency_admission", "formal_alpha_release", "production_enabled", "ordinary_native_dispatch",
+                    "untrusted_execution"))):
+        raise ValueError("R40 checkpoint, qualified scope or hold mismatch")
+
+    def bound(key, path, anchor, **extra):
+        data, measured = _slice_file(root / path, 2*1024*1024)
+        if measured["sha256"] != anchor or run.get(key) != {"path": path, **measured, **extra}:
+            raise ValueError(f"R40 {key} differs from immutable evidence")
+        return data
+
+    registry = bound("registration", "state/component_registration_r40.json",
+                     "585c50e7686509ad5d6c525d203a79478b4bfc2a1eff66976082718a67b9f1b2", revision=initial)
+    additional = bound("transient_registration", "state/layered_transient_registration.json",
+                       "892a641aa940b0e59c82c54b0c268a16f345432e7a008317c25b360299927cf3", revision=transient)
+    for entry in (*registry["files"], *additional["files"]):
+        if identity(root / entry["path"]) != {"bytes": entry["bytes"], "sha256": entry["sha256"]}:
+            raise ValueError(f"R40 registered bytes changed: {entry['path']}")
+    previous = additional["steady_acceptance"]
+    gate = bound("steady_gate", previous["evidence"], previous["sha256"], producer_revision=steady)
+    if (previous["producer"] != steady or previous["registration"] != initial
+            or gate.get("source", {}).get("revision") != steady or gate.get("operation") != "layered_steady"
+            or gate.get("status") != "PASS"):
+        raise ValueError("R40 steady producer or preregistration mismatch")
+    archive = "evidence/reusable_components_001/"
+    manifest = bound("evidence", archive + "manifest.json", "81395a5f1ec7c8d2eef38e1e7f0d4591d355c324635a1521db6fb271870eb1a9", producer_revision=producer, tree=tree)
+    audit = bound("source_binding", "evidence/r40_verification/producer_sources.json", "807d65a67fb8c82f3270bf02a1831028cd73b7914f987d29319d78dc3319adb6")
+    local = bound("verification", "evidence/r40_verification/local.json", "2fc698d3341ede55e79c0d04e1d20bac73fa05a2d8b6a29d9731eb49a2873a95")
+    if (manifest.get("schema") != "ASC-NUMERICAL-CYCLE-7"
+            or set(manifest.get("captures", {})) != set(FILES)
+            or any(record.get("revision") != producer or record.get("tree") != tree for record in (manifest, audit, local))
+            or manifest.get("ordinary_dispatch") is not False or manifest.get("execution_authenticity_on_replay") != "UNKNOWN"
+            or (manifest.get("system"), manifest.get("architecture")) != ("Linux", "x86_64")
+            or audit.get("schema") != "ASC-R40-PRODUCER-SOURCE-AUDIT-1"
+            or (audit.get("registration"), audit.get("transient_registration")) != (initial, transient)
+            or audit.get("registration_sha256") != run["registration"]["sha256"]
+            or audit.get("transient_registration_sha256") != run["transient_registration"]["sha256"]
+            or audit.get("status") != "VERIFIED_BEFORE_CANDIDATE_EXECUTION"
+            or set(audit.get("paths_by_operation", {})) != set(OPERATIONS)
+            or local.get("schema") != "ASC-R40-LOCAL-VERIFICATION-1" or local.get("status") != "PASS_LOCAL"
+            or (local.get("registration"), local.get("transient_registration")) != (initial, transient)
+            or local.get("files_including_manifest") != 105 or local.get("scope") != "ORIGINAL_LOCAL_PRODUCER"
+            or local.get("production_enabled") is not False or local.get("independent_debian") != "NOT_RUN"):
+        raise ValueError("R40 source, manifest or local verification identity mismatch")
+    checks = local.get("independent_checks", {})
+    if (run.get("development_measurements") != checks.get("development_measurements")
+            or not {"development_measurements", "conditional_density", "layered_mutations", "elliptical_mutations",
+                    "elliptical_independent", "elliptical_bridge", "historical_recovery", "r39_revalidation"} <= checks.keys()):
+        raise ValueError("R40 independent development or scientific measurements missing")
+    for row in checks.values():
+        if identity(root / row["path"]) != {"bytes": row["bytes"], "sha256": row["sha256"]}:
+            raise ValueError("Changed R40 independent measurement: " + row["path"])
+    for filename, measured in manifest["captures"].items():
+        if identity(root / archive / filename) != measured:
+            raise ValueError("Changed R40 native capture: " + filename)
+    results = {}
+    for op in OPERATIONS:
+        raw, _ = _slice_file(root / archive / (op + ".json"), 192 * 1024)
+        expected = {path: audit["sha256"][path] for path in audit["paths_by_operation"][op]}
+        if (raw.get("schema") != "ASC-NATIVE-TRIAL-6" or raw.get("operation") != op
+                or raw.get("source") != {"revision": producer, "tree": tree, "clean": True, "sha256": expected}
+                or raw.get("status") != "PASS" or raw.get("admission") != "HOLD"
+                or raw.get("result_sha256") != binding(raw.get("result"))):
+            raise ValueError("R40 producer, result or admission mismatch: " + op)
+        if op in (*LAYERED_OPERATIONS, *ELLIPTICAL_OPERATIONS):
+            results[op] = raw["result"]
+    heat = verify_layered({op: results[op] for op in LAYERED_OPERATIONS})
+    statistics = verify_elliptical({op: results[op] for op in ELLIPTICAL_OPERATIONS})
+    if heat.get("status") != "PASS" or statistics.get("status") != "PASS":
+        raise ValueError("R40 independent fixed study acceptance failed")
+    result = load("statistical_roadmap.json", root).get("elliptical_conditioning_trial", {})
+    if (result.get("status") != "VERIFIED_FIXED_SYNTHETIC_SLICE" or result.get("registration") != initial
+            or result.get("evidence") != link or result.get("operations") != list(ELLIPTICAL_OPERATIONS)
+            or result.get("restored_shards") != 32 or result.get("comparisons") != 64 or result.get("sample_rows") != 6144
+            or result.get("production_enabled") is not False or result.get("empirical_validation") != "NOT_APPLICABLE"):
+        raise ValueError("R40 statistical roadmap exceeds the registered study")
+    package = bound("linux_installation", "evidence/r40_linux_devkit_001/qualification.json", "73a3ef62601d57d2584bd72416cb16fab785c4a341f7c442a668e853b824b4a5",
+                    revision=producer, wheel_sha256="0b9b16871302e3103118820d47c86ac57d23b0cad9e9126aff986712038540bc")
+    if (package.get("schema") != "ASC-DEVKIT-QUALIFICATION-1" or package.get("revision") != producer
+            or package.get("status") != "PASS" or package.get("release") != "UNRELEASED"
+            or package.get("identical_builds") != 2 or package.get("uninstall_checked") is not True
+            or package.get("platform", {}).get("separate_debian_boot") != "NOT_QUALIFIED"):
+        raise ValueError("R40 offline SDK or independent Debian scope mismatch")
+
+
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
     d = load("development.json", root)
@@ -699,7 +810,7 @@ def validate(root=ROOT):
             or roadmap.get("authority") != "NOT_INFERRED_FROM_ROADMAP"
             or roadmap.get("production_enabled") is not False
             or roadmap.get("simulation_implemented") is not True
-            or d.get("simulation_status") != "FIXED_SPATIAL_HEAT_LAYERED_POISSON_NONSEPARABLE_AND_UNEQUAL_INTERFACE"
+            or d.get("simulation_status") != "FIXED_THREE_LAYER_STEADY_AND_TRANSIENT_CONDUCTION"
             or roadmap["platforms"]["priority"] != d["scientific_platform_priority"]
             or roadmap["platforms"]["preferred_distribution"] != d["preferred_linux_distribution"]
             or roadmap["platforms"]["debian_acceptance"] != d["debian_compatibility"]
@@ -770,6 +881,7 @@ def validate(root=ROOT):
     validate_interface_checkpoint(root, d, construction, stage)
     validate_nonseparable_checkpoint(root, d, construction, stage)
     validate_unequal_checkpoint(root, d, construction, stage)
+    validate_component_checkpoint(root, d, construction, stage)
     prior_stages = set()
     for stage in roadmap["stages"]:
         if not set(stage["depends_on"]) <= prior_stages or not stage["deliverables"] or not stage["exit"]:

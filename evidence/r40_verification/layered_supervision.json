@@ -1,0 +1,25 @@
+{
+  "schema": "ASC-R40-LIFECYCLE-CROSSCHECK-1",
+  "status": "PASS",
+  "revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "envelope_sha256": "546848392ed40a5d33cdc7d9a9e27a34cf83363de63657be0c2e0a36dbb453b2",
+  "step_temperatures": 6,
+  "step_powers": 7,
+  "observed_ns": 586108036,
+  "stdout_bytes": 1329,
+  "exit": -9,
+  "fresh_exit": 0,
+  "rejected_mutations": {
+    "late_observation": "thermal step acknowledgement or cancellation deadline",
+    "early_observation": "thermal step acknowledgement or cancellation deadline",
+    "truncated_temperature": "thermal control frame sequence",
+    "wrong_face_sign": "thermal control frame sequence",
+    "substituted_request": "worker input binding",
+    "terminal_after_cancel": "negative lifecycle",
+    "trailing_stdout": "thermal control channel bytes",
+    "stderr": "thermal control channel bytes",
+    "stale_group": "process control",
+    "open_pipe": "process control",
+    "missing_fresh_traits": "control suite"
+  }
+}

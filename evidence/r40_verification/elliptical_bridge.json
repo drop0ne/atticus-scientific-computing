@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "source_envelope_sha256": "51e3372f8e4d3eb74cff53048241ed77fbbf794d59eb706ff9401d92943567d0",
+  "revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "source_result_sha256": "007d63e5ef2158be04dc84f7c1cda49c17c70e43cb67369f4f503af2e9a543bb",
+  "scoring_rows": [
+    0,
+    1
+  ],
+  "draw_rows": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "items": [
+    [
+      5,
+      1,
+      8,
+      2
+    ],
+    [
+      4,
+      2,
+      2,
+      8
+    ]
+  ],
+  "scores": [
+    [
+      2.0,
+      3.0
+    ],
+    [
+      1.0,
+      -3.0
+    ]
+  ],
+  "initial": [
+    1,
+    1
+  ],
+  "four_synchronous_states": [
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "restored_checkpoint": {
+    "state": [
+      -1,
+      1
+    ],
+    "tick": 2,
+    "next_draw": 4,
+    "stream_sha256": "46758160189c9d1b562b7e0aba475771b6dd352f1f73e13992d7512f12c8c335",
+    "model_sha256": "5183aea16bfe16e3f112f27116d5429e0f376c9cd9e62a2248d00d75dbbcbd2c"
+  },
+  "maximum_pit_difference": 1.1102230246251565e-16,
+  "scope": "INVENTED_UNITS_ONLY"
+}

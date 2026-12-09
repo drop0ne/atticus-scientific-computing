@@ -1,6 +1,6 @@
 # ASC project maturity and current verified scope
 
-**Unreleased scientific research prototype.** The local cycle archived 62 original captures and their manifest at producer `05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3`. The separate SDK verifier checked all 21 installed revision contracts. Hosted events and publication readback each require their own revision-bound receipt. [Thermal benchmark](../docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](../docs/STUDENT_T_COPULA.md) · [Local verification](../evidence/r39_verification/local.json) · [Original captures](../evidence/unequal_diffusivity_student_t_001/manifest.json)
+**Unreleased scientific research prototype.** The steady three-layer reference began with a nonuniform six-cell rod and two material interfaces. Eight transient histories covered spatial and temporal refinement, a homogeneous control and an equal-diffusivity control. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Layered heat verification](../docs/LAYERED_TRANSIENT_VERIFICATION.md) · [Elliptical trial](../docs/ELLIPTICAL_CONDITIONING_CONTRACT.md) · [Local evidence](../evidence/r40_verification/local.json)
 
 | Capability | Measured scope or remaining requirement |
 | --- | --- |
@@ -9,6 +9,7 @@
 | Fixed physical benchmarks | Symmetric/asymmetric rods and a homogeneous rectangular plate. R37 adds seven two-material interface partitions and a second steady layered Poisson problem. R38 adds a three-mode transient whose signed normal heat flow varies along the contact. Six complete field histories verify 3,312 cell temperatures, both material budgets and each contact strip. [Nonseparable benchmark](NONSEPARABLE_HEAT.md) · [Interface evidence](THERMAL_INTERFACE_BENCHMARK.md) · [Poisson evidence](THERMAL_POISSON.md) |
 | Synthetic statistics and measurement | Fixed covariance/PSD checks, a 512-pair stream and restart, Markov powers, OU moments, a two-scale measurement fixture and a four-tick directed simulation. Three further Gaussian copula cases each retain 512 pairs, marginal, quadrant and concordance checks and stream restart. All parameters are synthetic. [Gaussian copulas](GAUSSIAN_COPULA.md) · [Statistical trial](STATISTICAL_FOUNDATIONS.md) · [Downstream trial](SYNTHETIC_MEASUREMENT_TRIAL.md) |
 | R39 fixed synthetic studies | On the finest spatial mesh the continuum temperature error was 0.0391823 K. The spatial and temporal refinement orders were 1.7005, 1.9318 and 2.0010, 2.0002, respectively. At zero latent scatter, the registered same-tail count was 92 against a minimum of 71. |
+| R40 internal scientific components | Two exact Linux developer-wheel builds produced identical bytes. Offline qualification exercised 21 installed contract revisions, five CLI cases and removal on Debian GNU/Linux 13 (trixie) with a shared kernel. [Versioned catalogue](../state/internal_scientific_components.json) · [Wheel receipt](../evidence/r40_linux_devkit_001/qualification.json) |
 | FEM | DOLFINx, PETSc, MPI, form compilation and the Debian-native dependency closure require separate qualification. FEM execution remains NOT_RUN. |
 | Platform qualification | Debian 13.7 userland shares the host kernel. Independently booted Debian and the six routed Windows peer cells plus their repeat remain open. Ordinary Windows default-deny execution returns PROFILE_NOT_ADMITTED. |
 | Release | Formal alpha designation, production dependency approval, empirical validation and untrusted/public execution remain held. |
@@ -25,7 +26,7 @@ R36 all six required jobs passed at the submitted and merged revisions. The foun
 
 ## Current direction
 
-Return control to the operator after exact-revision hosted verification and published archive readback. Independent Debian boot, the Windows routed-peer lab, FEM, empirical validation, dependency admission, general native dispatch, untrusted execution, production and formal release retain their existing holds. [Handoff](NEXT_CONSTRUCTION_PACKET.md)
+The handoff closes this construction milestone after exact-revision hosted CI, recovery and publication readback. Independently booted Debian, the Windows routed-peer cells and external repeat, FEM, empirical validation, dependency admission, general or untrusted execution, production and a formal alpha designation retain their separate gates. [Operator handoff](../docs/NEXT_CONSTRUCTION_PACKET.md)
 
 ## Documentation registration after R36
 

@@ -168,7 +168,10 @@ class NativeScienceTests(unittest.TestCase):
                          "unequal_controls", "unequal_equal_control", "unequal_space_1", "unequal_space_2",
                          "unequal_space_3", "unequal_time_1", "unequal_time_2", "unequal_time_3",
                          *(f"tcopula_{label}_{shard}" for label in ("negative", "zero", "positive")
-                           for shard in range(6))})
+                           for shard in range(6)),
+                         "layered_steady", "layered_controls", "layered_homogeneous", "layered_equal_alpha",
+                         *(f"layered_{axis}_{i}" for axis in ("space", "time") for i in (1, 2, 3)),
+                         *(f"elliptic_{case}_{i}" for case in ("g3", "t6", "g_cond", "t_cond") for i in range(8))})
         self.assertEqual(profile.CONTROL_SUITES["unequal_controls"], ("cancel_unequal", "traits"))
         self.assertNotIn("cancel_unequal", profile.OPERATIONS)
         with self.assertRaisesRegex(ValueError, "UNSUPPORTED_PROFILE"):

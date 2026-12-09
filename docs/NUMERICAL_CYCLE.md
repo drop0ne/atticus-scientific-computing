@@ -18,6 +18,10 @@ R38 adds six nonseparable heat partitions and three Gaussian copula partitions. 
 
 R39 uses `ASC-NUMERICAL-CYCLE-6` for 58 fixed operations. It stores 62 capture files plus the manifest and a separate installed-SDK qualification. The indexed archive reader requires the published locator and the independently retained original capture inventory. Parallel historical formats keep their original inventories. [Thermal benchmark](../docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](../docs/STUDENT_T_COPULA.md) · [Local verification](../evidence/r39_verification/local.json) · [Original captures](../evidence/unequal_diffusivity_student_t_001/manifest.json)
 
+## R40 cycle and source recovery
+
+The local producer `19aee8d3bac46e9794591beb63f9e2b8880243f3` yielded 104 captures plus its manifest. Each finite selector uses the registered native envelope and the original per-process resource limits. The complete trial replays the steady rod first, then the layered transient histories and cancellation control, and independently verifies all 32 multivariate shards and their family. The grouped science and developer-kit archives each retain an event, producer, checksum index and exact inventory. Recover into a fresh directory and replay against the matching checkout. [Original capture inventory](../evidence/reusable_components_001/manifest.json) · [Independent checks](../evidence/r40_verification/local.json) · [Limits and examples](../docs/INTERNAL_SCIENTIFIC_COMPONENTS.md)
+
 ## Reproduce
 
 Use a clean Git checkout on the pinned CPython 3.14.10 standard-GIL Linux x86-64 runtime with procfs and util-linux prlimit. The profile links its NumPy 2.5.5 and SciPy 1.18.1 wheel identities, license inventories and publisher proofs to the installation receipt. Space for a fresh venv, wheels and logs is required outside the checkout. Sources, fixtures and captures are public synthetic data. [Environment preparation](NUMERICAL_EVOLUTION_DEPENDENCIES.md) · [Native control checks](NATIVE_NUMERICAL_PROFILE.md) · [Debian scope and startup diagnostics](R34_RUNTIME_QUALIFICATION.md)

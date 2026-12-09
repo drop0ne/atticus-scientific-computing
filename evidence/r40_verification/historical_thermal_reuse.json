@@ -1,0 +1,180 @@
+{
+  "details": [
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "nonsep_space_1",
+      "values": 148
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "nonsep_space_2",
+      "values": 520
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "nonsep_space_3",
+      "values": 1936
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "nonsep_time_1",
+      "values": 1936
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "nonsep_time_2",
+      "values": 1936
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "nonsep_time_3",
+      "values": 1936
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "unequal_equal_control",
+      "values": 520
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "unequal_space_1",
+      "values": 148
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "unequal_space_2",
+      "values": 520
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "unequal_space_3",
+      "values": 1936
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "unequal_time_1",
+      "values": 1936
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "unequal_time_2",
+      "values": 1936
+    },
+    {
+      "canonical_result_digest_equal": true,
+      "max_errors": {
+        "contact_heat_left_to_right": 0.0,
+        "contact_power_left_to_right": 0.0,
+        "contact_temperature": 0.0,
+        "interval_mean_temperature": 0.0,
+        "interval_source_heat": 0.0,
+        "temperature": 0.0
+      },
+      "selector": "unequal_time_3",
+      "values": 1936
+    }
+  ],
+  "identical_raw_result_digests": 13,
+  "named_histories": 13,
+  "original_producer": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
+  "quantities_compared": 17344,
+  "scope": "Independent comparison of earlier actual numerical payloads to actual successor outputs",
+  "status": "PASS",
+  "successor_producer": "19aee8d3bac46e9794591beb63f9e2b8880243f3"
+}

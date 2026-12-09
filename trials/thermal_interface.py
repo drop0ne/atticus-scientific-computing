@@ -7,28 +7,15 @@ from pathlib import Path
 
 from asc.numerical_arrays import binding, quantity_array
 from asc.spatial_mesh import RectangularMesh
+from asc.thermal_control_volume import conduction_matrix, face_conductance
 
 FIXTURE = Path(__file__).with_name("thermal_interface_v1.json")
 FIXTURE_SHA256 = "4070b98b1de108a5b85b8bded664b4d3da60a846366f8451c0d405d8c932063b"
 
 
-def face_conductance(area, d_left, k_left, d_right, k_right):
-    """Perfect-contact conductance in W/K, from area in m², distances in m and k in W/(m K)."""
-    if any(not math.isfinite(v) or v <= 0 for v in (area, d_left, k_left, d_right, k_right)):
-        raise ValueError("positive finite face geometry and conductivity required")
-    resistance = d_left/k_left + d_right/k_right
-    if not math.isfinite(resistance) or resistance <= 0:
-        raise ValueError("unrepresentable face resistance")
-    conductance = area / resistance
-    if not math.isfinite(conductance) or conductance <= 0:
-        raise ValueError("unrepresentable face conductance")
-    return conductance
-
-
 def assemble_conduction(mesh, thickness, k_by_x):
     """Assemble positive cell Laplacian in W/K on an insulated rectangle, row-major (y,x)."""
     import numpy as np
-    from scipy.sparse import coo_array
 
     k = np.asarray(k_by_x, dtype=float)
     if (k.shape != (mesh.nx,) or not np.all(np.isfinite(k)) or np.any(k <= 0)
@@ -41,10 +28,7 @@ def assemble_conduction(mesh, thickness, k_by_x):
     weights = np.concatenate((np.tile(horizontal, mesh.ny), np.tile(vertical, mesh.ny - 1)))
     first = np.concatenate((cells[:, :-1].ravel(), cells[:-1, :].ravel()))
     second = np.concatenate((cells[:, 1:].ravel(), cells[1:, :].ravel()))
-    rows = np.concatenate((first, second, first, second))
-    columns = np.concatenate((first, second, second, first))
-    values = np.concatenate((weights, weights, -weights, -weights))
-    return coo_array((values, (rows, columns)), shape=(cells.size, cells.size)).tocsr()
+    return conduction_matrix(int(cells.size), first, second, weights)
 
 
 def solve_steady(mesh, thickness, k_by_x, source_W, left_K, right_K):

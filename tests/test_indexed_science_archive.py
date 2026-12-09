@@ -20,13 +20,26 @@ class IndexedArchiveTests(unittest.TestCase):
         self.source.mkdir()
         self.meta = {'checkpoint': 'ASC-CP-20261208-R39', 'event': 'push', 'component': 'science',
                      'producer_revision': 'a' * 40, 'tree': 'b' * 40}
-        originals = {name: name.encode() for name in (*archive.FILES, 'manifest.json')}
+        originals = {name: name.encode() for name in (*archive.R39_FILES, 'manifest.json')}
         self.inventory = {'schema': 'ASC-ORIGINAL-CAPTURE-INVENTORY-1', **self.meta,
                           'files': {name: archive.identity(data) for name, data in originals.items()}}
         for name, raw in originals.items():
             (self.source / name).write_bytes(raw)
         self.encoded = self.root / 'encoded'
         self.output = self.root / 'restored'
+
+    def test_current_component_cannot_be_labelled_as_predecessor(self):
+        record = copy.deepcopy(self.inventory)
+        record["checkpoint"] = "ASC-CP-20261209-R40"
+        with self.assertRaises(ValueError):
+            archive.check_inventory(record)
+        for name in archive.FILES:
+            record["files"].setdefault(name, archive.identity(name.encode("ascii")))
+        _, files = archive.check_inventory(record)
+        self.assertEqual(len(files), 105)
+        record["checkpoint"] = "ASC-CP-20261208-R39"
+        with self.assertRaises(ValueError):
+            archive.check_inventory(record)
 
     def pack(self):
         archive.pack(self.source, self.inventory, self.encoded)
