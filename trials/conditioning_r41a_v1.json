@@ -1,0 +1,2481 @@
+{
+  "schema": "ASC-R41A-CONDITIONING-FIXTURES-1",
+  "packet": "ASC-WP-20261209-R41-A",
+  "baseline": "883ea16517d04dc79c773da7b60c37c437d326c6",
+  "policy": {
+    "zero_or_subnormal": "Exact rounded binary64 value, with mathematical nonzero rounding to zero explicitly refused.",
+    "normal": "Both relative error <= 5e-13 and absolute error <= 8 ulps of the rounded reference; no additive absolute floor.",
+    "metadata": "Exact retained-axis order, degrees of freedom and undefined covariance.",
+    "parent_df": "Gaussian null or integer 1 through 999. One observed axis in a two- or three-dimensional strict-PD scatter.",
+    "specified_refusals": "Public interface must raise ValueError or its repository ContractError subtype with a diagnostic. Nonfinite outputs, nonzero fields rounding to zero, and rounded non-PD Schur/scatter are refused.",
+    "covariance": "Version-one covariance uses returned scatter and binary64 df/(df-2), preserving captured descriptor semantics.",
+    "legacy": "Canonical R40 registered Gaussian and Student law descriptor bytes remain under the historical R40 verification gates."
+  },
+  "cases": [
+    {
+      "id": "registered_gaussian",
+      "tags": [
+        "ordinary",
+        "R40"
+      ],
+      "coordinates": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.5,
+          -0.25
+        ],
+        [
+          0.5,
+          1.0,
+          0.25
+        ],
+        [
+          -0.25,
+          0.25,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 2.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            2
+          ],
+          "location": [
+            1.0,
+            0.5
+          ],
+          "schur": [
+            [
+              0.75,
+              -0.375
+            ],
+            [
+              -0.375,
+              0.9375
+            ]
+          ],
+          "scatter": [
+            [
+              0.75,
+              -0.375
+            ],
+            [
+              -0.375,
+              0.9375
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              0.75,
+              -0.375
+            ],
+            [
+              -0.375,
+              0.9375
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "registered_student",
+      "tags": [
+        "ordinary",
+        "R40"
+      ],
+      "coordinates": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.5,
+          -0.25
+        ],
+        [
+          0.5,
+          1.0,
+          0.25
+        ],
+        [
+          -0.25,
+          0.25,
+          1.0
+        ]
+      ],
+      "df": 6,
+      "observed_index": 1,
+      "observed_value": 2.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            2
+          ],
+          "location": [
+            1.0,
+            0.5
+          ],
+          "schur": [
+            [
+              0.75,
+              -0.375
+            ],
+            [
+              -0.375,
+              0.9375
+            ]
+          ],
+          "scatter": [
+            [
+              1.0714285714285714,
+              -0.5357142857142857
+            ],
+            [
+              -0.5357142857142857,
+              1.3392857142857142
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              1.4999999999999998,
+              -0.7499999999999999
+            ],
+            [
+              -0.7499999999999999,
+              1.8749999999999998
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "mandatory_tiny",
+      "tags": [
+        "intermediate_product",
+        "signed_cross"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1e-200,
+          5e-201
+        ],
+        [
+          5e-201,
+          1e-200
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 1e-100,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            5e-101
+          ],
+          "schur": [
+            [
+              7.5e-201
+            ]
+          ],
+          "scatter": [
+            [
+              7.5e-201
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              7.5e-201
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "tiny_negative",
+      "tags": [
+        "intermediate_product",
+        "signed_cross"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1e-200,
+          -5e-201
+        ],
+        [
+          -5e-201,
+          1e-200
+        ]
+      ],
+      "df": 6,
+      "observed_index": 1,
+      "observed_value": 1e-100,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            -5e-101
+          ],
+          "schur": [
+            [
+              7.5e-201
+            ]
+          ],
+          "scatter": [
+            [
+              7.5e-201
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              1.05e-200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "large_gaussian",
+      "tags": [
+        "intermediate_product",
+        "signed_cross"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1e+200,
+          5e+199
+        ],
+        [
+          5e+199,
+          1e+200
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 1e+100,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            5e+99
+          ],
+          "schur": [
+            [
+              7.5e+199
+            ]
+          ],
+          "scatter": [
+            [
+              7.5e+199
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              7.5e+199
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "large_student_negative",
+      "tags": [
+        "intermediate_product",
+        "signed_cross"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1e+200,
+          -5e+199
+        ],
+        [
+          -5e+199,
+          1e+200
+        ]
+      ],
+      "df": 6,
+      "observed_index": 1,
+      "observed_value": 1e+100,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            -5e+99
+          ],
+          "schur": [
+            [
+              7.5e+199
+            ]
+          ],
+          "scatter": [
+            [
+              7.5e+199
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              1.05e+200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_g012",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "location": [
+        9.232978617785736e-128,
+        -1.0,
+        1.3538426240824291e+126
+      ],
+      "scatter": [
+        [
+          1.3639663065038175e-253,
+          1.8465957235571472e-127,
+          -0.25
+        ],
+        [
+          1.8465957235571472e-127,
+          1.0,
+          6.769213120412146e+125
+        ],
+        [
+          -0.25,
+          6.769213120412146e+125,
+          7.33155940312959e+252
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            2
+          ],
+          "location": [
+            4.616489308892868e-127,
+            2.7076852481648583e+126
+          ],
+          "schur": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "scatter": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_t012",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "location": [
+        9.232978617785736e-128,
+        -1.0,
+        1.3538426240824291e+126
+      ],
+      "scatter": [
+        [
+          1.3639663065038175e-253,
+          1.8465957235571472e-127,
+          -0.25
+        ],
+        [
+          1.8465957235571472e-127,
+          1.0,
+          6.769213120412146e+125
+        ],
+        [
+          -0.25,
+          6.769213120412146e+125,
+          7.33155940312959e+252
+        ]
+      ],
+      "df": 6,
+      "observed_index": 1,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            2
+          ],
+          "location": [
+            4.616489308892868e-127,
+            2.7076852481648583e+126
+          ],
+          "schur": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "scatter": [
+            [
+              1.4613924712540902e-253,
+              -0.5357142857142857
+            ],
+            [
+              -0.5357142857142857,
+              9.819052772048557e+252
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              2.045949459755726e-253,
+              -0.7499999999999999
+            ],
+            [
+              -0.7499999999999999,
+              1.374667388086798e+253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_g021",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "X",
+        "Z",
+        "Y"
+      ],
+      "location": [
+        9.232978617785736e-128,
+        1.3538426240824291e+126,
+        -1.0
+      ],
+      "scatter": [
+        [
+          1.3639663065038175e-253,
+          -0.25,
+          1.8465957235571472e-127
+        ],
+        [
+          -0.25,
+          7.33155940312959e+252,
+          6.769213120412146e+125
+        ],
+        [
+          1.8465957235571472e-127,
+          6.769213120412146e+125,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 2,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            1
+          ],
+          "location": [
+            4.616489308892868e-127,
+            2.7076852481648583e+126
+          ],
+          "schur": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "scatter": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_t021",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "X",
+        "Z",
+        "Y"
+      ],
+      "location": [
+        9.232978617785736e-128,
+        1.3538426240824291e+126,
+        -1.0
+      ],
+      "scatter": [
+        [
+          1.3639663065038175e-253,
+          -0.25,
+          1.8465957235571472e-127
+        ],
+        [
+          -0.25,
+          7.33155940312959e+252,
+          6.769213120412146e+125
+        ],
+        [
+          1.8465957235571472e-127,
+          6.769213120412146e+125,
+          1.0
+        ]
+      ],
+      "df": 6,
+      "observed_index": 2,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            1
+          ],
+          "location": [
+            4.616489308892868e-127,
+            2.7076852481648583e+126
+          ],
+          "schur": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "scatter": [
+            [
+              1.4613924712540902e-253,
+              -0.5357142857142857
+            ],
+            [
+              -0.5357142857142857,
+              9.819052772048557e+252
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              2.045949459755726e-253,
+              -0.7499999999999999
+            ],
+            [
+              -0.7499999999999999,
+              1.374667388086798e+253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_g102",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Y",
+        "X",
+        "Z"
+      ],
+      "location": [
+        -1.0,
+        9.232978617785736e-128,
+        1.3538426240824291e+126
+      ],
+      "scatter": [
+        [
+          1.0,
+          1.8465957235571472e-127,
+          6.769213120412146e+125
+        ],
+        [
+          1.8465957235571472e-127,
+          1.3639663065038175e-253,
+          -0.25
+        ],
+        [
+          6.769213120412146e+125,
+          -0.25,
+          7.33155940312959e+252
+        ]
+      ],
+      "df": null,
+      "observed_index": 0,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1,
+            2
+          ],
+          "location": [
+            4.616489308892868e-127,
+            2.7076852481648583e+126
+          ],
+          "schur": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "scatter": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_t102",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Y",
+        "X",
+        "Z"
+      ],
+      "location": [
+        -1.0,
+        9.232978617785736e-128,
+        1.3538426240824291e+126
+      ],
+      "scatter": [
+        [
+          1.0,
+          1.8465957235571472e-127,
+          6.769213120412146e+125
+        ],
+        [
+          1.8465957235571472e-127,
+          1.3639663065038175e-253,
+          -0.25
+        ],
+        [
+          6.769213120412146e+125,
+          -0.25,
+          7.33155940312959e+252
+        ]
+      ],
+      "df": 6,
+      "observed_index": 0,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1,
+            2
+          ],
+          "location": [
+            4.616489308892868e-127,
+            2.7076852481648583e+126
+          ],
+          "schur": [
+            [
+              1.0229747298778632e-253,
+              -0.375
+            ],
+            [
+              -0.375,
+              6.873336940433991e+252
+            ]
+          ],
+          "scatter": [
+            [
+              1.4613924712540902e-253,
+              -0.5357142857142857
+            ],
+            [
+              -0.5357142857142857,
+              9.819052772048557e+252
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              2.045949459755726e-253,
+              -0.7499999999999999
+            ],
+            [
+              -0.7499999999999999,
+              1.374667388086798e+253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_g120",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Y",
+        "Z",
+        "X"
+      ],
+      "location": [
+        -1.0,
+        1.3538426240824291e+126,
+        9.232978617785736e-128
+      ],
+      "scatter": [
+        [
+          1.0,
+          6.769213120412146e+125,
+          1.8465957235571472e-127
+        ],
+        [
+          6.769213120412146e+125,
+          7.33155940312959e+252,
+          -0.25
+        ],
+        [
+          1.8465957235571472e-127,
+          -0.25,
+          1.3639663065038175e-253
+        ]
+      ],
+      "df": null,
+      "observed_index": 0,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1,
+            2
+          ],
+          "location": [
+            2.7076852481648583e+126,
+            4.616489308892868e-127
+          ],
+          "schur": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "scatter": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_t120",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Y",
+        "Z",
+        "X"
+      ],
+      "location": [
+        -1.0,
+        1.3538426240824291e+126,
+        9.232978617785736e-128
+      ],
+      "scatter": [
+        [
+          1.0,
+          6.769213120412146e+125,
+          1.8465957235571472e-127
+        ],
+        [
+          6.769213120412146e+125,
+          7.33155940312959e+252,
+          -0.25
+        ],
+        [
+          1.8465957235571472e-127,
+          -0.25,
+          1.3639663065038175e-253
+        ]
+      ],
+      "df": 6,
+      "observed_index": 0,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1,
+            2
+          ],
+          "location": [
+            2.7076852481648583e+126,
+            4.616489308892868e-127
+          ],
+          "schur": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "scatter": [
+            [
+              9.819052772048557e+252,
+              -0.5357142857142857
+            ],
+            [
+              -0.5357142857142857,
+              1.4613924712540902e-253
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              1.374667388086798e+253,
+              -0.7499999999999999
+            ],
+            [
+              -0.7499999999999999,
+              2.045949459755726e-253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_g201",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Z",
+        "X",
+        "Y"
+      ],
+      "location": [
+        1.3538426240824291e+126,
+        9.232978617785736e-128,
+        -1.0
+      ],
+      "scatter": [
+        [
+          7.33155940312959e+252,
+          -0.25,
+          6.769213120412146e+125
+        ],
+        [
+          -0.25,
+          1.3639663065038175e-253,
+          1.8465957235571472e-127
+        ],
+        [
+          6.769213120412146e+125,
+          1.8465957235571472e-127,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 2,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            1
+          ],
+          "location": [
+            2.7076852481648583e+126,
+            4.616489308892868e-127
+          ],
+          "schur": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "scatter": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_t201",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Z",
+        "X",
+        "Y"
+      ],
+      "location": [
+        1.3538426240824291e+126,
+        9.232978617785736e-128,
+        -1.0
+      ],
+      "scatter": [
+        [
+          7.33155940312959e+252,
+          -0.25,
+          6.769213120412146e+125
+        ],
+        [
+          -0.25,
+          1.3639663065038175e-253,
+          1.8465957235571472e-127
+        ],
+        [
+          6.769213120412146e+125,
+          1.8465957235571472e-127,
+          1.0
+        ]
+      ],
+      "df": 6,
+      "observed_index": 2,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            1
+          ],
+          "location": [
+            2.7076852481648583e+126,
+            4.616489308892868e-127
+          ],
+          "schur": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "scatter": [
+            [
+              9.819052772048557e+252,
+              -0.5357142857142857
+            ],
+            [
+              -0.5357142857142857,
+              1.4613924712540902e-253
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              1.374667388086798e+253,
+              -0.7499999999999999
+            ],
+            [
+              -0.7499999999999999,
+              2.045949459755726e-253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_g210",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Z",
+        "Y",
+        "X"
+      ],
+      "location": [
+        1.3538426240824291e+126,
+        -1.0,
+        9.232978617785736e-128
+      ],
+      "scatter": [
+        [
+          7.33155940312959e+252,
+          6.769213120412146e+125,
+          -0.25
+        ],
+        [
+          6.769213120412146e+125,
+          1.0,
+          1.8465957235571472e-127
+        ],
+        [
+          -0.25,
+          1.8465957235571472e-127,
+          1.3639663065038175e-253
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            2
+          ],
+          "location": [
+            2.7076852481648583e+126,
+            4.616489308892868e-127
+          ],
+          "schur": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "scatter": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "perm_scaled_t210",
+      "tags": [
+        "coordinate_permutation",
+        "diagonal_rescaling",
+        "mixed_scales"
+      ],
+      "coordinates": [
+        "Z",
+        "Y",
+        "X"
+      ],
+      "location": [
+        1.3538426240824291e+126,
+        -1.0,
+        9.232978617785736e-128
+      ],
+      "scatter": [
+        [
+          7.33155940312959e+252,
+          6.769213120412146e+125,
+          -0.25
+        ],
+        [
+          6.769213120412146e+125,
+          1.0,
+          1.8465957235571472e-127
+        ],
+        [
+          -0.25,
+          1.8465957235571472e-127,
+          1.3639663065038175e-253
+        ]
+      ],
+      "df": 6,
+      "observed_index": 1,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0,
+            2
+          ],
+          "location": [
+            2.7076852481648583e+126,
+            4.616489308892868e-127
+          ],
+          "schur": [
+            [
+              6.873336940433991e+252,
+              -0.375
+            ],
+            [
+              -0.375,
+              1.0229747298778632e-253
+            ]
+          ],
+          "scatter": [
+            [
+              9.819052772048557e+252,
+              -0.5357142857142857
+            ],
+            [
+              -0.5357142857142857,
+              1.4613924712540902e-253
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              1.374667388086798e+253,
+              -0.7499999999999999
+            ],
+            [
+              -0.7499999999999999,
+              2.045949459755726e-253
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "near_singular",
+      "tags": [
+        "near_singular_pd"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.9999999999999999
+        ],
+        [
+          0.9999999999999999,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 0,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1
+          ],
+          "location": [
+            0.9999999999999999
+          ],
+          "schur": [
+            [
+              2.220446049250313e-16
+            ]
+          ],
+          "scatter": [
+            [
+              2.220446049250313e-16
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              2.220446049250313e-16
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "mixed_observed_axis",
+      "tags": [
+        "mixed_scales",
+        "gain"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.1830521861667747e-271,
+          0.25
+        ],
+        [
+          0.25,
+          8.452712498170644e+270
+        ]
+      ],
+      "df": null,
+      "observed_index": 0,
+      "observed_value": 3.4395525670743494e-136,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1
+          ],
+          "location": [
+            7.268387242956069e+134
+          ],
+          "schur": [
+            [
+              7.924417967034979e+270
+            ]
+          ],
+          "scatter": [
+            [
+              7.924417967034979e+270
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              7.924417967034979e+270
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "subnormal_resolved",
+      "tags": [
+        "subnormal"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          2e-323,
+          1e-323
+        ],
+        [
+          1e-323,
+          2e-323
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            0.0
+          ],
+          "schur": [
+            [
+              1.5e-323
+            ]
+          ],
+          "scatter": [
+            [
+              1.5e-323
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              1.5e-323
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "rounded_zero_schur",
+      "tags": [
+        "subnormal",
+        "nonzero_to_zero"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          5e-324,
+          5e-324
+        ],
+        [
+          5e-324,
+          1e-323
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "output_underflow"
+      }
+    },
+    {
+      "id": "rounded_schur_loses_pd",
+      "tags": [
+        "rounded_pd_loss"
+      ],
+      "coordinates": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0,
+          1.1175870895385742e-08
+        ],
+        [
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.1175870895385742e-08,
+          1.0,
+          1.0000000000000002
+        ]
+      ],
+      "df": null,
+      "observed_index": 0,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "rounded_matrix_lost_pd"
+      }
+    },
+    {
+      "id": "covariance_undefined",
+      "tags": [
+        "student_covariance_absent",
+        "mahalanobis"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.5
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "df": 1,
+      "observed_index": 1,
+      "observed_value": 2.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            1.0
+          ],
+          "schur": [
+            [
+              0.75
+            ]
+          ],
+          "scatter": [
+            [
+              1.875
+            ]
+          ],
+          "df": 2,
+          "covariance": null
+        }
+      }
+    },
+    {
+      "id": "covariance_becomes_finite",
+      "tags": [
+        "student_covariance_boundary",
+        "mahalanobis"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.25,
+        -0.5
+      ],
+      "scatter": [
+        [
+          1.0,
+          -0.5
+        ],
+        [
+          -0.5,
+          1.0
+        ]
+      ],
+      "df": 2,
+      "observed_index": 1,
+      "observed_value": 2.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            -1.0
+          ],
+          "schur": [
+            [
+              0.75
+            ]
+          ],
+          "scatter": [
+            [
+              2.0625
+            ]
+          ],
+          "df": 3,
+          "covariance": [
+            [
+              6.1875
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "largest_parent_df",
+      "tags": [
+        "df_upper_bound"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.25,
+        -0.5
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.5
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "df": 999,
+      "observed_index": 0,
+      "observed_value": 4.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1
+          ],
+          "location": [
+            1.375
+          ],
+          "schur": [
+            [
+              0.75
+            ]
+          ],
+          "scatter": [
+            [
+              0.759796875
+            ]
+          ],
+          "df": 1000,
+          "covariance": [
+            [
+              0.7613195140280561
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "zero_innovation",
+      "tags": [
+        "mahalanobis_zero",
+        "exact_zero"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        1.0,
+        2.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0
+        ]
+      ],
+      "df": 4,
+      "observed_index": 0,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1
+          ],
+          "location": [
+            2.0
+          ],
+          "schur": [
+            [
+              3.0
+            ]
+          ],
+          "scatter": [
+            [
+              2.4
+            ]
+          ],
+          "df": 5,
+          "covariance": [
+            [
+              4.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "mahalanobis_square_overflow",
+      "tags": [
+        "squared_innovation_overflow"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1e+250,
+          0.0
+        ],
+        [
+          0.0,
+          1e-160
+        ]
+      ],
+      "df": 6,
+      "observed_index": 0,
+      "observed_value": 1e+200,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1
+          ],
+          "location": [
+            0.0
+          ],
+          "schur": [
+            [
+              1e-160
+            ]
+          ],
+          "scatter": [
+            [
+              1.4285714285714286e-11
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              2e-11
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "mahalanobis_unrepresentable_gain",
+      "tags": [
+        "unrepresentable_scale",
+        "representable_output"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1e-300
+        ]
+      ],
+      "df": 6,
+      "observed_index": 0,
+      "observed_value": 1e+200,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1
+          ],
+          "location": [
+            0.0
+          ],
+          "schur": [
+            [
+              1e-300
+            ]
+          ],
+          "scatter": [
+            [
+              1.4285714285714286e+99
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              2e+99
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "mahalanobis_square_underflow",
+      "tags": [
+        "squared_innovation_underflow"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          5e-324,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "df": 6,
+      "observed_index": 0,
+      "observed_value": 1e-162,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            1
+          ],
+          "location": [
+            0.0
+          ],
+          "schur": [
+            [
+              1.0
+            ]
+          ],
+          "scatter": [
+            [
+              0.8860574647581873
+            ]
+          ],
+          "df": 7,
+          "covariance": [
+            [
+              1.2404804506614622
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overflowing_innovation_finite_mean",
+      "tags": [
+        "innovation_overflow",
+        "finite_mean"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        -1.7e+308
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.25
+        ],
+        [
+          0.25,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 1.7e+308,
+      "expected": {
+        "status": "ACCEPT",
+        "result": {
+          "remaining": [
+            0
+          ],
+          "location": [
+            8.5e+307
+          ],
+          "schur": [
+            [
+              0.9375
+            ]
+          ],
+          "scatter": [
+            [
+              0.9375
+            ]
+          ],
+          "df": null,
+          "covariance": [
+            [
+              0.9375
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "mean_output_overflows",
+      "tags": [
+        "mean_overflow"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        -1.7e+308
+      ],
+      "scatter": [
+        [
+          4.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 1.7e+308,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "output_overflow"
+      }
+    },
+    {
+      "id": "conditional_scatter_overflows",
+      "tags": [
+        "conditional_scatter_overflow"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1e+308
+        ]
+      ],
+      "df": 1,
+      "observed_index": 0,
+      "observed_value": 3.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "output_overflow"
+      }
+    },
+    {
+      "id": "conditional_covariance_overflows",
+      "tags": [
+        "conditional_covariance_overflow"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1e+308
+        ]
+      ],
+      "df": 2,
+      "observed_index": 0,
+      "observed_value": 1.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "output_overflow"
+      }
+    },
+    {
+      "id": "exact_posterior_mean_underflows",
+      "tags": [
+        "nonzero_mean_to_zero"
+      ],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.25
+        ],
+        [
+          0.25,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 0,
+      "observed_value": 5e-324,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "output_underflow"
+      }
+    },
+    {
+      "id": "singular",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "parent_not_pd"
+      }
+    },
+    {
+      "id": "indefinite",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          2.0,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "parent_not_pd"
+      }
+    },
+    {
+      "id": "asymmetric",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.5
+        ],
+        [
+          0.25,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "asymmetric"
+      }
+    },
+    {
+      "id": "nonfinite_scatter",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          "$nan"
+        ],
+        [
+          "$nan",
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "input_range"
+      }
+    },
+    {
+      "id": "nonfinite_location",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        "$+inf",
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "input_range"
+      }
+    },
+    {
+      "id": "nonfinite_observation",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": "$-inf",
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "input_range"
+      }
+    },
+    {
+      "id": "observed_block_unsupported",
+      "tags": [
+        "multiple_observed_not_supported"
+      ],
+      "coordinates": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.5,
+          -0.25
+        ],
+        [
+          0.5,
+          1.0,
+          0.25
+        ],
+        [
+          -0.25,
+          0.25,
+          1.0
+        ]
+      ],
+      "df": 6,
+      "observed_index": [
+        0,
+        1
+      ],
+      "observed_value": [
+        1.0,
+        2.0
+      ],
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "single_observed_coordinate"
+      }
+    },
+    {
+      "id": "observed_boolean",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": true,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "single_observed_coordinate"
+      }
+    },
+    {
+      "id": "df_above_conditioning_domain",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        0.0,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "df": 1000,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "df"
+      }
+    },
+    {
+      "id": "integer_outside_exact_binary64",
+      "tags": [],
+      "coordinates": [
+        "X",
+        "Y"
+      ],
+      "location": [
+        9007199254740993,
+        0.0
+      ],
+      "scatter": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "df": null,
+      "observed_index": 1,
+      "observed_value": 0.0,
+      "expected": {
+        "status": "REFUSE",
+        "reference_reason": "input_range"
+      }
+    }
+  ]
+}

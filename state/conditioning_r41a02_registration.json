@@ -1,0 +1,263 @@
+{
+  "packet": "ASC-WP-20261209-R41-A02",
+  "baseline": "883ea16517d04dc79c773da7b60c37c437d326c6",
+  "baseline_tree": "ce160d5b4a9920f27a965ecd62807c97d46bdead",
+  "recovery_archive_sha256": "86ed86646f07ebc887f8a59f0522354c50e755742f894fb8c3eb093e2c0eb731",
+  "recovery_archive_entries": 15,
+  "recovery_manifest_payloads_verified": 14,
+  "concurrent_open_prs_at_check": [],
+  "concurrent_hosted_r41_branches_at_check": [],
+  "local_only": true,
+  "sha256": {
+    "trials/conditioning_r41a_v1.json": "2f79ccd72cc16e17723f9062276f7f10da1435b23c1095df24d343599adf9f13",
+    "tools/conditioning_r41a_reference.py": "934a5eb022754e8cf87a186a6e487df2a87ae7ff99ffb11df7bd3d9cf324555f",
+    "tools/conditioning_r41a_registration.py": "2570fae266d2e8a926539be662ad2cb428659a2c37d59e00e662f1038ee6c503",
+    "tools/audit_conditioning_r41a_registration.py": "571f840248965543ae397a6101856772e07eb2950001bcdf214adf31c3a154a7",
+    "docs/CONDITIONING_R41A_REGISTRATION.md": "b08ef71e040b44e9f6bf0d9a8a57b9175c1539c46fc82765734d139b2cddd529",
+    "evidence/conditioning_r41a/baseline_defect.json": "fc85f5b798386e55b25b82a7e1fd80c473c3a29e5fb5f0b6155aad2567f3c567"
+  },
+  "reference_audit": {
+    "archived_false_acceptances_rejected": 3,
+    "counts": {
+      "ACCEPT": 29,
+      "REFUSE": 16
+    },
+    "source_inputs": {
+      "tools/conditioning_r41a_reference.py": "934a5eb022754e8cf87a186a6e487df2a87ae7ff99ffb11df7bd3d9cf324555f",
+      "trials/conditioning_r41a_v1.json": "2f79ccd72cc16e17723f9062276f7f10da1435b23c1095df24d343599adf9f13"
+    }
+  },
+  "cases": [
+    {
+      "id": "registered_gaussian",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "registered_student",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "mandatory_tiny",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "tiny_negative",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "large_gaussian",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "large_student_negative",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_g012",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_t012",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_g021",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_t021",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_g102",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_t102",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_g120",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_t120",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_g201",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_t201",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_g210",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "perm_scaled_t210",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "near_singular",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "mixed_observed_axis",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "subnormal_resolved",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "rounded_zero_schur",
+      "disposition": "REFUSE",
+      "reason": "output_underflow"
+    },
+    {
+      "id": "rounded_schur_loses_pd",
+      "disposition": "REFUSE",
+      "reason": "rounded_matrix_lost_pd"
+    },
+    {
+      "id": "covariance_undefined",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "covariance_becomes_finite",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "largest_parent_df",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "zero_innovation",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "mahalanobis_square_overflow",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "mahalanobis_unrepresentable_gain",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "mahalanobis_square_underflow",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "overflowing_innovation_finite_mean",
+      "disposition": "ACCEPT",
+      "reason": null
+    },
+    {
+      "id": "mean_output_overflows",
+      "disposition": "REFUSE",
+      "reason": "output_overflow"
+    },
+    {
+      "id": "conditional_scatter_overflows",
+      "disposition": "REFUSE",
+      "reason": "output_overflow"
+    },
+    {
+      "id": "conditional_covariance_overflows",
+      "disposition": "REFUSE",
+      "reason": "output_overflow"
+    },
+    {
+      "id": "exact_posterior_mean_underflows",
+      "disposition": "REFUSE",
+      "reason": "output_underflow"
+    },
+    {
+      "id": "singular",
+      "disposition": "REFUSE",
+      "reason": "parent_not_pd"
+    },
+    {
+      "id": "indefinite",
+      "disposition": "REFUSE",
+      "reason": "parent_not_pd"
+    },
+    {
+      "id": "asymmetric",
+      "disposition": "REFUSE",
+      "reason": "asymmetric"
+    },
+    {
+      "id": "nonfinite_scatter",
+      "disposition": "REFUSE",
+      "reason": "input_range"
+    },
+    {
+      "id": "nonfinite_location",
+      "disposition": "REFUSE",
+      "reason": "input_range"
+    },
+    {
+      "id": "nonfinite_observation",
+      "disposition": "REFUSE",
+      "reason": "input_range"
+    },
+    {
+      "id": "observed_block_unsupported",
+      "disposition": "REFUSE",
+      "reason": "single_observed_coordinate"
+    },
+    {
+      "id": "observed_boolean",
+      "disposition": "REFUSE",
+      "reason": "single_observed_coordinate"
+    },
+    {
+      "id": "df_above_conditioning_domain",
+      "disposition": "REFUSE",
+      "reason": "df"
+    },
+    {
+      "id": "integer_outside_exact_binary64",
+      "disposition": "REFUSE",
+      "reason": "input_range"
+    }
+  ],
+  "active_holds": "All R40 standing holds preserved",
+  "open_findings": [
+    "REV-R40-001",
+    "REV-R40-002",
+    "REV-R40-003"
+  ]
+}
