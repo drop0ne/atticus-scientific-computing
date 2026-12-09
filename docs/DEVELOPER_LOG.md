@@ -1,5 +1,13 @@
 # Developer log
 
+## December 9, 2026 — R40 reusable scientific components
+
+The operator authorized a bounded successor to R39. A separate immutable registration preceded candidate draws and steady thermal execution. The transient registration followed independent verification of the steady slice. [Initial registration](../state/component_registration_r40.json) · [Transient registration](../state/layered_transient_registration.json)
+
+The steady three-layer reference began with a nonuniform six-cell rod and two material interfaces. Eight transient histories covered spatial and temporal refinement, a homogeneous control and an equal-diffusivity control. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Layered heat verification](../docs/LAYERED_TRANSIENT_VERIFICATION.md) · [Elliptical trial](../docs/ELLIPTICAL_CONDITIONING_CONTRACT.md) · [Local evidence](../evidence/r40_verification/local.json)
+
+Two exact Linux developer-wheel builds produced identical bytes. Offline qualification exercised 21 installed contract revisions, five CLI cases and removal on Debian GNU/Linux 13 (trixie) with a shared kernel. The wheel SHA-256 is `0b9b16871302e3103118820d47c86ac57d23b0cad9e9126aff986712038540bc`. The observer records the original launch, acknowledgement, cancellation request, cleanup confirmation and available procfs fault/scheduler counters. [Offline installation](../evidence/r40_linux_devkit_001/qualification.json) · [Readiness and release boundary](../docs/RELEASE_ACCEPTANCE.md)
+
 ## December 8, 2026 — R39 local scientific qualification
 
 The immutable registration `6ce8d915147114e2ae5ccf16cea72f370aa80932` fixed two fixtures and five verifier inputs. The local cycle archived 62 original captures and their manifest at producer `05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3`. The separate SDK verifier checked all 21 installed revision contracts. Hosted events and publication readback each require their own revision-bound receipt. [Thermal benchmark](../docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](../docs/STUDENT_T_COPULA.md) · [Local verification](../evidence/r39_verification/local.json) · [Original captures](../evidence/unequal_diffusivity_student_t_001/manifest.json)

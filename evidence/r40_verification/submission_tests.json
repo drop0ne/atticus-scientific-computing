@@ -1,0 +1,30 @@
+{
+  "schema": "ASC-R40-LOCAL-SUBMISSION-GATES-1",
+  "source_producer": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "observations": {
+    "mutation_test_helper_first": {
+      "bytes": 133395,
+      "original_log_sha256": "e4eccbce7a8b78a1f541bdc02f4bf94eea657a5014b61ddf5b2bbf82decc9723",
+      "tests": 73,
+      "elapsed_s": 2.864,
+      "result": "FAILED (errors=84)"
+    },
+    "mutation_test_helper_corrected": {
+      "bytes": 173,
+      "original_log_sha256": "68113816c6659288a8d9367ce6a70d56bd6c650f9f21151872d73e7f61b368e9",
+      "tests": 73,
+      "elapsed_s": 23.827,
+      "result": "OK"
+    },
+    "submitted_tree_local_full": {
+      "bytes": 103678,
+      "original_log_sha256": "6394982f00b7d695b590ce1a90944064e72d60c1a8b74fd453a926a35b19f112",
+      "tests": 698,
+      "elapsed_s": 30.615,
+      "result": "OK (skipped=26)"
+    }
+  },
+  "cause": "The temporary-repository fixture-copy helper shadowed its filename argument and misdirected state mutations. Correcting the test helper preserved all acceptance criteria.",
+  "candidate_samples_affected": 0,
+  "seed_changes": 0
+}

@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261208-R39",
-  "next_action": "Return control to the operator after exact-revision hosted verification and published archive readback.",
+  "checkpoint": "ASC-CP-20261209-R40",
+  "next_action": "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -1148,5 +1148,132 @@
     "fem_execution": "NOT_RUN",
     "offline_windows_peer": "NOT_RUN",
     "scope_of_verification": "ORIGINAL_LOCAL_PRODUCER"
+  },
+  "reusable_components": {
+    "checkpoint": "ASC-CP-20261209-R40",
+    "scientific_packet": "ASC-WP-005A",
+    "statistics_packet": "ASC-WP-011A",
+    "scope": "FIXED_TRUSTED_SYNTHETIC_FIXTURES",
+    "scope_of_verification": "ORIGINAL_LOCAL_PRODUCER",
+    "registration": {
+      "path": "state/component_registration_r40.json",
+      "bytes": 2740,
+      "sha256": "585c50e7686509ad5d6c525d203a79478b4bfc2a1eff66976082718a67b9f1b2",
+      "revision": "bf62c22d21fdd36148cea88b2dc63bbafb5ddf6b"
+    },
+    "transient_registration": {
+      "path": "state/layered_transient_registration.json",
+      "bytes": 2895,
+      "sha256": "892a641aa940b0e59c82c54b0c268a16f345432e7a008317c25b360299927cf3",
+      "revision": "f1f1b8c87b9c220bf1b857e17f644946c4c8a1e8"
+    },
+    "steady_gate": {
+      "path": "evidence/r40_steady_gate/layered_steady.json",
+      "bytes": 9218,
+      "sha256": "bd8b6d58b5a30bb6b7965bdcee5ea1166dfd09cce90eefd67c919dfb2827031a",
+      "producer_revision": "b2546b6f7d6c4040391f3d700d2bc8ee93217c3b"
+    },
+    "evidence": {
+      "path": "evidence/reusable_components_001/manifest.json",
+      "bytes": 15035,
+      "sha256": "81395a5f1ec7c8d2eef38e1e7f0d4591d355c324635a1521db6fb271870eb1a9",
+      "producer_revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+      "tree": "10b380be8f2662e215b40ee43b2af61ed0c002dd"
+    },
+    "source_binding": {
+      "path": "evidence/r40_verification/producer_sources.json",
+      "bytes": 192841,
+      "sha256": "807d65a67fb8c82f3270bf02a1831028cd73b7914f987d29319d78dc3319adb6"
+    },
+    "verification": {
+      "path": "evidence/r40_verification/local.json",
+      "bytes": 26893,
+      "sha256": "2fc698d3341ede55e79c0d04e1d20bac73fa05a2d8b6a29d9731eb49a2873a95"
+    },
+    "development_measurements": {
+      "path": "evidence/r40_verification/development_measurements.json",
+      "bytes": 5646,
+      "sha256": "0e13ff8cdd73f7000ccb1726793be387686eab7e435f2d1f501ed508390d3430"
+    },
+    "linux_installation": {
+      "path": "evidence/r40_linux_devkit_001/qualification.json",
+      "bytes": 127457,
+      "sha256": "73a3ef62601d57d2584bd72416cb16fab785c4a341f7c442a668e853b824b4a5",
+      "revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+      "wheel_sha256": "0b9b16871302e3103118820d47c86ac57d23b0cad9e9126aff986712038540bc"
+    },
+    "receipt_count_including_manifest": 105,
+    "new_operations": [
+      "layered_steady",
+      "layered_space_1",
+      "layered_space_2",
+      "layered_space_3",
+      "layered_time_1",
+      "layered_time_2",
+      "layered_time_3",
+      "layered_homogeneous",
+      "layered_equal_alpha",
+      "layered_controls",
+      "elliptic_g3_0",
+      "elliptic_g3_1",
+      "elliptic_g3_2",
+      "elliptic_g3_3",
+      "elliptic_g3_4",
+      "elliptic_g3_5",
+      "elliptic_g3_6",
+      "elliptic_g3_7",
+      "elliptic_t6_0",
+      "elliptic_t6_1",
+      "elliptic_t6_2",
+      "elliptic_t6_3",
+      "elliptic_t6_4",
+      "elliptic_t6_5",
+      "elliptic_t6_6",
+      "elliptic_t6_7",
+      "elliptic_g_cond_0",
+      "elliptic_g_cond_1",
+      "elliptic_g_cond_2",
+      "elliptic_g_cond_3",
+      "elliptic_g_cond_4",
+      "elliptic_g_cond_5",
+      "elliptic_g_cond_6",
+      "elliptic_g_cond_7",
+      "elliptic_t_cond_0",
+      "elliptic_t_cond_1",
+      "elliptic_t_cond_2",
+      "elliptic_t_cond_3",
+      "elliptic_t_cond_4",
+      "elliptic_t_cond_5",
+      "elliptic_t_cond_6",
+      "elliptic_t_cond_7"
+    ],
+    "original_downstream_transitions": "evidence/interface_statistics_001/manifest.json",
+    "readiness_deadline_ms": 3000,
+    "readiness_root_cause": "UNKNOWN",
+    "execution_authenticity_on_replay": "UNKNOWN",
+    "formal_alpha_release": false,
+    "production_enabled": false,
+    "dependency_admission": false,
+    "ordinary_native_dispatch": false,
+    "untrusted_execution": false,
+    "empirical_validation": "NOT_RUN",
+    "separately_booted_debian": "NOT_RUN",
+    "fem_execution": "NOT_RUN",
+    "offline_windows_peer": "NOT_RUN",
+    "predecessor_comparison": {
+      "path": "evidence/r40_verification/prior_native_regression.json",
+      "bytes": 25717,
+      "sha256": "a2c5345accc372b007d99425739a2d3f15c5befedb95fa32c2b4a918f73c211f"
+    },
+    "predecessor_indexed_recovery": {
+      "path": "evidence/r40_verification/r39_indexed_recovery.json",
+      "bytes": 1113,
+      "sha256": "c7dca5d288c5ce6a01313839c1e9f76080d3f89afa69554bc12e5b927fab39f2"
+    },
+    "lifecycle": {
+      "path": "evidence/r40_verification/lifecycle_summary.json",
+      "bytes": 1704,
+      "sha256": "415aa576fbbd7d4761961983b7c7f57af01bbd310668874ee3328958ca1165cf"
+    }
   }
 }

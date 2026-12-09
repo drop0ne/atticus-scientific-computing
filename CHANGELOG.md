@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- R40 adds finite-volume assembly shared by rods and plates, Gaussian and Student-t conditioning with named axes, bounded resource and readiness observations, and a versioned internal scientific catalogue. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Component examples](docs/INTERNAL_SCIENTIFIC_COMPONENTS.md) · [Evidence and scope](evidence/r40_verification/local.json)
+
 - R39 adds the unequal-diffusivity conduction benchmark, first-step cancellation and the finite Student-t statistical family. Historical R35–R38 captures replayed at eight original producers. [Thermal benchmark](docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](docs/STUDENT_T_COPULA.md) · [Local verification](evidence/r39_verification/local.json) · [Original captures](evidence/unequal_diffusivity_student_t_001/manifest.json)
 
 - Registered seven fixed P05 input, reference and structural files before scientific execution. Added the unequal-diffusivity, first-step cancellation and Student-t verification paths. The registration preserves the original thresholds, stream keys and R38 acceptance boundary. [Preregistration](docs/UNEQUAL_STUDENT_PREREGISTRATION.md)

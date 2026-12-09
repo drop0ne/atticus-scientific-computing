@@ -20,6 +20,10 @@ ASC-WP-011A completed three synthetic Gaussian copula cases with latent correlat
 
 The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed. The zero-scatter same-tail count was 92. Its preregistered counterfactual threshold was 71. Degrees of freedom were fixed at two, where latent variance is infinite. Return control to the operator after exact-revision hosted verification and published archive readback. [Methods](STUDENT_T_COPULA.md) · [Independent family replay](../evidence/r39_verification/student_family.json)
 
+## R40 multivariate distributions and conditioning
+
+Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. Each conditional case retains the original coordinate order, checked scatter, degrees of freedom and covariance definition. The bounded synthetic downstream example uses independently verified rows for ordinal scoring and replay of a directed simulation. Its evidence applies to the registered toy cases. [Preregistration and methods](../docs/ELLIPTICAL_CONDITIONING_CONTRACT.md) · [Observed family and downstream checks](../evidence/r40_verification/local.json)
+
 ## R36 overlap and gaps
 
 | ID | Existing state and domain | Required work |

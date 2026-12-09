@@ -1,14 +1,10 @@
-# ASC operator handoff after the R39 local scientific milestone
+# ASC operator handoff after R40
 
-The local cycle archived 62 original captures and their manifest at producer `05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3`. The separate SDK verifier checked all 21 installed revision contracts. Hosted events and publication readback each require their own revision-bound receipt. [Thermal benchmark](../docs/UNEQUAL_DIFFUSIVITY.md) · [Student-t trial](../docs/STUDENT_T_COPULA.md) · [Local verification](../evidence/r39_verification/local.json) · [Original captures](../evidence/unequal_diffusivity_student_t_001/manifest.json)
+Checkpoint `ASC-CP-20261209-R40` records the scientific work at producer `19aee8d3bac46e9794591beb63f9e2b8880243f3`. The steady three-layer reference began with a nonuniform six-cell rod and two material interfaces. Eight transient histories covered spatial and temporal refinement, a homogeneous control and an equal-diffusivity control. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Verification summary](../evidence/r40_verification/local.json) · [Capture manifest](../evidence/reusable_components_001/manifest.json) · [Installed SDK receipt](../evidence/r40_linux_devkit_001/qualification.json)
 
-## Primary physical and parallel statistical packets
+## Continuation boundary
 
-Seven fixed thermal histories verified unequal material diffusivities, convergence and the equal-diffusivity control. A separate worker completed its first step before cancellation. On the finest spatial mesh the continuum temperature error was 0.0391823 K. The spatial and temporal refinement orders were 1.7005, 1.9318 and 2.0010, 2.0002, respectively. At zero latent scatter, the registered same-tail count was 92 against a minimum of 71. The Student-t trial retained 6,912 pairs across 18 restored Philox shards. All 25 registered family comparisons passed. [Registration](../state/unequal_student_preregistration.json)
-
-The handoff sequence is exact submitted-head CI, authorized merge, exact merged-head CI, original receipt recovery, and public documentation readback. Return control to the operator after exact-revision hosted verification and published archive readback. A new construction cycle requires further operator direction.
-
-Independent Debian boot, the Windows routed-peer lab, FEM, empirical validation, dependency admission, general native dispatch, untrusted execution, production and formal release retain their existing holds.
+The internal catalogue exposes validated components for trusted checkout use. The installed exact SDK retains its 20 operations and 21 revision contracts. Verify both hosted events and their independent publication digests when recovering a distributed checkpoint. Return to the operator after this milestone. Independently booted Debian, the Windows routed-peer cells and external repeat, FEM, empirical validation, dependency admission, general or untrusted execution, production and a formal alpha designation retain their separate gates. [Internal catalogue](../state/internal_scientific_components.json) · [Scoped alpha proposal](../docs/RELEASE_ACCEPTANCE.md)
 
 ## Release and platform work
 

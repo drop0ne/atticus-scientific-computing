@@ -11,6 +11,7 @@ python thermal_reuse_crosscheck.py "$SCIENCE" "$R39" > "$OUT/reuse.json"
 python elliptical_crosscheck.py "$SOURCE" "$SCIENCE" "$OUT/elliptical.json"
 python elliptical_actual_mutations.py "$SOURCE" "$SCIENCE" "$OUT/statistical-mutations.json"
 python elliptical_bridge_crosscheck.py "$SOURCE" "$SCIENCE" "$OUT/bridge.json"
+python compare_prior_results.py "$R39" "$SCIENCE" "$OUT/prior-regressions.json"
 python density_crosscheck.py "$SCIENCE" "$OUT/densities.json"
 ```
 

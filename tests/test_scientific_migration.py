@@ -66,7 +66,17 @@ class ScientificMigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "asc/spatial_mesh.py"):
             check_imports({role: set(paths) - {"asc/spatial_mesh.py"}})
 
-    def test_latest_checkpoint_rejects_changed_runtime_or_scientific_provenance(self):
+    def test_r40_retains_distinct_stage_anchors(self):
+        construction = state.load("workspace_construction.json")
+        development = state.load("development.json")
+        stage = state.load("scientific_roadmap.json")["stages"][4]
+        for field in ("registration", "transient_registration", "steady_gate", "source_binding", "verification"):
+            changed = copy.deepcopy(construction)
+            changed["reusable_components"][field]["sha256"] = "0" * 64
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "immutable evidence"):
+                state.validate_component_checkpoint(ROOT, development, changed, stage)
+
+    def test_r39_rejects_changed_runtime_or_scientific_provenance(self):
         construction = state.load("workspace_construction.json")
         development = state.load("development.json")
         stage = state.load("scientific_roadmap.json")["stages"][4]
@@ -82,7 +92,8 @@ class ScientificMigrationTests(unittest.TestCase):
         stage = state.load("scientific_roadmap.json")["stages"][4]
         changed = copy.deepcopy(stage)
         changed["latest_evidence"] = "unmeasured"
-        for validate in (state.validate_interface_checkpoint, state.validate_nonseparable_checkpoint):
+        for validate in (state.validate_interface_checkpoint, state.validate_nonseparable_checkpoint,
+                         state.validate_unequal_checkpoint):
             validate(ROOT, development, construction, changed)
         with self.assertRaisesRegex(ValueError, "current checkpoint"):
             state.validate_s2_route(construction, changed)

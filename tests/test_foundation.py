@@ -34,7 +34,8 @@ class FoundationTests(unittest.TestCase):
             # Keep the normal validator's scientific inputs available so a mutation
             # cannot pass a rejection test through an unrelated missing file.
             for archive in ("interface_statistics_001", "nonseparable_copula_001", "unequal_diffusivity_student_t_001",
-                            "r39_verification", "r39_linux_devkit_001"):
+                            "r39_verification", "r39_linux_devkit_001", "r40_linux_devkit_001",
+                            "r40_verification", "reusable_components_001", "r40_steady_gate"):
                 evidence = Path("evidence") / archive
                 shutil.copytree(ROOT / evidence, root / evidence)
             (root/"trials").mkdir()
@@ -46,6 +47,13 @@ class FoundationTests(unittest.TestCase):
             for item in registration["files"]:
                 fixture = item["destination"]
                 shutil.copyfile(ROOT / fixture, root / fixture)
+            for registry_name in ("component_registration_r40", "layered_transient_registration"):
+                contract = json.loads((ROOT / "state" / (registry_name + ".json")).read_bytes())
+                for entry in contract["files"]:
+                    path = Path(entry["path"])
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    if not (root / path).exists():
+                        shutil.copyfile(ROOT / path, root / path)
             for original in ("interface_gate_001/manifest.json", "statistics_gate_001/manifest.json",
                              "thermal_poisson_001_gate/manifest.json", "exact_readiness_001_attempts/manifest.json",
                              "linux_exact_devkit_001/published_debian_userland.json",

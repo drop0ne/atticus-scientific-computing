@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "id": "ASC-DOC-20261208-005",
+  "id": "ASC-DOC-20261209-006",
   "status": "CURRENT_SOURCE_MAP",
   "authority": "NOT_INFERRED_FROM_RECORD",
-  "last_scientific_checkpoint": "ASC-CP-20261208-R39",
+  "last_scientific_checkpoint": "ASC-CP-20261209-R40",
   "reviewed_registration": {
     "pr": 39,
     "revision": "45809cc1dd17610186e671f4713f4b00e985b81e",
@@ -41,7 +41,10 @@
         "docs/NONSEPARABLE_HEAT.md",
         "docs/GAUSSIAN_COPULA.md",
         "docs/UNEQUAL_DIFFUSIVITY.md",
-        "docs/STUDENT_T_COPULA.md"
+        "docs/STUDENT_T_COPULA.md",
+        "docs/LAYERED_THERMAL_CONTRACT.md",
+        "docs/LAYERED_TRANSIENT_VERIFICATION.md",
+        "docs/ELLIPTICAL_CONDITIONING_CONTRACT.md"
       ]
     },
     {
@@ -53,7 +56,8 @@
         "docs/REQUEST_CONTRACT.md",
         "docs/RESULT_RESOURCE_CONTRACT.md",
         "docs/NATIVE_NUMERICAL_PROFILE.md",
-        "docs/THERMAL_POISSON.md"
+        "docs/THERMAL_POISSON.md",
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
       ]
     },
     {
@@ -73,7 +77,8 @@
         "docs/STATISTICAL_FOUNDATIONS.md",
         "docs/SYNTHETIC_MEASUREMENT_TRIAL.md",
         "docs/GAUSSIAN_COPULA.md",
-        "docs/STUDENT_T_COPULA.md"
+        "docs/STUDENT_T_COPULA.md",
+        "docs/ELLIPTICAL_CONDITIONING_CONTRACT.md"
       ]
     },
     {
@@ -89,7 +94,9 @@
         "docs/THERMAL_INTERFACE_BENCHMARK.md",
         "docs/THERMAL_POISSON.md",
         "docs/NONSEPARABLE_HEAT.md",
-        "docs/UNEQUAL_DIFFUSIVITY.md"
+        "docs/UNEQUAL_DIFFUSIVITY.md",
+        "docs/LAYERED_THERMAL_CONTRACT.md",
+        "docs/LAYERED_TRANSIENT_VERIFICATION.md"
       ]
     },
     {
@@ -107,7 +114,9 @@
         "docs/NONSEPARABLE_HEAT.md",
         "docs/GAUSSIAN_COPULA.md",
         "docs/UNEQUAL_DIFFUSIVITY.md",
-        "docs/STUDENT_T_COPULA.md"
+        "docs/STUDENT_T_COPULA.md",
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md",
+        "state/internal_scientific_components.json"
       ]
     },
     {
@@ -118,7 +127,8 @@
         "docs/LOCAL_INTERFACE.md",
         "docs/NUMERICAL_CYCLE.md",
         "docs/DEBIAN_FOUNDATION.md",
-        "docs/LINUX_DEVELOPER_PACKAGE.md"
+        "docs/LINUX_DEVELOPER_PACKAGE.md",
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
       ]
     },
     {
@@ -140,7 +150,8 @@
         "docs/DEVELOPER_WORKER.md",
         "docs/REPRODUCIBILITY.md",
         "docs/RUNTIME_COMPATIBILITY.md",
-        "docs/LINUX_DEVELOPER_PACKAGE.md"
+        "docs/LINUX_DEVELOPER_PACKAGE.md",
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
       ]
     },
     {
@@ -185,7 +196,13 @@
         "docs/GAUSSIAN_COPULA.md",
         "docs/UNEQUAL_STUDENT_PREREGISTRATION.md",
         "docs/UNEQUAL_DIFFUSIVITY.md",
-        "docs/STUDENT_T_COPULA.md"
+        "docs/STUDENT_T_COPULA.md",
+        "state/component_registration_r40.json",
+        "state/layered_transient_registration.json",
+        "evidence/r40_verification/local.json",
+        "evidence/reusable_components_001/manifest.json",
+        "evidence/r40_linux_devkit_001/qualification.json",
+        "evidence/r40_verification/development_measurements.json"
       ]
     },
     {
@@ -252,5 +269,5 @@
   ],
   "archive_policy": "PRESERVE_HISTORICAL_SNAPSHOTS; REVISION_BOUND_CURRENT_COMPANION_AND_SOURCE_INDEX; NO_UNSUPPORTED_MIRROR_OR_SYNC_CLAIM",
   "production_enabled": false,
-  "previous_index_revision": "1997d33963bc43ae645d4baa6b59478bb09f51d2"
+  "previous_index_revision": "eca689a76a57e138944b3f0ce896893015b6ba9f"
 }

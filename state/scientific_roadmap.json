@@ -144,7 +144,7 @@
     {
       "id": "ASC-SCI-S2",
       "title": "Spatial PDE and finite element modeling",
-      "status": "VERIFIED_FIXED_UNEQUAL_DIFFUSIVITY_TRANSIENT",
+      "status": "VERIFIED_FIXED_REUSABLE_LAYERED_THERMAL",
       "depends_on": [
         "ASC-SCI-S1"
       ],
@@ -184,11 +184,15 @@
         {
           "checkpoint": "ASC-CP-20261208-R39",
           "link": "state/workspace_construction.json#unequal_diffusivity_student_t"
+        },
+        {
+          "checkpoint": "ASC-CP-20261209-R40",
+          "link": "state/workspace_construction.json#reusable_components"
         }
       ],
-      "latest_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
-      "next_work": "Return control to the operator after exact-revision hosted verification and published archive readback.",
-      "previous_evidence": "state/workspace_construction.json#nonseparable_copula",
+      "latest_evidence": "state/workspace_construction.json#reusable_components",
+      "next_work": "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment.",
+      "previous_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
       "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1",
       "unequal_diffusivity_fixture": "ASC-S2-UNEQUAL-DIFFUSIVITY-1"
     },

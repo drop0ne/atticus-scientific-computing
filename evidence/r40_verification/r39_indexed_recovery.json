@@ -1,0 +1,38 @@
+{
+  "revision": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "reader_sha256": "e6f759ae0df3fc884247cf53f1bc1966d610acf121c687d5de2c5a5c50066704",
+  "started_utc": "2026-12-09T20:48:43.352345+00:00",
+  "groups": [
+    {
+      "event": "pull_request",
+      "component": "devkit",
+      "count": 1,
+      "producer_revision": "3acb579a0d03d9994ed19d998184faf3ff12ec8e",
+      "sha256s_match_original_inventory": true
+    },
+    {
+      "event": "pull_request",
+      "component": "science",
+      "count": 63,
+      "producer_revision": "3acb579a0d03d9994ed19d998184faf3ff12ec8e",
+      "sha256s_match_original_inventory": true
+    },
+    {
+      "event": "push",
+      "component": "devkit",
+      "count": 1,
+      "producer_revision": "eca689a76a57e138944b3f0ce896893015b6ba9f",
+      "sha256s_match_original_inventory": true
+    },
+    {
+      "event": "push",
+      "component": "science",
+      "count": 63,
+      "producer_revision": "eca689a76a57e138944b3f0ce896893015b6ba9f",
+      "sha256s_match_original_inventory": true
+    }
+  ],
+  "status": "PASS",
+  "elapsed_seconds": 0.39359,
+  "recovered": 128
+}
