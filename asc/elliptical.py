@@ -60,6 +60,15 @@ def covariance(scatter, df):
     return [[_number(scale*_number(x)) for x in row] for row in scatter]
 
 
+def _law_covariance(scatter, df):
+    """Check the v1 rounded covariance for a law already classified as strictly PD."""
+    result = covariance(scatter, df)
+    if df is not None and result is not None:
+        require(classify_scatter(result) == "POSITIVE_DEFINITE",
+                "Law covariance loses positive definiteness in binary64")
+    return result
+
+
 def _round_conditional(value):
     """Round an exact result to binary64, refusing overflow or loss of a nonzero value."""
     try:
@@ -84,7 +93,7 @@ def condition(location, scatter, df, observed_index, observed_value):
     require(type(location) is list and len(location) == len(scatter) >= 2, "Location shape")
     require(type(observed_index) is int and 0 <= observed_index < len(location), "Observed coordinate")
     require(df is None or type(df) is int and 1 <= df < 1000, "Conditional degrees of freedom")
-    covariance(scatter, df)
+    _law_covariance(scatter, df)
     # A one-coordinate conditioning block requires one scalar pivot solve. With
     # at most three coordinates, exact arithmetic on the supplied binary64 values
     # keeps the solve, Schur update and Student innovation in range at every scale.
@@ -103,7 +112,7 @@ def condition(location, scatter, df, observed_index, observed_value):
     scale = 1 if df is None else (df + innovation**2 / variance) / new_df
     conditional = _rounded_pd(schur, scale)
     return {"remaining": keep, "location": mu, "schur": _rounded_pd(schur, 1),
-            "scatter": conditional, "df": new_df, "covariance": covariance(conditional, new_df)}
+            "scatter": conditional, "df": new_df, "covariance": _law_covariance(conditional, new_df)}
 
 
 def make_law(coordinates, location, scatter, df=None):
@@ -118,7 +127,7 @@ def make_law(coordinates, location, scatter, df=None):
     return {"schema":"ASC-ELLIPTICAL-LAW-1","coordinates":coordinates.copy(),"units":"1",
             "location":[_number(x) for x in location],"scatter":normalized,"df":df,
             "family":"GAUSSIAN" if df is None else "STUDENT_T",
-            "marginals":["IDENTITY"]*len(location),"covariance":covariance(normalized,df),
+            "marginals":["IDENTITY"]*len(location),"covariance":_law_covariance(normalized,df),
             "scatter_convention":"ELLIPTICAL_SCALE_MATRIX",
             "covariance_convention":"GAUSSIAN_EQUALS_SCATTER_OR_STUDENT_DF_OVER_DF_MINUS_TWO",
             "conditioning":None}
