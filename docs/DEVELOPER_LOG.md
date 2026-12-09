@@ -1,5 +1,9 @@
 # Developer log
 
+## R41-A02 local conditioning candidate
+
+The worker registered 45 fixed cases on R40 before implementing a scalar rational pivot solve for both conditioning entry points. Only the returned fields round to binary64. The named descriptor and sampling domains retain separate admissibility checks. R40 remains the accepted scientific checkpoint. The local worker receipt records resulting observations, test attempts and code revision. [Reference registration](CONDITIONING_R41A_REGISTRATION.md)
+
 ## December 9, 2026 — R40 reusable scientific components
 
 The operator authorized a bounded successor to R39. A separate immutable registration preceded candidate draws and steady thermal execution. The transient registration followed independent verification of the steady slice. [Initial registration](../state/component_registration_r40.json) · [Transient registration](../state/layered_transient_registration.json)
