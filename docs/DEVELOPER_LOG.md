@@ -1,5 +1,9 @@
 # Developer log
 
+## R41-A03 independent elliptical replay
+
+The operator authorized local verifier reconstruction and adversarial qualification on the R41-A02 candidate. Fixed controls, coordinate identities and operand-growth criteria were committed before execution. Original R40 sampling evidence is replayed under source-bound historical and current verifier identities. [Preregistered gates](R41A03_REGISTRATION.md) · [Replay and handoff](R41A03_VERIFICATION.md)
+
 ## R41-A02 local conditioning candidate
 
 The worker registered 45 fixed cases on R40 before implementing a scalar rational pivot solve for both conditioning entry points. Only the returned fields round to binary64. The named descriptor and sampling domains retain separate admissibility checks. R40 remains the accepted scientific checkpoint. The local worker receipt records resulting observations, test attempts and code revision. [Reference registration](CONDITIONING_R41A_REGISTRATION.md)

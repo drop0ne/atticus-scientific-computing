@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The local R41-A03 candidate derives the four registered sampling laws and their lower factors independently of the production conditioning module. [Verifier contract](docs/R41A03_VERIFICATION.md)
+
 - Local R41-A02 candidate corrects conditional Gaussian and Student scatter at extreme coordinate scales. [Numerical contract](docs/CONDITIONING_R41A02.md)
 
 - R40 adds finite-volume assembly shared by rods and plates, Gaussian and Student-t conditioning with named axes, bounded resource and readiness observations, and a versioned internal scientific catalogue. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Component examples](docs/INTERNAL_SCIENTIFIC_COMPONENTS.md) · [Evidence and scope](evidence/r40_verification/local.json)
