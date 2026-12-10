@@ -1,0 +1,158 @@
+{
+  "architecture": "x86_64",
+  "debian_signed_package_index": {
+    "bytes": 9679304,
+    "path": "dists/trixie/main/binary-amd64/Packages.xz",
+    "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412"
+  },
+  "debian_signed_release": {
+    "gpgv_status": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8 0\n[GNUPG:] SIG_ID 9CenRjLpqUopruWHFm0J0pjUxV0 2026-11-21 1795252580\n[GNUPG:] GOODSIG 6ED0E7B82643E131 Debian Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\n[GNUPG:] VALIDSIG 4CB50190207B4758A3F73A796ED0E7B82643E131 2026-11-21 1795252580 0 4 0 1 8 01 B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8\n[GNUPG:] KEY_CONSIDERED B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8 0\n[GNUPG:] TRUST_UNDEFINED 0 pgp\n[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 04B54C3CDCA79751B16BC6B5225629DF75B188BD 0\n[GNUPG:] SIG_ID vuA7cWahdenvvyWUVFBpPY5TBrU 2026-11-21 1795252581\n[GNUPG:] GOODSIG 78DBA3BC47EF2265 Debian Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\n[GNUPG:] VALIDSIG B8E5F13176D2A7A75220028078DBA3BC47EF2265 2026-11-21 1795252581 0 4 0 1 8 01 04B54C3CDCA79751B16BC6B5225629DF75B188BD\n[GNUPG:] KEY_CONSIDERED 04B54C3CDCA79751B16BC6B5225629DF75B188BD 0\n[GNUPG:] TRUST_UNDEFINED 0 pgp\n[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 41587F7DB8C774BCCF131416762F67A0B2C39DE4 0\n[GNUPG:] SIG_ID 6hvW50N/bLVl4Cee5P2w/slHb4A 2026-11-21 1795252690\n[GNUPG:] GOODSIG 762F67A0B2C39DE4 Debian Stable Release Key (13/trixie) <debian-release@lists.debian.org>\n[GNUPG:] VALIDSIG 41587F7DB8C774BCCF131416762F67A0B2C39DE4 2026-11-21 1795252690 0 4 0 22 8 01 41587F7DB8C774BCCF131416762F67A0B2C39DE4\n[GNUPG:] TRUST_UNDEFINED 0 pgp\n",
+    "path": "dists/trixie/InRelease",
+    "sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870"
+  },
+  "debian_snapshot_source": "https://snapshot.debian.org/archive/debian/20261209T000000Z/",
+  "debian_suite": "trixie",
+  "dpkg_architecture": "amd64",
+  "layout": "Unmodified CPython release binary, shared library and isolated standard library; Debian SONAME files extracted from hash-pinned packages",
+  "packages": {
+    "libbz2-1.0": {
+      "bytes": 37912,
+      "filename": "libbz2-1.0_1.0.8-6_amd64.deb",
+      "members": {
+        "libbz2.so.1.0.4": "libbz2.so.1.0"
+      },
+      "sha256": "cba4cda04244b5e481bb15524bc3c983a7d1b6f330013b9b381706a2fcb65310",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/b/bzip2/libbz2-1.0_1.0.8-6_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/b/bzip2/libbz2-1.0_1.0.8-6_amd64.deb"
+      ],
+      "version": "1.0.8-6"
+    },
+    "libc6": {
+      "bytes": 2850108,
+      "filename": "libc6_2.41-12+deb13u5_amd64.deb",
+      "members": {
+        "ld-linux-x86-64.so.2": "ld-linux-x86-64.so.2",
+        "libc.so.6": "libc.so.6",
+        "libdl.so.2": "libdl.so.2",
+        "libm.so.6": "libm.so.6",
+        "libpthread.so.0": "libpthread.so.0",
+        "librt.so.1": "librt.so.1"
+      },
+      "sha256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb"
+      ],
+      "version": "2.41-12+deb13u5"
+    },
+    "libexpat1": {
+      "bytes": 125744,
+      "filename": "libexpat1_2.9.0-1~deb13u1_amd64.deb",
+      "members": {
+        "libexpat.so.1.13.0": "libexpat.so.1"
+      },
+      "sha256": "feff874772cae904ae4d24e917b35664952bec4b4ae9100a4edda5a7fa746832",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/e/expat/libexpat1_2.9.0-1~deb13u1_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/e/expat/libexpat1_2.9.0-1~deb13u1_amd64.deb"
+      ],
+      "version": "2.9.0-1~deb13u1"
+    },
+    "libffi8": {
+      "bytes": 24144,
+      "filename": "libffi8_3.4.8-2_amd64.deb",
+      "members": {
+        "libffi.so.8.1.4": "libffi.so.8"
+      },
+      "sha256": "0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/libf/libffi/libffi8_3.4.8-2_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/libf/libffi/libffi8_3.4.8-2_amd64.deb"
+      ],
+      "version": "3.4.8-2"
+    },
+    "libgcc-s1": {
+      "bytes": 72772,
+      "filename": "libgcc-s1_14.2.0-19_amd64.deb",
+      "members": {
+        "libgcc_s.so.1": "libgcc_s.so.1"
+      },
+      "sha256": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb"
+      ],
+      "version": "14.2.0-19"
+    },
+    "liblzma5": {
+      "bytes": 309696,
+      "filename": "liblzma5_5.8.1-1+deb13u2_amd64.deb",
+      "members": {
+        "liblzma.so.5.8.1": "liblzma.so.5"
+      },
+      "sha256": "b38acab30f295bf1066a6632e31cbd0a1980f2924b38040cda131d5dea5384ec",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/x/xz-utils/liblzma5_5.8.1-1+deb13u2_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/x/xz-utils/liblzma5_5.8.1-1+deb13u2_amd64.deb"
+      ],
+      "version": "5.8.1-1+deb13u2"
+    },
+    "libssl3t64": {
+      "bytes": 2464736,
+      "filename": "libssl3t64_3.5.9-1~deb13u1_amd64.deb",
+      "members": {
+        "libcrypto.so.3": "libcrypto.so.3",
+        "libssl.so.3": "libssl.so.3"
+      },
+      "sha256": "ffefb9af363e0e4592251b2533eb06453c8e470f7772e40263c4b2129251a6d5",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/o/openssl/libssl3t64_3.5.9-1~deb13u1_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/o/openssl/libssl3t64_3.5.9-1~deb13u1_amd64.deb"
+      ],
+      "version": "3.5.9-1~deb13u1"
+    },
+    "libzstd1": {
+      "bytes": 303836,
+      "filename": "libzstd1_1.5.7+dfsg-1_amd64.deb",
+      "members": {
+        "libzstd.so.1.5.7": "libzstd.so.1"
+      },
+      "sha256": "2f6a2aeacfc925eba8b00ac9139bc4bfccf8cacb09eb93de067074b26948eef9",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-1_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-1_amd64.deb"
+      ],
+      "version": "1.5.7+dfsg-1"
+    },
+    "zlib1g": {
+      "bytes": 88720,
+      "filename": "zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+      "members": {
+        "libz.so.1.3.1": "libz.so.1"
+      },
+      "sha256": "8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb",
+      "urls": [
+        "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+        "https://snapshot.debian.org/archive/debian/20261209T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb"
+      ],
+      "version": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+    }
+  },
+  "python": {
+    "bytes": 110959482,
+    "filename": "python-3.14.10-linux-24.04-x64.tar.gz",
+    "sha256": "d67d217db8480fd474bac19db80f6b956362432cca30ed6ac6fbe5a2bba6b4cd",
+    "urls": [
+      "https://github.com/actions/python-versions/releases/download/3.14.10-40336797752/python-3.14.10-linux-24.04-x64.tar.gz",
+      "https://api.github.com/repos/actions/python-versions/releases/assets/678419357"
+    ]
+  },
+  "runtime_tree": {
+    "files": 874,
+    "sha256": "bd1e5f77d5430cc2a16ce3a224eba5abf751245c539a59c9d54afb3b8653d7b9"
+  },
+  "schema": "ASC-R41-B04-REFERENCE-RUNTIME-INPUTS-1",
+  "source_class": "Qualified reproduction runtime",
+  "system": "Linux"
+}

@@ -1,5 +1,7 @@
 # Changelog
 
+- The R41 candidate includes a fingerprinted historical replay runtime, separate accuracy evidence and failure controls. [Reference qualification](docs/R41_REFERENCE_REPLAY.md)
+
 ## Unreleased
 
 - The local R41-A03 candidate derives the four registered sampling laws and their lower factors independently of the production conditioning module. [Verifier contract](docs/R41A03_VERIFICATION.md)

@@ -2,6 +2,10 @@
 
 **Purpose:** resume this open-source scientific computing project with no access to any prior chat, account memory, particular AI provider, or proprietary ATTICUS runtime. GitHub is canonical for public implementation. Google Drive is the public documentation companion, not an authorization source or execution prerequisite. All code changes must be supported by actual maintainer authority. A fresh AI with read-only access can reconstruct, review and propose; it cannot infer permission to write, install, merge, disclose or run tools.
 
+## R41 reference replay candidate
+
+PR #45 carries the reference runtime qualification for REV-R41-001. R40 is the accepted checkpoint. Use the exact PR head, six hosted job receipts and independent readback to review the candidate. [Reference replay and holds](docs/R41_REFERENCE_REPLAY.md)
+
 ## Start from live state (not a handoff)
 
 1. Resolve [repository](https://github.com/drop0ne/atticus-scientific-computing), default branch, actual HEAD, open PRs/heads/bases, worktree and CI. If not using a local checkout, use GitHub's supported API/connector. Preserve dirty work. Never reset or overwrite another contributor's work. A historical checkpoint or timestamp is not current state.

@@ -3,6 +3,7 @@ import argparse
 from decimal import Decimal
 from fractions import Fraction
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -69,6 +70,14 @@ def source(root, path):
     return {"bytes": len(data), "sha256": digest(data), "git_blob": git_blob}
 
 
+def infrastructure(name):
+    """Load reference infrastructure without adding candidate modules to the verifier search path."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / (name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def checkout(temp, name, revision):
     root = temp / name
     git(ROOT, "clone", "--quiet", "--shared", "--no-checkout", "--no-tags", "--template=",
@@ -132,9 +141,66 @@ def historical_inputs(producer, archive):
                           "inventory": inventory, "inventory_sha256": binding}
 
 
-def worker(root, archive):
+def require_same_study(computed, frozen):
+    """After the original comparisons, require identical typed JSON and float representations.
+
+    Finite binary64 encodings use Python's unique round-tripping decimal spelling. It
+    distinguishes the signs of zero and the encodings of adjacent representable values.
+    """
+    measured = canonical(computed)
+    expected = canonical(frozen)
+    if measured != expected:
+        raise ValueError("Reference runtime failed historical bit-exact study comparison")
+    return {"full_study_sha256": digest(measured), "statistical_records": computed["comparisons"],
+            "statistical_checks_sha256": digest(canonical(computed["checks"])),
+            "downstream_sha256": digest(canonical(computed["downstream"]))}
+
+
+def result_inventory(stored):
+    """Fingerprint the complete per-shard result actually consumed by one verifier.
+
+    The result covers every vector, original uniform, Philox stream/checkpoint,
+    restored suffix, law parameters and synthetic study identifier in that shard.
+    """
+    return {name: digest(canonical(result)) for name, result in sorted(stored.items())}
+
+
+def changed_capture_control(temp, producer, operation):
+    """Submit a modified sample in a disposable clone to the live input gate."""
+    negative = checkout(temp, "corrupt-control", ACCEPTED)
+    relative = CAPTURES + "/" + operation + ".json"
+    sample_file = negative / relative
+    original = sample_file.read_bytes()
+    altered = json.loads(original)
+    observed = altered["result"]["chunks"][0]["samples"]["values"][0]
+    replacement = math.nextafter(observed, math.inf)
+    altered["result"]["chunks"][0]["samples"]["values"][0] = replacement
+    # Keep the changed sample visible even to a validator that checks only the
+    # self-reported result hash. The immutable Git/manifest binding must refuse it.
+    altered["result_sha256"] = digest(canonical(altered["result"]))
+    changed = canonical(altered)
+    sample_file.write_bytes(changed)
+    expected_message = "Unbound checkout file: " + relative
+    try:
+        historical_inputs(producer, negative)
+    except ValueError as exc:
+        if str(exc) != expected_message:
+            raise
+    else:
+        raise ValueError("Modified frozen capture was accepted")
+    return {"disposition": "REJECTED", "path": relative, "gate": "historical_inputs -> source",
+            "reason": expected_message, "original_sha256": digest(original), "changed_sha256": digest(changed),
+            "sample_index": [0, 0, 0], "before_hex": observed.hex(), "changed_hex": replacement.hex(),
+            "isolated_clone_revision": ACCEPTED}
+
+
+def worker(root, archive, reference_instance=None):
     # The driver launches a separate -I -B -S interpreter for each immutable checkout.
     # Only this program and the selected source root are added to the standard library.
+    runtime = {}
+    if reference_instance is not None:
+        identity = infrastructure("r41_reference_identity")
+        runtime["before"] = identity.verify_runtime(reference_instance)
     is_historical = oid(root, "HEAD") == PRODUCER
     if not is_historical:
         class ActiveImportGuard:
@@ -147,6 +213,8 @@ def worker(root, archive):
     from tools.verify_elliptical_conditioning import verify_study
     spec = load(root, FIXTURE)
     stored = {op: load(archive, CAPTURES + "/" + op + ".json")["result"] for op in operations(spec)}
+    if reference_instance is not None:
+        inventory = result_inventory(stored)
     study = verify_study(stored)
     modules = {}
     for name, module in tuple(sys.modules.items()):
@@ -158,9 +226,16 @@ def worker(root, archive):
             modules[rel] = source(root, rel)
     require(PRIMARY in modules, "Missing selected primary verifier")
     data = {path: source(root, path) for path in (FIXTURE, spec["adapter"]["fixture"])}
-    print(json.dumps({"revision": oid(root, "HEAD"), "tree": oid(root, "HEAD^{tree}"),
-                      "project_import_allowlist": None if is_historical else sorted(ACTIVE_IMPORTS),
-                      "imported_modules": modules, "fixtures": data, "study": study}, allow_nan=False))
+    receipt = {"revision": oid(root, "HEAD"), "tree": oid(root, "HEAD^{tree}"),
+               "project_import_allowlist": None if is_historical else sorted(ACTIVE_IMPORTS),
+               "imported_modules": modules, "fixtures": data, "study": study}
+    if reference_instance is not None:
+        require(inventory == result_inventory(stored), "Verifier modified input results")
+        runtime["after"] = identity.verify_runtime(reference_instance)
+        require(runtime["before"]["fingerprint_sha256"] == runtime["after"]["fingerprint_sha256"],
+                "Reference runtime fingerprint changed")
+        receipt.update(reference_runtime=runtime, consumed_results_sha256=inventory)
+    print(json.dumps(receipt, allow_nan=False))
 
 
 def operand(value):
@@ -221,9 +296,15 @@ def same_result(actual, expected, tolerance, path="study", on_mismatch=None):
         check(type(expected) is type(actual) and expected == actual, "Value: ", "exact type and value")
 
 
-def replay(root, archive, registered, spec, historical, mismatch_output=None):
-    output = subprocess.check_output([sys.executable, "-I", "-B", "-S", str(Path(__file__).resolve()),
-                                      "_worker", str(root), str(archive)], cwd=root)
+def replay(root, archive, registered, spec, historical, mismatch_output=None, reference_instance=None):
+    script = str(Path(__file__).resolve())
+    if reference_instance is None:
+        command = [sys.executable, "-I", "-B", "-S", script, "_worker", str(root), str(archive)]
+    else:
+        launcher = infrastructure("r41_reference_runtime")
+        command = launcher.reference_worker_command(reference_instance, [
+            "-I", "-B", "-S", script, "_reference_worker", str(root), str(archive), str(reference_instance)])
+    output = subprocess.check_output(command, cwd=root)
     receipt = json.loads(output)
     study = receipt["study"].copy()
     primary = receipt["imported_modules"][PRIMARY]["sha256"]
@@ -258,6 +339,9 @@ def replay(root, archive, registered, spec, historical, mismatch_output=None):
     require(canonical(study["downstream"]) == canonical(registered["downstream"]),
             "Historical downstream items, scores, events or checkpoint changed")
     receipt["study_sha256"] = digest(canonical(receipt["study"]))
+    if reference_instance is not None:
+        receipt["exact_reference_comparison"] = require_same_study(study, registered)
+        receipt["invocation"] = command
     return receipt
 
 
@@ -301,6 +385,8 @@ def main():
     parser.add_argument("--historical-mismatch-output", type=Path,
                         help="New diagnostic file for the first strict historical summary mismatch")
     parser.add_argument("--supplemental-python", help="Optional pinned R40 numerical interpreter")
+    parser.add_argument("--reference-instance", type=Path,
+                        help="Explicit reference runtime root for both isolated primary workers")
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.revision) and oid(ROOT, "HEAD") == args.revision,
             "An exact checked-out candidate revision is required")
@@ -322,14 +408,30 @@ def main():
         archive = checkout(temp, "r40", ACCEPTED)
         active = checkout(temp, "active", args.revision)
         local, spec, inputs = historical_inputs(producer, archive)
+        instance = args.reference_instance.resolve() if args.reference_instance is not None else None
         old = replay(producer, archive, local["elliptical"], spec, historical=True,
-                     mismatch_output=args.historical_mismatch_output)
-        new = replay(active, archive, local["elliptical"], spec, historical=False)
+                     mismatch_output=args.historical_mismatch_output, reference_instance=instance)
+        new = replay(active, archive, local["elliptical"], spec, historical=False, reference_instance=instance)
         sup = supplements(temp, producer, archive, local, args.supplemental_python)
         receipt = {"schema": "ASC-R41A03-OFFLINE-REPLAY-1", "status": "PASS",
                    "execution_class": "OFFLINE_CAPTURE_REPLAY", "execution_authenticity": "UNKNOWN",
                    "native_producer_executions": 0, "runtime": sys.version, "ancestry": ancestry,
                    "inputs": inputs, "runner": runner, "historical": old, "active": new, "supplemental": sup}
+        if instance is not None:
+            original = {op: row["result_sha256"] for op, row in inputs["inventory"].items()}
+            require(old["consumed_results_sha256"] == original == new["consumed_results_sha256"],
+                    "Consumed results differ from original frozen inventory")
+            proof = {key: row["exact_reference_comparison"] for key, row in
+                     (("historical", old), ("active", new))}
+            fingerprint = old["reference_runtime"]["before"]["fingerprint_sha256"]
+            require(fingerprint == new["reference_runtime"]["before"]["fingerprint_sha256"],
+                    "Primary runtime fingerprints differ")
+            control = changed_capture_control(temp, producer, operations(spec)[0])
+            receipt["reference_qualification"] = {
+                "class": "HISTORICAL_EXACT", "status": "PASS", "fingerprint_sha256": fingerprint,
+                "independent_primary_comparisons": proof, "original_shards": len(original),
+                "consumed_results_inventory_sha256": digest(canonical(original)),
+                "altered_frozen_capture_control": control}
     with args.output.open("x", encoding="ascii") as stream:
         json.dump(receipt, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
@@ -339,5 +441,7 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1:2] == ["_worker"]:
         worker(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve())
+    elif sys.argv[1:2] == ["_reference_worker"]:
+        worker(*(Path(path).resolve() for path in sys.argv[2:]))
     else:
         main()

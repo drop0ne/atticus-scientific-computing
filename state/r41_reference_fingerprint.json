@@ -1,0 +1,150 @@
+{
+  "classification": "Qualified reproduction runtime",
+  "measurement": "libm dlsym entry offsets are relative to the loaded ELF load bias. The x87 control word and MXCSR control bits exclude exception status flags. Each file-backed executable mapping must lie within the installed runtime. The complete source-only stdlib and extension inventory is hashed before and after execution.",
+  "native_inventory": {
+    "python/bin/python3.14": "ee456eb76dd1a7a1b86a41a8002901f24a7b7ae9ca89ea8ceae77dc5a9f94cba",
+    "python/lib/libpython3.14.so.1.0": "1efbb819526e2d6cb2e2297843b937f85af2744b5b9ee4f39a9e3271c4349b2c",
+    "sysroot/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+    "sysroot/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "c630f057efedc12f848710d71f40283895591e5b4608539f387895c64e0553da",
+    "sysroot/usr/lib/x86_64-linux-gnu/libc.so.6": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+    "sysroot/usr/lib/x86_64-linux-gnu/libcrypto.so.3": "a4e00ad0bb09d820ba5c41672567e965d4ca03153f7842751ef243355a569805",
+    "sysroot/usr/lib/x86_64-linux-gnu/libdl.so.2": "295fa521a03cd2faa99974f378c9e23dd622021ec7d32bcad4f8ea61aec8a872",
+    "sysroot/usr/lib/x86_64-linux-gnu/libexpat.so.1": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c",
+    "sysroot/usr/lib/x86_64-linux-gnu/libffi.so.8": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2",
+    "sysroot/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+    "sysroot/usr/lib/x86_64-linux-gnu/liblzma.so.5": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c",
+    "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+    "sysroot/usr/lib/x86_64-linux-gnu/libpthread.so.0": "85e21f7dba0394411d00959176fd18b470e575b0b05f1f4f41e5636802ce0500",
+    "sysroot/usr/lib/x86_64-linux-gnu/librt.so.1": "7b7b84d1aedda0e0b2bdfc68844362782132180b8f02be1300e21e77572e514b",
+    "sysroot/usr/lib/x86_64-linux-gnu/libssl.so.3": "a890bcf10b78b752135a035809a10792330ff9b9c2ae3bb2239d7a08a5a6610b",
+    "sysroot/usr/lib/x86_64-linux-gnu/libz.so.1": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+    "sysroot/usr/lib/x86_64-linux-gnu/libzstd.so.1": "27f07c9a49c2c956bcfb64cd4712976586a66facbf15fc7f09bc37413b5f2b21"
+  },
+  "required": {
+    "abi": "cpython-314-x86_64-linux-gnu",
+    "anonymous_executable_regions": [
+      {
+        "bytes": 4096,
+        "mode": "rwxp"
+      }
+    ],
+    "architecture": "x86_64",
+    "byteorder": "little",
+    "elf_providers": {
+      "python/bin/python3.14": {
+        "bytes": 17752,
+        "gnu_build_id": "21cd0bd2fe26c21f8736013efa56f4af52e730a2",
+        "sha256": "ee456eb76dd1a7a1b86a41a8002901f24a7b7ae9ca89ea8ceae77dc5a9f94cba"
+      },
+      "python/lib/libpython3.14.so.1.0": {
+        "bytes": 32533400,
+        "gnu_build_id": "1e5ce2390279e0b9db021f41861b55787cdca775",
+        "sha256": "1efbb819526e2d6cb2e2297843b937f85af2744b5b9ee4f39a9e3271c4349b2c"
+      },
+      "sysroot/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+        "bytes": 225672,
+        "gnu_build_id": "f8cba873b4b012040a77161991425f66a8b2e700",
+        "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+      },
+      "sysroot/usr/lib/x86_64-linux-gnu/libc.so.6": {
+        "bytes": 1995216,
+        "gnu_build_id": "93f70d1a8ae34f8e63c223f1500327fbd717f871",
+        "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+      },
+      "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6": {
+        "bytes": 977112,
+        "gnu_build_id": "befc0308f899f79b901d4e738992787368cf70f7",
+        "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+      }
+    },
+    "fenv": {
+      "binary64": [
+        2,
+        53,
+        1024,
+        -1021,
+        "IEEE, little-endian"
+      ],
+      "fegetround": 0,
+      "mxcsr_control": 8064,
+      "x87_control": 895
+    },
+    "gil_disabled": false,
+    "glibc": "2.41",
+    "implementation": "cpython",
+    "python": "3.14.10 (main, Oct 26 2026, 14:19:15) [GCC 13.3.0]",
+    "stdlib": {
+      "bytes": 116312253,
+      "files": 857,
+      "sha256": "ad5e43f0e6e1091983fd3c5d3c6f1714259a38e9b0bd31ef2817d9bb5f59ceb0"
+    },
+    "symbols": {
+      "atan": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 519728
+      },
+      "cos": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 532304
+      },
+      "erf": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 363808
+      },
+      "erfc": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 365264
+      },
+      "exp": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 325696
+      },
+      "expm1": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 523952
+      },
+      "floor": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 524912
+      },
+      "gnu_get_libc_version": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "offset": 171616
+      },
+      "hypot": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 340656
+      },
+      "ldexp": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 299392
+      },
+      "log": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 326016
+      },
+      "log1p": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 325952
+      },
+      "pow": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 326080
+      },
+      "sin": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 530240
+      },
+      "sqrt": {
+        "object": "sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "offset": 94032
+      }
+    }
+  },
+  "runtime_tree": {
+    "files": 874,
+    "sha256": "bd1e5f77d5430cc2a16ce3a224eba5abf751245c539a59c9d54afb3b8653d7b9"
+  },
+  "schema": "ASC-R41-REFERENCE-FINGERPRINT-1",
+  "scope": "Linux x86-64; fixed historical and active primary verifier processes"
+}

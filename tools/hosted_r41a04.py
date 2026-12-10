@@ -45,9 +45,8 @@ def commands(python, revision, directory):
         "conditioning": [python, "-B", "-m", "tools.run_conditioning_r41a", str(directory / "conditioning.json")],
         "adversarial": [python, "-B", "-m", "tools.qualify_r41a03", str(directory / "adversarial.json")],
         "resources": [python, "-I", "-B", "tools/measure_r41a03_conditioning.py", str(directory / "resources.json")],
-        "replay": [python, "-I", "-B", "tools/replay_r41a03.py", "--revision", revision, "--supplemental-python",
-                   python, "--output", str(directory / "replay.json"),
-                   "--historical-mismatch-output", str(directory / "historical-mismatch.json")],
+        "replay": [python, "-I", "-B", "tools/qualify_r41_reference.py",
+                   "--revision", revision, "--directory", str(directory)],
     }
 
 
@@ -75,6 +74,9 @@ def check_science(name, receipt, event):
         require(len(children) == len(expected) and {(r["group"], r["mode"]) for r in children} == expected
                 and all(r["status"] == "PASS" for r in children), "Incomplete Linux resource qualification")
     elif name == "replay":
+        proof = receipt["reference_qualification"]
+        require(proof["class"] == "HISTORICAL_EXACT" and proof["status"] == "PASS"
+                and proof["original_shards"] == 32, "Missing qualified historical exact replay")
         require(receipt["ancestry"][-1] == event["revision"] and receipt["native_producer_executions"] == 0
                 and receipt["supplemental"]["execution"] == "REPLAYED_EXISTING_R40_SUPPLEMENTAL_CHECKS"
                 and len(receipt["supplemental"]["records"]) == 4, "Incomplete historical replay")
@@ -103,6 +105,9 @@ def run(args):
             row["receipt"] = fingerprint(raw)
             require(proc.returncode == 0, f"{name} exited {proc.returncode}")
             check_science(name, json.loads(raw), event)
+            if name == "replay":
+                row["reference_files"] = {filename: fingerprint(read_original(directory / filename))
+                                          for filename in ("reference-qualification.json", "reference-repeat.json")}
             row["status"] = "PASS"
         except (OSError, KeyError, ValueError, TypeError) as exc:
             row["error"] = {"type": type(exc).__name__, "message": str(exc)}
@@ -173,9 +178,13 @@ def emit_files(directory, names, label):
 
 def emit(args):
     complete = emit_files(args.directory, [STATUS, *(gate + ".json" for gate in GATES)], "ASC_R41A04")
+    reference_complete = emit_files(args.directory, ["reference-qualification.json", "reference-repeat.json"],
+                                    "ASC_R41B04")
     diagnostics = ("historical-mismatch.json", "diagnostic-command.json", "diagnostic-matrix.json")
     emit_files(args.directory, [name for name in diagnostics if (args.directory / name).is_file()], "ASC_R41B03")
-    return complete
+    if (args.directory / "reference-repeat-mismatch.json").is_file():
+        emit_files(args.directory, ["reference-repeat-mismatch.json"], "ASC_R41B04")
+    return complete and reference_complete
 
 
 def main():

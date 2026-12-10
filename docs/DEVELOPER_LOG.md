@@ -1,5 +1,9 @@
 # Developer log
 
+## R41-A04-B04 reference runtime qualification
+
+The historical and active verifiers run in separate fingerprinted processes over the frozen R40 inputs. The candidate retains the exact comparison and the B03 failure record. A separate control measures the registered erfc input against its independent reference. [Contract, operator command and limits](R41_REFERENCE_REPLAY.md)
+
 ## R41-A03 independent elliptical replay
 
 The operator authorized local verifier reconstruction and adversarial qualification on the R41-A02 candidate. Fixed controls, coordinate identities and operand-growth criteria were committed before execution. Original R40 sampling evidence is replayed under source-bound historical and current verifier identities. [Preregistered gates](R41A03_REGISTRATION.md) · [Replay and handoff](R41A03_VERIFICATION.md)
