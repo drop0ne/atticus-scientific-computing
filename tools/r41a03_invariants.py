@@ -200,7 +200,7 @@ def _student_probes():
                          lambda: _two_axis_condition(0.5, df, delta))
 
 
-def _rounded_child_observation(api, matrix):
+def _rounded_child_observation(api, matrix, diagnostics):
     from asc.elliptical import condition, condition_law, make_law
 
     # df=2 parent covariance is undefined. Conditioning independent Z at one gives
@@ -215,7 +215,8 @@ def _rounded_child_observation(api, matrix):
     try:
         value = condition(location, matrix, 2, 2, 1.0) if api == "indexed" else condition_law(law, "Z", 1.0)
     except ValueError as exc:
-        return {**result, "disposition": "REFUSE", "exception": type(exc).__name__, "diagnostic": str(exc)}
+        diagnostics["concrete_exception"] = type(exc).__name__
+        return {**result, "disposition": "REFUSE", "exception_family": "ValueError", "diagnostic": str(exc)}
     return {**result, "disposition": "ACCEPT", "descriptor": value}
 
 
@@ -224,12 +225,15 @@ def _rounded_covariance_probes():
     a, b, c = map(float.fromhex, words)
     expected = {"scatter_determinant": "9007199254740971/81129638414606681695789005144064",
                 "rounded_covariance_determinant": "-1/5070602400912917605986812821504",
-                "disposition": "REFUSE", "exception": "ValueError",
+                "disposition": "REFUSE", "exception_family": "ValueError",
                 "diagnostic": "Law covariance loses positive definiteness in binary64"}
     for api in ("indexed", "named"):
         matrix = [[a, b, 0.0], [b, c, 0.0], [0.0, 0.0, 1.0]]
-        yield _probe({"api": api, "retained_scatter_hex": words, "parent_df": 2, "observed_index": 2,
-                      "observed_value": 1.0}, expected, lambda: _rounded_child_observation(api, matrix))
+        diagnostics = {}
+        record = _probe({"api": api, "retained_scatter_hex": words, "parent_df": 2, "observed_index": 2,
+                         "observed_value": 1.0}, expected,
+                        lambda: _rounded_child_observation(api, matrix, diagnostics))
+        yield {**record, **diagnostics}
 
 
 def run_cases():
