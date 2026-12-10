@@ -46,7 +46,8 @@ def commands(python, revision, directory):
         "adversarial": [python, "-B", "-m", "tools.qualify_r41a03", str(directory / "adversarial.json")],
         "resources": [python, "-I", "-B", "tools/measure_r41a03_conditioning.py", str(directory / "resources.json")],
         "replay": [python, "-I", "-B", "tools/replay_r41a03.py", "--revision", revision, "--supplemental-python",
-                   python, "--output", str(directory / "replay.json")],
+                   python, "--output", str(directory / "replay.json"),
+                   "--historical-mismatch-output", str(directory / "historical-mismatch.json")],
     }
 
 
@@ -112,7 +113,25 @@ def run(args):
     with (directory / STATUS).open("x", encoding="ascii") as stream:
         json.dump(details, stream, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")
+    if args.preparation == "success":
+        run_diagnostic(args.python.absolute(), directory, event)
     return details["status"] == "PASS"
+
+
+def run_diagnostic(python, directory, event):
+    """Collect a separate comparison matrix after the qualification status is sealed."""
+    command = [str(python), "-I", "-B", "tools/r41_replay_diagnostic.py",
+               "--revision", event["revision"], "--output", str(directory / "diagnostic-matrix.json")]
+    diagnostic = {"execution_class": "NON_QUALIFYING_DIAGNOSTIC", "source": event, "argv": command}
+    try:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, timeout=120)
+        diagnostic.update(exit_code=result.returncode, stdout=original_output(result.stdout),
+                          stderr=original_output(result.stderr))
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        diagnostic.update(exit_code=None, error=str(exc))
+    with (directory / "diagnostic-command.json").open("x", encoding="ascii") as stream:
+        json.dump(diagnostic, stream, ensure_ascii=True, sort_keys=True, allow_nan=False)
+    print("Non-qualifying diagnostic exit", diagnostic["exit_code"], flush=True)
 
 
 def verify(args):
@@ -135,20 +154,27 @@ def verify(args):
     return True
 
 
-def emit(args):
+def emit_files(directory, names, label):
     complete = True
-    for name in [STATUS, *(gate + ".json" for gate in GATES)]:
+    for name in names:
         try:
-            raw = read_original(args.directory / name)
+            raw = read_original(directory / name)
             packed = gzip.compress(raw, mtime=0)
             require(len(packed) <= LIMIT, "Compressed receipt exceeds bound: " + name)
         except (OSError, ValueError) as exc:
             print("Unavailable qualification receipt:", name, str(exc), file=sys.stderr)
             complete = False
             continue
-        print("ASC_R41A04_FILE", name, len(raw), fingerprint(raw)["sha256"], len(packed))
+        print(label + "_FILE", name, len(raw), fingerprint(raw)["sha256"], len(packed))
         for offset in range(0, len(packed), 3072):
-            print("ASC_R41A04_PART", name, offset // 3072, base64.b64encode(packed[offset:offset+3072]).decode("ascii"))
+            print(label + "_PART", name, offset // 3072, base64.b64encode(packed[offset:offset+3072]).decode("ascii"))
+    return complete
+
+
+def emit(args):
+    complete = emit_files(args.directory, [STATUS, *(gate + ".json" for gate in GATES)], "ASC_R41A04")
+    diagnostics = ("historical-mismatch.json", "diagnostic-command.json", "diagnostic-matrix.json")
+    emit_files(args.directory, [name for name in diagnostics if (args.directory / name).is_file()], "ASC_R41B03")
     return complete
 
 

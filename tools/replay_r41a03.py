@@ -1,10 +1,13 @@
 """Replay the accepted R40 elliptical envelopes with separate historical and candidate verifiers."""
 import argparse
+from decimal import Decimal
+from fractions import Fraction
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -160,22 +163,65 @@ def worker(root, archive):
                       "imported_modules": modules, "fixtures": data, "study": study}, allow_nan=False))
 
 
-def same_result(actual, expected, tolerance, path="study"):
+def operand(value):
+    record = {"type": type(value).__name__, "repr": repr(value)}
+    if type(value) is float:
+        record.update(exact_decimal=str(Decimal.from_float(value)), binary64_hex=value.hex(),
+                      ieee754_bits_be=struct.pack(">d", value).hex())
+    return record
+
+
+def mismatch_measurements(actual, expected):
+    result = {"absolute_difference_exact": None, "relative_difference_exact": None,
+              "ulp_distance": None, "relative_denominator": "abs(expected)"}
+    if not all(type(v) is float and math.isfinite(v) for v in (actual, expected)):
+        return result
+    difference = abs(Fraction(actual) - Fraction(expected))
+    result["absolute_difference_exact"] = str(difference)
+    if expected:
+        result["relative_difference_exact"] = str(difference / abs(Fraction(expected)))
+
+    def ordered_index(value):
+        bits, = struct.unpack(">Q", struct.pack(">d", value))
+        magnitude = bits & ((1 << 63) - 1)
+        return -magnitude if bits >> 63 else magnitude
+
+    result["ulp_distance"] = abs(ordered_index(actual) - ordered_index(expected))
+    return result
+
+
+def same_result(actual, expected, tolerance, path="study", on_mismatch=None):
+    def check(passed, label, predicate):
+        if not passed:
+            failure = ValueError(label + path)
+            if on_mismatch is not None:
+                try:
+                    on_mismatch({"path": path, "predicate": predicate, "disposition": "FAIL",
+                                 "actual": operand(actual), "expected": operand(expected),
+                                 "math_isclose_tolerances": {"relative": tolerance, "absolute": tolerance},
+                                 **mismatch_measurements(actual, expected)})
+                except Exception as error:
+                    failure.add_note(f"Historical mismatch diagnostic failed: {type(error).__name__}: {error}")
+            raise failure
+
     if type(expected) is float and type(actual) is float:
-        require(math.isclose(actual, expected, rel_tol=tolerance, abs_tol=tolerance), "Value: " + path)
+        check(math.isclose(actual, expected, rel_tol=tolerance, abs_tol=tolerance),
+              "Value: ", "math.isclose")
     elif isinstance(expected, dict):
-        require(isinstance(actual, dict) and actual.keys() == expected.keys(), "Keys: " + path)
+        check(isinstance(actual, dict) and actual.keys() == expected.keys(),
+              "Keys: ", "dictionary type and key set")
         for key in expected:
-            same_result(actual[key], expected[key], tolerance, path + "." + key)
+            same_result(actual[key], expected[key], tolerance, path + "." + key, on_mismatch)
     elif isinstance(expected, list):
-        require(isinstance(actual, list) and len(actual) == len(expected), "Length: " + path)
+        check(isinstance(actual, list) and len(actual) == len(expected),
+              "Length: ", "list type and length")
         for i, value in enumerate(expected):
-            same_result(actual[i], value, tolerance, path + f"[{i}]")
+            same_result(actual[i], value, tolerance, path + f"[{i}]", on_mismatch)
     else:
-        require(type(expected) is type(actual) and expected == actual, "Value: " + path)
+        check(type(expected) is type(actual) and expected == actual, "Value: ", "exact type and value")
 
 
-def replay(root, archive, registered, spec, historical):
+def replay(root, archive, registered, spec, historical, mismatch_output=None):
     output = subprocess.check_output([sys.executable, "-I", "-B", "-S", str(Path(__file__).resolve()),
                                       "_worker", str(root), str(archive)], cwd=root)
     receipt = json.loads(output)
@@ -192,7 +238,23 @@ def replay(root, archive, registered, spec, historical):
             and study["comparisons"] == 64 and sum(map(len, study["checks"].values())) == 64
             and all(row["pass"] for table in study["checks"].values() for row in table),
             "Incomplete fixed-study replay")
-    same_result(study, registered, spec["tolerances"]["reported_summary"] if not historical else 0.0)
+    def write_mismatch(comparison):
+        diagnostic = {"schema": "ASC-R41-B03-HISTORICAL-MISMATCH-1",
+                      "execution_class": "STRICT_HISTORICAL_REPLAY_FAILURE",
+                      "comparison": comparison, "stage": "historical_summary",
+                      "producer_revision": receipt["revision"], "producer_tree": receipt["tree"],
+                      "verifier": receipt["imported_modules"][PRIMARY], "fixture": receipt["fixtures"][FIXTURE],
+                      "archive_revision": oid(archive, "HEAD"), "archive_tree": oid(archive, "HEAD^{tree}"),
+                      "original_report": source(archive, REPORTS + "/local.json"),
+                      "original_capture_manifest": source(archive, CAPTURES + "/manifest.json"),
+                      "driver_revision": oid(ROOT, "HEAD"), "driver_tree": oid(ROOT, "HEAD^{tree}"),
+                      "driver": source(ROOT, "tools/replay_r41a03.py")}
+        with mismatch_output.open("x", encoding="ascii") as stream:
+            json.dump(diagnostic, stream, indent=2, sort_keys=True, allow_nan=False)
+            stream.write("\n")
+
+    same_result(study, registered, spec["tolerances"]["reported_summary"] if not historical else 0.0,
+                on_mismatch=write_mismatch if historical and mismatch_output is not None else None)
     require(canonical(study["downstream"]) == canonical(registered["downstream"]),
             "Historical downstream items, scores, events or checkpoint changed")
     receipt["study_sha256"] = digest(canonical(receipt["study"]))
@@ -236,11 +298,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True, help="Full committed A03 candidate Git SHA")
     parser.add_argument("--output", type=Path, required=True, help="New offline replay receipt")
+    parser.add_argument("--historical-mismatch-output", type=Path,
+                        help="New diagnostic file for the first strict historical summary mismatch")
     parser.add_argument("--supplemental-python", help="Optional pinned R40 numerical interpreter")
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.revision) and oid(ROOT, "HEAD") == args.revision,
             "An exact checked-out candidate revision is required")
     require(not args.output.exists(), "Replay receipt already exists")
+    if args.historical_mismatch_output is not None:
+        require(args.historical_mismatch_output.resolve() != args.output.resolve()
+                and not args.historical_mismatch_output.exists(), "Expected a separate new diagnostic path")
     runner = source(ROOT, "tools/replay_r41a03.py")
     ancestry = ["bf62c22d21fdd36148cea88b2dc63bbafb5ddf6b",
                 "b2546b6f7d6c4040391f3d700d2bc8ee93217c3b", "f1f1b8c87b9c220bf1b857e17f644946c4c8a1e8",
@@ -255,7 +322,8 @@ def main():
         archive = checkout(temp, "r40", ACCEPTED)
         active = checkout(temp, "active", args.revision)
         local, spec, inputs = historical_inputs(producer, archive)
-        old = replay(producer, archive, local["elliptical"], spec, historical=True)
+        old = replay(producer, archive, local["elliptical"], spec, historical=True,
+                     mismatch_output=args.historical_mismatch_output)
         new = replay(active, archive, local["elliptical"], spec, historical=False)
         sup = supplements(temp, producer, archive, local, args.supplemental_python)
         receipt = {"schema": "ASC-R41A03-OFFLINE-REPLAY-1", "status": "PASS",
