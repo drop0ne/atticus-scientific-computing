@@ -719,9 +719,19 @@ def validate_component_checkpoint(root, development, construction, stage):
         if op in (*LAYERED_OPERATIONS, *ELLIPTICAL_OPERATIONS):
             results[op] = raw["result"]
     heat = verify_layered({op: results[op] for op in LAYERED_OPERATIONS})
+    # The immutable local receipt is the original R40 study. This fresh call
+    # checks the current verifier on those same capture bytes.
+    original = local["elliptical"]
+    if binding(original) != "f13f4bd2b9b832d4e316bf693c47bf93b5a3b6e2c4ff07259e6c8b3e7f91cacb":
+        raise ValueError("Historical R40 elliptical study identity mismatch")
     statistics = verify_elliptical({op: results[op] for op in ELLIPTICAL_OPERATIONS})
-    if heat.get("status") != "PASS" or statistics.get("status") != "PASS":
-        raise ValueError("R40 independent fixed study acceptance failed")
+    if (heat.get("status") != "PASS" or statistics.get("status") != "PASS"
+            or statistics.get("verifier") != "ASC-ELLIPTICAL-REPLAY-R41A03-1"):
+        raise ValueError("Current fixed study compatibility check failed")
+    for field in ("comparisons", "sample_rows", "shards", "downstream",
+                  "empirical_validation", "production_enabled"):
+        if statistics[field] != original[field]:
+            raise ValueError("Current elliptical replay differs from R40: " + field)
     result = load("statistical_roadmap.json", root).get("elliptical_conditioning_trial", {})
     if (result.get("status") != "VERIFIED_FIXED_SYNTHETIC_SLICE" or result.get("registration") != initial
             or result.get("evidence") != link or result.get("operations") != list(ELLIPTICAL_OPERATIONS)

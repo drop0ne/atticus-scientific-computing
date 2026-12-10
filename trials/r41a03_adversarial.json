@@ -1,0 +1,132 @@
+{
+  "schema": "ASC-R41A03-ADVERSARIAL-REGISTRATION-1",
+  "scope": "Trusted checkout-only fixed numerical verification",
+  "baseline": "883ea16517d04dc79c773da7b60c37c437d326c6",
+  "source_capture_directory": "evidence/reusable_components_001",
+  "source_capture_producer": "19aee8d3bac46e9794591beb63f9e2b8880243f3",
+  "source_capture_tree": "10b380be8f2662e215b40ee43b2af61ed0c002dd",
+  "mutations": [
+    {
+      "id": "underflow_indexed",
+      "call": "tools.conditioning_r41a_registration.check_case",
+      "baseline": "mandatory_tiny",
+      "change": "Set returned variance to 1e-200 in all exposed indexed Gaussian matrices; independently compare otherwise unchanged API results.",
+      "expected_diagnostic": "mandatory_tiny.indexed.schur[0][0]: accuracy",
+      "witness": "Exact dyadic conditional variance rounds to 7.5e-201; 1e-200 exceeds the relative and rank limits."
+    },
+    {
+      "id": "underflow_named",
+      "call": "tools.conditioning_r41a_registration.check_case",
+      "baseline": "mandatory_tiny",
+      "change": "Set returned variance to 1e-200 in all exposed named Gaussian matrices; independently compare otherwise unchanged API results.",
+      "expected_diagnostic": "mandatory_tiny.named.scatter[0][0]: accuracy",
+      "witness": "Exact dyadic conditional variance rounds to 7.5e-201; 1e-200 exceeds the relative and rank limits."
+    },
+    {
+      "id": "factor_normalization",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_g3_0",
+      "change": "Replace L[0][0] by 2*L[0][0]. Supply that single-fault factor at the active verifier factor boundary.",
+      "expected_diagnostic": "Elliptical scalar transform",
+      "witness": "Original unmodified captured first row versus reconstructed row; record maximum sample error, factor reconstruction residual, and at least one coordinate outside the registered tolerance."
+    },
+    {
+      "id": "factor_orientation",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_g3_0",
+      "change": "Use the transpose of the reference factor. Supply that single-fault factor at the active verifier factor boundary.",
+      "expected_diagnostic": "Elliptical scalar transform",
+      "witness": "Original unmodified captured first row versus reconstructed row; record maximum sample error, factor reconstruction residual, and at least one coordinate outside the registered tolerance."
+    },
+    {
+      "id": "factor_offdiagonal_sign",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_g3_0",
+      "change": "Negate the nonzero L[1][0] element. Supply that single-fault factor at the active verifier factor boundary.",
+      "expected_diagnostic": "Elliptical scalar transform",
+      "witness": "Original unmodified captured first row versus reconstructed row; record maximum sample error, factor reconstruction residual, and at least one coordinate outside the registered tolerance."
+    },
+    {
+      "id": "student_covariance_as_scatter",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_t6_0",
+      "change": "Replace the Student-t scatter by its finite covariance, leaving all streams and samples unchanged.",
+      "expected_diagnostic": "Reference law scatter",
+      "witness": "R40 Student nu=6 converts scatter to covariance with multiplier 3/2, giving unequal positive-definite matrices."
+    },
+    {
+      "id": "wrong_conditional_df",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_t_cond_0",
+      "change": "Change conditional Student df from 7 to parent df 6.",
+      "expected_diagnostic": "Reference law degrees of freedom",
+      "witness": "One conditioned coordinate increases parent df by exactly one."
+    },
+    {
+      "id": "omit_mahalanobis",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_t_cond_0",
+      "change": "Replace conditional Student scatter by (6/7)*Schur, omitting squared standardized innovation 4 from numerator. Use Schur [[0.75,-0.375],[-0.375,0.9375]].",
+      "expected_diagnostic": "Reference law scatter",
+      "witness": "Independent multiplier 10/7 versus faulty 6/7; record both diagonal entries."
+    },
+    {
+      "id": "indefinite_rounded_covariance",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_t_cond_0",
+      "change": "Substitute the actual binary64 indefinite covariance obtained by multiplying the A02 witness retained scatter by 3. Inputs a,b,c from 0x1.fffffffffffecp-1, 0x1.fffffffffffedp-1, 0x1.fffffffffffefp-1.",
+      "expected_diagnostic": "Reference law covariance is not positive semidefinite",
+      "witness": "Exact rational source 2x2 determinant positive, exact determinant of rounded 3*scatter negative."
+    },
+    {
+      "id": "nonfinite_scatter",
+      "call": "tools.verify_elliptical_conditioning.verify",
+      "baseline": "elliptic_g3_0",
+      "change": "Replace one diagonal scatter entry by NaN.",
+      "expected_diagnostic": "Nonfinite reference coefficient",
+      "witness": "Use IEEE-754 NaN at the active law integrity boundary ahead of canonical identity checking; no NaN serialized in the receipt."
+    },
+    {
+      "id": "signed_pair_statistic",
+      "call": "tools.verify_elliptical_conditioning._case_checks",
+      "baseline": "all eight verified R40 g3 registered shards, 1536 rows",
+      "change": "Use the original verified samples but flip the sign of the first Gaussian sample coordinate before study statistics; keep the registered Gaussian law and region fixed.",
+      "expected_diagnostic": "sign_0_1 outside registered inclusive bounds",
+      "witness": "Negating one coordinate complements each sign-agreement indicator, so mutated count = 1536 minus original count. The baseline must pass [953,1093] and the mutated count must fall outside it."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-A03-01",
+      "name": "FACTOR_CONGRUENCE",
+      "input": "R40 g3,t6,g_cond,t_cond and diagonal scatter [[4,0],[0,1]], every signed coordinate permutation.",
+      "criterion": "120 factors. Finite lower triangular, exact upper zeros, positive diagonal. LL^T reconstructs entries within 2e-15 relative error, no absolute tolerance. Reference zero exact."
+    },
+    {
+      "id": "INV-A03-02",
+      "name": "SCHUR_SIGNS",
+      "input": "Gaussian scatter [[4,2*rho],[2*rho,1]], rho=-0.5,0,+0.5; location [1.5,-0.5], condition axis 1 at 1.5.",
+      "criterion": "Conditional mean 1.5+4*rho; Schur/scatter/covariance 4-4*rho^2; 0<S<=4 and S+(2*rho)^2=4."
+    },
+    {
+      "id": "INV-A03-03",
+      "name": "CONDITION_CONGRUENCE",
+      "input": "R40 g3 scatter, location zero; condition original axis 1 at 2, two parent dfs Gaussian and Student 6, D=diag(2^-24,-4,2^18), all six axis permutations.",
+      "criterion": "12 transforms. Require indexed and named retained axes, means, scatter, covariance, indexed Schur equal transformed registered ordinary g_cond/t_cond reference."
+    },
+    {
+      "id": "INV-A03-04",
+      "name": "STUDENT_SCALE",
+      "input": "Scatter [[4,1],[1,1]], location [1.5,-0.5]; observe axis 1 at -0.5+delta, delta=-2,0,2; df=null,1,2,6.",
+      "criterion": "12 cases. Mean 1.5+delta; Schur 3; Gaussian scatter 3 or Student scatter 3*(nu+delta^2)/(nu+1); child df=nu+1; returned covariance null for child df<=2, otherwise returned binary64 scatter times rounded df/(df-2)."
+    },
+    {
+      "id": "INV-A03-05",
+      "name": "ROUNDED_COVARIANCE_REFUSAL",
+      "input": "A02 binary64 witness from indefinite_rounded_covariance with independent observed axis variance 1, parent df=2, zero means, observed axis 2 at 1.",
+      "criterion": "Original parent SPD, exact child scatter determinant positive, determinant of rounded child covariance negative. Indexed and named APIs each raise ValueError with exact diagnostic Law covariance loses positive definiteness in binary64."
+    }
+  ],
+  "conditioning_numeric_criterion": "Binary64 comparison against analytic targets must pass both absolute monotone representable-rank distance <=8 and relative discrepancy <=5e-13 with zero absolute floor. Require exact zero/subnormal, metadata, coordinates, degrees of freedom and undefined covariance. See each invariant for additional criteria.",
+  "acceptance": "Each original control must pass, each mutation must produce the registered mathematical refusal/criterion, and every invariant group must pass. A different exception, metadata/identity error, invalid control, missing result, or unexpected success is a failure. Preserve failure details."
+}

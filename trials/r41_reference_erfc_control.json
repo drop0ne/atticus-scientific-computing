@@ -1,0 +1,70 @@
+{
+  "argument_bits": "bfe1f2a3750a80bc",
+  "b03_causal_sha256": "7d2fa10d63e1dad5bbeb5aaad57911fa5ebd2256cb9744173a7aeabb493abb0b",
+  "b03_checkpoint_sha256": "76a0a44e399a1d3882902523cce188e271c0e8db4cbd02827501fce7030bd9b3",
+  "b03_revision": "d52808dbe480769335b0050552b2957f2e948bd0",
+  "b03_tree": "cfd32d8adbb399fccb7df87bc927989cad4f550d",
+  "case": "g3",
+  "chunk": 3,
+  "coordinate": 0,
+  "fixture_sha256": "f8986cd0fc45fbc5d286cf3ee66b6e71822b41ab7d3bb45718ce99e408a4892b",
+  "frozen_field": "study.checks.g3[0].observed",
+  "matrix_sha256": {
+    "debian_b03_matrix_sha256": "6ab55d57c3bd950d7564e4918ea70998def34837538c4c4524da16a32c3f9ec8",
+    "ubuntu_b03_matrix_sha256": "e32172aacf89a671d2a1b94e8970c3336dcc9100faf356879797b16ffbe299b2"
+  },
+  "native_profiles": {
+    "debian_b03": {
+      "architecture": "x86_64",
+      "erfc_bits": "3ff92845959f5f94",
+      "glibc_version": "2.41",
+      "libc_sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+      "libm_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+      "math_extension_sha256": "eef8344736197b6d94017c8e43fd0ea4fdbd3e563302176fe573058225502942",
+      "os_id": "debian",
+      "python_release": "3.14.10",
+      "rounding_code": 0,
+      "running_executable_sha256": "b8f17b596bada6ca87f18b15a24d6c98e9b6bfdf7006e9570f8d777559d74ed3"
+    },
+    "ubuntu_b03": {
+      "architecture": "x86_64",
+      "erfc_bits": "3ff92845959f5f95",
+      "glibc_version": "2.43",
+      "libc_sha256": "883d187bcffe07c648cc89570f75fc7fccbedb56bc2b960b070271ae7b191126",
+      "libm_sha256": "c5f5b1313b8efd37fbbe61ab49832fb1780aeda203e1cc3d6adeb0bab0682e7d",
+      "math_extension_sha256": "6740601bc56e4b3a4743aee9c5149dfa1d6a04dae8cd7bfc704f3e984864f23b",
+      "os_id": "ubuntu",
+      "python_release": "3.14.10",
+      "rounding_code": 0,
+      "running_executable_sha256": "1b8e845458fa08ab0d75b05eba9d3468dc8bd5c0e9b8feab9eed52e11321bcbf"
+    }
+  },
+  "retained_independent_mpfr": {
+    "binary64_nearest_ties_even": {
+      "bits": "3ff92845959f5f95",
+      "decimal": "1.5723319859152742",
+      "hex": "0x1.92845959f5f95p+0"
+    },
+    "directed_result_signs": [
+      -1,
+      1
+    ],
+    "implementation": "MPFR erfc",
+    "input": {
+      "bits": "bfe1f2a3750a80bc",
+      "decimal": "-0.560868958087688",
+      "hex": "-0x1.1f2a3750a80bcp-1"
+    },
+    "outward_decimal_interval": [
+      "1.5723319859152741699764750386095117965499419567592760289364291956836127263123524740040035219427700910216515262e0",
+      "1.5723319859152741699764750386095117965499419567592760289364291956836127263123524740040035219427700910216515263e0"
+    ],
+    "precision_bits": 384,
+    "version": "4.2.2"
+  },
+  "role": "Qualification test control derived from B03 original diagnostic receipts",
+  "row_in_chunk": 15,
+  "schema": "ASC-R41-B04-ERFC-CONTROL-1",
+  "shard": "elliptic_g3_2",
+  "shard_sha256": "aa2d0c48a7e88f69baa2d3f24d9a1dafa23eb0bcb59c73634461b113a3b467a7"
+}

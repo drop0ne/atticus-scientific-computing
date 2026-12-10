@@ -1,0 +1,49 @@
+{
+  "schema": "ASC-R41A03-REGISTRATION-1",
+  "packet": "ASC-WP-20261209-R41-A03",
+  "scope": "local synthetic checkout verification",
+  "accepted_scientific_checkpoint": "ASC-CP-20261209-R40",
+  "base_candidate": "61e21eb6b22446c59b4dd493ded0b7c845ab3d6f",
+  "inherited_numerical_registration": "b7d5e032bb06229e821d036d8eb37d982b286e02",
+  "sha256": {
+    "docs/R41A03_REGISTRATION.md": "cf7c0be02078233b3baf8db92538fa41b6c5c7d68dd6b1798c7dfbb0c73e8d58",
+    "trials/r41a03_adversarial.json": "784fec6e6ae1083781038e5a6f7be862219c7f6cce79f8e6fc76d7f42ab84908",
+    "trials/r41a03_resource_registration.json": "625defa2cf2ddbb749e81e9e0ad8ff3fa491d33aea078c689bf23748aa27b8a2"
+  },
+  "mutations": [
+    "underflow_indexed",
+    "underflow_named",
+    "factor_normalization",
+    "factor_orientation",
+    "factor_offdiagonal_sign",
+    "student_covariance_as_scatter",
+    "wrong_conditional_df",
+    "omit_mahalanobis",
+    "indefinite_rounded_covariance",
+    "nonfinite_scatter",
+    "signed_pair_statistic"
+  ],
+  "invariant_groups": [
+    "INV-A03-01",
+    "INV-A03-02",
+    "INV-A03-03",
+    "INV-A03-04",
+    "INV-A03-05"
+  ],
+  "original_cases": 45,
+  "additional_resource_cases": 5,
+  "held": [
+    "production",
+    "formal_release",
+    "dependency_admission",
+    "ordinary_native_dispatch",
+    "empirical_and_external_data",
+    "independent_boot_debian",
+    "windows_routed_peer_and_repeat",
+    "FEM",
+    "untrusted_execution"
+  ],
+  "deferred": [
+    "REV-R40-003"
+  ]
+}

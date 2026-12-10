@@ -60,28 +60,59 @@ def covariance(scatter, df):
     return [[_number(scale*_number(x)) for x in row] for row in scatter]
 
 
+def _law_covariance(scatter, df):
+    """Check the v1 rounded covariance for a law already classified as strictly PD."""
+    result = covariance(scatter, df)
+    if df is not None and result is not None:
+        require(classify_scatter(result) == "POSITIVE_DEFINITE",
+                "Law covariance loses positive definiteness in binary64")
+    return result
+
+
+def _round_conditional(value):
+    """Round an exact result to binary64, refusing overflow or loss of a nonzero value."""
+    try:
+        result = float(value)
+    except OverflowError as exc:
+        raise ValueError("Conditional result exceeds binary64 range") from exc
+    require(math.isfinite(result) and (result != 0.0 or value == 0),
+            "Conditional result is not representable in binary64")
+    return result
+
+
+def _rounded_pd(matrix, scale):
+    rounded = [[_round_conditional(value * scale) for value in row] for row in matrix]
+    require(classify_scatter(rounded) == "POSITIVE_DEFINITE",
+            "Conditional matrix loses positive definiteness in binary64")
+    return rounded
+
+
 def condition(location, scatter, df, observed_index, observed_value):
     """Condition on one observed coordinate, preserving original retained-coordinate order."""
     require(classify_scatter(scatter) == "POSITIVE_DEFINITE", "Strict PD scatter required")
     require(type(location) is list and len(location) == len(scatter) >= 2, "Location shape")
     require(type(observed_index) is int and 0 <= observed_index < len(location), "Observed coordinate")
     require(df is None or type(df) is int and 1 <= df < 1000, "Conditional degrees of freedom")
-    covariance(scatter, df)
-    means = [_number(x) for x in location]
+    _law_covariance(scatter, df)
+    # A one-coordinate conditioning block requires one scalar pivot solve. With
+    # at most three coordinates, exact arithmetic on the supplied binary64 values
+    # keeps the solve, Schur update and Student innovation in range at every scale.
+    matrix = [[Fraction.from_float(_number(x)) for x in row] for row in scatter]
+    means = [Fraction.from_float(_number(x)) for x in location]
     j = observed_index
-    innovation = _number(observed_value) - means[j]
+    innovation = Fraction.from_float(_number(observed_value)) - means[j]
     keep = [i for i in range(len(means)) if i != j]
-    variance = scatter[j][j]
-    beta = [scatter[i][j]/variance for i in keep]
-    mu = [_number(means[i] + b*innovation) for i,b in zip(keep,beta,strict=True)]
-    schur = [[scatter[i][k] - (scatter[i][j]*scatter[k][j])/variance for k in keep] for i in keep]
-    numerator = 1.0 if df is None else df + innovation**2/variance
-    denominator = 1 if df is None else df+1
-    conditional = [[_number(x*numerator/denominator) for x in row] for row in schur]
-    factor_scatter(conditional)
-    new_df = None if df is None else df+1
-    return {"remaining":keep,"location":mu,"schur":schur,"scatter":conditional,"df":new_df,
-            "covariance":covariance(conditional,new_df)}
+    variance = matrix[j][j]
+    gain = [matrix[i][j] / variance for i in keep]
+    mu = [_round_conditional(means[i] + weight * innovation)
+          for i, weight in zip(keep, gain, strict=True)]
+    schur = [[matrix[i][k] - weight * matrix[j][k] for k in keep]
+             for i, weight in zip(keep, gain, strict=True)]
+    new_df = None if df is None else df + 1
+    scale = 1 if df is None else (df + innovation**2 / variance) / new_df
+    conditional = _rounded_pd(schur, scale)
+    return {"remaining": keep, "location": mu, "schur": _rounded_pd(schur, 1),
+            "scatter": conditional, "df": new_df, "covariance": _law_covariance(conditional, new_df)}
 
 
 def make_law(coordinates, location, scatter, df=None):
@@ -90,12 +121,13 @@ def make_law(coordinates, location, scatter, df=None):
             and len(x)<=32 for x in coordinates) and len(set(coordinates))==len(coordinates),
             "Invalid coordinate identifiers")
     require(type(location) is list and len(location)==len(scatter)==len(coordinates), "Law dimensions")
-    factor_scatter(scatter)
+    # Describing a law needs positive definiteness; factorization belongs to sampling.
+    require(classify_scatter(scatter) == "POSITIVE_DEFINITE", "Strict PD scatter required")
     normalized=[[_number(x) for x in row] for row in scatter]
     return {"schema":"ASC-ELLIPTICAL-LAW-1","coordinates":coordinates.copy(),"units":"1",
             "location":[_number(x) for x in location],"scatter":normalized,"df":df,
             "family":"GAUSSIAN" if df is None else "STUDENT_T",
-            "marginals":["IDENTITY"]*len(location),"covariance":covariance(normalized,df),
+            "marginals":["IDENTITY"]*len(location),"covariance":_law_covariance(normalized,df),
             "scatter_convention":"ELLIPTICAL_SCALE_MATRIX",
             "covariance_convention":"GAUSSIAN_EQUALS_SCATTER_OR_STUDENT_DF_OVER_DF_MINUS_TWO",
             "conditioning":None}
@@ -133,6 +165,8 @@ def condition_law(law, coordinate, observed_value):
 def source_width(law):
     """Number of independent uniform words consumed per row by the registered scalar mixture."""
     _validate_law(law)
+    # Sampling retains its original finite binary64 Cholesky admissibility check.
+    factor_scatter(law["scatter"])
     require(law["df"] in (None,6,7),"Unsupported sampling degrees of freedom")
     return len(law["location"])+{None:0,6:3,7:4}[law["df"]]
 

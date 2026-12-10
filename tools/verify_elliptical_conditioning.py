@@ -1,25 +1,144 @@
 """Independent integer-stream, scalar Gaussian/t transformation, and complete study replay."""
-from itertools import permutations, product
+from decimal import Context, Decimal, localcontext
+from fractions import Fraction
+from itertools import combinations, permutations, product
 import math
 from pathlib import Path
 from statistics import NormalDist
 
 from asc.contracts import require
-from asc.elliptical import factor_scatter
 from asc.numerical_arrays import binding
 from asc.registered_results import canonical, checked_json
 from asc.statistical_arrays import unpack_statistical
-from tools.verify_statistical_foundations import philox_block
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "trials/elliptical_conditioning_v1.json"
 REGISTERED = "f8986cd0fc45fbc5d286cf3ee66b6e71822b41ab7d3bb45718ce99e408a4892b"
+VERIFIER = "ASC-ELLIPTICAL-REPLAY-R41A03-1"
 NORMAL = NormalDist()
 STATE_NAMES = ("initial", "checkpoint", "final", "restored_final")
 
 
 def _spec():
     return checked_json(FIXTURE, 12277, REGISTERED)
+
+
+def _coefficient(value):
+    require(type(value) in (float, int), "Invalid reference coefficient")
+    try:
+        binary = float(value)
+    except OverflowError as exc:
+        raise ValueError("Nonfinite reference coefficient") from exc
+    require(math.isfinite(binary), "Nonfinite reference coefficient")
+    require(binary == value, "Inexact reference coefficient")
+    return Fraction(binary)
+
+
+def _symmetric_matrix(values):
+    require(type(values) is list and len(values) in (2, 3)
+            and all(type(row) is list and len(row) == len(values) for row in values),
+            "Reference matrix shape")
+    a = [[_coefficient(value) for value in row] for row in values]
+    require(all(a[i][j] == a[j][i] for i, j in combinations(range(len(a)), 2)),
+            "Asymmetric reference scatter")
+    return a
+
+
+def _minor2(a, i, j):
+    return a[i][i] * a[j][j] - a[i][j] ** 2
+
+
+def _det3(a):
+    return (a[2][2] * _minor2(a, 0, 1) - a[1][1] * a[0][2] ** 2
+            + 2 * a[0][1] * a[0][2] * a[1][2] - a[0][0] * a[1][2] ** 2)
+
+
+def _reference_lower(scatter):
+    """Fixed 2D/3D lower square root, obtained from leading and bordered minors."""
+    a = _symmetric_matrix(scatter)
+    first = a[0][0]
+    second = _minor2(a, 0, 1)
+    last = _det3(a) if len(a) == 3 else second
+    require(first > 0 and second > 0 and last > 0, "Reference scatter is not positive definite")
+
+    def decimal_ratio(value):
+        return Decimal(value.numerator) / Decimal(value.denominator)
+
+    with localcontext(Context(prec=80)):
+        root = decimal_ratio(first).sqrt()
+        factor = [[root, Decimal(0)], [decimal_ratio(a[1][0]) / root, decimal_ratio(second / first).sqrt()]]
+        if len(a) == 3:
+            for row in factor:
+                row.append(Decimal(0))
+            border = first * a[2][1] - a[1][0] * a[2][0]
+            factor.append([decimal_ratio(a[2][0]) / root,
+                           decimal_ratio(border) / decimal_ratio(first * second).sqrt(),
+                           decimal_ratio(last / second).sqrt()])
+        lower = [[float(x) for x in row] for row in factor]
+    require(all(math.isfinite(y) and (x == 0 or y != 0)
+                for r, s in zip(factor, lower, strict=True) for x, y in zip(r, s, strict=True)),
+            "Unresolved reference square root")
+    return lower
+
+
+def _verify_law(report, law_name, spec):
+    """Derive the four registered law descriptors from the shared parent and one observation."""
+    require(law_name in ("g3", "t6", "g_cond", "t_cond"), "Unknown reference law")
+    require(all(field in report for field in ("df", "location", "scatter", "covariance")),
+            "Missing reference law field")
+    base = spec["base"]
+    parent = _symmetric_matrix(base["scatter"])
+    require(len(parent) == 3 and type(base["location"]) is list and len(base["location"]) == 3,
+            "Reference parent dimensions")
+    require(parent[0][0] > 0 and _minor2(parent, 0, 1) > 0 and _det3(parent) > 0,
+            "Reference parent is not positive definite")
+    mu = [_coefficient(v) for v in base["location"]]
+    df = 6 if law_name in ("t6", "t_cond") else None
+    scatter = parent
+    if law_name in ("g_cond", "t_cond"):
+        j = base["observed_index"]
+        require(type(j) is int and 0 <= j < len(parent), "Reference observed coordinate")
+        retained = [i for i in range(len(mu)) if i != j]
+        variance = parent[j][j]
+        innovation = _coefficient(base["observed_value"]) - mu[j]
+        mu = [mu[i] + parent[i][j] * innovation / variance for i in retained]
+        scale = Fraction(1)
+        if df is not None:
+            scale = (df + innovation ** 2 / variance) / (df + 1)
+            df += 1
+        scatter = [[scale * (parent[i][k] * variance - parent[i][j] * parent[j][k]) / variance
+                    for k in retained] for i in retained]
+    require(type(report["df"]) is type(df) and report["df"] == df,
+            "Reference law degrees of freedom")
+    require(type(report["location"]) is list and len(report["location"]) == len(mu)
+            and all(_coefficient(x) == float(y) for x, y in zip(report["location"], mu, strict=True)),
+            "Reference law location")
+    actual = _symmetric_matrix(report["scatter"])
+    require(actual[0][0] > 0 and _minor2(actual, 0, 1) > 0 and (len(actual) == 2 or _det3(actual) > 0),
+            "Reference scatter is not positive definite")
+    rounded = [[float(value) for value in row] for row in scatter]
+    require(actual == rounded, "Reference law scatter")
+
+    cov = _symmetric_matrix(report["covariance"])
+    require(all(cov[i][i] >= 0 for i in range(len(cov))) and
+            all(_minor2(cov, i, j) >= 0 for i, j in combinations(range(len(cov)), 2)) and
+            (len(cov) == 2 or _det3(cov) >= 0), "Reference law covariance is not positive semidefinite")
+    # V1 reports covariance from stored binary64 scatter and its rounded multiplier.
+    multiplier = 1.0 if df is None else df / (df - 2)
+    require(cov == [[value * multiplier for value in row] for row in rounded], "Reference law covariance")
+
+
+def philox_block(counter, low, high):
+    """Replay ten Philox4x64 rounds without importing unrelated production mathematics."""
+    mask = (1 << 64) - 1
+    a, b, c, d = counter, 0, 0, 0
+    for _ in range(10):
+        p = 0xD2E7470EE14C6C93 * a
+        q = 0xCA5A826395121157 * c
+        a, b, c, d = (q >> 64) ^ b ^ low, q & mask, (p >> 64) ^ d ^ high, p & mask
+        low = (low + 0x9E3779B97F4A7C15) & mask
+        high = (high + 0xBB67AE8584CAA73B) & mask
+    return [a, b, c, d]
 
 
 def _state(n, low, high):
@@ -97,6 +216,7 @@ def _rows(report, op, spec):
     require(type(report) is dict and type(op) is str and op in spec["operations"], "Unknown elliptical result")
     record = spec["operations"][op]
     case, stream = spec["cases"][record["case"]], spec["stream"]
+    _verify_law(report, record["case"], spec)
     metadata = {"schema":spec["result_schema"],"status":"PASS","operation":op,"fixture_sha256":REGISTERED,
                 **record, **{k:case[k] for k in ("df","location","scatter","covariance")},
                 "restart_verified":True,"scope":spec["scope"],"empirical_validation":"NOT_APPLICABLE","production_enabled":False}
@@ -112,7 +232,7 @@ def _rows(report, op, spec):
     chunks=report["chunks"]
     require(type(chunks) is list and len(chunks)==n//width, "Elliptical chunk count")
     words=(word for ctr in range(1,(n*w+3)//4+1) for word in philox_block(ctr,low,high))
-    L=factor_scatter(case["scatter"])
+    L=_reference_lower(case["scatter"])
     sources,samples=[],[]
     tol=spec["tolerances"]
     for idx,ch in enumerate(chunks):
@@ -141,7 +261,7 @@ def verify(report, operation=None):
     require(type(report) is dict, "Expected elliptical result")
     op=operation if operation is not None else report.get("operation")
     rows=_rows(report,op,_spec())
-    return {"status":"PASS","operation":op,"sample_rows":len(rows),"result_bytes":len(canonical(report))}
+    return {"status":"PASS","verifier":VERIFIER,"operation":op,"sample_rows":len(rows),"result_bytes":len(canonical(report))}
 
 
 def _case_checks(name, rows, spec):
@@ -149,7 +269,7 @@ def _case_checks(name, rows, spec):
     d = case["dimension"]
     n = len(rows)
     require(n == family["sample_size"], "Missing case samples")
-    L = factor_scatter(case["scatter"])
+    L = _reference_lower(case["scatter"])
     classified = [_classify(row,case,L,spec) for row in rows]
     observed_counts = {test:sum(bits[test] for _,bits in classified) for test in case["binomial_regions"]}
     cols = list(zip(*rows, strict=True))
@@ -181,14 +301,14 @@ def _signed_permutations(rows, case, tolerance):
             v.append((x-math.fsum(lower[i][j]*v[j] for j in range(i)))/lower[i][i])
         return math.fsum(z*z for z in v)
     scatter=case["scatter"]
-    L=factor_scatter(scatter)
+    L=_reference_lower(scatter)
     selected=rows[:8]
     reference=[quadratic(x,L) for x in selected]
     max_error=0.
     for order in permutations(range(3)):
         for sign in product((1,-1), repeat=3):
             changed=[[sign[i]*sign[j]*scatter[a][b] for j,b in enumerate(order)] for i,a in enumerate(order)]
-            factor=factor_scatter(changed)
+            factor=_reference_lower(changed)
             for sample,radius in zip(selected,reference,strict=True):
                 permuted=[sign[i]*sample[j] for i,j in enumerate(order)]
                 observed=quadratic(permuted,factor)
@@ -215,6 +335,6 @@ def verify_study(results):
     invariants={name:_signed_permutations(grouped[name],spec["cases"][name],spec["tolerances"]["sample_absolute"])
                 for name in ("g3","t6")}
     return {"status":"PASS" if all(c["pass"] for items in checks.values() for c in items) else "FAIL_OR_INCONCLUSIVE",
-            "comparisons":64,"sample_rows":sum(map(len,grouped.values())),"shards":len(order),
+            "verifier":VERIFIER,"comparisons":64,"sample_rows":sum(map(len,grouped.values())),"shards":len(order),
             "family_alpha":spec["family"]["family_alpha"],"checks":checks,"downstream":downstream,"coordinate_invariants":invariants,
             "scope":spec["scope"],"empirical_validation":"NOT_APPLICABLE","production_enabled":False}

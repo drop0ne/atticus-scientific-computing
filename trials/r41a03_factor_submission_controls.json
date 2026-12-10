@@ -1,0 +1,11 @@
+{
+  "schema": "ASC-R41A03-FACTOR-SUBMISSION-CONTROLS-1",
+  "parent_registration": "24f0121596daad2806575482708cf17ca037e68a",
+  "purpose": "Exercise the unmodified active verifier on a producer result constructed with each registered incorrect factor.",
+  "applies_to": ["factor_normalization", "factor_orientation", "factor_offdiagonal_sign"],
+  "control": "Verify the intact original shard before mutation.",
+  "fault": "Replace first sample coordinates with the result of applying the registered corrupted factor to the original uniforms; retain unchanged source words and repair the chunk digest.",
+  "target": "The ordinary active verify path must pass identity, source and chunk checks and reach the scalar transformation comparison.",
+  "expected": "Elliptical scalar transform",
+  "criteria": "For each of the three existing factor mutants, both the internal factor-boundary injection and the corrupted producer output must reach the intended mathematical check and be rejected. Preserve original preregistered targets and tolerances."
+}

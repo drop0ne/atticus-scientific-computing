@@ -118,6 +118,7 @@ jobs:
       - name: Record tested revision
         run: git rev-parse HEAD
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        id: qualification_runtime
         with:
           python-version-file: .python-version
           architecture: x64
@@ -127,6 +128,7 @@ jobs:
       - name: Verify registered inputs and actual producer sources
         run: python -I -B tools/check_r40_registration.py --revision "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/asc-producer-sources.json"
       - name: Create the locked numerical environment
+        id: locked_numerical
         run: python -I -B tools/prepare_numerical_evolution.py --venv "$RUNNER_TEMP/numerical-venv" --output "$RUNNER_TEMP/science-prep.json"
       - name: Execute and replay registered heat, copula, readiness and control fixtures
         run: |
@@ -135,6 +137,18 @@ jobs:
       - name: Preserve available numerical receipts
         if: ${{ !cancelled() }}
         run: python -I -B tools/numerical_cycle.py emit --directory "$RUNNER_TEMP/science"
+      - name: Qualify R41 conditioning, verifier, resources and historical replay
+        if: ${{ !cancelled() && steps.qualification_runtime.outcome == 'success' }}
+        env:
+          ASC_LOCKED_PREPARATION: ${{ steps.locked_numerical.outcome }}
+          ASC_EVENT_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python -I -B tools/hosted_r41a04.py run --directory "$RUNNER_TEMP/r41-qualification" \
+            --preparation "$ASC_LOCKED_PREPARATION" --python "$RUNNER_TEMP/numerical-venv/bin/python" --revision "$ASC_EVENT_REVISION" \
+            --event "$GITHUB_EVENT_NAME" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+      - name: Preserve available R41 qualification receipts and command statuses
+        if: ${{ !cancelled() && steps.qualification_runtime.outcome == 'success' }}
+        run: python -I -B tools/hosted_r41a04.py emit --directory "$RUNNER_TEMP/r41-qualification"
 
   windows-failure-audit:
     name: Windows failure-audit calibration

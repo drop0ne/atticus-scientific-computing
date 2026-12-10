@@ -1,5 +1,17 @@
 # Developer log
 
+## R41-A04-B04 reference runtime qualification
+
+The historical and active verifiers run in separate fingerprinted processes over the frozen R40 inputs. The candidate retains the exact comparison and the B03 failure record. A separate control measures the registered erfc input against its independent reference. [Contract, operator command and limits](R41_REFERENCE_REPLAY.md)
+
+## R41-A03 independent elliptical replay
+
+The operator authorized local verifier reconstruction and adversarial qualification on the R41-A02 candidate. Fixed controls, coordinate identities and operand-growth criteria were committed before execution. Original R40 sampling evidence is replayed under source-bound historical and current verifier identities. [Preregistered gates](R41A03_REGISTRATION.md) · [Replay and handoff](R41A03_VERIFICATION.md)
+
+## R41-A02 local conditioning candidate
+
+The worker registered 45 fixed cases on R40 before implementing a scalar rational pivot solve for both conditioning entry points. Only the returned fields round to binary64. The named descriptor and sampling domains retain separate admissibility checks. R40 remains the accepted scientific checkpoint. The local worker receipt records resulting observations, test attempts and code revision. [Reference registration](CONDITIONING_R41A_REGISTRATION.md)
+
 ## December 9, 2026 — R40 reusable scientific components
 
 The operator authorized a bounded successor to R39. A separate immutable registration preceded candidate draws and steady thermal execution. The transient registration followed independent verification of the steady slice. [Initial registration](../state/component_registration_r40.json) · [Transient registration](../state/layered_transient_registration.json)

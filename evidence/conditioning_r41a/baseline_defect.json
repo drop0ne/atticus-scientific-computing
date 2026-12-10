@@ -1,0 +1,33 @@
+{
+  "packet": "ASC-WP-20261209-R41-A",
+  "operation": "accepted implementation defect reproduction",
+  "observed_at": "2026-12-09T23:05:22.742675+00:00",
+  "revision": "883ea16517d04dc79c773da7b60c37c437d326c6",
+  "tree": "ce160d5b4a9920f27a965ecd62807c97d46bdead",
+  "file": "asc/elliptical.py",
+  "source_sha256": "daf3888e171d9559880a9e6132030203df243456014f02bafc4153e79e6b28cd",
+  "python": "3.14.10",
+  "covariance": [
+    [
+      1e-200,
+      5e-201
+    ],
+    [
+      5e-201,
+      1e-200
+    ]
+  ],
+  "location": [
+    0.0,
+    0.0
+  ],
+  "observed_index": 1,
+  "observation": 0.0,
+  "condition_number": 3,
+  "returned_indexed": 1e-200,
+  "returned_named": 1e-200,
+  "reference_correctly_rounded": 7.5e-201,
+  "relative_overestimate": 0.3333333333333333,
+  "status": "DEFECT_REPRODUCED",
+  "elapsed_ns": 6140615
+}

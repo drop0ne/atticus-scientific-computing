@@ -1,0 +1,34 @@
+{
+  "schema": "ASC-R41A03-EXACT-ARITHMETIC-REGISTRATION-1",
+  "fixture": "trials/conditioning_r41a_v1.json",
+  "parent_case_count": 45,
+  "groups": {
+    "ordinary": ["registered_gaussian", "registered_student"],
+    "scale_permutation": ["mandatory_tiny", "tiny_negative", "large_gaussian", "large_student_negative", "perm_scaled_g012", "perm_scaled_t012", "perm_scaled_g021", "perm_scaled_t021", "perm_scaled_g102", "perm_scaled_t102", "perm_scaled_g120", "perm_scaled_t120", "perm_scaled_g201", "perm_scaled_t201", "perm_scaled_g210", "perm_scaled_t210"],
+    "conditioning_limits": ["near_singular", "mixed_observed_axis", "subnormal_resolved", "covariance_undefined", "covariance_becomes_finite", "largest_parent_df", "zero_innovation", "mahalanobis_square_overflow", "mahalanobis_unrepresentable_gain", "mahalanobis_square_underflow", "overflowing_innovation_finite_mean"],
+    "registered_refusals": ["rounded_zero_schur", "rounded_schur_loses_pd", "mean_output_overflows", "conditional_scatter_overflows", "conditional_covariance_overflows", "exact_posterior_mean_underflows", "singular", "indefinite", "asymmetric", "nonfinite_scatter", "nonfinite_location", "nonfinite_observation", "observed_block_unsupported", "observed_boolean", "df_above_conditioning_domain", "integer_outside_exact_binary64"],
+    "binary64_extrema": ["extreme_innovation", "student_scaled_subnormal", "mixed_pivot", "adjacent_correlation", "large_fraction_refusal"]
+  },
+  "additional_cases": [
+    {"id":"extreme_innovation","coordinates":["a","b","c"],"location":["MAX","-MAX",0],"scatter":[["MIN_SUB",0,0],[0,1,0],[0,0,"MAX"]],"df":null,"observed_index":0,"observed_value":"-MAX","status":"ACCEPT"},
+    {"id":"student_scaled_subnormal","coordinates":["a","b"],"location":[0,0],"scatter":[["MAX",0],[0,"MIN_SUB"]],"df":1,"observed_index":0,"observed_value":"MAX","status":"ACCEPT"},
+    {"id":"mixed_pivot","coordinates":["a","b","c"],"location":[0,0,0],"scatter":[["MAX","-0x1p-26",0],["-0x1p-26","MIN_SUB",0],[0,0,1]],"df":null,"observed_index":1,"observed_value":"MIN_SUB","status":"ACCEPT"},
+    {"id":"adjacent_correlation","coordinates":["a","b","c"],"location":[0,0,0],"scatter":[[1,"0x1.fffffffffffffp-1",0],["0x1.fffffffffffffp-1",1,0],[0,0,"MIN_SUB"]],"df":null,"observed_index":0,"observed_value":1,"status":"ACCEPT"},
+    {"id":"large_fraction_refusal","coordinates":["a","b"],"location":["MIN_SUB",0],"scatter":[["0x1.ffffffffffffdp-1022","0x1p-1049"],["0x1p-1049","MIN_SUB"]],"df":6,"observed_index":0,"observed_value":"MAX","status":"REFUSE"}
+  ],
+  "constant_encoding": {"MAX":"0x1.fffffffffffffp+1023","-MAX":"-0x1.fffffffffffffp+1023","MIN_SUB":"0x0.0000000000001p-1022"},
+  "gates": {
+    "platform":"Linux CPython, binary64, original pinned interpreter",
+    "apis":["indexed","named"],
+    "clean_repeats_per_case":3,
+    "traced_repeats_per_case":1,
+    "fresh_process_per_group_and_mode":true,
+    "timeout_seconds_per_child":60,
+    "max_reduced_numerator_bits":8400,
+    "max_reduced_denominator_bits":6360,
+    "max_visible_integer_bits":16800,
+    "correctness":"Use the archived A02 field checks for both APIs, and compare every frozen additional disposition with an independent exact oracle.",
+    "measurements":["wall_ns","process_cpu_ns","process_high_water_rss_bytes","fraction_numerator_bits","fraction_denominator_bits","python_visible_integer_bits","fraction_operation_return_counts"],
+    "interpretation":"Clock and RSS readings are observations. The proof bounds finite binary64-domain exact arithmetic; allocator internals, unbounded invalid caller objects and universal latency are outside its scope."
+  }
+}
