@@ -1,8 +1,12 @@
-# ASC operator handoff after R40
+# ASC operator handoff after R41
+
+The Manager accepted [R41 with findings](R41_ACCEPTANCE.md). The active packet `ASC-WP-20261210-R42-A01` authorizes documentation promotion and research registration for REV-R40-003. Return the direct and sequential reference fixtures, proposed provenance format and refusal tests for Manager review. Implementation, live descriptor changes and further qualification require a successor assignment.
+
+## R40 evidence and prior handoff (historical)
 
 Checkpoint `ASC-CP-20261209-R40` records the scientific work at producer `19aee8d3bac46e9794591beb63f9e2b8880243f3`. The steady three-layer reference began with a nonuniform six-cell rod and two material interfaces. Eight transient histories covered spatial and temporal refinement, a homogeneous control and an equal-diffusivity control. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Verification summary](../evidence/r40_verification/local.json) · [Capture manifest](../evidence/reusable_components_001/manifest.json) · [Installed SDK receipt](../evidence/r40_linux_devkit_001/qualification.json)
 
-## Continuation boundary
+### R40 continuation boundary
 
 The internal catalogue exposes validated components for trusted checkout use. The installed exact SDK retains its 20 operations and 21 revision contracts. Verify both hosted events and their independent publication digests when recovering a distributed checkpoint. Return to the operator after this milestone. Independently booted Debian, the Windows routed-peer cells and external repeat, FEM, empirical validation, dependency admission, general or untrusted execution, production and a formal alpha designation retain their separate gates. [Internal catalogue](../state/internal_scientific_components.json) · [Scoped alpha proposal](../docs/RELEASE_ACCEPTANCE.md)
 

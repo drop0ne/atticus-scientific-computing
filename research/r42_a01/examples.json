@@ -1,0 +1,506 @@
+{
+  "G-DYADIC/YZ": {
+    "anchor": {
+      "observations": [
+        {
+          "coordinate": "Y",
+          "value": "3ff0000000000000"
+        },
+        {
+          "coordinate": "Z",
+          "value": "bff0000000000000"
+        }
+      ],
+      "root_descriptor_id": "d544ec5af9b4286385fc30d93f5563715a202d375c051a15c8bb129155aee1ec",
+      "root_law_id": "7989388bad64479e2298324976f882dd00240c5998428647922dfe11a6105a8c",
+      "sidecar_sha256": "ab1330cb315ce800de23d54f3d65f204955725341e883b24a362f5b6e81b2c96",
+      "source_sha256": "bc13c968c82199bf390ed47d990a0461c2c59466f9013e3e26d3c04fd39f45a8"
+    },
+    "sidecar": {
+      "root": {
+        "descriptor_id": "d544ec5af9b4286385fc30d93f5563715a202d375c051a15c8bb129155aee1ec",
+        "history_id": "f037ddac4a151e4ee145285e6fd76e2afc7a9c9f3fb5ecfea755c5c4525f3179",
+        "law": {
+          "coordinates": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "df": null,
+          "family": "GAUSSIAN",
+          "location": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "scatter": [
+            [
+              "3ff0000000000000",
+              "3fe0000000000000",
+              "bfd0000000000000"
+            ],
+            [
+              "3fe0000000000000",
+              "3ff0000000000000",
+              "0000000000000000"
+            ],
+            [
+              "bfd0000000000000",
+              "0000000000000000",
+              "3ff0000000000000"
+            ]
+          ],
+          "units": "1"
+        },
+        "law_id": "7989388bad64479e2298324976f882dd00240c5998428647922dfe11a6105a8c"
+      },
+      "schema": "ASC-CONDITIONAL-PROVENANCE-DRAFT-1",
+      "source": {
+        "closure_sha256": "5cd76ba93128173b0073c3f25c1f8a4f2b160904d275de9fff03d94d501e5358",
+        "revision": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+        "role": "STATIC_VECTOR",
+        "runtime_fingerprint": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+        "tree": "bbc966ec09e027dcbb4906e20bf0b06216251ff9"
+      },
+      "steps": [
+        {
+          "coordinate": "Y",
+          "descriptor_id": "a2819b27a3d25d16d0a8bee8757ab3a051c3d4f0461e6df18d143110cb4572ad",
+          "history_id": "d4aa4fd8555f5817840ee2deec90f6351390a062ec1a8cb2a34d53b772960070",
+          "law": {
+            "coordinates": [
+              "X",
+              "Z"
+            ],
+            "df": null,
+            "family": "GAUSSIAN",
+            "location": [
+              "3fe0000000000000",
+              "0000000000000000"
+            ],
+            "scatter": [
+              [
+                "3fe8000000000000",
+                "bfd0000000000000"
+              ],
+              [
+                "bfd0000000000000",
+                "3ff0000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "35e4d09e58d3aa98034c31f2e3815770a0f4f4603e2118c7ffc5288b841c8723",
+          "parent_descriptor_id": "d544ec5af9b4286385fc30d93f5563715a202d375c051a15c8bb129155aee1ec",
+          "parent_law_id": "7989388bad64479e2298324976f882dd00240c5998428647922dfe11a6105a8c",
+          "prior_history_id": "f037ddac4a151e4ee145285e6fd76e2afc7a9c9f3fb5ecfea755c5c4525f3179",
+          "value": "3ff0000000000000"
+        },
+        {
+          "coordinate": "Z",
+          "descriptor_id": "a1d0440126a0a15e5570de95ea30c1af6f9863534e420fd1a164af22a48ee333",
+          "history_id": "e485e83389fcef0ff4d07ac1c868ace10af7c3b42fc26f9a691325a56d8f78ab",
+          "law": {
+            "coordinates": [
+              "X"
+            ],
+            "df": null,
+            "family": "GAUSSIAN",
+            "location": [
+              "3fe8000000000000"
+            ],
+            "scatter": [
+              [
+                "3fe6000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "b76c59d0abc7d8c670fa3389db5716c5b8d06ad776f54a102755f51f1f35286b",
+          "parent_descriptor_id": "a2819b27a3d25d16d0a8bee8757ab3a051c3d4f0461e6df18d143110cb4572ad",
+          "parent_law_id": "35e4d09e58d3aa98034c31f2e3815770a0f4f4603e2118c7ffc5288b841c8723",
+          "prior_history_id": "d4aa4fd8555f5817840ee2deec90f6351390a062ec1a8cb2a34d53b772960070",
+          "value": "bff0000000000000"
+        }
+      ]
+    }
+  },
+  "G-DYADIC/ZY": {
+    "anchor": {
+      "observations": [
+        {
+          "coordinate": "Z",
+          "value": "bff0000000000000"
+        },
+        {
+          "coordinate": "Y",
+          "value": "3ff0000000000000"
+        }
+      ],
+      "root_descriptor_id": "d544ec5af9b4286385fc30d93f5563715a202d375c051a15c8bb129155aee1ec",
+      "root_law_id": "7989388bad64479e2298324976f882dd00240c5998428647922dfe11a6105a8c",
+      "sidecar_sha256": "5f5298556446b775334ad2afcf5934b8f785b10a546e6d4695a605493309ec48",
+      "source_sha256": "bc13c968c82199bf390ed47d990a0461c2c59466f9013e3e26d3c04fd39f45a8"
+    },
+    "sidecar": {
+      "root": {
+        "descriptor_id": "d544ec5af9b4286385fc30d93f5563715a202d375c051a15c8bb129155aee1ec",
+        "history_id": "f037ddac4a151e4ee145285e6fd76e2afc7a9c9f3fb5ecfea755c5c4525f3179",
+        "law": {
+          "coordinates": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "df": null,
+          "family": "GAUSSIAN",
+          "location": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "scatter": [
+            [
+              "3ff0000000000000",
+              "3fe0000000000000",
+              "bfd0000000000000"
+            ],
+            [
+              "3fe0000000000000",
+              "3ff0000000000000",
+              "0000000000000000"
+            ],
+            [
+              "bfd0000000000000",
+              "0000000000000000",
+              "3ff0000000000000"
+            ]
+          ],
+          "units": "1"
+        },
+        "law_id": "7989388bad64479e2298324976f882dd00240c5998428647922dfe11a6105a8c"
+      },
+      "schema": "ASC-CONDITIONAL-PROVENANCE-DRAFT-1",
+      "source": {
+        "closure_sha256": "5cd76ba93128173b0073c3f25c1f8a4f2b160904d275de9fff03d94d501e5358",
+        "revision": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+        "role": "STATIC_VECTOR",
+        "runtime_fingerprint": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+        "tree": "bbc966ec09e027dcbb4906e20bf0b06216251ff9"
+      },
+      "steps": [
+        {
+          "coordinate": "Z",
+          "descriptor_id": "0b6012fa5b2b4b09c6b4413350f1627f7210f48072b2bcb4bfee6c5c3ffdedb5",
+          "history_id": "56c4e8607db072c21fb387b65d8905b25131d5e95e3b26a2cb11889f40ff852b",
+          "law": {
+            "coordinates": [
+              "X",
+              "Y"
+            ],
+            "df": null,
+            "family": "GAUSSIAN",
+            "location": [
+              "3fd0000000000000",
+              "0000000000000000"
+            ],
+            "scatter": [
+              [
+                "3fee000000000000",
+                "3fe0000000000000"
+              ],
+              [
+                "3fe0000000000000",
+                "3ff0000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "c91c9bc34c7c72a84df78c390cca4804ab8c5298bd8b28f7cdc3e8e79875ac70",
+          "parent_descriptor_id": "d544ec5af9b4286385fc30d93f5563715a202d375c051a15c8bb129155aee1ec",
+          "parent_law_id": "7989388bad64479e2298324976f882dd00240c5998428647922dfe11a6105a8c",
+          "prior_history_id": "f037ddac4a151e4ee145285e6fd76e2afc7a9c9f3fb5ecfea755c5c4525f3179",
+          "value": "bff0000000000000"
+        },
+        {
+          "coordinate": "Y",
+          "descriptor_id": "db1ff52f75f78acdeb48e813850dad6a3108c6cbf5a63719b37a762a37d363eb",
+          "history_id": "deba28e9b310ebffead9a5438423beeee96e1d20f9de8a5e45ea3a284831b8e7",
+          "law": {
+            "coordinates": [
+              "X"
+            ],
+            "df": null,
+            "family": "GAUSSIAN",
+            "location": [
+              "3fe8000000000000"
+            ],
+            "scatter": [
+              [
+                "3fe6000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "b76c59d0abc7d8c670fa3389db5716c5b8d06ad776f54a102755f51f1f35286b",
+          "parent_descriptor_id": "0b6012fa5b2b4b09c6b4413350f1627f7210f48072b2bcb4bfee6c5c3ffdedb5",
+          "parent_law_id": "c91c9bc34c7c72a84df78c390cca4804ab8c5298bd8b28f7cdc3e8e79875ac70",
+          "prior_history_id": "56c4e8607db072c21fb387b65d8905b25131d5e95e3b26a2cb11889f40ff852b",
+          "value": "3ff0000000000000"
+        }
+      ]
+    }
+  },
+  "T-DYADIC/YZ": {
+    "anchor": {
+      "observations": [
+        {
+          "coordinate": "Y",
+          "value": "3ff0000000000000"
+        },
+        {
+          "coordinate": "Z",
+          "value": "bff0000000000000"
+        }
+      ],
+      "root_descriptor_id": "af24d50d489037ba041c0035ea4130b30be4463c91b0b84ceca4daf8e77ef788",
+      "root_law_id": "a6b91567efe56cc19928e3b35491117a001764124fef9cc3cf23bc4ede67a981",
+      "sidecar_sha256": "78e9d7f36cf4f62ba8a9a82d4ffe7a05d5b5a440d7073478ba9d4b0bb42422e3",
+      "source_sha256": "bc13c968c82199bf390ed47d990a0461c2c59466f9013e3e26d3c04fd39f45a8"
+    },
+    "sidecar": {
+      "root": {
+        "descriptor_id": "af24d50d489037ba041c0035ea4130b30be4463c91b0b84ceca4daf8e77ef788",
+        "history_id": "36a06dc1d6eefe04a5f3745747db610a767dc1b2477bd8b56fd7030239a8307a",
+        "law": {
+          "coordinates": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "df": 6,
+          "family": "STUDENT_T",
+          "location": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "scatter": [
+            [
+              "3ff0000000000000",
+              "3fe0000000000000",
+              "bfd0000000000000"
+            ],
+            [
+              "3fe0000000000000",
+              "3ff0000000000000",
+              "0000000000000000"
+            ],
+            [
+              "bfd0000000000000",
+              "0000000000000000",
+              "3ff0000000000000"
+            ]
+          ],
+          "units": "1"
+        },
+        "law_id": "a6b91567efe56cc19928e3b35491117a001764124fef9cc3cf23bc4ede67a981"
+      },
+      "schema": "ASC-CONDITIONAL-PROVENANCE-DRAFT-1",
+      "source": {
+        "closure_sha256": "5cd76ba93128173b0073c3f25c1f8a4f2b160904d275de9fff03d94d501e5358",
+        "revision": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+        "role": "STATIC_VECTOR",
+        "runtime_fingerprint": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+        "tree": "bbc966ec09e027dcbb4906e20bf0b06216251ff9"
+      },
+      "steps": [
+        {
+          "coordinate": "Y",
+          "descriptor_id": "afda5ffae44cac0378e6d6a8a2f20f9c0cfb58093d6a57595c8907c40fc13ee9",
+          "history_id": "d37a2846d92cdb23f8c2e40b3163651eee0962ae74026e78e29c0bd33ad29d00",
+          "law": {
+            "coordinates": [
+              "X",
+              "Z"
+            ],
+            "df": 7,
+            "family": "STUDENT_T",
+            "location": [
+              "3fe0000000000000",
+              "0000000000000000"
+            ],
+            "scatter": [
+              [
+                "3fe8000000000000",
+                "bfd0000000000000"
+              ],
+              [
+                "bfd0000000000000",
+                "3ff0000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "9b7ed9fffd11f1b70da57cce3c5c4bb6b30a53ead6a15d87f4256f897adf030b",
+          "parent_descriptor_id": "af24d50d489037ba041c0035ea4130b30be4463c91b0b84ceca4daf8e77ef788",
+          "parent_law_id": "a6b91567efe56cc19928e3b35491117a001764124fef9cc3cf23bc4ede67a981",
+          "prior_history_id": "36a06dc1d6eefe04a5f3745747db610a767dc1b2477bd8b56fd7030239a8307a",
+          "value": "3ff0000000000000"
+        },
+        {
+          "coordinate": "Z",
+          "descriptor_id": "36605acd9ad4f5462986f90cf9597d1418d528bd0092d7ec076138ed380d8e51",
+          "history_id": "c4a22af7b8064976243e48213da9f84b2dce7817b97e8c63c783aca137ce97ad",
+          "law": {
+            "coordinates": [
+              "X"
+            ],
+            "df": 8,
+            "family": "STUDENT_T",
+            "location": [
+              "3fe8000000000000"
+            ],
+            "scatter": [
+              [
+                "3fe6000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "6443b6faa74b2d6ca48581652fae5654785c3db217d58d6580b7d628b684816e",
+          "parent_descriptor_id": "afda5ffae44cac0378e6d6a8a2f20f9c0cfb58093d6a57595c8907c40fc13ee9",
+          "parent_law_id": "9b7ed9fffd11f1b70da57cce3c5c4bb6b30a53ead6a15d87f4256f897adf030b",
+          "prior_history_id": "d37a2846d92cdb23f8c2e40b3163651eee0962ae74026e78e29c0bd33ad29d00",
+          "value": "bff0000000000000"
+        }
+      ]
+    }
+  },
+  "T-DYADIC/ZY": {
+    "anchor": {
+      "observations": [
+        {
+          "coordinate": "Z",
+          "value": "bff0000000000000"
+        },
+        {
+          "coordinate": "Y",
+          "value": "3ff0000000000000"
+        }
+      ],
+      "root_descriptor_id": "af24d50d489037ba041c0035ea4130b30be4463c91b0b84ceca4daf8e77ef788",
+      "root_law_id": "a6b91567efe56cc19928e3b35491117a001764124fef9cc3cf23bc4ede67a981",
+      "sidecar_sha256": "85e7d391a292a617a1498c51e5acb298fc4e495e2f818839f7c2bf8e71bd94c1",
+      "source_sha256": "bc13c968c82199bf390ed47d990a0461c2c59466f9013e3e26d3c04fd39f45a8"
+    },
+    "sidecar": {
+      "root": {
+        "descriptor_id": "af24d50d489037ba041c0035ea4130b30be4463c91b0b84ceca4daf8e77ef788",
+        "history_id": "36a06dc1d6eefe04a5f3745747db610a767dc1b2477bd8b56fd7030239a8307a",
+        "law": {
+          "coordinates": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "df": 6,
+          "family": "STUDENT_T",
+          "location": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "scatter": [
+            [
+              "3ff0000000000000",
+              "3fe0000000000000",
+              "bfd0000000000000"
+            ],
+            [
+              "3fe0000000000000",
+              "3ff0000000000000",
+              "0000000000000000"
+            ],
+            [
+              "bfd0000000000000",
+              "0000000000000000",
+              "3ff0000000000000"
+            ]
+          ],
+          "units": "1"
+        },
+        "law_id": "a6b91567efe56cc19928e3b35491117a001764124fef9cc3cf23bc4ede67a981"
+      },
+      "schema": "ASC-CONDITIONAL-PROVENANCE-DRAFT-1",
+      "source": {
+        "closure_sha256": "5cd76ba93128173b0073c3f25c1f8a4f2b160904d275de9fff03d94d501e5358",
+        "revision": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+        "role": "STATIC_VECTOR",
+        "runtime_fingerprint": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+        "tree": "bbc966ec09e027dcbb4906e20bf0b06216251ff9"
+      },
+      "steps": [
+        {
+          "coordinate": "Z",
+          "descriptor_id": "90cbf7e90df6c134217cb4ac189196f9b85cfa69343911d3959013a2ab10df24",
+          "history_id": "bb7cb509f133865472f4cd4ba4dcb466b7b194867267439b2688555d0cdd2179",
+          "law": {
+            "coordinates": [
+              "X",
+              "Y"
+            ],
+            "df": 7,
+            "family": "STUDENT_T",
+            "location": [
+              "3fd0000000000000",
+              "0000000000000000"
+            ],
+            "scatter": [
+              [
+                "3fee000000000000",
+                "3fe0000000000000"
+              ],
+              [
+                "3fe0000000000000",
+                "3ff0000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "16b3fd0fe25e066ac49d3a1087c4f59097f804c305641e298dcdb69841f3ae18",
+          "parent_descriptor_id": "af24d50d489037ba041c0035ea4130b30be4463c91b0b84ceca4daf8e77ef788",
+          "parent_law_id": "a6b91567efe56cc19928e3b35491117a001764124fef9cc3cf23bc4ede67a981",
+          "prior_history_id": "36a06dc1d6eefe04a5f3745747db610a767dc1b2477bd8b56fd7030239a8307a",
+          "value": "bff0000000000000"
+        },
+        {
+          "coordinate": "Y",
+          "descriptor_id": "37ffbc453068810ebf67ed99962901655e0f5b6c47ab692febefdcd1c4a687f5",
+          "history_id": "8f3f5350c90a42a9dcc935a34700db8a031f6882929b3c98dc5ac8e79d46e0bd",
+          "law": {
+            "coordinates": [
+              "X"
+            ],
+            "df": 8,
+            "family": "STUDENT_T",
+            "location": [
+              "3fe8000000000000"
+            ],
+            "scatter": [
+              [
+                "3fe6000000000000"
+              ]
+            ],
+            "units": "1"
+          },
+          "law_id": "6443b6faa74b2d6ca48581652fae5654785c3db217d58d6580b7d628b684816e",
+          "parent_descriptor_id": "90cbf7e90df6c134217cb4ac189196f9b85cfa69343911d3959013a2ab10df24",
+          "parent_law_id": "16b3fd0fe25e066ac49d3a1087c4f59097f804c305641e298dcdb69841f3ae18",
+          "prior_history_id": "bb7cb509f133865472f4cd4ba4dcb466b7b194867267439b2688555d0cdd2179",
+          "value": "3ff0000000000000"
+        }
+      ]
+    }
+  }
+}

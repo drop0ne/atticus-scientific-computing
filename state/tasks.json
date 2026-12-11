@@ -68,7 +68,7 @@
       "id": "ASC-DEV-011",
       "title": "Probability, statistical and stochastic mathematical foundations",
       "status": "PARTIAL",
-      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models."
+      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models. R41 accepted with findings. Qualified one-coordinate conditioning and independent registered replay. REV-R40-003 remains open for design review."
     },
     {
       "id": "ASC-DEV-012",

@@ -1,8 +1,14 @@
 # Changelog
 
-- The R41 candidate includes a fingerprinted historical replay runtime, separate accuracy evidence and failure controls. [Reference qualification](docs/R41_REFERENCE_REPLAY.md)
-
 ## Unreleased
+
+### R41 · Accepted with findings on December 10, 2026
+
+- Corrected underflow in both bounded conditioning APIs and qualified the independent sampling verifier.
+- Qualified a fingerprinted runtime for historical replay while retaining independent numerical accuracy evidence.
+- Recorded accepted scope, prior failures and the open sequential provenance finding. [R41 record](docs/R41_ACCEPTANCE.md)
+
+### Prior component history
 
 - The local R41-A03 candidate derives the four registered sampling laws and their lower factors independently of the production conditioning module. [Verifier contract](docs/R41A03_VERIFICATION.md)
 

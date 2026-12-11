@@ -1,5 +1,7 @@
 # ATTICUS Scientific Computing (ASC)
 
+**R41 accepted with findings.** Trusted synthetic conditioning covers a single observed coordinate in two or three dimensions. Exact historical replay requires the registered runtime. Sequential provenance remains open. [Manager decision, evidence and holds](docs/R41_ACCEPTANCE.md)
+
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, numerical modeling, physical consistency testing, formal verification, statistical sciences and reproducible research.
 
 **Unreleased scientific research prototype.** The Linux exact SDK supports 20 operation IDs and 21 revision contracts. The R40 source checkout adds reusable thermal control-volume and elliptical-distribution components. The separately qualified offline wheel serves the exact SDK. [Scientific components](docs/INTERNAL_SCIENTIFIC_COMPONENTS.md) · [Exact developer package](docs/LINUX_DEVELOPER_PACKAGE.md) · [Maturity and holds](docs/PROJECT_STATUS.md)

@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261209-R40",
-  "next_action": "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment.",
+  "checkpoint": "ASC-CP-20261210-R41",
+  "next_action": "Return the proposed R42-A01 provenance registration for Manager review before implementation.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -1275,5 +1275,20 @@
       "bytes": 1704,
       "sha256": "415aa576fbbd7d4761961983b7c7f57af01bbd310668874ee3328958ca1165cf"
     }
+  },
+  "conditioning_replay": {
+    "checkpoint": "ASC-CP-20261210-R41",
+    "scope": "FIXED_TRUSTED_SYNTHETIC_FIXTURES",
+    "acceptance": {
+      "path": "state/r41_acceptance.json",
+      "sha256": "4ecd5ae6fd07323586661565c380adad68a60617c58d48610ac47134063ab3b9",
+      "url": "https://drive.google.com/file/d/12H1mDw2wqPTwry8vkORQNx44Z0dptNm4/view"
+    },
+    "revision": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+    "tree": "bbc966ec09e027dcbb4906e20bf0b06216251ff9",
+    "manager": "ASC-MGR-CP-20261210-R41-ACCEPTED",
+    "status": "ACCEPTED_WITH_FINDINGS",
+    "previous": "state/workspace_construction.json#reusable_components",
+    "production_enabled": false
   }
 }
