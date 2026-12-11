@@ -1,5 +1,9 @@
 # Developer log
 
+## December 11, 2026 · R41 documentation promotion
+
+The Manager accepted the December 10 merge of PR #45 with findings. The promotion review rehashed 191 operator payloads, 17 public qualification payloads, all 115 merged originals and eight complete studies. The original scientific runs belong to B05. The published R40 documents were preserved before promotion. [Decision and recovery](R41_ACCEPTANCE.md) · [Current source map](DOCUMENTATION_INDEX.md)
+
 ## R41-A04-B04 reference runtime qualification
 
 The historical and active verifiers run in separate fingerprinted processes over the frozen R40 inputs. The candidate retains the exact comparison and the B03 failure record. A separate control measures the registered erfc input against its independent reference. [Contract, operator command and limits](R41_REFERENCE_REPLAY.md)

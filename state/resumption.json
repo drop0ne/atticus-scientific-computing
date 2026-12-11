@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261209-R40",
+  "checkpoint_id": "ASC-CP-20261210-R41",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,13 +57,11 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R39.json",
-    "drive_id": "11Au5l3lIr-6HaXzDQrBqHtSWvPxDDRxi",
-    "bytes": 30073,
-    "sha256": "47103628d81adb9f5f546321483749f4bcddc53cb3c07b313271e9d4c0053c86",
-    "digest_scope": "R39 indexed public checkpoint; restored and replayed both hosted events.",
-    "main": "eca689a76a57e138944b3f0ce896893015b6ba9f",
-    "disposition": "MERGED_VERIFIED"
+    "name": "ASC_PUBLIC_ARCHIVE_STATE_R40.json",
+    "drive_id": "17SFwOXrGnTBOGGM2UkTgpM9yv7FNTo3t",
+    "bytes": 136474,
+    "sha256": "2c827c108dce8b1ce6db398ebadc566a7c4dacf2177cb84243380c0aef56c2dc",
+    "digest_scope": "Original R40 public checkpoint"
   },
   "bootstrap": [
     "README.md",
@@ -522,18 +520,18 @@
     }
   ],
   "verified_continuation": {
-    "pr": 43,
-    "tested_pr_head": "3acb579a0d03d9994ed19d998184faf3ff12ec8e",
-    "main": "eca689a76a57e138944b3f0ce896893015b6ba9f",
-    "tree": "e70a1c8f9d719a492c9edb3c2eeeaadef29caedd",
+    "pr": 45,
+    "tested_pr_head": "e988474edb1bafeefa3ef9cb7f875663511e6071",
+    "main": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+    "tree": "bbc966ec09e027dcbb4906e20bf0b06216251ff9",
     "ci_runs": [
-      48218656248,
-      48218656385,
-      48219019212,
-      48219019171
+      48608412828,
+      48608412071,
+      48622690816,
+      48622690840
     ],
     "status": "MERGED_VERIFIED",
-    "scope": "R39 unequal-diffusivity conduction, df=2 copula, and installed Linux exact SDK"
+    "scope": "Accepted with findings. Trusted synthetic one-coordinate conditioning and fingerprinted historical replay."
   },
   "workspace_construction": {
     "id": "ASC-CONSTRUCT-001",
@@ -644,7 +642,7 @@
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#reusable_components"
+    "evidence": "state/workspace_construction.json#conditioning_replay"
   },
   "supplementary_roadmap": {
     "id": "ASC-SCI-STAT-ROADMAP-001",
@@ -652,11 +650,12 @@
     "registration": "ASC-REG-20261208-STAT-001",
     "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
     "scientific_evidence": "evidence/interface_statistics_001/statistics.json",
-    "previous_verified_merged_checkpoint": "ASC-CP-20261208-R39",
-    "checkpoint": "ASC-CP-20261209-R40",
+    "previous_verified_merged_checkpoint": "ASC-CP-20261209-R40",
+    "checkpoint": "ASC-CP-20261210-R41",
     "gaussian_copula_evidence": "state/workspace_construction.json#nonseparable_copula",
     "student_t_copula_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
-    "elliptical_conditioning_evidence": "state/workspace_construction.json#reusable_components"
+    "elliptical_conditioning_evidence": "state/workspace_construction.json#reusable_components",
+    "conditioning_replay_evidence": "state/workspace_construction.json#conditioning_replay"
   },
   "documentation_index": "state/documentation.json",
   "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",
@@ -677,13 +676,10 @@
     }
   },
   "active_preparation": {
-    "preparation": "ASC-PREP-20261208-R38-P05",
-    "registration": "state/unequal_student_preregistration.json",
-    "registration_revision": "6ce8d915147114e2ae5ccf16cea72f370aa80932",
-    "branch": "asc/construction-r39",
-    "disposition": "LOCAL_NATIVE_ACCEPTANCE_VERIFIED",
-    "after_milestone": "RETURN_TO_OPERATOR",
-    "producer_revision": "05f172201fbc6dc42d31d56e275f6f1ec2a4d3b3",
-    "evidence": "evidence/r39_verification/local.json"
+    "packet": "ASC-WP-20261210-R42-A01",
+    "disposition": "CONTRACT_AND_REGISTRATION_ONLY",
+    "finding": "REV-R40-003",
+    "implementation_authorized": false,
+    "after_milestone": "RETURN_TO_MANAGER"
   }
 }
