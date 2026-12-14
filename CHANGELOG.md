@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### R43 · Developer candidate
+
+Added [bounded two-coordinate conditioning](docs/R43_BLOCK.md), external terminal wire verification, scalar comparison and guarded tests. R42 remains accepted.
+
 
 ### R42 · Accepted with findings
 

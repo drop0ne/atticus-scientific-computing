@@ -1,5 +1,9 @@
 # Developer log
 
+## R43-A01 • Submitted for developer qualification
+
+The independent supplement fixed 232 request outcomes before implementation. The [block experiment](R43_BLOCK.md) separates simultaneous observation from the sequential rounded path. REV-R43-001 records near-singular sensitivity. REV-R42-001 remains open. Acceptance, producer admission and integration remain pending.
+
 ## R42 · Accepted with findings
 
 PR #46 merged at `5441383aac02d10cfbc35c1468a144dc4efdaeed`. The submitted and merged trees match. Their execution receipts are distinct. The [accepted capture](R42_ACCEPTANCE.md) retains 88 valid prefixes and six expected refusals. Keep the failed A02 local receipt attempt and the earlier Linux readiness timeout. Preserve all deadlines and cleanup checks. The [next packet](NEXT_CONSTRUCTION_PACKET.md) separates R43 qualification from integration.
