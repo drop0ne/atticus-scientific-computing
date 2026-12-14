@@ -35,6 +35,13 @@
   ],
   "packet": "ASC-WP-20261213-R43-A01",
   "perturbation": "Six ON and six OFF. Three ON\u2192OFF and three OFF\u2192ON adjacent blocks, identical order in two positions of each treatment. OFF uses the two direct foundation calls without internal hooks or sampling. Both modes read clocks, usage and verified cleanup outside those calls. ON adds parent timing and one bounded sampler on the launched cancellation PID only. Log timing deltas and sampler CPU. No claim of independence or matched cache state.",
+  "pre_execution_erratum": {
+    "accepted_R42_sha256": "d6c29fa22badc530594776af647e637b1849a368427e31f4bc3cc75fd2bf98a1",
+    "changed_dependency": "tools/validate_state.py",
+    "prior_sha256": "7868b3f69d79e171cbbaefd1db5b7d686b7396b9637a7c31280a52930abf72ea",
+    "reason": "The acceptance checkpoint extends S2_HISTORY in the imported metadata validator. Record that single source change before any diagnostic execution. No worker sources, measurements, ordering, criteria or budgets changed.",
+    "submitted_source_sha256": "01f9eeb4ff5b7398d8bf0212006b0a82991377f9837804ea97bdadf3c65d97bf"
+  },
   "request_sha256": "5025ed2391871924d2c666d7b8837786ee844751e45b545df4c9b4a254625582",
   "scope": "Developer only. One GitHub-hosted ubuntu-latest x64 job on first-attempt draft opening from same-repository asc/construction-r43 to main. No manual dispatch, matrix, re-execution, privileged instrumentation, cache intervention, environment change or fault injections. Original qualification workflows remain separate.",
   "sources_sha256": {
@@ -60,7 +67,7 @@
     "tools/resume.py": "c1ae4401e0e8d2522bc9dad55fe1f00e9d98832e94a13da275107aedf364e7dc",
     "tools/run_arithmetic_examples.py": "d8a2cac2bc81f48afbee07e814be3e5fb8f617be707cc2e05c315ca4d463cc63",
     "tools/run_worker_examples.py": "fb3e5e994d1d7cfea167c74adb912df2dddd577ce3549642e5fb2edba1d2acb2",
-    "tools/validate_state.py": "d6c29fa22badc530594776af647e637b1849a368427e31f4bc3cc75fd2bf98a1",
+    "tools/validate_state.py": "01f9eeb4ff5b7398d8bf0212006b0a82991377f9837804ea97bdadf3c65d97bf",
     "tools/verify_research_reuse.py": "54cea4865d6c70243955341bf51216b66a2a488491ebe8ebcd232e640706d2aa",
     "tools/worker_cancellation.py": "af1adabb6eed20109b617f895f61d655a2e5e358644fd7a65c7d1554fd467315"
   },
