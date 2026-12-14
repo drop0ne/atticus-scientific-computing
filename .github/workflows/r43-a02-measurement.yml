@@ -1,0 +1,82 @@
+name: ASC R43 A02 remaining readiness study
+on:
+  push:
+    branches: [asc/research-r43-ready-a02]
+permissions:
+  contents: read
+jobs:
+  first_off:
+    name: REV-R42-001 OFF first
+    if: >-
+      github.repository == 'drop0ne/atticus-scientific-computing' &&
+      github.ref == 'refs/heads/asc/research-r43-ready-a02' &&
+      github.event_name == 'push' && github.run_attempt == '1' &&
+      github.event.deleted == false &&
+      (github.event.before == '540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90' || github.event.created == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: .python-version
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+      - name: Verify checkout parent and runtime
+        env:
+          ASC_HEAD: ${{ github.sha }}
+        run: |
+          git rev-parse HEAD HEAD^ HEAD^{tree}
+          test "$(git rev-parse HEAD)" = "$ASC_HEAD"
+          test "$(git rev-parse HEAD^)" = "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90"
+          python -B tools/check_runtime.py
+      - name: Observe registered cancellation and recovery
+        env:
+          ASC_HOST: ${{ runner.environment }}
+          ASC_HEAD: ${{ github.sha }}
+          ASC_FIRST: "OFF"
+        run: python -I -B tools/r43_a02_measurement.py
+  first_on:
+    needs: first_off
+    name: REV-R42-001 ON first
+    if: >-
+      github.repository == 'drop0ne/atticus-scientific-computing' &&
+      github.ref == 'refs/heads/asc/research-r43-ready-a02' &&
+      github.event_name == 'push' && github.run_attempt == '1' &&
+      github.event.deleted == false &&
+      (github.event.before == '540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90' || github.event.created == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: .python-version
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+      - name: Verify checkout parent and runtime
+        env:
+          ASC_HEAD: ${{ github.sha }}
+        run: |
+          git rev-parse HEAD HEAD^ HEAD^{tree}
+          test "$(git rev-parse HEAD)" = "$ASC_HEAD"
+          test "$(git rev-parse HEAD^)" = "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90"
+          python -B tools/check_runtime.py
+      - name: Observe registered cancellation and recovery
+        env:
+          ASC_HOST: ${{ runner.environment }}
+          ASC_HEAD: ${{ github.sha }}
+          ASC_FIRST: "ON"
+        run: python -I -B tools/r43_a02_measurement.py
