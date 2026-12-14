@@ -55,3 +55,7 @@ evidence/r40_steady_gate/** -text
 evidence/reusable_components_001/** -text
 evidence/r40_linux_devkit_001/** -text
 evidence/r40_verification/** -text
+
+# Preserve both R42 preregistrations on Windows.
+research/r42_a01/** text eol=lf
+research/r42_a02/** text eol=lf

@@ -1,5 +1,7 @@
 # ASC project maturity and current verified scope
 
+**R41 accepted with findings.** Trusted synthetic conditioning covers a single observed coordinate in two or three dimensions. Exact historical replay requires the registered runtime. Sequential provenance remains open. [Manager decision, evidence and holds](R41_ACCEPTANCE.md)
+
 **Unreleased scientific research prototype.** The steady three-layer reference began with a nonuniform six-cell rod and two material interfaces. Eight transient histories covered spatial and temporal refinement, a homogeneous control and an equal-diffusivity control. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Layered heat verification](../docs/LAYERED_TRANSIENT_VERIFICATION.md) · [Elliptical trial](../docs/ELLIPTICAL_CONDITIONING_CONTRACT.md) · [Local evidence](../evidence/r40_verification/local.json)
 
 | Capability | Measured scope or remaining requirement |

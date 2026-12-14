@@ -1,20 +1,17 @@
 {
   "schema_version": 1,
-  "id": "ASC-DOC-20261209-006",
+  "id": "ASC-DOC-20261211-007",
   "status": "CURRENT_SOURCE_MAP",
   "authority": "NOT_INFERRED_FROM_RECORD",
-  "last_scientific_checkpoint": "ASC-CP-20261209-R40",
+  "last_scientific_checkpoint": "ASC-CP-20261210-R41",
   "reviewed_registration": {
-    "pr": 39,
-    "revision": "45809cc1dd17610186e671f4713f4b00e985b81e",
-    "submitted_revision": "dcae424a3f9ce15b052146dd3edcd3fc1fff4396",
+    "pr": 45,
+    "revision": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+    "submitted_revision": "e988474edb1bafeefa3ef9cb7f875663511e6071",
     "submitted_ci": "6_OF_6_PASS",
-    "merged_ci": "6_OF_6_PASS_AFTER_RETRY",
-    "failed_job": 147713365030,
-    "retry_job": 147716152620,
-    "run_id": 48132844054,
-    "root_cause": "UNKNOWN",
-    "deadline_ms": 3000
+    "merged_ci": "6_OF_6_PASS",
+    "manager_checkpoint": "ASC-MGR-CP-20261210-R41-ACCEPTED",
+    "qualification": "state/r41_acceptance.json"
   },
   "current_index": "docs/DOCUMENTATION_INDEX.md",
   "next_cycle": "docs/NEXT_CONSTRUCTION_PACKET.md",
@@ -25,7 +22,8 @@
       "sources": [
         "README.md",
         "docs/PROJECT_STATUS.md",
-        "AGENTS.md"
+        "AGENTS.md",
+        "docs/R41_ACCEPTANCE.md"
       ]
     },
     {
@@ -78,7 +76,9 @@
         "docs/SYNTHETIC_MEASUREMENT_TRIAL.md",
         "docs/GAUSSIAN_COPULA.md",
         "docs/STUDENT_T_COPULA.md",
-        "docs/ELLIPTICAL_CONDITIONING_CONTRACT.md"
+        "docs/ELLIPTICAL_CONDITIONING_CONTRACT.md",
+        "docs/CONDITIONING_R41A02.md",
+        "docs/R41A03_ARITHMETIC_BOUNDS.md"
       ]
     },
     {
@@ -116,7 +116,8 @@
         "docs/UNEQUAL_DIFFUSIVITY.md",
         "docs/STUDENT_T_COPULA.md",
         "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md",
-        "state/internal_scientific_components.json"
+        "state/internal_scientific_components.json",
+        "docs/R41A03_VERIFICATION.md"
       ]
     },
     {
@@ -151,7 +152,8 @@
         "docs/REPRODUCIBILITY.md",
         "docs/RUNTIME_COMPATIBILITY.md",
         "docs/LINUX_DEVELOPER_PACKAGE.md",
-        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md",
+        "docs/R41_REFERENCE_REPLAY.md"
       ]
     },
     {
@@ -176,7 +178,8 @@
         "state/development.json",
         "state/resumption.json",
         "state/scientific_roadmap.json",
-        "state/statistical_roadmap.json"
+        "state/statistical_roadmap.json",
+        "state/r41_acceptance.json"
       ]
     },
     {
@@ -202,7 +205,12 @@
         "evidence/r40_verification/local.json",
         "evidence/reusable_components_001/manifest.json",
         "evidence/r40_linux_devkit_001/qualification.json",
-        "evidence/r40_verification/development_measurements.json"
+        "evidence/r40_verification/development_measurements.json",
+        "docs/CONDITIONING_R41A_REGISTRATION.md",
+        "docs/R41A03_REGISTRATION.md",
+        "state/r41_reference_inputs.json",
+        "state/r41_reference_fingerprint.json",
+        "trials/r41_reference_erfc_control.json"
       ]
     },
     {
@@ -225,7 +233,8 @@
         "RESUME.md",
         "state/resumption.json",
         "state/workspace_construction.json",
-        "docs/NEXT_CONSTRUCTION_PACKET.md"
+        "docs/NEXT_CONSTRUCTION_PACKET.md",
+        "state/r41_acceptance.json"
       ]
     },
     {
@@ -265,9 +274,12 @@
     "state/reference_sources.json",
     "state/release_acceptance.json",
     "state/resource_policy.json",
-    "state/symbolic_trial.json"
+    "state/symbolic_trial.json",
+    "state/conditioning_r41a02_registration.json",
+    "state/conditioning_r41a03_registration.json",
+    "tools/replay_r41a03.py"
   ],
   "archive_policy": "PRESERVE_HISTORICAL_SNAPSHOTS; REVISION_BOUND_CURRENT_COMPANION_AND_SOURCE_INDEX; NO_UNSUPPORTED_MIRROR_OR_SYNC_CLAIM",
   "production_enabled": false,
-  "previous_index_revision": "eca689a76a57e138944b3f0ce896893015b6ba9f"
+  "previous_index_revision": "883ea16517d04dc79c773da7b60c37c437d326c6"
 }

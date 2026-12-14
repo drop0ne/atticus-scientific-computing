@@ -1,0 +1,219 @@
+{
+  "packet": "ASC-WP-20261210-R42-A01",
+  "finding": "REV-R40-003",
+  "status": "PROPOSED_BEFORE_IMPLEMENTATION",
+  "fixture_inventory": {
+    "cases": 14,
+    "paths": 48,
+    "accept": 42,
+    "refuse": 6,
+    "path_key": ["id", "input_axis_orders entry", "orders key"],
+    "rule": "For each fixture, expand its input_axis_orders by both named orders exactly once. The test groups below make multiple assertions about those same paths. Additional fault injections are separate."
+  },
+  "accepted_source": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+  "inputs": {
+    "mathematics": "fixtures.json",
+    "bindings": "examples.json",
+    "wire": "provenance.schema.json",
+    "semantic_rules": "PROVENANCE.md",
+    "reference_rules": "DERIVATIONS.md"
+  },
+  "scope": "Trusted synthetic dimensionless Gaussian and Student-t laws. Start in three dimensions. Condition one named coordinate per step, retaining two and then one. The direct block solve is a reference only.",
+  "protocol": {
+    "expansion": "Test each listed variant separately. YZ means Y first, Z second. ZY reverses that order with observations keyed by name. Use both orders unless one is specified. Step numbers start at one.",
+    "example": "Unless overridden, use examples.json key G-DYADIC/YZ. Operate on the sidecar and keep its independently supplied anchor fixed. Encode the sidecar alone using the canonical wire rules.",
+    "oracle": "Derive references without candidate mathematics. Compare exact rational results separately from stored binary64 fields. Compare each candidate step to its registered rounded-step target. No path-to-path floating tolerance is defined.",
+    "mutation": "Pass the intact control first. Demonstrate the intended rejection at the specified layer in isolation, then confirm the full verifier refuses the altered claim. A stale outer digest alone cannot prove a semantic rejection. When testing semantics with recomputed inner hashes, keep the external trust anchor fixed.",
+    "refusal": "Require an explicit diagnostic at the indicated guard. Never return a verified output for a rejected request. A second-step failure leaves the prior valid prefix intact. Reject a mutation test result based only on import failure, timeout or an unrelated exception.",
+    "record": ["case_id", "variant", "source_commit_tree", "runtime_identity", "input_and_anchor_digests", "observation_order", "expected", "observed", "target_guard", "witness_or_first_difference", "attempt", "disposition"],
+    "gate": "All variants required. Missing evidence is HOLD. Preserve failures and subsequent attempts separately. Only the Manager can adopt this proposal."
+  },
+  "groups": [
+    {
+      "name": "Mathematical reference and numerical path",
+      "cases": [
+        {
+          "id": "M01",
+          "input": "Every successful fixture in fixtures.json",
+          "action": "Compute the exact block reference from the original law and two exact one-coordinate updates without intermediate rounding.",
+          "expect": "Equal rational X location, final scatter, df and covariance when defined for direct, YZ and ZY. The Gaussian covariance equals scatter. Compare Student scatter before deriving covariance."
+        },
+        {
+          "id": "M02",
+          "input": "G-DYADIC and T-DYADIC",
+          "action": "Observe Y=1 and Z=-1. Compare registered step fields and both final named projections.",
+          "expect": "Final X location 3/4 and scatter 11/16. Gaussian df null. Student df 6,7,8 with final exact covariance 11/12. Check v1 stored covariance separately via rounded multiplier and product."
+        },
+        {
+          "id": "M03",
+          "input": "All accepted paths, including G-ROUND, T-ROUND, G-TINY, G-MIXED, T-MIXED and G-NEAR",
+          "action": "Compare indexed and named updates on shared fields. Feed the stored intermediate law into step two. Replay the rounded-step oracle from the original inputs.",
+          "expect": "Match every registered output word at each boundary and retain the unscaled Schur check on the indexed path. Check joint symmetry and strict positive definiteness of required matrices. Record each final deviation from the direct rational target and the order difference, without using those observations to fit a tolerance."
+        },
+        {
+          "id": "M04",
+          "input": "G-ROUND and T-ROUND",
+          "action": "Apply each of the six coordinate permutations to identifiers, location and both scatter axes. Resolve the observed coordinate by name at each step.",
+          "expect": "After mapping by name, match the corresponding ordered path at each step. Retain relative order of remaining coordinates. Equal mathematical law IDs under reindexing. A different descriptor ordering changes the descriptor binding."
+        },
+        {
+          "id": "M05",
+          "input": "T-DF1, T-DF2 and T-DF998",
+          "action": "Check root, first and second laws independently.",
+          "expect": "df sequences 1,2,3 and 2,3,4 and 998,999,1000 respectively. Covariance absent as a finite moment at df 1 or 2 and present above 2. No further update from df 1000."
+        },
+        {
+          "id": "M06",
+          "input": "T-DYADIC/YZ",
+          "variants": ["keep root df at step one", "replace step-one scatter by covariance", "omit the innovation term from Student scaling", "change the final X location by one representable step"],
+          "action": "Inject each faulty value at the mathematical output boundary before hashing.",
+          "expect": "Reject at the corresponding df, scatter, scale or location comparison even when the final output is finite."
+        },
+        {
+          "id": "M07",
+          "input": "G-ROUND and T-ROUND",
+          "action": "Compare the final YZ and ZY binary64 words, then substitute the opposite order's location while retaining the original observations.",
+          "expect": "Both YZ locations end in 3d70 and both ZY locations in 3d71. T-ROUND YZ scatter ends in 710d and ZY in 710c. Full words and signed deltas must match fixtures.json. Reject the substitution at the path-specific comparison despite exact rational equivalence."
+        }
+      ]
+    },
+    {
+      "name": "Domain and representability refusals",
+      "cases": [
+        {
+          "id": "D01",
+          "input": "G-UNDERFLOW and T-OVERFLOW",
+          "action": "Request each registered sequence.",
+          "expect": "Refuse at the Y update, first in YZ and second in ZY. G-UNDERFLOW gives SCATTER_UNDERFLOW from a required nonzero variance rounding to zero. T-OVERFLOW gives SCATTER_OVERFLOW. No zero substitution, clipping or jitter."
+        },
+        {
+          "id": "D02",
+          "input": "T-DF999",
+          "action": "Request each registered sequence.",
+          "expect": "First law at df 1000 valid. Refuse the second transition to df 1001 at DF_INPUT_LIMIT."
+        },
+        {
+          "id": "D03",
+          "input": "G-DYADIC or T-DYADIC as applicable",
+          "variants": ["duplicate root identifier X", "set only XY to zero", "copy Y row and column onto Z", "set symmetric XY and YX to 2", "Student df 0", "Student df true", "Student df 1.5", "Gaussian with df 6", "NaN observation", "infinite scatter diagonal", "nonfinite location"],
+          "action": "Submit each invalid mathematical input directly to the proposed verifier.",
+          "expect": "Refuse at coordinate uniqueness, symmetry, strict positive definiteness, family/df validity or finite-number checks respectively."
+        },
+        {
+          "id": "D04",
+          "input": "G-DYADIC",
+          "variants": ["observe Y twice", "observe unknown W", "submit Y and Z together", "condition X after the two observations"],
+          "action": "Request each invalid action with a valid prefix where applicable.",
+          "expect": "Refuse before computing an invalid transition at coordinate membership, single-observation or minimum-parent-dimension checks."
+        }
+      ]
+    },
+    {
+      "name": "Identity, ordered history and integrity",
+      "cases": [
+        {
+          "id": "P01",
+          "input": "All four entries of examples.json",
+          "action": "Recompute every ID from the original input, verified immediate parent and ordered observation. Resolve the original root at each step.",
+          "expect": "Match registered IDs, detached bindings and ordered observations. Final law IDs agree between YZ and ZY for each dyadic family. Their history IDs and full sidecar digests differ. Static vectors establish no execution claim."
+        },
+        {
+          "id": "P02",
+          "input": "G-DYADIC",
+          "action": "Change the sign bit of the root X zero location. Compare the original and altered root projections and descriptor encodings before conditioning.",
+          "expect": "Same mathematical law ID, distinct signed-zero descriptor binding. Refuse substitution against the original descriptor anchor."
+        },
+        {
+          "id": "P03",
+          "variants": ["replace second parent_law_id with the root law_id", "replace second parent_descriptor_id with the root descriptor_id", "replace second prior_history_id with the root history_id", "substitute the first step of G-DYADIC/ZY"],
+          "action": "Alter one link or splice one prefix. Recompute affected self-digests with the altered content.",
+          "expect": "Reject at immediate-parent identity, prior-history continuity or coordinate continuity. A valid root and matching final mathematical law are insufficient."
+        },
+        {
+          "id": "P04",
+          "variants": ["swap the two steps", "truncate to the valid first step", "append a duplicate final step", "substitute the entire valid G-DYADIC/ZY chain and its internally coherent digests"],
+          "action": "Check the required YZ request with its original external bindings.",
+          "expect": "Reject a broken transition, wrong requested depth, excess depth or different ordered observations. The shorter valid prefix may verify only for its own separately anchored request."
+        },
+        {
+          "id": "P05",
+          "variants": ["change the first observation from +1 to -1 and keep the original child", "change final X location to 1", "change final scatter to 1"],
+          "action": "Rebuild all affected internal digests including the corresponding v1 descriptor bindings. Verify the transition mathematics independently.",
+          "expect": "Reject at transition replay for a changed location or scatter. Also reject the replacement chain under the original detached anchor."
+        },
+        {
+          "id": "P06",
+          "variants": ["replace root law binding", "replace root descriptor binding", "supply the claimed anchor only inside the untrusted record", "omit the external anchor"],
+          "action": "Compare input against the retained trusted registration and enforce the trust boundary.",
+          "expect": "Reject a mismatched binding. Missing or self-asserted trust leaves the claim unverified and blocks continuation."
+        },
+        {
+          "id": "P07",
+          "variants": ["revision", "tree", "closure_sha256", "runtime_fingerprint"],
+          "action": "Individually change one hex digit of the indicated source field, preserving width. Recompute internal digests and compare to independently pinned source and runtime.",
+          "expect": "Reject the changed source or runtime identity. Mathematical equality cannot cure a provenance mismatch."
+        },
+        {
+          "id": "P08",
+          "action": "Relabel a STATIC_VECTOR as CAPTURED and recompute internal digests without providing authenticated execution evidence.",
+          "expect": "Reject the execution claim for missing independently bound evidence."
+        },
+        {
+          "id": "P09",
+          "input": "G-DYADIC/YZ",
+          "action": "Replace the root Y location with -1, YY with 4 and both XY and YX with 1. Keep Y=1 and Z=-1. Rebuild the complete chain and all inner hashes from this distinct positive-definite parent.",
+          "expect": "The new first update has X shift (1/4)*2 = 1/2 and X variance 1 - 1/4 = 3/4. Both descendant laws and both v1 child descriptor IDs match the original. The original root IDs, both history IDs and full sidecar digest must differ. Reject the replacement against the original trusted root even though both transitions are mathematically valid."
+        }
+      ]
+    },
+    {
+      "name": "Serialization, restoration and historical compatibility",
+      "cases": [
+        {
+          "id": "S01",
+          "input": "All four example paths",
+          "action": "Independently anchor the one-step prefix. Serialize and restore it in a fresh process, verify all bindings, then append the second observation. Repeat the round trip for the complete sidecar.",
+          "expect": "Identical canonical sidecar bytes, ordered observations, IDs and restored v1 descriptor bytes to uninterrupted execution under the same fixed source and runtime identity."
+        },
+        {
+          "id": "S02",
+          "variants": ["duplicate JSON key", "trailing LF", "unsorted member names", "unknown schema", "extra member", "missing parent_law_id", "wrong digest length", "uppercase hex digit in a word", "malformed 15-digit word", "observation word 7ff8000000000000", "observation word 7ff0000000000000", "units m", "inconsistent coordinate and matrix dimensions"],
+          "action": "Decode each altered wire record at the strict parser, shape, finite-word and semantic guards.",
+          "expect": "Reject before verified restoration. Report which guard rejected the malformed record."
+        },
+        {
+          "id": "S03",
+          "input": "Four historical R40 descriptors and a legacy step-two child in isolation",
+          "action": "Compare unchanged canonical v1 encodings to their registered bytes. Attempt to reconstruct the full path using only last-step metadata.",
+          "expect": "All four descriptor encodings match. Legacy reading remains valid. Missing externally bound ancestry prevents verified history and continuation. Never infer a parent from a terminal child."
+        }
+      ]
+    },
+    {
+      "name": "Mandatory retained qualification gates",
+      "cases": [
+        {
+          "id": "R01",
+          "action": "Retain the R41 A02 and A03 registrations, active reference isolation, resource bounds and malformed covariance controls at the future reviewed candidate.",
+          "expect": "Pass all 45 original cases through both APIs under their own criteria, reject the two historical underflow substitutions and indefinite rounded covariance, detect all 11 mutations, pass all 149 probes, and retain all registered resource groups. Archive failures separately."
+        },
+        {
+          "id": "R02",
+          "action": "Reconcile SHA-256 and source identities of immutable captures and original verifiers. Run the HISTORICAL_EXACT contract in docs/R41_REFERENCE_REPLAY.md with the original producer and versioned active reference in separate processes.",
+          "expect": "Two fresh installations per qualified local and hosted environment, fingerprint 0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267. Reproduce full study SHA-256 f13f4bd2b9b832d4e316bf693c47bf93b5a3b6e2c4ff07259e6c8b3e7f91cacb, all 64 records and decisions, 32 original shards, 6144 vectors, Philox restoration and downstream events, plus the four supplemental checks."
+        },
+        {
+          "id": "R03",
+          "variants": ["altered fingerprint", "changed libm", "ordinary host substitution", "altered frozen capture", "submitted receipt offered as merged proof"],
+          "action": "Use retained negative controls at their original guards and independently verify event, run attempt, source and tree bindings.",
+          "expect": "Refuse each mismatch. Preserve independent erfc historical bits 3ff92845959f5f94 and correctly rounded bits 3ff92845959f5f95 under their separate contracts. Platform equivalence remains deferred."
+        },
+        {
+          "id": "R04",
+          "action": "At each subsequently authorized qualification event retain both platform foundation and symbolic suites, Linux numerical cycle, Windows failure audit, state validation, privacy and licensing review.",
+          "expect": "All six jobs must pass on the exact event revision. Explain changed skips and retain complete command and evidence receipts. Preserve every standing hold."
+        }
+      ]
+    }
+  ]
+}

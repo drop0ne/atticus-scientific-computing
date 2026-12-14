@@ -1,0 +1,176 @@
+{
+  "schema": "ASC-SCIENTIFIC-ACCEPTANCE-1",
+  "checkpoint": "ASC-CP-20261210-R41",
+  "manager_checkpoint": "ASC-MGR-CP-20261210-R41-ACCEPTED",
+  "decision": "ACCEPTED_WITH_FINDINGS",
+  "decision_date": "2026-12-10",
+  "promotion_date": "2026-12-11",
+  "packet": "ASC-WP-20261210-R42-A01",
+  "qualification_packet": "ASC-WP-20261210-R41-A04-B05",
+  "revision": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+  "tree": "bbc966ec09e027dcbb4906e20bf0b06216251ff9",
+  "pr": 45,
+  "parents": [
+    "883ea16517d04dc79c773da7b60c37c437d326c6",
+    "e988474edb1bafeefa3ef9cb7f875663511e6071"
+  ],
+  "previous_checkpoint": "ASC-CP-20261209-R40",
+  "previous_publication": {
+    "file_id": "17SFwOXrGnTBOGGM2UkTgpM9yv7FNTo3t",
+    "sha256": "2c827c108dce8b1ce6db398ebadc566a7c4dacf2177cb84243380c0aef56c2dc"
+  },
+  "preserved_r40_guides": {
+    "url": "https://drive.google.com/file/d/1Kgx_84cLzugcMLQ14ZtOpM5lzyk5pHPb/view",
+    "sha256": "4bd9e360fa78044bc807b550fd462f013bf0ecfdf427c013c009ebcd2e1c8add"
+  },
+  "public_qualification": {
+    "url": "https://drive.google.com/file/d/13AnF26oF9yM2tz16oxzGJDT3uOfARSsA/view",
+    "bytes": 41967,
+    "manifest_sha256": "2a60ff86faefc9f94898b443f570ce0319282f2302a06856a8cd29b90aa1207c",
+    "sha256": "7e60b8e1a9d44580920a0041c54aa6587458d56f9ff73f8d75f36ecb0005275e",
+    "verified_payloads": 17,
+    "zip_crc_pass": 18
+  },
+  "operator_archive_sha256": "6c2dbe2c7f9acc98b3c35c6acf5e7e1a9fe04b4db1853732c3b885b24a4a26e0",
+  "reference_runtime_sha256": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+  "merged_ci": [
+    {
+      "job": 149424978039,
+      "attempt": 1,
+      "run": 48622690840,
+      "name": "symbolic-trial (windows-latest)",
+      "head": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+      "conclusion": "success",
+      "log_sha256": "3800dffd3b97762bc4000c18babf876e6a69331fbae6ac7833de44f94d5e4d9d"
+    },
+    {
+      "job": 149424978065,
+      "attempt": 1,
+      "run": 48622690816,
+      "name": "Fixed Linux numerical foundations and time evolution",
+      "head": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+      "conclusion": "success",
+      "log_sha256": "96fa7c5ad5feadd2a4fe734fd051ec4df0f4712610e178b503a69338e4a1a2c1"
+    },
+    {
+      "job": 149424978599,
+      "attempt": 1,
+      "run": 48622690816,
+      "name": "Windows failure-audit calibration",
+      "head": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+      "conclusion": "success",
+      "log_sha256": "ceebad5a4b7490ec337ef3d7d0d694a8b4000662324e4b4d91fc7f44066148a9"
+    },
+    {
+      "job": 149424978855,
+      "attempt": 1,
+      "run": 48622690840,
+      "name": "symbolic-trial (ubuntu-latest)",
+      "head": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+      "conclusion": "success",
+      "log_sha256": "881d7074c46b67e83aa94e944450770dc2af20477b134ad6c05efe59f2b4971e"
+    },
+    {
+      "job": 149424978923,
+      "attempt": 1,
+      "run": 48622690816,
+      "name": "foundation (windows-latest)",
+      "head": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+      "conclusion": "success",
+      "log_sha256": "f704524bc459c35bc842be79097656a12dbd3590177594b3381390f92ccc5874"
+    },
+    {
+      "job": 149424979207,
+      "attempt": 1,
+      "run": 48622690816,
+      "name": "foundation (ubuntu-latest)",
+      "head": "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+      "conclusion": "success",
+      "log_sha256": "4a1f7090015a6608c422bfe9cece41cf3b810c1461ba89193da9c73d961468fe"
+    }
+  ],
+  "submitted_runs": [
+    48608412828,
+    48608412071
+  ],
+  "submitted_qualification": "6/6 PASS",
+  "prior_failed_jobs": [
+    148865339499,
+    148875230864
+  ],
+  "originals": {
+    "ASC_R41B03": {
+      "files": 2,
+      "inventory_sha256": "a04eded4a87e961f8c023710ef8e227714a22a5299ac55886e331c489c38d9a0"
+    },
+    "ASC_R41B04": {
+      "files": 2,
+      "inventory_sha256": "a04eded4a87e961f8c023710ef8e227714a22a5299ac55886e331c489c38d9a0"
+    },
+    "a04": {
+      "files": 5,
+      "inventory_sha256": "605f031508e32e0872f7cadc9b197e37966cd7f7fdb85f4a6980588a1c6fef40"
+    },
+    "science": {
+      "files": 105,
+      "inventory_sha256": "b044495dd1dc481ad96e99f941c4e4feabc1f10b34affb2a362cbcc6187f7792"
+    },
+    "sdk": {
+      "files": 1,
+      "inventory_sha256": "4744591a1ea472fb6987bb85ccbc824e7eaca3b815ce84d9725c26c6e87fb14b"
+    }
+  },
+  "merged_original_count": 115,
+  "scientific_results": {
+    "scope": "Trusted synthetic Gaussian and Student-t, one observed coordinate in dimension 2 or 3",
+    "conditioning_cases": 45,
+    "api_calls": 90,
+    "numeric_comparisons": 468,
+    "mutation_rejections": 11,
+    "invariant_probes": 149,
+    "runtime_instances": 4,
+    "full_study_matches": 8,
+    "frozen_study_sha256": "f13f4bd2b9b832d4e316bf693c47bf93b5a3b6e2c4ff07259e6c8b3e7f91cacb",
+    "records_per_study": 64,
+    "original_shards": 32,
+    "vectors": 6144,
+    "historical_erfc_bits": "3ff92845959f5f94",
+    "correctly_rounded_erfc_bits": "3ff92845959f5f95",
+    "platform_equivalence": "DEFERRED"
+  },
+  "findings": {
+    "REV-R40-001": {
+      "status": "CLOSED",
+      "scope": "Qualified conditioning domain only"
+    },
+    "REV-R40-002": {
+      "status": "CLOSED",
+      "scope": "Registered independent mathematical verifier only"
+    },
+    "REV-R41-001": {
+      "status": "CLOSED",
+      "scope": "Fingerprint-bound reference reproduction runtime only"
+    },
+    "REV-R40-003": {
+      "status": "OPEN",
+      "scope": "Parent identity and ordered sequential conditional-law provenance"
+    }
+  },
+  "holds": [
+    "production admission",
+    "formal release",
+    "dependency admission",
+    "ordinary native dispatch",
+    "empirical validation and external dataset admission",
+    "independently booted Debian qualification",
+    "Windows routed-peer qualification and independent repeat",
+    "FEM execution",
+    "untrusted execution"
+  ],
+  "production_enabled": false,
+  "readiness": {
+    "deadline_ms": 3000,
+    "historical_cause": "UNKNOWN",
+    "cleanup": "REQUIRED"
+  }
+}

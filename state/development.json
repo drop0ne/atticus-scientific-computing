@@ -101,5 +101,7 @@
   "nonseparable_copula": "state/workspace_construction.json#nonseparable_copula",
   "unequal_diffusivity_student_t": "state/workspace_construction.json#unequal_diffusivity_student_t",
   "reusable_components": "state/workspace_construction.json#reusable_components",
-  "internal_scientific_catalogue": "state/internal_scientific_components.json"
+  "internal_scientific_catalogue": "state/internal_scientific_components.json",
+  "conditioning_replay": "state/workspace_construction.json#conditioning_replay",
+  "accepted_scientific_checkpoint": "ASC-CP-20261210-R41"
 }

@@ -188,11 +188,15 @@
         {
           "checkpoint": "ASC-CP-20261209-R40",
           "link": "state/workspace_construction.json#reusable_components"
+        },
+        {
+          "checkpoint": "ASC-CP-20261210-R41",
+          "link": "state/workspace_construction.json#conditioning_replay"
         }
       ],
-      "latest_evidence": "state/workspace_construction.json#reusable_components",
+      "latest_evidence": "state/workspace_construction.json#conditioning_replay",
       "next_work": "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment.",
-      "previous_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
+      "previous_evidence": "state/workspace_construction.json#reusable_components",
       "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1",
       "unequal_diffusivity_fixture": "ASC-S2-UNEQUAL-DIFFUSIVITY-1"
     },
