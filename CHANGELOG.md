@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### R42-A02 · Developer candidate
+
+- Added optional sequential provenance for registered synthetic laws, detached comparisons and local checkpoint recovery. Existing v1 descriptors are unchanged. [Contract and limits](docs/R42_A02.md)
+
 ### R41 · Accepted with findings on December 10, 2026
 
 - Corrected underflow in both bounded conditioning APIs and qualified the independent sampling verifier.

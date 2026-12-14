@@ -676,10 +676,14 @@
     }
   },
   "active_preparation": {
-    "packet": "ASC-WP-20261210-R42-A01",
-    "disposition": "CONTRACT_AND_REGISTRATION_ONLY",
+    "packet": "ASC-WP-20261211-R42-A02",
+    "disposition": "DEVELOPER_CANDIDATE_REQUIRES_INDEPENDENT_REVIEW",
     "finding": "REV-R40-003",
-    "implementation_authorized": false,
+    "registration": "research/r42_a02/registration.json",
+    "registration_commit": "f89fd87031cf4928a32d15760b2e9bddc5b015f1",
+    "implementation_authorized": true,
+    "merge_authorized": false,
+    "captured_producers_admitted": [],
     "after_milestone": "RETURN_TO_MANAGER"
   }
 }

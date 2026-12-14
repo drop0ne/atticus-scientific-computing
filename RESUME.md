@@ -4,7 +4,7 @@
 
 ## Accepted scientific checkpoint
 
-Use `ASC-CP-20261210-R41` at `9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1`. Verify the live checkout and [acceptance record](state/r41_acceptance.json) before continuing. The Manager accepted R41 with findings. REV-R40-003 is open. The present packet covers documentation promotion and proposed provenance registration only. Return the registration to the Manager before implementation. [Findings and scope](docs/R41_ACCEPTANCE.md)
+Use `ASC-CP-20261210-R41` at `9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1`. Verify the live checkout and [acceptance record](state/r41_acceptance.json) before continuing. The Manager accepted R41 with findings. REV-R40-003 is open. The accepted A01 registration controls the [R42-A02 developer candidate](docs/R42_A02.md). Verify the detached test receipts and exact PR revision before independent review. No merge or producer admission is authorized. [Findings and scope](docs/R41_ACCEPTANCE.md)
 
 ## Start from live state (not a handoff)
 

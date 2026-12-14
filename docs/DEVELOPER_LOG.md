@@ -1,5 +1,9 @@
 # Developer log
 
+## December 13, 2026 · R42-A02 bounded candidate
+
+The Manager accepted the A01 registration with findings. The [supplement](../research/r42_a02/SUPPLEMENT.md) was committed before candidate execution. The writer consumes the existing named API. Separate exact transition calculations and detached predictions check it. The [qualification procedure](R42_A02.md) binds results to the actual candidate outside its own tree. Retain every attempt. The prior Linux readiness failure remains unexplained under REV-R42-001. REV-R40-003 requires independent review.
+
 ## December 11, 2026 · R41 documentation promotion
 
 The Manager accepted the December 10 merge of PR #45 with findings. The promotion review rehashed 191 operator payloads, 17 public qualification payloads, all 115 merged originals and eight complete studies. The original scientific runs belong to B05. The published R40 documents were preserved before promotion. [Decision and recovery](R41_ACCEPTANCE.md) · [Current source map](DOCUMENTATION_INDEX.md)

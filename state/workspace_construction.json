@@ -155,7 +155,7 @@
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
   "checkpoint": "ASC-CP-20261210-R41",
-  "next_action": "Return the proposed R42-A01 provenance registration for Manager review before implementation.",
+  "next_action": "Return the R42-A02 developer candidate to the Manager with exact source, detached receipts and all six CI dispositions. No integration authorization.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
