@@ -1,6 +1,6 @@
-# ASC operator handoff after R41
+# ASC operator handoff after R42
 
-The Manager accepted [R41 with findings](R41_ACCEPTANCE.md). The active packet `ASC-WP-20261210-R42-A01` authorizes documentation promotion and research registration for REV-R40-003. Return the direct and sequential reference fixtures, proposed provenance format and refusal tests for Manager review. Implementation, live descriptor changes and further qualification require a successor assignment.
+The Manager accepted [R42 with findings](R42_ACCEPTANCE.md). Packet `ASC-WP-20261213-R43-A01` covers documentation promotion, registered bounded block-conditioning development, blinded qualification, hosted readiness measurements and isolated successor research. Verify operator dispatch, immutable registrations, resource bounds and independent evidence before candidate execution. Return to the Manager after exact-head checks. Integration and production remain held.
 
 ## R40 evidence and prior handoff (historical)
 

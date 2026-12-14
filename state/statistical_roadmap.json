@@ -60,7 +60,14 @@
       "verification": "Analytic normalization, quantiles, impossible evidence, exact discrete Bayes",
       "execution_enabled": false,
       "production_enabled": false,
-      "accepted_slice": "Uniform and triangular marginals with independently checked CDF and quantiles."
+      "accepted_slice": "Uniform and triangular marginals with independently checked CDF and quantiles.",
+      "sequential_provenance": {
+        "checkpoint": "ASC-CP-20261213-R42",
+        "evidence": "state/workspace_construction.json#sequential_provenance",
+        "previous": "state/workspace_construction.json#conditioning_replay",
+        "scope": "Trusted synthetic dimensionless Gaussian/Student-t optional provenance; one observed coordinate per step; 3-D to 2-D to 1-D; terminal at one dimension.",
+        "general_admission": false
+      }
     },
     {
       "id": "STAT-04",

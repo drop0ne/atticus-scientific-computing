@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+### R43 · Developer candidate
+
+Added [bounded two-coordinate conditioning](docs/R43_BLOCK.md), external terminal wire verification, scalar comparison and guarded tests. R42 remains accepted.
+
+
+### R42 · Accepted with findings
+
+- [PR #46](docs/R42_ACCEPTANCE.md) added optional sequential provenance for trusted synthetic laws. The Manager admitted only the registered developer capture. The v1 interface and release status remain unchanged.
 
 ### R42-A02 · Developer candidate
 

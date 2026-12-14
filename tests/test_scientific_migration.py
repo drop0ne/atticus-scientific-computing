@@ -86,6 +86,25 @@ class ScientificMigrationTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "immutable evidence"):
                 state.validate_unequal_checkpoint(ROOT, development, changed, stage)
 
+    def test_r42_acceptance_keeps_r41_and_binds_original_event(self):
+        construction = state.load("workspace_construction.json")
+        stage = state.load("scientific_roadmap.json")["stages"][4]
+        state.validate_s2_route(construction, stage)
+        event = construction["sequential_provenance"]
+        self.assertEqual(event["previous"], "state/workspace_construction.json#conditioning_replay")
+        original = (ROOT / event["acceptance"]["path"]).read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(hashlib.sha256(original).hexdigest(), event["acceptance"]["sha256"])
+        acceptance = json.loads(original)
+        self.assertEqual(acceptance["revision"], "5441383aac02d10cfbc35c1468a144dc4efdaeed")
+        self.assertEqual(acceptance["previous_checkpoint"], construction["conditioning_replay"]["checkpoint"])
+        self.assertFalse(acceptance["producer"]["general_admission"])
+        self.assertFalse(acceptance["production_enabled"])
+        self.assertEqual(len(acceptance["holds"]), 9)
+        changed = copy.deepcopy(stage)
+        changed["previous_evidence"] = "state/workspace_construction.json#reusable_components"
+        with self.assertRaisesRegex(ValueError, "current checkpoint"):
+            state.validate_s2_route(construction, changed)
+
     def test_frozen_history_is_independent_of_current_route(self):
         construction = state.load("workspace_construction.json")
         development = state.load("development.json")

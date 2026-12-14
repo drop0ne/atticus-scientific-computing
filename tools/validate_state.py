@@ -334,6 +334,7 @@ S2_HISTORY = (
     ("ASC-CP-20261208-R39", "unequal_diffusivity_student_t"),
     ("ASC-CP-20261209-R40", "reusable_components"),
     ("ASC-CP-20261210-R41", "conditioning_replay"),
+    ("ASC-CP-20261213-R42", "sequential_provenance"),
 )
 
 

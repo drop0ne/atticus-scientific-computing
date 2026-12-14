@@ -192,11 +192,15 @@
         {
           "checkpoint": "ASC-CP-20261210-R41",
           "link": "state/workspace_construction.json#conditioning_replay"
+        },
+        {
+          "checkpoint": "ASC-CP-20261213-R42",
+          "link": "state/workspace_construction.json#sequential_provenance"
         }
       ],
-      "latest_evidence": "state/workspace_construction.json#conditioning_replay",
-      "next_work": "Return control to the operator after exact-revision CI and public archive and documentation readback. Further construction requires a new operator assignment.",
-      "previous_evidence": "state/workspace_construction.json#reusable_components",
+      "latest_evidence": "state/workspace_construction.json#sequential_provenance",
+      "next_work": "Qualify the separate R43 developer candidate on verified dispatch. Retain existing thermal and platform gates.",
+      "previous_evidence": "state/workspace_construction.json#conditioning_replay",
       "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1",
       "unequal_diffusivity_fixture": "ASC-S2-UNEQUAL-DIFFUSIVITY-1"
     },
@@ -241,7 +245,9 @@
       "path": "state/statistical_roadmap.json",
       "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
       "parallel_entry": "ASC-WP-011A",
-      "does_not_replace_primary": true
+      "does_not_replace_primary": true,
+      "checkpoint": "ASC-CP-20261213-R42",
+      "latest_evidence": "state/workspace_construction.json#sequential_provenance"
     }
   ]
 }

@@ -1,5 +1,7 @@
 # ASC statistical sciences and synthetic behavioral simulation roadmap
 
+[R42 acceptance](R42_ACCEPTANCE.md) covers optional provenance for registered synthetic scalar updates. STAT-03 remains partial. Block conditioning requires separate qualification under the [next packet](NEXT_CONSTRUCTION_PACKET.md). The primary thermal milestone and all execution holds remain unchanged.
+
 **ASC-SCI-STAT-ROADMAP-001.** The operator registered this additional objective at R36 on 2026-12-08. R37 supplied the first bounded results. R38 extended the fixed evidence to three bivariate Gaussian dependence cases, and R39 measured three Student-t scatter cases with independently replayed tails and generator states. Primary physical development remains ASC-WP-005A / ASC-SCI-S2. [Machine-readable roadmap](../state/statistical_roadmap.json) · [Project maturity](PROJECT_STATUS.md)
 
 ## Measured R37 slices
