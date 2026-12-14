@@ -1,0 +1,36 @@
+{
+  "accepted": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+  "artifacts": {
+    "MUTATIONS.json": "6d9551e4e61415009efd045f1b16d4eb77de5b81400b33ae2113304ecccc9722",
+    "REGISTRATION.md": "8c5e3c39a88ccff7359d92dbaa3a234d558fc117f2ed2ac2a0bf717a3a0d5d9a",
+    "RESOURCE_BOUND.md": "64f795a2bc9380b852dfafc78cca2753b9e4cf722c23a985b166353b8489b446",
+    "SUPPLEMENT.md": "b8d6d5c6c3c1dc4fa03f66523283c0d35da8c78b816a4ea8ee97ccd9660ac51a"
+  },
+  "campaign_s": 600,
+  "detached": {
+    "expectations.json": "2ce588d336136e378ed11b1c35c84728c06293aa28c41cceac763ee4c05bb696",
+    "genesis.json": "70fb2be71fdc9b5046b5de4187473c0bd8a6f4e66bec0e253ec069004ec7b107",
+    "register.py": "15308ab872e01ea7324cca23f4bb76f6162032010067d459f783a7eddc82a579",
+    "requests.json": "acd332c37a48d272f31fb29ed5f3b1a6db75b5beca6eb1c5c2fe5375355111b1"
+  },
+  "memory_mib": 256,
+  "original": {
+    "R43_FIXTURES.json": "3cfbb19a634e7a4eedd0f231477abd4f43565a646609438eee7810e5f3d45406",
+    "R43_REGISTRATION.json": "dff9bc82ef6ffe5fa24e900c396fce3cb6728bc7778b807fcc129d662027ed06",
+    "R43_TEST_MATRIX.json": "50a189d4133df86cb1e8e0cae7bed8caa4283f134b877a8956036878ad4d942f",
+    "reference43.py": "8f363a3a426d8ddc3d78a224d80875a40ef7bc30f0415a987979b5b9a61a03b6"
+  },
+  "packet": "ASC-WP-20261213-R43-A01",
+  "producer_admission": false,
+  "refusal": 68,
+  "requests": 232,
+  "research_only": [
+    "c92331ea02b23fa023edc5fa9727e4026cb2f33e",
+    "6523a87eb9bc9fa00804f2048f157e62442bcb21"
+  ],
+  "schema": "R43-A01-SUP",
+  "success": 164,
+  "tolerance": null,
+  "wall_s": 5,
+  "wire_restore_only": true
+}
