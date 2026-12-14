@@ -4,7 +4,7 @@
 
 ## Accepted scientific checkpoint
 
-Use `ASC-CP-20261210-R41` at `9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1`. Verify the live checkout and [acceptance record](state/r41_acceptance.json) before continuing. The Manager accepted R41 with findings. REV-R40-003 is open. The accepted A01 registration controls the [R42-A02 developer candidate](docs/R42_A02.md). Verify the detached test receipts and exact PR revision before independent review. No merge or producer admission is authorized. [Findings and scope](docs/R41_ACCEPTANCE.md)
+Use `ASC-CP-20261213-R42` at `5441383aac02d10cfbc35c1468a144dc4efdaeed`. Read the [R42 decision](docs/R42_ACCEPTANCE.md), [exact capture bindings](state/r42_acceptance.json) and [next packet](docs/NEXT_CONSTRUCTION_PACKET.md). The Manager accepted the registered event with findings. REV-R42-001 remains open. Verify the actual documentation commit and its integration state separately. A new invocation, admission or merge needs independent authority.
 
 ## Start from live state (not a handoff)
 

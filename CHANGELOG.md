@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### R42 · Accepted with findings
+
+- [PR #46](docs/R42_ACCEPTANCE.md) added optional sequential provenance for trusted synthetic laws. The Manager admitted only the registered developer capture. The v1 interface and release status remain unchanged.
+
 ### R42-A02 · Developer candidate
 
 - Added optional sequential provenance for registered synthetic laws, detached comparisons and local checkpoint recovery. Existing v1 descriptors are unchanged. [Contract and limits](docs/R42_A02.md)

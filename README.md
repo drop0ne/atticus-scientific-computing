@@ -1,6 +1,6 @@
 # ATTICUS Scientific Computing (ASC)
 
-**R41 accepted with findings.** Trusted synthetic conditioning covers a single observed coordinate in two or three dimensions. Exact historical replay requires the registered runtime. Sequential provenance remains open. [Manager decision, evidence and holds](docs/R41_ACCEPTANCE.md)
+**R42 accepted with findings.** An optional sidecar records trusted synthetic Gaussian and Student-t conditioning, one coordinate per step from 3-D to 2-D to 1-D. Only the registered developer capture is admitted. The historical readiness timeout remains unexplained. [Manager decision, evidence and holds](docs/R42_ACCEPTANCE.md)
 
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, numerical modeling, physical consistency testing, formal verification, statistical sciences and reproducible research.
 

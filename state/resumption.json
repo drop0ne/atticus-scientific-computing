@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261210-R41",
+  "checkpoint_id": "ASC-CP-20261213-R42",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -57,11 +57,10 @@
     }
   },
   "previous_public_checkpoint": {
-    "name": "ASC_PUBLIC_ARCHIVE_STATE_R40.json",
-    "drive_id": "17SFwOXrGnTBOGGM2UkTgpM9yv7FNTo3t",
-    "bytes": 136474,
-    "sha256": "2c827c108dce8b1ce6db398ebadc566a7c4dacf2177cb84243380c0aef56c2dc",
-    "digest_scope": "Original R40 public checkpoint"
+    "name": "R41 acceptance record",
+    "drive_id": "12H1mDw2wqPTwry8vkORQNx44Z0dptNm4",
+    "sha256": "4ecd5ae6fd07323586661565c380adad68a60617c58d48610ac47134063ab3b9",
+    "digest_scope": "Original R41 public checkpoint"
   },
   "bootstrap": [
     "README.md",
@@ -642,7 +641,7 @@
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#conditioning_replay"
+    "evidence": "state/workspace_construction.json#sequential_provenance"
   },
   "supplementary_roadmap": {
     "id": "ASC-SCI-STAT-ROADMAP-001",
@@ -650,12 +649,13 @@
     "registration": "ASC-REG-20261208-STAT-001",
     "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
     "scientific_evidence": "evidence/interface_statistics_001/statistics.json",
-    "previous_verified_merged_checkpoint": "ASC-CP-20261209-R40",
-    "checkpoint": "ASC-CP-20261210-R41",
+    "previous_verified_merged_checkpoint": "ASC-CP-20261210-R41",
+    "checkpoint": "ASC-CP-20261213-R42",
     "gaussian_copula_evidence": "state/workspace_construction.json#nonseparable_copula",
     "student_t_copula_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
     "elliptical_conditioning_evidence": "state/workspace_construction.json#reusable_components",
-    "conditioning_replay_evidence": "state/workspace_construction.json#conditioning_replay"
+    "conditioning_replay_evidence": "state/workspace_construction.json#conditioning_replay",
+    "sequential_provenance_evidence": "state/workspace_construction.json#sequential_provenance"
   },
   "documentation_index": "state/documentation.json",
   "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",
@@ -676,14 +676,14 @@
     }
   },
   "active_preparation": {
-    "packet": "ASC-WP-20261211-R42-A02",
-    "disposition": "DEVELOPER_CANDIDATE_REQUIRES_INDEPENDENT_REVIEW",
-    "finding": "REV-R40-003",
-    "registration": "research/r42_a02/registration.json",
-    "registration_commit": "f89fd87031cf4928a32d15760b2e9bddc5b015f1",
-    "implementation_authorized": true,
+    "packet": "ASC-WP-20261213-R43-A01",
+    "disposition": "DEVELOPER_ONLY_ON_VERIFIED_DISPATCH",
+    "accepted_record": "state/r42_acceptance.json",
+    "open_findings": [
+      "REV-R42-001"
+    ],
     "merge_authorized": false,
-    "captured_producers_admitted": [],
+    "production_enabled": false,
     "after_milestone": "RETURN_TO_MANAGER"
   }
 }

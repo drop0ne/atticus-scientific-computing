@@ -1,5 +1,7 @@
 # ASC scientific development roadmap — Linux-first
 
+[R42 acceptance](R42_ACCEPTANCE.md) covers optional provenance for registered synthetic scalar updates. STAT-03 remains partial. Block conditioning requires separate qualification under the [next packet](NEXT_CONSTRUCTION_PACKET.md). The primary thermal milestone and all execution holds remain unchanged.
+
 **ASC-SCI-ROADMAP-001 · Operator direction adopted December 8, 2026 · Planning and scheduling, not release or capability approval.**
 
 ## Objective and platform direction

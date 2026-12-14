@@ -1,0 +1,121 @@
+{
+  "schema": "ASC-SCIENTIFIC-ACCEPTANCE-1",
+  "checkpoint": "ASC-CP-20261213-R42",
+  "manager_checkpoint": "ASC-MGR-CP-20261213-R42-ACCEPTED",
+  "decision": "ACCEPTED_WITH_FINDINGS",
+  "decision_date": "2026-12-13",
+  "packet": "ASC-WP-20261213-R43-A01",
+  "qualification_packet": "ASC-WP-20261213-R42-A03-EXPANDED",
+  "previous_checkpoint": "ASC-CP-20261210-R41",
+  "revision": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+  "tree": "1769d4b01df012211cb408adddae8e7414228dbb",
+  "pr": 46,
+  "parents": [
+    "9b172a7b746fb6e2cc02eb4d0c25132b4ed6d6a1",
+    "48acfea9531ff5d0831dfd7e667f012c45d2ca9d"
+  ],
+  "scope": "Trusted synthetic dimensionless Gaussian/Student-t optional provenance; one observed coordinate per step; 3-D to 2-D to 1-D; terminal at one dimension.",
+  "producer": {
+    "disposition": "EXACT_REGISTERED_EVENT_DEVELOPER_ONLY",
+    "closure_sha256": "d815eb9c9550a7fac0866351ac792cdb48f34a000105ce54d2ecfabe2a8d9708",
+    "runtime_fingerprint": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+    "plan_sha256": "b3f6c2751ba21d8be7da2eb015a5866cdcec6f6d129ac2fa1a609c88a77a1da3",
+    "anchor_register_sha256": "04af60a8cc376337acb6a6d1850b781c5552e6d7f64d6eb942d431f74921b6ea",
+    "source_sha256": "a7c8f4b735efa8238d0123482d84627f35a5978e60fec325e87eeb99721510da",
+    "paths": 48,
+    "successes": 42,
+    "refusals": 6,
+    "prefixes": 88,
+    "general_admission": false,
+    "future_invocations_require_separate_reviewed_bindings": true
+  },
+  "public_qualification": {
+    "url": "https://drive.google.com/file/d/1TNV1wrVycg5xvnnzNKctNXHxq8eT7hSC/view",
+    "sha256": "af2b01f6bf350a04d222101ca9df9a71a9993d0c25990273ef35d4f536823ad2"
+  },
+  "merged_ci": [
+    {
+      "job": 151342145946,
+      "attempt": 1,
+      "run": 49196048935,
+      "name": "Windows failure-audit calibration",
+      "head": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+      "conclusion": "success",
+      "log_sha256": "7f5493f91d55f2d324a09fd3cdaabb23e6838b845b054cc71562066e30de808a"
+    },
+    {
+      "job": 151342146021,
+      "attempt": 1,
+      "run": 49196048999,
+      "name": "symbolic-trial (ubuntu-latest)",
+      "head": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+      "conclusion": "success",
+      "log_sha256": "4de6a3bcc4112e58b65b3dadd1552c7b332c219886de49cd4d8c48935d8db0cd"
+    },
+    {
+      "job": 151342146224,
+      "attempt": 1,
+      "run": 49196048935,
+      "name": "Fixed Linux numerical foundations and time evolution",
+      "head": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+      "conclusion": "success",
+      "log_sha256": "70136799835375dfea985742b6fe7eb2c3a3a482c4310cdcac0bcf9c9453964e"
+    },
+    {
+      "job": 151342146264,
+      "attempt": 1,
+      "run": 49196048935,
+      "name": "foundation (ubuntu-latest)",
+      "head": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+      "conclusion": "success",
+      "log_sha256": "6eb8bfeb1d5e40691ff585c2d07faf3c36a0ff6b3dbc2fcf3858006e2d4f6d5d"
+    },
+    {
+      "job": 151342146288,
+      "attempt": 1,
+      "run": 49196048935,
+      "name": "foundation (windows-latest)",
+      "head": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+      "conclusion": "success",
+      "log_sha256": "6dfb6e3f0065459fc6a79fd5f48bf579e86cb9c94e7c8ee275dac988b5c0908f"
+    },
+    {
+      "job": 151342146337,
+      "attempt": 1,
+      "run": 49196048999,
+      "name": "symbolic-trial (windows-latest)",
+      "head": "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+      "conclusion": "success",
+      "log_sha256": "b0948c15abbb387d997294f8154e50c8d318205a15a85591fd683c1ac4fd5297"
+    }
+  ],
+  "symbolic_job_erratum": {
+    "description": "Earlier Manager packet transposed symbolic job labels; preserve original and append correction.",
+    "linux_symbolic": 151342146021,
+    "windows_symbolic": 151342146337
+  },
+  "findings": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "production_enabled": false,
+  "readiness": {
+    "deadline_ms": 3000,
+    "historical_cause": "UNKNOWN",
+    "cleanup": "REQUIRED"
+  }
+}
