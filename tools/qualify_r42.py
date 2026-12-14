@@ -197,7 +197,7 @@ def main():
         result["cpu_ns"] = time.process_time_ns() - cpu
         result["peak_rss_kib"] = int(next(line for line in Path("/proc/self/status").read_text().splitlines()
                                            if line.startswith("VmHWM:")).split()[1])
-        freeze(work / (phase + ".json"), result)
+        freeze(work / (phase + ".summary.json"), result)
     print(phase, result["status"], pin)
 
 
