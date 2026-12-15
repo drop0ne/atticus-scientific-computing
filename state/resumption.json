@@ -679,22 +679,21 @@
     }
   },
   "active_preparation": {
-    "packet": "ASC-WP-20261215-R46-A02",
+    "packet": "ASC-WP-20261215-R46-A03",
     "disposition": "PENDING_INDEPENDENT_ACCEPTANCE",
     "accepted_record": "state/r45_acceptance.json",
     "open_findings": [
       "REV-R42-001",
       "REV-R43-001",
       "REV-R45-001",
-      "REV-R46-001",
-      "REV-R46-002",
-      "REV-R46-003"
+      "REV-R46-002"
     ],
     "laboratory_scope": "state/r46_integration.json",
     "production_enabled": false,
     "merge_authorized": false,
     "after_milestone": "RETURN_TO_MANAGER",
     "review": "state/r46_integration.json",
-    "next_action": "Return R46-A02 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration."
-  }
+    "next_action": "Return R46-A03 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration."
+  },
+  "active_packet": "ASC-WP-20261215-R46-A03"
 }

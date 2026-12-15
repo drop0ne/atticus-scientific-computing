@@ -106,5 +106,6 @@
   "accepted_scientific_checkpoint": "ASC-CP-20261215-R45",
   "sequential_provenance": "state/workspace_construction.json#sequential_provenance",
   "integrated_exact": "state/workspace_construction.json#integrated_exact",
-  "active_review": "state/r46_integration.json"
+  "active_review": "state/r46_integration.json",
+  "active_packet": "ASC-WP-20261215-R46-A03"
 }

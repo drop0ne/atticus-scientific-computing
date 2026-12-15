@@ -32,3 +32,9 @@ A useful review identifies the claim, source commit and tree, environment class,
 Recheck a disagreement by hand, isolate the smallest counterexample and have a second reviewer reproduce it from the original inputs. Retain the first result, log each correction, add a failing regression before the fix and repeat both controls. Do not weaken a tolerance to obtain agreement.
 
 Follow [CONTRIBUTING](../CONTRIBUTING.md) for any separately authorized proposal. Preserve [Apache 2.0](../LICENSE), [notices](../NOTICE), authorship, source revisions and compatible third-party obligations. Use synthetic examples or authorized materials only. Omit raw observations, private paths, identifiers and credentials. Public review conveys no write, merge or release authority.
+
+## Review the integrated candidate
+
+Use a separately approved source revision. Run the state validator in the reviewed checkout and check the [numbered map](DOCUMENTATION_INDEX.md) independently. In the [Linux laboratory](INDEPENDENT_LAB.md), reconcile 804 names, 800 offline selections and four deferred network controls. Ask for actual outcomes, including every skip. Keep the [Hyper-V procedure](HYPERV_R46.md) bound to its own registered producer.
+
+For a manufactured rod, a midpoint sensor and an integral can both miss a sign reversal in a second sine mode. Compare temperatures at one quarter and three quarters after removing the moving affine boundary contribution. Check early and late times, then vary grid spacing and time step separately. A smaller combined error may result from cancellation. This is a synthetic review exercise only.

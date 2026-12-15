@@ -1014,6 +1014,8 @@ def validate(root=ROOT):
         raise ValueError("Unexpected verification prototype")
     if set(d["required_merge_gates"]) != {"state-validation", "foundation-tests", "exact-head-ci-success", "scope-privacy-license-review"}:
         raise ValueError("Required gate mismatch")
+    from tools.validate_index import validate_index
+    validate_index(root, load("documentation.json", root))
     return {"local_developer_capabilities": len(local_registry["capability_revisions"]), "developer_operations": dev_count, "tasks": len(tasks), "capabilities": len(caps), "candidates": len(candidates), "license_observations": observations, "runtime_observations": runtime_count, "backend_profiles": profile_count, "trial_packages": trial_count, "work_packets": packet_count, "release_gates": release_gates, "proposed_capabilities": proposal_count, "required_execution_controls": len(resource_policy["required_controls"]), "verification_prototypes": len(checks), "reference_observations": reference_count, "reference_acceptance_gates": reference_gates, "observed_reference_pins": len(observed_pins), "construction_phases": len(construction["phases"])}
 
 if __name__ == "__main__":

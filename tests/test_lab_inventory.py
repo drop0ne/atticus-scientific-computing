@@ -28,12 +28,16 @@ class RegisteredInventory(unittest.TestCase):
 
     def test_repository_discovery(self):
         offline, network = lab.partition(self.names)
-        self.assertEqual((len(self.names), len(offline), len(network)), (794, 790, 4))
+        self.assertEqual((len(self.names), len(offline), len(network)), (804, 800, 4))
         self.assertEqual(lab.inventory_digest(offline),
+                         "5eeb96d02ffb4e05406198b801ba5fb5799b50ec307ada2971d765af396f76d3")
+        reviewed = set(offline) - lab.A03
+        self.assertEqual(len(reviewed), 790)
+        self.assertEqual(lab.inventory_digest(reviewed),
                          "def4f69ef970ca8935531c30163e0120d8dd2b2e18dae51a1da91a535bd99ec3")
         self.assertEqual(lab.inventory_digest(network),
                          "aa710da161638982b60f298a10d691a882ac7a8c1d19149085ad6f58c9895261")
-        previous = [n for n in offline if not n.startswith("test_lab_inventory.")]
+        previous = [n for n in reviewed if not n.startswith("test_lab_inventory.")]
         self.assertEqual(lab.inventory_digest(previous),
                          "4bd368c1127ceb7c7c15c7643345e2322376fd66424c3ad4eb79e90ae00f4859")
         self.assertEqual(lab.PREVIOUS,
@@ -57,9 +61,13 @@ class RegisteredInventory(unittest.TestCase):
     def test_schedule_binding(self):
         names, network = lab.partition(self.names)
         schedule = dict(profile=lab.OFFLINE, selected=names, deferred=network)
-        log = ("".join("test_case (" + n + ") ... ok\n" for n in names)
-               + "Ran 790 tests in 0.1s\nOK\n").encode()
-        self.assertEqual(lab.split_result(lab.OFFLINE, log, lab.encode(schedule))["tests"], 790)
+        rows = []
+        for name in names:
+            status = f"skipped {lab.OFFLINE_SKIPS[name]!r}" if name in lab.OFFLINE_SKIPS else "ok"
+            rows.append(f"{name.rsplit('.', 1)[1]} ({name}) ... {status}\n")
+        log = ("".join(rows) + "\n" + "-" * 70 +
+               "\nRan 800 tests in 0.100s\n\nOK (skipped=26)\n").encode()
+        self.assertEqual(lab.split_result(lab.OFFLINE, log, lab.encode(schedule))["tests"], 800)
         for change in [dict(selected=names[:-1]), dict(selected=names[::-1]),
                        dict(deferred=[]), dict(profile=lab.NET), dict(extra=1),
                        dict(selected=names[1:]+network[:1], deferred=network[1:]+names[:1])]:
@@ -73,7 +81,7 @@ class RegisteredInventory(unittest.TestCase):
         plan = dict(profile=lab.OFFLINE, runner="a"*64, environment=dict(
             revision="b"*40, tree="c"*40, python_base="d"*64))
         result = dict(status="PASS", steps=[dict(results=dict(
-            tests=790, skip=0, deferred=sorted(lab.LOCAL_TESTS)))])
+            tests=800, skip=0, deferred=sorted(lab.LOCAL_TESTS)))])
         for field in ("runner", "revision", "tree", "python_base"):
             peer = deepcopy(plan)
             peer["profile"] = lab.NET
@@ -90,6 +98,10 @@ class RegisteredInventory(unittest.TestCase):
             (("scientific_roadmap","supplementary_roadmaps",0,"checkpoint"), "earlier"),
             (("tasks","tasks",10,"progress"), "R45, laboratory and larger shapes remain under review."),
             (("r46_integration","findings","REV-R46-003"), "CLOSED"),
+            (("r46_integration","findings","REV-R46-001"), "CLOSED"),
+            (("r46_integration","findings","REV-R46-002"), "CLOSED"),
+            (("r46_integration","laboratory","total"), 794),
+            (("statistical_roadmap","active_packet"), "prior"),
             (("r46_integration","holds"), []),
             (("documentation","publication"), "PUBLISHED"),
             (("r46_integration","readiness_ms"), 3001)]:

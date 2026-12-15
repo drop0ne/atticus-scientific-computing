@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 · R46-A03 draft
+
+Restored the numbered reading guide and pinned its inventory. Hardened laboratory outcome parsing and separated pass identities from skip evidence. Updated the first-run guide for 800 offline and four separately governed controls. Scientific admission is unchanged.
+
 ## 2026-12-15 · R46-A02 candidate
 
 Explicitly enroll the integrated laboratory tests, enforce detached statistical outcomes and restore document-specific guidance. Independent acceptance remains pending.

@@ -211,10 +211,11 @@
         }
       ],
       "latest_evidence": "state/workspace_construction.json#integrated_exact",
-      "next_work": "Return R46-A02 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
+      "next_work": "Return R46-A03 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
       "previous_evidence": "state/workspace_construction.json#large_conditioning",
       "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1",
-      "unequal_diffusivity_fixture": "ASC-S2-UNEQUAL-DIFFUSIVITY-1"
+      "unequal_diffusivity_fixture": "ASC-S2-UNEQUAL-DIFFUSIVITY-1",
+      "reference_preparation": "Two-mode synthetic rod. Separate space, time and observation checks. Physical predictions withheld."
     },
     {
       "id": "ASC-SCI-S3",
@@ -267,5 +268,6 @@
     "Independent laboratories and validation",
     "Reproducible human review"
   ],
-  "active_review": "state/r46_integration.json"
+  "active_review": "state/r46_integration.json",
+  "active_packet": "ASC-WP-20261215-R46-A03"
 }

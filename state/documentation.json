@@ -188,7 +188,8 @@
         "tools/asc_lab.py",
         "tools/validate_r46.py",
         "tools/run_review_examples.py",
-        "docs/REVIEW_BRIEFS.md"
+        "docs/REVIEW_BRIEFS.md",
+        "tools/validate_index.py"
       ]
     },
     {
@@ -264,7 +265,9 @@
         "tests/test_lab_review.py",
         "tools/lab_math.py",
         "tools/lab_batch.py",
-        "tools/lab_regression.py"
+        "tools/lab_regression.py",
+        "tests/test_documentation_index.py",
+        "tests/test_asc_lab.py"
       ]
     },
     {
@@ -473,5 +476,10 @@
   "production_enabled": false,
   "previous_index_revision": "643fc055989ba61be6d8026bf8c203a46735062c",
   "publication": "PREPARED_ONLY",
-  "active_review": "state/r46_integration.json"
+  "active_review": "state/r46_integration.json",
+  "active_packet": "ASC-WP-20261215-R46-A03",
+  "coverage": {
+    "sections": "EXACT_ORDERED_MARKDOWN",
+    "additional_sources": "TRACKED_COMPANION_INVENTORY_SELECTIVE_MARKDOWN"
+  }
 }

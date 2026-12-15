@@ -1,5 +1,9 @@
 # Developer log
 
+## 2026-12-15 · R46-A03 draft
+
+Reproduced 20 missing links across five sections. Restored their order and enrolled the three new source mappings. Registered six documentation controls and four result-stream controls against the reviewed 794 identities before discovery. Require exact method names, reasons, framing and terminal status. R45 remains accepted. Independent verification of the guide and integrated review remain pending. Preserve the earlier attempts, including the rejected integrated schedule.
+
 ## 2026-12-15 · R46-A02 candidate
 
 Reproduced the offline inventory refusal at 7520887. Registered six preview identities and five integration controls. Keep evidence of the failed historical partition and distinguish reviewed R46 developer work from the accepted R45 checkpoint. Independent acceptance remains pending.

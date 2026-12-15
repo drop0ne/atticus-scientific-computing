@@ -4,6 +4,8 @@ The accepted scientific baseline is [R45](R45_ACCEPTANCE.md). Its exact factoriz
 
 Git history shows four merges, [52](https://github.com/drop0ne/atticus-scientific-computing/pull/52), [53](https://github.com/drop0ne/atticus-scientific-computing/pull/53), [54](https://github.com/drop0ne/atticus-scientific-computing/pull/54) and [55](https://github.com/drop0ne/atticus-scientific-computing/pull/55). The source for this correction is [7520887](https://github.com/drop0ne/atticus-scientific-computing/commit/7520887b4879961bb9b1e790399ef75fa63fd531). The A01 scope covered draft preparation. Separate authorization for the four earlier merges remains unknown. No additional merge is authorized here.
 
+The Manager accepted [A02 candidate evidence](https://github.com/drop0ne/atticus-scientific-computing/commit/8d689cbf90a11978a7a3d35c3815ab2673e46eb0) with findings. REV-R46-001 is resolved within its reviewed inventory and REV-R46-003 within the frozen population only. REV-R46-002 remains open for independent review of the A03 correction.
+
 ## Laboratory registration · REV-R46-001
 
 The earlier laboratory branch discovered 783 identities. Integration added six review-example cases. Subtracting only the earlier additions gave an unregistered remainder. Reproducing the rejection on integrated main explained why ordinary CI could pass while the offline profile refused to start the suite.
@@ -14,13 +16,16 @@ The runner retains the original remainder and explicitly names each addition. Th
 |---|---:|---:|---:|
 | Laboratory head | 783 | 779 | 4 |
 | Integrated identities with six preview cases accounted for | 789 | 785 | 4 |
-| A02 candidate | 794 | 790 | 4 |
+| A02 reviewed | 794 | 790 | 4 |
+| A03 candidate | 804 | 800 | 4 |
 
-The middle row is an inventory calculation. That revision refused offline qualification. A schedule is neither an execution receipt nor a boot witness. Review every skip. Never let discovery regenerate its own allowlist. Keep [boot provenance](INDEPENDENT_LAB.md) and [routed-peer preparation](HYPERV_R46.md) separate.
+The integrated row is an inventory calculation. That revision refused offline qualification. A schedule is neither an execution receipt nor a boot witness. Review every skip. Never let discovery regenerate its own allowlist. Keep [boot provenance](INDEPENDENT_LAB.md) and [routed-peer preparation](HYPERV_R46.md) separate.
 
 ## Continuity · REV-R46-002
 
-Active checkpoint, laboratory findings, S2, the supplementary statistical roadmap and the task queue must agree before resumption. ASC-WP-005A remains the broad foundation lane. The active review is ASC-WP-20261215-R46-A02. The previous R44 records remain historical evidence. The public documentation stays at ASC-DOC-20261214-010. The unpublished 011 summary lost technical content. Edition 012 is a reconstruction for review. Reconcile all changed paths against the actual authorized publication revision before any later publication.
+Active checkpoint, laboratory findings, S2, the supplementary statistical roadmap and the task queue must agree before resumption. ASC-WP-005A remains the broad foundation lane. The active review is ASC-WP-20261215-R46-A03. The previous R44 records remain historical evidence. The public documentation stays at ASC-DOC-20261214-010. The unpublished 011 summary lost technical content. Edition 012 is a reconstruction for review. Reconcile all changed paths against the actual authorized publication revision before any later publication.
+
+The A02 reading guide listed only 171 of 191 required section links. The [corrected guide](DOCUMENTATION_INDEX.md) restores all 20 and includes three links for the index validator and regression tests. Its 194 ordered mappings and 163 supplementary sources are pinned separately from publication. The [validator](../tools/validate_index.py) checks exact link text, location, order and path safety. A source anywhere else in the guide cannot replace a required section link.
 
 ## Statistical identity · REV-R46-003
 

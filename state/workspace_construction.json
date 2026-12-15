@@ -155,7 +155,7 @@
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
   "checkpoint": "ASC-CP-20261215-R45",
-  "next_action": "Return R46-A02 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
+  "next_action": "Return R46-A03 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -797,7 +797,7 @@
         },
         "vector": {
           "max_absolute": 4.779367191716902e-12,
-          "max_relative": 1.2489333785509592e-09
+          "max_relative": 1.2489333785509592e-9
         }
       },
       "rejected_internal_steps": "UNKNOWN",
@@ -1342,5 +1342,6 @@
     "scope": "R45 factorization and separate X44 developer events",
     "production_enabled": false
   },
-  "active_review": "state/r46_integration.json"
+  "active_review": "state/r46_integration.json",
+  "active_packet": "ASC-WP-20261215-R46-A03"
 }

@@ -1,13 +1,12 @@
 {
-  "id": "ASC-WP-20261215-R46-A02",
-  "manager_checkpoint": "ASC-MGR-R46-A01",
+  "id": "ASC-WP-20261215-R46-A03",
   "accepted_science": "ASC-CP-20261215-R45",
   "accepted_revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
   "accepted_tree": "90bf1dbd58f162d90fdffced42e5374f1deb5724",
   "integrated_main": "7520887b4879961bb9b1e790399ef75fa63fd531",
   "integrated_tree": "d01002851f318c2a74b110a073d8fc02f30dcd77",
   "integrated_status": "PENDING_INDEPENDENT_ACCEPTANCE",
-  "scope": "R46-A01 registered developer results accepted with findings. Integrated acceptance and independent human review remain outstanding.",
+  "scope": "A02 candidate evidence accepted with findings. Independent A03 and integrated review pending.",
   "previous_merge_authorization": "UNKNOWN",
   "merge_authorized": false,
   "production_enabled": false,
@@ -22,9 +21,9 @@
     "R44-L-REF-ORDER-01": "CLOSED_REGISTERED_GUARD_ORDER",
     "REV-R45-001": "OPEN_CPU_CLOCK",
     "REV-R45-002": "ACCEPTED_PROSPECTIVE_REVIEWED_LAB_ONLY_HISTORICAL_CAUSE_UNKNOWN",
-    "REV-R46-001": "OPEN_CANDIDATE_REVIEW",
+    "REV-R46-001": "RESOLVED_REVIEWED_A02_INVENTORY",
     "REV-R46-002": "OPEN_CANDIDATE_REVIEW",
-    "REV-R46-003": "OPEN_CANDIDATE_REVIEW"
+    "REV-R46-003": "RESOLVED_FROZEN_386_ONLY"
   },
   "holds": [
     "Production admission",
@@ -37,7 +36,20 @@
     "FEM execution",
     "Untrusted execution"
   ],
-  "next_action": "Return R46-A02 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
+  "next_action": "Return R46-A03 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
   "documentation": "ASC-DOC-20261215-012",
-  "published_edition": "ASC-DOC-20261214-010"
+  "published_edition": "ASC-DOC-20261214-010",
+  "previous_manager_checkpoint": "ASC-MGR-R46-A01",
+  "reviewed_candidate": "8d689cbf90a11978a7a3d35c3815ab2673e46eb0",
+  "reviewed_tree": "ddf857e0637ec9eebb8ffe0aa0659d17a25e21a3",
+  "candidate_decision": "CANDIDATE_EVIDENCE_ACCEPTED_WITH_FINDINGS",
+  "readiness_budget": "EXHAUSTED",
+  "laboratory": {
+    "total": 804,
+    "offline_count": 800,
+    "offline_sha256": "5eeb96d02ffb4e05406198b801ba5fb5799b50ec307ada2971d765af396f76d3",
+    "prior_offline": "def4f69ef970ca8935531c30163e0120d8dd2b2e18dae51a1da91a535bd99ec3",
+    "previous": "bf5124520a8114b7dba425a702e4d961e4b8137b1a05ebaab8e479f7413e516f",
+    "deferred_sha256": "aa710da161638982b60f298a10d691a882ac7a8c1d19149085ad6f58c9895261"
+  }
 }
