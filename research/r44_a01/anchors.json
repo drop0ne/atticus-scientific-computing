@@ -1,0 +1,31 @@
+{
+  "packet": "ASC-WP-20261214-R44-A01",
+  "accepted_science": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+  "documentation": "e9fef82cc699d75bc55c53b6dcad4819f9ef5a5b",
+  "status": "PRE_EXECUTION_DEVELOPER_ONLY",
+  "scope": "D only. F registration identifiers refer to an isolated study. No larger shapes admitted.",
+  "prior_research": [
+    "ea4db0d57e11fe1eb674fa62296c3a389ba42dd2",
+    "b2e42d1d30f46e546172bb26453ad8c15f276175",
+    "60e1c2dac62eb6e6eaf9784a48d2c759eed2a2b5",
+    "640a94d74c103dabba7a05107c7f8a30451965c2"
+  ],
+  "registration": {
+    "BOUNDS.md": "26916c070f2977c7ef5f6a66891912657dc460a795ae80342659add2dbffcc8c",
+    "DIRECT.md": "f5af3681c3036db14dba2bacf8c276deb3d7c581b63bb2f28df22352e5da7e30",
+    "SUPPLEMENT.md": "f217ffc4df951d5871b89c6089265cca68acc6877746c8b180041ca1118b814c",
+    "registration.json": "7ad48860ecdebcc3348b4f837412625b8185520510bbcbed32babe9ba9eddb96"
+  },
+  "detached_controls": {
+    "CRITERIA.md": "08de97cdc6ed5ad1d5f74df18c1f92af2eca5b4c6e79c7eba9e02dc1a49fe86a",
+    "controller.py": "395e9117922c9a9995441f47f52141ec14922a0818f24d5758cc393475fbd73f",
+    "isolate.py": "40cd959fd5a3728173a26e0455baed017c2f060aece0026f541a876630222b8c"
+  },
+  "preliminary_source_drafts": {
+    "large_event.py": "e1d85aa2802ca6dec6ca562bcdb98d168f4b13a7115cef60df76c39a158c5524",
+    "large_kernel.py": "e489a2e752e7b790912f4d0c6531270bb97ecc1761250c3b9b8032919db5fecb",
+    "large_wire.py": "ea747b67fa7204031f7de6c832b2ac532f0dd0c84a78a19a87f470c82719d3fb"
+  },
+  "approval": "Independent review of actual commit, tree, closure, runtime, ordered plan and request identities required before isolated qualification. No producer authority inferred from hashes.",
+  "production_enabled": false
+}

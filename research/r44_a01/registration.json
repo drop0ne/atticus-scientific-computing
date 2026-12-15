@@ -1,0 +1,32 @@
+{
+  "SUPPLEMENT.md": "f217ffc4df951d5871b89c6089265cca68acc6877746c8b180041ca1118b814c",
+  "heldout.json": "7be44cc2de2e2bcb2d1fdda936d31cb6e2de83300600b5ebd695b51e52d9467c",
+  "heldout.py": "a5f5a13c8c45eea0310bb5a4fa62eaedec570098bec100389fa198ad4ace95f9",
+  "review.py": "342eb3c262463ca818c4154e52f9c671e7ad40abfe4aaaafb08f0a43924293f9",
+  "studies": {
+    "D": {
+      "accepted_zero_rhs": 986,
+      "exact_rows": 386,
+      "exact_transitions": 860,
+      "expectations.json": "4c304d8efff33fa9f927890411fd4a9d50a918150325ac3c0705df2d34299ea9",
+      "one_round_vs_stored_covariance": 82,
+      "overlap_diagnostics.json": "8dfca598a4160a1d2bbe825654b5c689d6d56a9450799134fd447ed4b9be1b97",
+      "register.json": "588e6f0f220b83e20f250d05a81659f4c19f2e9a50a05d28aeaa98ad1734f84f",
+      "requests": 488,
+      "requests.json": "0d23a7da7304f429e0ff2bd0483a91a3b37fcb6be7e5a4f7fcfcfb96dba31f41",
+      "zero_rhs": 1214
+    },
+    "F": {
+      "accepted_zero_rhs": 1550,
+      "exact_rows": 538,
+      "exact_transitions": 1420,
+      "expectations.json": "65fdad93bbaf458b745fbc9288e66ce1047b5091df4b069bd575072a42307e01",
+      "one_round_vs_stored_covariance": 133,
+      "overlap_diagnostics.json": "8dfca598a4160a1d2bbe825654b5c689d6d56a9450799134fd447ed4b9be1b97",
+      "register.json": "96afaaff2bfbed66f2dbd403b5115059f982cde90973675c69ef06bce51c1c24",
+      "requests": 680,
+      "requests.json": "184f0a4cdecc2b919d01cdfefda4ff75675485a90a2c65fbe8c640d847c5549e",
+      "zero_rhs": 1934
+    }
+  }
+}
