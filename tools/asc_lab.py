@@ -627,6 +627,8 @@ def milestones(row,stderr):
 # The only paths supplied to this wrapper are the three registered symbolic scripts.
 ENTER = """import sys,time
 def stamp(key):
+    # unittest writes a prefix before entering the first test. Frame every marker.
+    print(file=sys.stderr)
     print('ASC-LAB',key,time.monotonic_ns(),file=sys.stderr,flush=True)
 stamp('interpreter')
 import runpy,os
@@ -779,7 +781,9 @@ def split_test(profile):
     ids=set(chosen)
     selected=unittest.TestSuite(t for t in cases if t.id() in ids)
     create(Path("/art/schedule.json"),encode(dict(profile=profile,selected=chosen,deferred=other)))
-    result=unittest.TextTestRunner(verbosity=2).run(selected)
+    # Git emits diagnostics to stderr within an individual test. Keep its exact bytes
+    # separate from discovery results. Reject extra or malformed test outcomes.
+    result=unittest.TextTestRunner(verbosity=2,stream=sys.stdout).run(selected)
     raise SystemExit(0 if result.wasSuccessful() and result.testsRun==len(ids) else 1)
 
 
@@ -845,7 +849,7 @@ def summary_for(step, stdout, stderr, records, revision):
     require(json.loads(first)["network_denials"]==3,"missing entry proof")
     result={}
     if name in {NET,OFFLINE}:
-        return split_result(name,log,records["schedule.json"])
+        return split_result(name,stdout,records["schedule.json"])
     if name in ("symbolic_benchmarks","symbolic_calculus","matrix_general_reference"):
         if name=="symbolic_benchmarks":
             require(re.search(rb"(?m)^Ran 11 tests in ",log) and re.search(rb"(?m)^OK\s*\Z",log),"benchmark")

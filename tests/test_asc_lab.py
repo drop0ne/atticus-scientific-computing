@@ -251,6 +251,9 @@ class LaboratoryControls(unittest.TestCase):
         obs+=b"ASC-LAB interpreter 6\n"
         self.assertEqual(label(obs),"INTERPRETER_STARTED")
         self.assertEqual(label(obs+b"ASC-LAB script 7\nASC-LAB work 8\n"),"MATHEMATICAL_EXECUTION")
+        partial=obs+b"ASC-LAB script 7\ntest_one ... "
+        self.assertEqual(label(partial+b"ASC-LAB work 8\n"),"PROGRAM_ENTRY")
+        self.assertEqual(label(partial+b"\nASC-LAB work 8\n"),"MATHEMATICAL_EXECUTION")
 
     def test_startup_misordering(self):
         row=dict(started_ns=1,wall_ns=7,trace=dict(created=2,isolation=3,released=4))
@@ -263,6 +266,12 @@ class LaboratoryControls(unittest.TestCase):
         lines=["test_case ("+key+") ... ok" for key in lab.LOCAL_TESTS]
         log=("\n".join(lines)+"\nRan 4 tests in 0.3s\nOK\n").encode()
         self.assertEqual(lab.split_result(lab.NET,log,lab.encode(schedule))["passed"],4)
+        err=b'{"network_denials":3}\nwarning: unrelated Git diagnostic\n'
+        records={"schedule.json":lab.encode(schedule)}
+        summary=lab.summary_for({"name":lab.NET},log,err,records,lab.BASE)
+        self.assertEqual(summary["passed"],4)
+        with self.assertRaises(ValueError):
+            lab.summary_for({"name":lab.NET},err,log,records,lab.BASE)
         with self.assertRaises(ValueError):
             lab.split_result(lab.NET,log.replace(b"ok",b"ERROR"),lab.encode(schedule))
         schedule["selected"]=schedule["selected"][1:]
