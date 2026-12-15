@@ -337,6 +337,7 @@ S2_HISTORY = (
     ("ASC-CP-20261213-R42", "sequential_provenance"),
     ("ASC-CP-20261214-R43", "block_conditioning"),
     ("ASC-CP-20261214-R44", "large_conditioning"),
+    ("ASC-CP-20261215-R45", "integrated_exact"),
 )
 
 

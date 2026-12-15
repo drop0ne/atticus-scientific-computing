@@ -1,6 +1,10 @@
 # ATTICUS Scientific Computing (ASC)
 
-## R44 accepted with findings
+## R45 accepted with findings · December 15, 2026
+
+[Exact factorization and X44](docs/INTEGRATED_RESEARCH.md) are accepted in separate registered developer event scopes at [`f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa`](https://github.com/drop0ne/atticus-scientific-computing/commit/f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa). [Scientific acceptance](docs/R45_ACCEPTANCE.md) records the independent review limits. R46-A01 covers laboratory, certificate and validation research. All nine holds remain in force.
+
+## Earlier R44 scope
 
 [PR #48](https://github.com/drop0ne/atticus-scientific-computing/pull/48) merged at [`fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80`](https://github.com/drop0ne/atticus-scientific-computing/commit/fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/48#issuecomment-7720981591) admits only the reviewed developer event and its 312 registered terminal records. Each new invocation requires separate authority. [Scope and limits](docs/R44_ACCEPTANCE.md) · [Qualification](docs/R44_QUALIFICATION.md)
 

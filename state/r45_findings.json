@@ -1,0 +1,36 @@
+{
+  "accepted": "ASC-CP-20261215-R45",
+  "findings": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED",
+    "R44-L-REF-ORDER-01": "CLOSED_REGISTERED_GUARD_ORDER",
+    "REV-R45-001": "OPEN_CPU_CLOCK",
+    "REV-R45-002": "ACCEPTED_PROSPECTIVE_REVIEWED_LAB_ONLY_HISTORICAL_CAUSE_UNKNOWN"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "readiness": {
+    "cause": "UNKNOWN",
+    "deadline_ms": 3000,
+    "diagnostic_budget_remaining": 0
+  },
+  "process_identity": {
+    "scope": "prospective launch association, boot and namespace context, start records, parent and cleanup in the reviewed laboratory",
+    "reviewed_source": "217f49268e2ebd3483889b73cd29332c275c36e5",
+    "historical_symbolic_cause": "UNKNOWN",
+    "independent_boot": "PENDING"
+  }
+}

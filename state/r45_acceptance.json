@@ -1,0 +1,111 @@
+{
+  "schema": "ASC-SCIENTIFIC-ACCEPTANCE-1",
+  "checkpoint": "ASC-CP-20261215-R45",
+  "manager_checkpoint": "ASC-MGR-CP-20261215-R45-ACCEPTED",
+  "decision": "ACCEPTED_WITH_FINDINGS",
+  "decision_date": "2026-12-15",
+  "decision_basis": "Operator-supplied Manager checkpoint. No public decision URL recorded.",
+  "packet": "ASC-WP-20261215-R46-A01",
+  "qualification_packet": "ASC-WP-20261214-R45-A02",
+  "previous_checkpoint": "ASC-CP-20261214-R44",
+  "revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+  "tree": "90bf1dbd58f162d90fdffced42e5374f1deb5724",
+  "parents": [
+    "8121dbd9352199594a64580e49b021646e4e9975",
+    "1e86ca11c70ad0072e11eb57f7a0dcb543d48558"
+  ],
+  "findings": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED",
+    "R44-L-REF-ORDER-01": "CLOSED_REGISTERED_GUARD_ORDER",
+    "REV-R45-001": "OPEN_CPU_CLOCK",
+    "REV-R45-002": "ACCEPTED_PROSPECTIVE_REVIEWED_LAB_ONLY_HISTORICAL_CAUSE_UNKNOWN"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "readiness": {
+    "cause": "UNKNOWN",
+    "deadline_ms": 3000,
+    "diagnostic_budget_remaining": 0
+  },
+  "production_enabled": false,
+  "pr": 51,
+  "scope": "Two distinct registered developer event scopes. No unrestricted execution or platform approval.",
+  "factorization": {
+    "scope": "Registered trusted dyadic exact factorization with request-local reuse only.",
+    "registration": "9f137fecadac9cba860bd0904c7af88c2c4780c0",
+    "source": [
+      "8121dbd9352199594a64580e49b021646e4e9975",
+      "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa"
+    ],
+    "systems": 132,
+    "strategies": 3,
+    "responses": 396,
+    "ranks": 344,
+    "null_vectors": 312,
+    "unique": 869,
+    "affine": 207,
+    "inconsistent": 141,
+    "refused": 52,
+    "mutations": 27,
+    "controls": 12,
+    "forecast_pass": [
+      6095,
+      6096
+    ],
+    "forecast_refusal": 6097,
+    "derived_max_bits": 12197,
+    "ceiling_bits": 12288,
+    "certificate_sha256": [
+      "ef5d96b3b0ee1b9988cd4a6874ee6f251d9ccc6da86d51eee252c39033ccb8f5",
+      "5c02f13cd62ab72d5ee5fe98d5149518c583be45024aed4c2d221eb9d7ddcdca"
+    ]
+  },
+  "extended_conditioning": {
+    "scope": "Trusted dimensionless direct Gaussian and Student-t event. Restoration covers registered detached terminals only.",
+    "registration": "5de284b63b2e0923348a7416e5786e5d26eaeea6",
+    "revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+    "shapes": [
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "refuse": [
+      [
+        8,
+        3
+      ]
+    ],
+    "outcomes": 746,
+    "systems": 594,
+    "rhs": 2196,
+    "terminals": 479,
+    "refusals": 267,
+    "restoration_controls": 29,
+    "direct_only_overflow_examples": 4,
+    "receipt_sha256": "2bf439d318779c19a0e03019a46290104ead455f6ba0ab7ef69c6786e897f8da"
+  },
+  "qualification": "state/r45_qualification.json"
+}

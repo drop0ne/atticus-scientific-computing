@@ -81,6 +81,27 @@
         "previous": "state/workspace_construction.json#block_conditioning",
         "scope": "Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only.",
         "general_admission": false
+      },
+      "extended_conditioning": {
+        "checkpoint": "ASC-CP-20261215-R45",
+        "evidence": "state/workspace_construction.json#integrated_exact",
+        "previous": "state/workspace_construction.json#large_conditioning",
+        "scope": "Trusted dimensionless direct Gaussian and Student-t event. Restoration covers registered detached terminals only.",
+        "shapes": [
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "general_admission": false
       }
     },
     {

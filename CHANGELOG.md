@@ -1,6 +1,10 @@
 # Changelog
 
-## R44 accepted with findings
+## R45 accepted with findings · December 15, 2026
+
+[Exact factorization and X44](docs/INTEGRATED_RESEARCH.md) are accepted in separate registered developer event scopes at [`f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa`](https://github.com/drop0ne/atticus-scientific-computing/commit/f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa). [Scientific acceptance](docs/R45_ACCEPTANCE.md) records the independent review limits. R46-A01 covers laboratory, certificate and validation research. All nine holds remain in force.
+
+## Earlier R44 scope
 
 PR #48 integrated exact simultaneous conditioning and detached restoration. The Manager verified all 488 archived outcomes and 312 terminal bindings. Preserve the failed PID audit and its qualifying repeat. The guard-order finding closed within the registered contract. [Scope and limits](docs/R44_ACCEPTANCE.md) · [Qualification](docs/R44_QUALIFICATION.md)
 

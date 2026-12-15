@@ -154,7 +154,7 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261214-R44",
+  "checkpoint": "ASC-CP-20261215-R45",
   "next_action": "Review independent R45, extended conditioning and laboratory evidence. No further integration without operator authorization.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
@@ -1327,6 +1327,18 @@
       "sha256": "7b6283ed7b2d373fee59f324824b856a2ee65e385c155ed8085af1889f1b132a"
     },
     "scope": "Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only.",
+    "production_enabled": false
+  },
+  "integrated_exact": {
+    "checkpoint": "ASC-CP-20261215-R45",
+    "revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+    "tree": "90bf1dbd58f162d90fdffced42e5374f1deb5724",
+    "manager": "ASC-MGR-CP-20261215-R45-ACCEPTED",
+    "record": {
+      "path": "state/r45_acceptance.json",
+      "sha256": "58b7ec24c60455367b92bd20d7826756ff84cd7860eee666e1f97ab317e3a228"
+    },
+    "scope": "R45 factorization and separate X44 developer events",
     "production_enabled": false
   }
 }

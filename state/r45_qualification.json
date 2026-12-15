@@ -1,0 +1,233 @@
+{
+  "schema": "ASC-R45-MERGED-REVIEW-1",
+  "source": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+  "tree": "90bf1dbd58f162d90fdffced42e5374f1deb5724",
+  "decision": "ACCEPTED_WITH_FINDINGS",
+  "integrations": [
+    {
+      "pr": 49,
+      "revision": "e185f24bc2e194015b903198ad24cffb59116353",
+      "tree": "8c3a03079529cd9d7f2e38ad37d3d811b5b3fc82",
+      "parents": [
+        "fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80",
+        "9871f746fcf762b23b1794608d64a74f16f96b03"
+      ],
+      "jobs": {
+        "Fixed Linux numerical foundations and time evolution": {
+          "job": 152549118498,
+          "run": 49546516846,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49546516846/job/152549118498"
+        },
+        "Windows failure-audit calibration": {
+          "job": 152549118881,
+          "run": 49546516846,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49546516846/job/152549118881"
+        },
+        "foundation (ubuntu-latest)": {
+          "job": 152549118922,
+          "run": 49546516846,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49546516846/job/152549118922"
+        },
+        "foundation (windows-latest)": {
+          "job": 152549119057,
+          "run": 49546516846,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49546516846/job/152549119057"
+        },
+        "symbolic-trial (ubuntu-latest)": {
+          "job": 152549118793,
+          "run": 49546516886,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49546516886/job/152549118793"
+        },
+        "symbolic-trial (windows-latest)": {
+          "job": 152549118018,
+          "run": 49546516886,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49546516886/job/152549118018"
+        }
+      },
+      "effective": "6_OF_6_PASS",
+      "replays": 4,
+      "sdk": 21
+    },
+    {
+      "pr": 50,
+      "revision": "8121dbd9352199594a64580e49b021646e4e9975",
+      "tree": "e554ee470276f99f819efdc4262f860308bc401c",
+      "parents": [
+        "e185f24bc2e194015b903198ad24cffb59116353",
+        "56d4ed39822a98bd2d2fa3cab24bd7d7d1f91d8f"
+      ],
+      "jobs": {
+        "Fixed Linux numerical foundations and time evolution": {
+          "job": 152553991511,
+          "run": 49547909937,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49547909937/job/152553991511"
+        },
+        "Windows failure-audit calibration": {
+          "job": 152553990835,
+          "run": 49547909937,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49547909937/job/152553990835"
+        },
+        "foundation (ubuntu-latest)": {
+          "job": 152553991723,
+          "run": 49547909937,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49547909937/job/152553991723"
+        },
+        "foundation (windows-latest)": {
+          "job": 152553991679,
+          "run": 49547909937,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49547909937/job/152553991679"
+        },
+        "symbolic-trial (ubuntu-latest)": {
+          "job": 152553990694,
+          "run": 49547909868,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49547909868/job/152553990694"
+        },
+        "symbolic-trial (windows-latest)": {
+          "job": 152553991216,
+          "run": 49547909868,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49547909868/job/152553991216"
+        }
+      },
+      "effective": "6_OF_6_PASS",
+      "replays": 4,
+      "sdk": 21
+    },
+    {
+      "pr": 51,
+      "revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+      "tree": "90bf1dbd58f162d90fdffced42e5374f1deb5724",
+      "parents": [
+        "8121dbd9352199594a64580e49b021646e4e9975",
+        "1e86ca11c70ad0072e11eb57f7a0dcb543d48558"
+      ],
+      "jobs": {
+        "Fixed Linux numerical foundations and time evolution": {
+          "job": 152562666943,
+          "run": 49550363539,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49550363539/job/152562666943"
+        },
+        "Windows failure-audit calibration": {
+          "job": 152562666973,
+          "run": 49550363539,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49550363539/job/152562666973"
+        },
+        "foundation (ubuntu-latest)": {
+          "job": 152562666835,
+          "run": 49550363539,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49550363539/job/152562666835"
+        },
+        "foundation (windows-latest)": {
+          "job": 152562666272,
+          "run": 49550363539,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49550363539/job/152562666272"
+        },
+        "symbolic-trial (ubuntu-latest)": {
+          "job": 152562666775,
+          "run": 49550363552,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49550363552/job/152562666775"
+        },
+        "symbolic-trial (windows-latest)": {
+          "job": 152562667335,
+          "run": 49550363552,
+          "attempt": 1,
+          "url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49550363552/job/152562667335"
+        }
+      },
+      "effective": "6_OF_6_PASS",
+      "replays": 4,
+      "sdk": 21
+    }
+  ],
+  "reference_runtime": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+  "historical_comparisons": 12,
+  "frames": 345,
+  "ancillary": 9,
+  "hosted_index_sha256": "f88920d03681131a1bf3f462daf12cd99f93e68292648f1bfb6b0a7785acf916",
+  "merged_study_limit": "The earlier performance experiment applies to post-50. The final primary pass is an exact mathematical confirmation only.",
+  "source_sha256": {
+    "asc/exact_factor.py": "e653c7afc0624e8c3d733b2f13d6e0cf934c820405847641f380b578912723f7",
+    "asc/x44_event.py": "f1587a8fa1fcfc658dd0e16251f35e054c7992d84f056615481caae2767c37ee",
+    "asc/x44_kernel.py": "cfff9aa7feb446e23ad0f787ae317f619b5de585a34d5ff1c0db2a6aabe61350",
+    "research/x44/CONTRACT.md": "c79585e41f0082490c1b141da4e9568335a4e1b6d7c9094c4f6762b79e096742"
+  },
+  "factorization": {
+    "scope": "Registered trusted dyadic exact factorization with request-local reuse only.",
+    "registration": "9f137fecadac9cba860bd0904c7af88c2c4780c0",
+    "source": [
+      "8121dbd9352199594a64580e49b021646e4e9975",
+      "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa"
+    ],
+    "systems": 132,
+    "strategies": 3,
+    "responses": 396,
+    "ranks": 344,
+    "null_vectors": 312,
+    "unique": 869,
+    "affine": 207,
+    "inconsistent": 141,
+    "refused": 52,
+    "mutations": 27,
+    "controls": 12,
+    "forecast_pass": [
+      6095,
+      6096
+    ],
+    "forecast_refusal": 6097,
+    "derived_max_bits": 12197,
+    "ceiling_bits": 12288,
+    "certificate_sha256": [
+      "ef5d96b3b0ee1b9988cd4a6874ee6f251d9ccc6da86d51eee252c39033ccb8f5",
+      "5c02f13cd62ab72d5ee5fe98d5149518c583be45024aed4c2d221eb9d7ddcdca"
+    ]
+  },
+  "extended_conditioning": {
+    "scope": "Trusted dimensionless direct Gaussian and Student-t event. Restoration covers registered detached terminals only.",
+    "registration": "5de284b63b2e0923348a7416e5786e5d26eaeea6",
+    "revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+    "shapes": [
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "refuse": [
+      [
+        8,
+        3
+      ]
+    ],
+    "outcomes": 746,
+    "systems": 594,
+    "rhs": 2196,
+    "terminals": 479,
+    "refusals": 267,
+    "restoration_controls": 29,
+    "direct_only_overflow_examples": 4,
+    "receipt_sha256": "2bf439d318779c19a0e03019a46290104ead455f6ba0ab7ef69c6786e897f8da"
+  }
+}
