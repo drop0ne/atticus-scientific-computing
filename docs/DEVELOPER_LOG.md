@@ -1,5 +1,21 @@
 # Developer log
 
+## R43 accepted with findings
+
+Read the [merge](https://github.com/drop0ne/atticus-scientific-computing/commit/540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90) and verify the ordered parents `5441383aac02d10cfbc35c1468a144dc4efdaeed` and `b99e8f4ef7c5e0076d6afcaefb512039c028e70b`. Verify tree `c4c2cecab3f6c7468c5ac7f2867a311e608cf19d`. Submitted and merged evidence use distinct invocation plans and receipts. The submission’s accepted disposition is specific to that Git object.
+
+The [supplement](https://github.com/drop0ne/atticus-scientific-computing/commit/ee85a38d3353846e56c7e183bf572e3c1d0ab741) preceded the implementation. It fixed the mathematical and refusal outcomes, source obligations, operation and memory limits and the separate verifier. Only the independent reviewer holds the expected data. The producer receives no answers. Compare observations after freezing the recorded candidate output.
+
+The merged campaign recorded 232 outcomes. All 164 numerical successes and 68 refusals matched the registration. Refusals included 38 representability, 27 domain and three trust cases. The 202 mathematical rows yielded 404 exact scalar updates, 344 stored steps, 482 exact zero residuals and 258 eligible comparisons through the existing interfaces. The 77 separate controls gave 75 expected refusals and two intentional positives. Across all 232 requests, the scientific projection matched the submission. The merged source plan, invocation, history and detached receipts have their own bindings. Four rounded residual diagnostics remained unresolved and 16 condition measurements exceeded binary64 range. Exact references were retained.
+
+REV-R42-001 remains open. Historical readiness timeouts have an unknown cause. Three diagnostic jobs completed 36 cancellation and recovery pairs and collected 72 workers without another timeout. A slow successful acknowledgement coincided with CPython library reads. Only the two instrumented first launches have acknowledgement timings. The first uninstrumented launch has a wall measurement only. Keep the 3,000 ms deadline, cancellation, process collection and recovery checks. A successful repetition cannot resolve the previous failures.
+
+The qualification used 232 fresh producer processes. Two denied file accesses per process tested the answer and canary boundary. A separate verifier restored all 164 successful terminals in one fresh interpreter. The measured producer campaign took 65.884 s. Peak child RSS was 52,656 KiB. The longest launch took 0.412 s. Observed maxima were 23,083 integer bits and 1,444 metered units. These are observations for this event.
+
+The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780) admits only the registered merged developer capture and its 164 terminal records. Each new invocation needs separate authority. [Acceptance record](R43_ACCEPTANCE.md)
+
+Earlier entries retain their original dispositions.
+
 ## R43-A01 • Submitted for developer qualification
 
 The independent supplement fixed 232 request outcomes before implementation. The [block experiment](R43_BLOCK.md) separates simultaneous observation from the sequential rounded path. REV-R43-001 records near-singular sensitivity. REV-R42-001 remains open. Acceptance, producer admission and integration remain pending.

@@ -67,6 +67,13 @@
         "previous": "state/workspace_construction.json#conditioning_replay",
         "scope": "Trusted synthetic dimensionless Gaussian/Student-t optional provenance; one observed coordinate per step; 3-D to 2-D to 1-D; terminal at one dimension.",
         "general_admission": false
+      },
+      "block_conditioning": {
+        "checkpoint": "ASC-CP-20261214-R43",
+        "evidence": "state/workspace_construction.json#block_conditioning",
+        "previous": "state/workspace_construction.json#sequential_provenance",
+        "scope": "R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates.",
+        "general_admission": false
       }
     },
     {

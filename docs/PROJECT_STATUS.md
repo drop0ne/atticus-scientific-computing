@@ -1,6 +1,8 @@
 # ASC project maturity and current verified scope
 
-**R42 accepted with findings.** An optional sidecar records trusted synthetic Gaussian and Student-t conditioning, one coordinate per step from 3-D to 2-D to 1-D. Only the registered developer capture is admitted. The historical readiness timeout remains unexplained. [Manager decision, evidence and holds](R42_ACCEPTANCE.md)
+**R43 accepted with findings.** [PR #47](https://github.com/drop0ne/atticus-scientific-computing/pull/47) merged the block-conditioning candidate at [`540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90`](https://github.com/drop0ne/atticus-scientific-computing/commit/540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780) admits only the registered merged developer capture and its 164 terminal records. Each new invocation needs separate authority. [Acceptance record](R43_ACCEPTANCE.md) · [Next work](NEXT_CONSTRUCTION_PACKET.md)
+
+**Earlier R42 scope.** An optional sidecar records trusted synthetic Gaussian and Student-t conditioning, one coordinate per step from 3-D to 2-D to 1-D. Only the registered developer capture is admitted. The historical readiness timeout remains unexplained. [Manager decision, evidence and holds](R42_ACCEPTANCE.md)
 
 **Unreleased scientific research prototype.** The steady three-layer reference began with a nonuniform six-cell rod and two material interfaces. Eight transient histories covered spatial and temporal refinement, a homogeneous control and an equal-diffusivity control. Four synthetic Gaussian and Student-t laws produced 6,144 original rows across 32 independently replayed shards. All 64 preregistered comparisons passed. [Layered heat verification](../docs/LAYERED_TRANSIENT_VERIFICATION.md) · [Elliptical trial](../docs/ELLIPTICAL_CONDITIONING_CONTRACT.md) · [Local evidence](../evidence/r40_verification/local.json)
 

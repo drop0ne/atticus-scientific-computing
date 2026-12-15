@@ -1,0 +1,167 @@
+{
+  "schema": "ASC-SCIENTIFIC-ACCEPTANCE-1",
+  "checkpoint": "ASC-CP-20261214-R43",
+  "manager_checkpoint": "ASC-MGR-CP-20261214-R43-ACCEPTED",
+  "decision": "ACCEPTED_WITH_FINDINGS",
+  "decision_date": "2026-12-14",
+  "decision_url": "https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780",
+  "packet": "ASC-WP-20261214-R44-A01",
+  "qualification_packet": "ASC-WP-20261214-R43-A02",
+  "previous_checkpoint": "ASC-CP-20261213-R42",
+  "revision": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+  "tree": "c4c2cecab3f6c7468c5ac7f2867a311e608cf19d",
+  "pr": 47,
+  "parents": [
+    "5441383aac02d10cfbc35c1468a144dc4efdaeed",
+    "b99e8f4ef7c5e0076d6afcaefb512039c028e70b"
+  ],
+  "scope": "The accepted operation conditions a dimensionless synthetic Gaussian or Student-t law in three or four named coordinates on exactly two distinct observations. The retained one or two coordinates form a single terminal block. There is no sampling, further observation, persisted chain, rollback service or general producer authorization.",
+  "producer": {
+    "disposition": "EXACT_REGISTERED_EVENT_DEVELOPER_ONLY",
+    "runtime_fingerprint": "7f9b388aedb156eb716dfbafc71b083859d241ae469d5838edbee3b96a43aab7",
+    "source_manifest_sha256": "c40a1ad3ca68385ac55efd79ded5b7ebec62fc4a6592662e388c18f1476d1ff9",
+    "closure": {
+      "asc/__init__.py": "1375ab0dd3422fcf0502685a9ddfc5ca6b9cc05f36727f2cd6b171c470f91eef",
+      "asc/block_conditioning.py": "22013da0fc0eed880d4e59b8bb93dc58f340241f27fa1fb1a1c37ee0dcdefca3",
+      "asc/block_provenance.py": "4c3a2a5c67ab784f2641f9ed34f33fb994988c625f5b138e5b4443e280b73861",
+      "asc/block_wire.py": "6045b629de03bf1639b6097f951df74fd9eae9b9fb6d85e88ba0467d3855f529",
+      "tools/block_scalar_check.py": "a7a515557393672a5566967f3cace35e20b1a8d6577b63fb24b6bce911da3f35"
+    },
+    "terminals": 164,
+    "new_invocations_authorized": false
+  },
+  "registration": "ee85a38d3353846e56c7e183bf572e3c1d0ab741",
+  "merged_ci": [
+    {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+      "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303867984",
+      "id": 49303867984,
+      "jobs": [
+        {
+          "bytes": 304991,
+          "conclusion": "success",
+          "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+          "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303867984/job/151702996307",
+          "id": 151702996307,
+          "log_sha256": "ed81ece7fb039487aef628f2a3122406890911be5157e1c91f30388a6ba15cf0",
+          "name": "Windows failure-audit calibration",
+          "run_attempt": 1,
+          "run_id": 49303867984
+        },
+        {
+          "bytes": 374902,
+          "conclusion": "success",
+          "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+          "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303867984/job/151702996309",
+          "id": 151702996309,
+          "log_sha256": "8a3beb7be7e4018de55a102dbc563bda1ce0e35275ea8187931c3dad5f88cc1c",
+          "name": "foundation (windows-latest)",
+          "run_attempt": 1,
+          "run_id": 49303867984
+        },
+        {
+          "bytes": 2544774,
+          "conclusion": "success",
+          "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+          "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303867984/job/151702996329",
+          "id": 151702996329,
+          "log_sha256": "fdd99491a36f4af6c03db0c6c5b7116b25e9d09e286c3aa11c88ea8e062690d6",
+          "name": "Fixed Linux numerical foundations and time evolution",
+          "run_attempt": 1,
+          "run_id": 49303867984
+        },
+        {
+          "bytes": 754970,
+          "conclusion": "success",
+          "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+          "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303867984/job/151702996434",
+          "id": 151702996434,
+          "log_sha256": "243265a69260c1ed89cfa1c68bb783b1e0fee72c6c8ee656bce970b62eb7e3f4",
+          "name": "foundation (ubuntu-latest)",
+          "run_attempt": 1,
+          "run_id": 49303867984
+        }
+      ],
+      "name": "ASC foundation",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+      "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303868022",
+      "id": 49303868022,
+      "jobs": [
+        {
+          "bytes": 19624,
+          "conclusion": "success",
+          "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+          "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303868022/job/151702996405",
+          "id": 151702996405,
+          "log_sha256": "87f3caca0f0f6cea6bbb778f3ffd4f3d8b14a107a9c9e6b593833d3d3714a698",
+          "name": "symbolic-trial (ubuntu-latest)",
+          "run_attempt": 1,
+          "run_id": 49303868022
+        },
+        {
+          "bytes": 19770,
+          "conclusion": "success",
+          "head_sha": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+          "html_url": "https://github.com/drop0ne/atticus-scientific-computing/actions/runs/49303868022/job/151702997228",
+          "id": 151702997228,
+          "log_sha256": "5c538a3296259a5aba8055377ca95133024fbb5afa92ca61735a36c595de81ec",
+          "name": "symbolic-trial (windows-latest)",
+          "run_attempt": 1,
+          "run_id": 49303868022
+        }
+      ],
+      "name": "ASC symbolic trial",
+      "run_attempt": 1
+    }
+  ],
+  "scientific_results": {
+    "outcomes": 232,
+    "mathematical": 202,
+    "solved_rhs": 482,
+    "terminals": 164,
+    "representability": 38,
+    "domain": 27,
+    "trust": 3,
+    "restoration": {
+      "controls": 77,
+      "positive": 2,
+      "refusals": 75,
+      "restored": 164,
+      "verifier_batches": 1
+    }
+  },
+  "findings": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "readiness": {
+    "cause": "UNKNOWN",
+    "deadline_ms": 3000,
+    "diagnostic_budget_remaining": 0
+  },
+  "production_enabled": false
+}
