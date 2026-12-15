@@ -1,0 +1,73 @@
+{
+  "arms": [
+    "shared",
+    "repeated",
+    "matrix"
+  ],
+  "constraints": {
+    "M": 6096,
+    "child_address_mib": 512,
+    "child_wall_s": 5,
+    "coefficient": 256,
+    "diagnostics": 524288,
+    "exponent": 256,
+    "integer_bits": 12288,
+    "n": [
+      2,
+      12
+    ],
+    "rhs": [
+      1,
+      6
+    ],
+    "wire": 16384,
+    "work": 65536
+  },
+  "files": {
+    "cases.py": "0081f0ff665b9e3d410158098602c6513072df02cea830d7691db5c14d981dc7",
+    "expectations.json": "c7eccdb49a1d11855ddef36c48d15ed14b131e9eebc6800e421e7b1c2851a46f",
+    "oracle.py": "be7aab90c128ddea634ce5c7b91ae3beac7580f621fd3ed112c2e38b0b2189fc",
+    "requests.json": "0c6866f4e72cadee945e56badf415c805605b8258cf5ecdcef37c81496edadb0"
+  },
+  "held_out": 48,
+  "id": "ASC-R45-F-01",
+  "mathematical_outcomes": {
+    "matrix": {
+      "affine": 69,
+      "exact": 114,
+      "inconsistent": 47,
+      "refuse": 18,
+      "unique": 289
+    },
+    "repeated": {
+      "affine": 69,
+      "exact": 115,
+      "inconsistent": 47,
+      "refuse": 17,
+      "unique": 290
+    },
+    "shared": {
+      "affine": 69,
+      "exact": 115,
+      "inconsistent": 47,
+      "refuse": 17,
+      "unique": 290
+    }
+  },
+  "original": 84,
+  "required": [
+    "Use the sealed input string list. The producer sees one unlabelled wire and the assigned strategy per invocation. Enforce independent denial of the sealed prediction file and canary. Freeze all observations before any comparison.",
+    "Canonical compact ASCII sorted JSON. Require input identity, exact error class, growth forecast, and no partial answer or producer binding on refusal. Require raw byte agreement across deterministic repeats within each arm.",
+    "Derive both power-of-two normalizations from exact denominators, then cross-check by bit heights. Check every row shift and RHS shift, ordered RHS identity and recovered answer in original unscaled coordinates. Use row scaling for the shared component and repeat comparator. Common matrix scaling is a separate experiment.",
+    "Test all orders and ranks represented. Select an independent column basis in unscaled coordinates, invert the corresponding nonsingular minor with rational row operations, and construct a second solution and witness. Independently evaluate the reported nonzero minor by signed subset expansion and verify the complete free-coordinate basis against the original matrix. An empty minor has determinant one.",
+    "Require canonical normalized exact quotients. For consistent columns require the predicted canonical particular vector and exact residual. For inconsistencies require a normalized left annihilator for the original matrix and RHS. Alternate valid witness values are allowed.",
+    "Reject altered solutions, witnesses, partial output on refusal, wrong classifications, misapplied scaling, stale factor or RHS association, inexact division, rank and minor alterations, incomplete or noncanonical basis, unreduced rational output, input substitutions and false work or bit-limit claims. Stale/internal injections separately test the request-local producer. No admission follows from a hash-shaped binding.",
+    "Growth limits must distinguish 6095, 6096 and 6097 on both original and new cases. Retain malformed controls and the exact original outcome on every old input.",
+    "Independent mathematical oracle uses only Python standard library, shared input encoding and public contracts. No candidate module, factorization, SDK or numerical package supplies any reference value."
+  ],
+  "rows": 132,
+  "scope": "Trusted synthetic dyadic systems only. No production or SDK admission.",
+  "source": "fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80",
+  "stage": "Exact expectations locked before candidate execution",
+  "utc": "2026-12-15T01:55:42.652605+00:00"
+}
