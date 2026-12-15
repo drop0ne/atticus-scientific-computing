@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "id": "ASC-DOC-20261214-010",
+  "id": "ASC-DOC-20261215-011",
   "status": "CURRENT_SOURCE_MAP",
   "authority": "NOT_INFERRED_FROM_RECORD",
-  "last_scientific_checkpoint": "ASC-CP-20261214-R44",
+  "last_scientific_checkpoint": "ASC-CP-20261215-R45",
   "reviewed_registration": {
-    "pr": 48,
-    "revision": "fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80",
-    "submitted_revision": "ea5a4eff2f8d79a849c6e2664cc198598340818c",
+    "pr": 51,
+    "revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+    "submitted_revision": "1e86ca11c70ad0072e11eb57f7a0dcb543d48558",
     "submitted_ci": "6_OF_6_PASS",
     "merged_ci": "6_OF_6_PASS",
-    "manager_checkpoint": "ASC-MGR-CP-20261214-R44-ACCEPTED",
-    "qualification": "state/r44_acceptance.json"
+    "manager_checkpoint": "ASC-MGR-CP-20261215-R45-ACCEPTED",
+    "qualification": "state/r45_acceptance.json"
   },
   "current_index": "docs/DOCUMENTATION_INDEX.md",
   "next_cycle": "docs/NEXT_CONSTRUCTION_PACKET.md",
@@ -26,7 +26,8 @@
         "docs/R41_ACCEPTANCE.md",
         "docs/R42_ACCEPTANCE.md",
         "docs/R43_ACCEPTANCE.md",
-        "docs/R44_ACCEPTANCE.md"
+        "docs/R44_ACCEPTANCE.md",
+        "docs/R45_ACCEPTANCE.md"
       ]
     },
     {
@@ -86,7 +87,9 @@
         "docs/R43_BLOCK.md",
         "docs/R44_EXACT.md",
         "research/r44_a01/BOUNDS.md",
-        "research/r44_a01/DIRECT.md"
+        "research/r44_a01/DIRECT.md",
+        "docs/R45_EXACT_FACTOR.md",
+        "research/x44/CONTRACT.md"
       ]
     },
     {
@@ -239,7 +242,9 @@
         "research/r42_a01/registration.json",
         "research/r42_a02/registration.json",
         "state/r44_qualification.json",
-        "docs/R44_QUALIFICATION.md"
+        "docs/R44_QUALIFICATION.md",
+        "docs/INTEGRATED_RESEARCH.md",
+        "state/r45_qualification.json"
       ]
     },
     {
@@ -264,7 +269,9 @@
         "state/workspace_construction.json",
         "docs/NEXT_CONSTRUCTION_PACKET.md",
         "state/r41_acceptance.json",
-        "state/r42_acceptance.json"
+        "state/r42_acceptance.json",
+        "state/r45_acceptance.json",
+        "state/r45_findings.json"
       ]
     },
     {
@@ -278,9 +285,26 @@
     }
   ],
   "additional_sources": [
+    ".gitattributes",
+    ".github/workflows/foundation.yml",
+    ".github/workflows/r43-readiness.yml",
+    ".github/workflows/symbolic-trial.yml",
     "CITATION.cff",
     "LICENSE",
     "NOTICE",
+    "asc/__init__.py",
+    "asc/conditional_provenance.py",
+    "asc/conditional_wire.py",
+    "asc/contracts.py",
+    "asc/dev_worker.py",
+    "asc/dev_worker_child.py",
+    "asc/elliptical.py",
+    "asc/exact_factor.py",
+    "asc/numerical_arrays.py",
+    "asc/thermal_control_volume.py",
+    "asc/x44_event.py",
+    "asc/x44_kernel.py",
+    "docs/DOCUMENTATION_INDEX.md",
     "docs/NEXT_MILESTONE_R30.md",
     "docs/NUMERICAL_F1_TRIAL.md",
     "docs/R33_ARCHIVE_RECOVERY_ERRATUM.md",
@@ -297,31 +321,6 @@
     "docs/WINDOWS_PYTHON_ARITHMETIC.md",
     "docs/WINDOWS_STRUCTURED_WORKER.md",
     "docs/WINDOWS_WORKER_CONSTRUCTION.md",
-    "state/capability_proposals.json",
-    "state/dolfinx_review.json",
-    "state/reference_artifact_receipts.json",
-    "state/reference_artifact_trial.json",
-    "state/reference_sources.json",
-    "state/release_acceptance.json",
-    "state/resource_policy.json",
-    "state/symbolic_trial.json",
-    "state/conditioning_r41a02_registration.json",
-    "state/conditioning_r41a03_registration.json",
-    "tools/replay_r41a03.py",
-    ".gitattributes",
-    ".github/workflows/foundation.yml",
-    ".github/workflows/r43-readiness.yml",
-    ".github/workflows/symbolic-trial.yml",
-    "asc/__init__.py",
-    "asc/conditional_provenance.py",
-    "asc/conditional_wire.py",
-    "asc/contracts.py",
-    "asc/dev_worker.py",
-    "asc/dev_worker_child.py",
-    "asc/elliptical.py",
-    "asc/numerical_arrays.py",
-    "asc/thermal_control_volume.py",
-    "docs/DOCUMENTATION_INDEX.md",
     "docs/r43-readiness-registration.json",
     "evidence/r38_platform_availability/local.json",
     "evidence/r39_linux_devkit_001/qualification.json",
@@ -392,15 +391,29 @@
     "research/r43_a01/REGISTRATION.md",
     "research/r43_a01/RESOURCE_BOUND.md",
     "research/r43_a01/SUPPLEMENT.md",
+    "research/r44_a01/anchors.json",
+    "research/x44/anchors.json",
+    "state/capability_proposals.json",
     "state/component_developer_acceptance_proposal.json",
     "state/component_native_archive_contract.json",
+    "state/conditioning_r41a02_registration.json",
+    "state/conditioning_r41a03_registration.json",
     "state/documentation.json",
+    "state/dolfinx_review.json",
+    "state/reference_artifact_receipts.json",
+    "state/reference_artifact_trial.json",
+    "state/reference_sources.json",
+    "state/release_acceptance.json",
+    "state/resource_policy.json",
+    "state/symbolic_trial.json",
     "state/unequal_student_preregistration.json",
     "tests/test_block_provenance.py",
     "tests/test_block_rounding.py",
     "tests/test_conditional_provenance.py",
     "tests/test_dev_worker.py",
+    "tests/test_exact_factor.py",
     "tests/test_exact_readiness.py",
+    "tests/test_large_conditioning.py",
     "tests/test_scientific_migration.py",
     "tools/block_scalar_check.py",
     "tools/check_r40_registration.py",
@@ -424,6 +437,7 @@
     "tools/r42_zero.py",
     "tools/r43_readiness.py",
     "tools/recover_numerical_checkpoint.py",
+    "tools/replay_r41a03.py",
     "tools/run_conditioning_r41a.py",
     "tools/run_native_science.py",
     "tools/validate_state.py",
@@ -433,11 +447,10 @@
     "tools/verify_linux_devkit.py",
     "tools/verify_nonseparable_heat.py",
     "tools/verify_r42_laws.py",
-    "trials/elliptical_conditioning_v1.json",
-    "research/r44_a01/anchors.json",
-    "tests/test_large_conditioning.py"
+    "trials/elliptical_conditioning_v1.json"
   ],
   "archive_policy": "PRESERVE_HISTORICAL_SNAPSHOTS; REVISION_BOUND_CURRENT_COMPANION_AND_SOURCE_INDEX; NO_UNSUPPORTED_MIRROR_OR_SYNC_CLAIM",
   "production_enabled": false,
-  "previous_index_revision": "e9fef82cc699d75bc55c53b6dcad4819f9ef5a5b"
+  "previous_index_revision": "9871f746fcf762b23b1794608d64a74f16f96b03",
+  "publication": "PREPARED_ONLY"
 }

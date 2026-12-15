@@ -103,6 +103,7 @@
   "reusable_components": "state/workspace_construction.json#reusable_components",
   "internal_scientific_catalogue": "state/internal_scientific_components.json",
   "conditioning_replay": "state/workspace_construction.json#conditioning_replay",
-  "accepted_scientific_checkpoint": "ASC-CP-20261214-R44",
-  "sequential_provenance": "state/workspace_construction.json#sequential_provenance"
+  "accepted_scientific_checkpoint": "ASC-CP-20261215-R45",
+  "sequential_provenance": "state/workspace_construction.json#sequential_provenance",
+  "integrated_exact": "state/workspace_construction.json#integrated_exact"
 }
