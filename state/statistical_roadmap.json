@@ -74,6 +74,13 @@
         "previous": "state/workspace_construction.json#sequential_provenance",
         "scope": "R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates.",
         "general_admission": false
+      },
+      "large_conditioning": {
+        "checkpoint": "ASC-CP-20261214-R44",
+        "evidence": "state/workspace_construction.json#large_conditioning",
+        "previous": "state/workspace_construction.json#block_conditioning",
+        "scope": "Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only.",
+        "general_admission": false
       }
     },
     {

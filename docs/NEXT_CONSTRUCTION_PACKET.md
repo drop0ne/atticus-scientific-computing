@@ -1,10 +1,10 @@
-# Following the R43 acceptance
+# Developer review after R44
 
-R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780) admits only the registered merged developer capture and its 164 terminal records. Each new invocation needs separate authority.
+[PR #48](https://github.com/drop0ne/atticus-scientific-computing/pull/48) merged at [`fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80`](https://github.com/drop0ne/atticus-scientific-computing/commit/fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/48#issuecomment-7720981591) admits only the reviewed developer event and its 312 registered terminal records. Each new invocation requires separate authority.
 
-[Acceptance](R43_ACCEPTANCE.md) · [Readiness and sensitivity](../state/r43_findings.json)
+1. Verify R44, the two parents of PR #48, the accepted event scope and the current documentation revision separately. Compare the live main branch and Drive manifest before acting.
+2. Review the isolated R45 request-local exact factor and extended conditioning submissions separately. Preserve the original SDK and every statistical refusal. Seven and eight dimensions remain experimental.
+3. Test the independent local laboratory on a clean, separately booted Debian VM. Keep its provenance, process cleanup and offline dependency evidence distinct from hosted CI.
+4. Keep external data, dependency, FEM and specialist review proposals separate from admission. Return findings for independent review. No merge, release or general dispatch follows from these records.
 
-1. Verify the R43 acceptance, two parents, source and execution bindings. Resolve live main and the documentation commit separately. Check each guide against the published manifest.
-2. For R44-A01, register guard precedence, frozen outcomes, resource bounds and independent held-out inputs before testing the five- and six-dimensional developer extension. Keep the R43 path unchanged.
-3. Freeze isolated observations before independent comparison. Require detached trust for restoration, historical regressions and six jobs at the submitted revision. Keep seven and eight dimensions in isolated research.
-4. Return results to the Manager. No new merge, promotion, ordinary dispatch or additional readiness campaign is authorized.
+Keep all nine holds active. Readiness remains unresolved, with the 3,000 ms deadline and cleanup checks intact. No further hosted readiness experiments are authorized.

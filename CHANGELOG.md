@@ -1,5 +1,9 @@
 # Changelog
 
+## R44 accepted with findings
+
+PR #48 integrated exact simultaneous conditioning and detached restoration. The Manager verified all 488 archived outcomes and 312 terminal bindings. Preserve the failed PID audit and its qualifying repeat. The guard-order finding closed within the registered contract. [Scope and limits](docs/R44_ACCEPTANCE.md) · [Qualification](docs/R44_QUALIFICATION.md)
+
 ## R43 accepted with findings
 
 PR #47 integrated the R42 decision record and the R43 research implementation. It adds a bounded exact two-coordinate block solve, canonical wire checks, a terminal proposal and a detached restoration check. Earlier descriptors, the sequential sidecar and runtime contracts remain separate. No production API, empirical validation, dependency admission or release follows.

@@ -1,5 +1,9 @@
 # Developer log
 
+## R44 accepted with findings
+
+PR #48 integrated exact simultaneous conditioning and detached restoration. The Manager verified all 488 archived outcomes and 312 terminal bindings. Preserve the failed PID audit and its qualifying repeat. The guard-order finding closed within the registered contract. [Scope and limits](R44_ACCEPTANCE.md) · [Qualification](R44_QUALIFICATION.md)
+
 ## R43 accepted with findings
 
 Read the [merge](https://github.com/drop0ne/atticus-scientific-computing/commit/540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90) and verify the ordered parents `5441383aac02d10cfbc35c1468a144dc4efdaeed` and `b99e8f4ef7c5e0076d6afcaefb512039c028e70b`. Verify tree `c4c2cecab3f6c7468c5ac7f2867a311e608cf19d`. Submitted and merged evidence use distinct invocation plans and receipts. The submission’s accepted disposition is specific to that Git object.

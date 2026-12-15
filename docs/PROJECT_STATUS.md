@@ -1,6 +1,8 @@
 # ASC project maturity and current verified scope
 
-**R43 accepted with findings.** [PR #47](https://github.com/drop0ne/atticus-scientific-computing/pull/47) merged the block-conditioning candidate at [`540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90`](https://github.com/drop0ne/atticus-scientific-computing/commit/540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780) admits only the registered merged developer capture and its 164 terminal records. Each new invocation needs separate authority. [Acceptance record](R43_ACCEPTANCE.md) · [Next work](NEXT_CONSTRUCTION_PACKET.md)
+## R44 accepted with findings
+
+[PR #48](https://github.com/drop0ne/atticus-scientific-computing/pull/48) merged at [`fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80`](https://github.com/drop0ne/atticus-scientific-computing/commit/fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/48#issuecomment-7720981591) admits only the reviewed developer event and its 312 registered terminal records. Each new invocation requires separate authority. [Scope and limits](R44_ACCEPTANCE.md) · [Qualification](R44_QUALIFICATION.md)
 
 **Earlier R42 scope.** An optional sidecar records trusted synthetic Gaussian and Student-t conditioning, one coordinate per step from 3-D to 2-D to 1-D. Only the registered developer capture is admitted. The historical readiness timeout remains unexplained. [Manager decision, evidence and holds](R42_ACCEPTANCE.md)
 

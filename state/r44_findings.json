@@ -1,0 +1,29 @@
+{
+  "accepted": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED",
+    "R44-L-REF-ORDER-01": "CLOSED_REGISTERED_GUARD_ORDER"
+  },
+  "open": {
+    "REV-R42-001": "Keep all nine holds active. Readiness remains unresolved, with the 3,000 ms deadline and cleanup checks intact. No further hosted readiness experiments are authorized.",
+    "REV-R43-001": "Retain 1,706 ULP and A01-H22 direct exact zero versus sequential be7ac234f72c234f. Neither supports a general tolerance.",
+    "REV-R45-001": "CPU measurement resolution. Preserve 987 zero request deltas among 1,500 launches. Request CPU ratios unresolved.",
+    "REV-R45-002": "Process identity. Numeric PID repeated across R44 launch contexts. Mechanism unknown. Require a launch nonce, start, boot and namespace context plus lifecycle receipts."
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "review_state": "ACCEPTED_WITH_FINDINGS"
+}

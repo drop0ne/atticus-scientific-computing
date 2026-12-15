@@ -1,5 +1,9 @@
 # Internal scientific components
 
+## R44 accepted with findings
+
+Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only. [Scope and limits](R44_ACCEPTANCE.md) · [Qualification](R44_QUALIFICATION.md)
+
 [Accepted R43 scope](R43_ACCEPTANCE.md) · R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. Developer capture only. STAT-03 remains partial.
 
 The version 1 catalogue describes Python interfaces for developers working in a trusted ASC source checkout. It records the module, functions, input domain, output, dependencies and failure conditions of each component. The offline exact SDK has its own immutable wheel inventory and versioned request protocol. [Internal catalogue](../state/internal_scientific_components.json) · [Exact SDK registry](../state/local_capabilities.json) · [Wheel build and installation](LINUX_DEVELOPER_PACKAGE.md)

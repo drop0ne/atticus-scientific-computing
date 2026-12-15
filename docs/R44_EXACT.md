@@ -1,6 +1,6 @@
-# R44 • Exact simultaneous conditioning candidate
+# R44 • Exact simultaneous conditioning
 
-This optional developer component accepts a **trusted synthetic** Gaussian or Student-t parent in five or six dimensions with two or three distinct named observations. Only the four registered shapes and dimensionless units are in scope. R43 remains the accepted scientific baseline. Leave its [interface](R43_BLOCK.md), event identities and historical paths unchanged. Authorization for this candidate grants no dispatch, persistence, external inputs or unrestricted producer status.
+This optional developer component accepts a **trusted synthetic** Gaussian or Student-t parent in five or six dimensions with two or three distinct named observations. Only the four registered shapes and dimensionless units are in scope. [R44 acceptance](R44_ACCEPTANCE.md) covers the specific merged event only. Leave its [interface](R43_BLOCK.md), event identities and historical paths unchanged. Authorization for this candidate grants no dispatch, persistence, external inputs or unrestricted producer status.
 
 ## One proposal
 
@@ -33,4 +33,4 @@ terminal = restore(request_bytes, terminal_bytes, event_bytes,
 
 A failed binding raises ValueError. Never take the expected head from the proposal. This function restores a reviewed terminal without repeating the solve. An externally trusted reviewer must independently verify the exact law and the evidence digests. A forged set of mutually consistent anchors would defeat this design if the reviewer lost control of that boundary.
 
-For local unit checks in the approved development profile use `python -m unittest discover -s tests -p test_large_conditioning.py`. The tests use synthetic test-only anchors and are separate from isolated scientific qualification. Keep the unresolved readiness and numerical sensitivity findings open. The prospective refusal-order correction awaits independent acceptance.
+For local unit checks in the approved development profile use `python -m unittest discover -s tests -p test_large_conditioning.py`. The tests use synthetic test-only anchors and are separate from isolated scientific qualification. Keep the unresolved readiness and numerical sensitivity findings open. The registered refusal-order correction is accepted within scope.

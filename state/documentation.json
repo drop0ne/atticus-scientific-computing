@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "id": "ASC-DOC-20261214-009",
+  "id": "ASC-DOC-20261214-010",
   "status": "CURRENT_SOURCE_MAP",
   "authority": "NOT_INFERRED_FROM_RECORD",
-  "last_scientific_checkpoint": "ASC-CP-20261214-R43",
+  "last_scientific_checkpoint": "ASC-CP-20261214-R44",
   "reviewed_registration": {
-    "pr": 47,
-    "revision": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
-    "submitted_revision": "b99e8f4ef7c5e0076d6afcaefb512039c028e70b",
+    "pr": 48,
+    "revision": "fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80",
+    "submitted_revision": "ea5a4eff2f8d79a849c6e2664cc198598340818c",
     "submitted_ci": "6_OF_6_PASS",
     "merged_ci": "6_OF_6_PASS",
-    "manager_checkpoint": "ASC-MGR-CP-20261214-R43-ACCEPTED",
-    "qualification": "state/r43_acceptance.json"
+    "manager_checkpoint": "ASC-MGR-CP-20261214-R44-ACCEPTED",
+    "qualification": "state/r44_acceptance.json"
   },
   "current_index": "docs/DOCUMENTATION_INDEX.md",
   "next_cycle": "docs/NEXT_CONSTRUCTION_PACKET.md",
@@ -25,7 +25,8 @@
         "AGENTS.md",
         "docs/R41_ACCEPTANCE.md",
         "docs/R42_ACCEPTANCE.md",
-        "docs/R43_ACCEPTANCE.md"
+        "docs/R43_ACCEPTANCE.md",
+        "docs/R44_ACCEPTANCE.md"
       ]
     },
     {
@@ -82,7 +83,10 @@
         "docs/CONDITIONING_R41A02.md",
         "docs/R41A03_ARITHMETIC_BOUNDS.md",
         "research/r42_a01/DERIVATIONS.md",
-        "docs/R43_BLOCK.md"
+        "docs/R43_BLOCK.md",
+        "docs/R44_EXACT.md",
+        "research/r44_a01/BOUNDS.md",
+        "research/r44_a01/DIRECT.md"
       ]
     },
     {
@@ -125,7 +129,10 @@
         "docs/R42_A02.md",
         "asc/block_conditioning.py",
         "asc/block_wire.py",
-        "asc/block_provenance.py"
+        "asc/block_provenance.py",
+        "asc/large_kernel.py",
+        "asc/large_event.py",
+        "asc/large_wire.py"
       ]
     },
     {
@@ -163,7 +170,9 @@
         "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md",
         "docs/R41_REFERENCE_REPLAY.md",
         "research/r42_a02/SUPPLEMENT.md",
-        "research/r43_a01/registration.json"
+        "research/r43_a01/registration.json",
+        "research/r44_a01/registration.json",
+        "research/r44_a01/SUPPLEMENT.md"
       ]
     },
     {
@@ -192,7 +201,9 @@
         "state/r41_acceptance.json",
         "state/r42_acceptance.json",
         "state/r43_acceptance.json",
-        "state/r43_findings.json"
+        "state/r43_findings.json",
+        "state/r44_acceptance.json",
+        "state/r44_findings.json"
       ]
     },
     {
@@ -226,7 +237,9 @@
         "trials/r41_reference_erfc_control.json",
         "state/r42_acceptance.json",
         "research/r42_a01/registration.json",
-        "research/r42_a02/registration.json"
+        "research/r42_a02/registration.json",
+        "state/r44_qualification.json",
+        "docs/R44_QUALIFICATION.md"
       ]
     },
     {
@@ -420,9 +433,11 @@
     "tools/verify_linux_devkit.py",
     "tools/verify_nonseparable_heat.py",
     "tools/verify_r42_laws.py",
-    "trials/elliptical_conditioning_v1.json"
+    "trials/elliptical_conditioning_v1.json",
+    "research/r44_a01/anchors.json",
+    "tests/test_large_conditioning.py"
   ],
   "archive_policy": "PRESERVE_HISTORICAL_SNAPSHOTS; REVISION_BOUND_CURRENT_COMPANION_AND_SOURCE_INDEX; NO_UNSUPPORTED_MIRROR_OR_SYNC_CLAIM",
   "production_enabled": false,
-  "previous_index_revision": "2093b4fa7de4ef5c0079ad9b8480fca3b46ce96a"
+  "previous_index_revision": "e9fef82cc699d75bc55c53b6dcad4819f9ef5a5b"
 }

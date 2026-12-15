@@ -1,0 +1,117 @@
+{
+  "schema": "ASC-R44-MERGED-REVIEW-1",
+  "packet": "ASC-WP-20261214-R44-A02",
+  "qualification": "WORKER_PASS_WITH_FINDINGS",
+  "accepted_checkpoint": "ASC-CP-20261214-R44",
+  "manager_review": "ACCEPTED_WITH_FINDINGS",
+  "integrated": true,
+  "admitted": "SPECIFIC_REVIEWED_CAPTURE_ONLY",
+  "production_enabled": false,
+  "pr": 48,
+  "source": "fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80",
+  "tree": "9a1511b26377ed981a21fd6e343aed7fd1e0eeb6",
+  "parents": [
+    "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+    "ea5a4eff2f8d79a849c6e2664cc198598340818c"
+  ],
+  "integrated_documentation": "e9fef82cc699d75bc55c53b6dcad4819f9ef5a5b",
+  "registration": "dc8934be7459413e786dd9fc2adb9364c21b6e06",
+  "developer_runtime": "7f9b388aedb156eb716dfbafc71b083859d241ae469d5838edbee3b96a43aab7",
+  "historical_reference_runtime": "0006611b2ff7facb16b72ecff09ec5afc24f5fe6b8e5145f0281360a86676267",
+  "domain": {
+    "synthetic": true,
+    "units": "dimensionless",
+    "families": [
+      "Gaussian",
+      "Student-t"
+    ],
+    "dimension_observed": [
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "restoration": "DETACHED_TERMINAL_ONLY"
+  },
+  "merged_push": {
+    "attempt": 1,
+    "foundation": 49442139821,
+    "symbolic": 49442139837,
+    "jobs": [
+      152193996267,
+      152193996586,
+      152193996699,
+      152193996700,
+      152193996492,
+      152193996845
+    ],
+    "passed": 6,
+    "originals": 115,
+    "ancillary": 3
+  },
+  "results": {
+    "requests": 488,
+    "success": 312,
+    "refused": 176,
+    "systems": 386,
+    "rhs": 1214,
+    "residuals": {
+      "observed_and_reference_rhs": 986,
+      "observed_and_reference_systems": 312,
+      "reference_only_rhs": 228,
+      "reference_only_systems": 74
+    },
+    "representability": 74,
+    "overlap": 232,
+    "blind": 32,
+    "combined": 32,
+    "restorations": 312,
+    "trust_controls": 24,
+    "comparator_controls": 13,
+    "file_denials": 976,
+    "rounding": {
+      "different_one_round_and_stored_cases": 82,
+      "midpoint_ties": 51,
+      "positive_exact_zeros": 1379,
+      "positive_stored_matrices": 936,
+      "raw_negative_zero_in_parents": 80,
+      "raw_negative_zero_observations": 54,
+      "rounding_cells": 8002,
+      "subnormal_results": 96
+    }
+  },
+  "findings": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED",
+    "R44-L-REF-ORDER-01": "CLOSED_REGISTERED_GUARD_ORDER"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "next_action": "Verify each new developer submission separately. Retain all prior hold boundaries.",
+  "decision": "https://github.com/drop0ne/atticus-scientific-computing/pull/48#issuecomment-7720981591"
+}
