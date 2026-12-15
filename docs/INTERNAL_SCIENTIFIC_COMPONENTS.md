@@ -1,5 +1,7 @@
 # Internal scientific components
 
+[Accepted R43 scope](R43_ACCEPTANCE.md) · R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. Developer capture only. STAT-03 remains partial.
+
 The version 1 catalogue describes Python interfaces for developers working in a trusted ASC source checkout. It records the module, functions, input domain, output, dependencies and failure conditions of each component. The offline exact SDK has its own immutable wheel inventory and versioned request protocol. [Internal catalogue](../state/internal_scientific_components.json) · [Exact SDK registry](../state/local_capabilities.json) · [Wheel build and installation](LINUX_DEVELOPER_PACKAGE.md)
 
 | Interface | Available to the caller | Dependency and evidence boundary |

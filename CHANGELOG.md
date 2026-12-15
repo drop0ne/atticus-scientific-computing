@@ -1,5 +1,11 @@
 # Changelog
 
+## R43 accepted with findings
+
+PR #47 integrated the R42 decision record and the R43 research implementation. It adds a bounded exact two-coordinate block solve, canonical wire checks, a terminal proposal and a detached restoration check. Earlier descriptors, the sequential sidecar and runtime contracts remain separate. No production API, empirical validation, dependency admission or release follows.
+
+The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780) admits only the registered merged developer capture and its 164 terminal records. Each new invocation needs separate authority. [Acceptance record](docs/R43_ACCEPTANCE.md)
+
 ## Unreleased
 ### R43 · Developer candidate
 

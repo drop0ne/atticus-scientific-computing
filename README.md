@@ -1,6 +1,8 @@
 # ATTICUS Scientific Computing (ASC)
 
-**R42 accepted with findings.** An optional sidecar records trusted synthetic Gaussian and Student-t conditioning, one coordinate per step from 3-D to 2-D to 1-D. Only the registered developer capture is admitted. The historical readiness timeout remains unexplained. [Manager decision, evidence and holds](docs/R42_ACCEPTANCE.md)
+**R43 accepted with findings.** [PR #47](https://github.com/drop0ne/atticus-scientific-computing/pull/47) merged the block-conditioning candidate at [`540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90`](https://github.com/drop0ne/atticus-scientific-computing/commit/540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780) admits only the registered merged developer capture and its 164 terminal records. Each new invocation needs separate authority. [Acceptance record](docs/R43_ACCEPTANCE.md) · [Next work](docs/NEXT_CONSTRUCTION_PACKET.md)
+
+**Earlier R42 scope.** An optional sidecar records trusted synthetic Gaussian and Student-t conditioning, one coordinate per step from 3-D to 2-D to 1-D. Only the registered developer capture is admitted. The historical readiness timeout remains unexplained. [Manager decision, evidence and holds](docs/R42_ACCEPTANCE.md)
 
 Open-source, AI-first scientific computing infrastructure for advanced mathematics, numerical modeling, physical consistency testing, formal verification, statistical sciences and reproducible research.
 

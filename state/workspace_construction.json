@@ -154,7 +154,7 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261213-R42",
+  "checkpoint": "ASC-CP-20261214-R43",
   "next_action": "Return the separately qualified R43 developer candidate to the Manager. No integration authority.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
@@ -1303,6 +1303,18 @@
     "manager": "ASC-MGR-CP-20261213-R42-ACCEPTED",
     "status": "ACCEPTED_WITH_FINDINGS",
     "previous": "state/workspace_construction.json#conditioning_replay",
+    "production_enabled": false
+  },
+  "block_conditioning": {
+    "checkpoint": "ASC-CP-20261214-R43",
+    "revision": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90",
+    "tree": "c4c2cecab3f6c7468c5ac7f2867a311e608cf19d",
+    "manager": "ASC-MGR-CP-20261214-R43-ACCEPTED",
+    "record": {
+      "path": "state/r43_acceptance.json",
+      "sha256": "3c7ee4667d7ce6848a5c076f12e68aeec14c1a653f13c9249069aa80fc8543c3"
+    },
+    "scope": "R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates.",
     "production_enabled": false
   }
 }

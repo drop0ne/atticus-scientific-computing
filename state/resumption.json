@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "ASC-CP-20261213-R42",
+  "checkpoint_id": "ASC-CP-20261214-R43",
   "project": "ASC",
   "repository": "https://github.com/drop0ne/atticus-scientific-computing",
   "baseline": {
@@ -641,7 +641,7 @@
     "windows_peer": "CONDITIONAL_EXTERNAL_LAB",
     "next_stage": "ASC-SCI-S2",
     "exact_foundation_commit": "656eb82b36a16b9d0b0a985c4c817cef7791c789",
-    "evidence": "state/workspace_construction.json#sequential_provenance"
+    "evidence": "state/workspace_construction.json#block_conditioning"
   },
   "supplementary_roadmap": {
     "id": "ASC-SCI-STAT-ROADMAP-001",
@@ -649,13 +649,14 @@
     "registration": "ASC-REG-20261208-STAT-001",
     "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
     "scientific_evidence": "evidence/interface_statistics_001/statistics.json",
-    "previous_verified_merged_checkpoint": "ASC-CP-20261210-R41",
-    "checkpoint": "ASC-CP-20261213-R42",
+    "previous_verified_merged_checkpoint": "ASC-CP-20261213-R42",
+    "checkpoint": "ASC-CP-20261214-R43",
     "gaussian_copula_evidence": "state/workspace_construction.json#nonseparable_copula",
     "student_t_copula_evidence": "state/workspace_construction.json#unequal_diffusivity_student_t",
     "elliptical_conditioning_evidence": "state/workspace_construction.json#reusable_components",
     "conditioning_replay_evidence": "state/workspace_construction.json#conditioning_replay",
-    "sequential_provenance_evidence": "state/workspace_construction.json#sequential_provenance"
+    "sequential_provenance_evidence": "state/workspace_construction.json#sequential_provenance",
+    "block_conditioning_evidence": "state/workspace_construction.json#block_conditioning"
   },
   "documentation_index": "state/documentation.json",
   "next_construction_sequence": "docs/NEXT_CONSTRUCTION_PACKET.md",
@@ -676,11 +677,12 @@
     }
   },
   "active_preparation": {
-    "packet": "ASC-WP-20261213-R43-A01",
+    "packet": "ASC-WP-20261214-R44-A01",
     "disposition": "DEVELOPER_ONLY_ON_VERIFIED_DISPATCH",
-    "accepted_record": "state/r42_acceptance.json",
+    "accepted_record": "state/r43_acceptance.json",
     "open_findings": [
-      "REV-R42-001"
+      "REV-R42-001",
+      "REV-R43-001"
     ],
     "merge_authorized": false,
     "production_enabled": false,

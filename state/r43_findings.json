@@ -1,0 +1,41 @@
+{
+  "accepted": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "open": {
+    "REV-R42-001": {
+      "cause": "UNKNOWN",
+      "deadline_ms": 3000,
+      "scope": "REV-R42-001 remains open. Historical readiness timeouts have an unknown cause. Three diagnostic jobs completed 36 cancellation and recovery pairs and collected 72 workers without another timeout. A slow successful acknowledgement coincided with CPython library reads. Only the two instrumented first launches have acknowledgement timings. The first uninstrumented launch has a wall measurement only. Keep the 3,000 ms deadline, cancellation, process collection and recovery checks. A successful repetition cannot resolve the previous failures."
+    },
+    "REV-R43-001": {
+      "case": "T-NEAR/XWYZ/ZY",
+      "first_step_location_error": "+2^-58",
+      "new_tolerance": false,
+      "observed_ulp": 1706,
+      "one_round": "3feb80006aaac4ab",
+      "status": "OPEN_CHARACTERIZED",
+      "stored_direct": "3feb80006aaac4ac",
+      "stored_sequential": "3feb80006aaacb56"
+    }
+  },
+  "packet": "ASC-WP-20261214-R43-A02",
+  "review_state": "ACCEPTED_WITH_FINDINGS",
+  "source_revision": "540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90"
+}
