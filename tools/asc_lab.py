@@ -793,6 +793,23 @@ ADDED.update({"test_lab_review.ReviewControls.test_"+suffix for suffix in (
     "signed_source", "integer_types", "sdk_binding", "cleanup_required",
     "no_unapproved_guide", "fixed_lifecycle",
 )})
+# Preserve PREVIOUS and every earlier addition. These are reviewed identities,
+# never a live discovery filter. A single rename requires explicit reenrollment.
+ADDED.update("""
+test_review_examples.ReviewExamples.test_corrupt_regression_despite_cooperating_checker
+test_review_examples.ReviewExamples.test_covariance_substitution
+test_review_examples.ReviewExamples.test_degrees_are_integers
+test_review_examples.ReviewExamples.test_identical_equations_different_residuals
+test_review_examples.ReviewExamples.test_three_examples
+test_review_examples.ReviewExamples.test_witness_normalization_even_if_shared_checker_agrees
+test_lab_inventory.RegisteredInventory.test_repository_discovery
+test_lab_inventory.RegisteredInventory.test_exact_membership
+test_lab_inventory.RegisteredInventory.test_schedule_binding
+test_lab_inventory.RegisteredInventory.test_cross_run_identity
+test_lab_inventory.RegisteredInventory.test_active_records
+""".split())
+ADDED = frozenset(ADDED)
+NETWORK_DIGEST = "aa710da161638982b60f298a10d691a882ac7a8c1d19149085ad6f58c9895261"
 NET = "local_controls"
 OFFLINE = "foundation_offline"
 
@@ -801,7 +818,16 @@ def inventory_digest(names):
     return digest(("\n".join(sorted(names))+"\n").encode())
 
 
+def checked_network():
+    require(len(LOCAL_TESTS)==len(set(LOCAL_TESTS))==4 and
+            inventory_digest(LOCAL_TESTS)==NETWORK_DIGEST, "network enrollment")
+    return sorted(LOCAL_TESTS)
+
+
 def partition(names):
+    checked_network()
+    require(type(names) in (list, tuple) and all(type(n) is str and n.isascii()
+            and not any(c.isspace() for c in n) for n in names), "malformed identity")
     ids=set(names)
     require(len(names)==len(ids) and ADDED<=ids and set(LOCAL_TESTS)<=ids
             and inventory_digest(ids-ADDED)==PREVIOUS, "unregistered discovery")
@@ -817,7 +843,7 @@ def split_test(profile):
     else:
         require(profile==NET,"split profile")
         sys.path.insert(0,"/src/tests")
-        suite=loader.loadTestsFromNames(LOCAL_TESTS)
+        suite=loader.loadTestsFromNames(checked_network())
 
     def leaves(node):
         if isinstance(node,unittest.TestSuite):
@@ -832,8 +858,8 @@ def split_test(profile):
     if profile==OFFLINE:
         chosen,other=partition(names)
     else:
-        require(sorted(names)==sorted(LOCAL_TESTS),"unexpected loopback discovery")
-        chosen,other=sorted(LOCAL_TESTS),[]
+        require(sorted(names)==checked_network(),"unexpected loopback discovery")
+        chosen,other=checked_network(),[]
     ids=set(chosen)
     selected=unittest.TestSuite(t for t in cases if t.id() in ids)
     create(Path("/art/schedule.json"),encode(dict(profile=profile,selected=chosen,deferred=other)))
@@ -845,12 +871,15 @@ def split_test(profile):
 
 def split_result(profile,log,raw):
     schedule=checked(raw)
+    require(set(schedule)=={"profile","selected","deferred"} and
+            all(type(schedule[k]) is list and all(type(s) is str for s in schedule[k])
+                for k in ("selected","deferred")), "schedule fields")
     ids=schedule["selected"]
     other=schedule["deferred"]
     if profile==OFFLINE:
         require((ids,other)==partition(ids+other),"partition mismatch")
     else:
-        require(profile==NET and ids==sorted(LOCAL_TESTS) and other==[],"network partition mismatch")
+        require(profile==NET and ids==checked_network() and other==[],"network partition mismatch")
     require(schedule["profile"]==profile,"schedule scope")
     lines=re.findall(r"(?m)^test_\w+ \(([\w.]+)\) \.\.\. (.+)$",log.decode())
     count=re.search(rb"(?m)^Ran (\d+) tests? in ",log)
@@ -870,10 +899,10 @@ def reconcile(offline,local):
             and p["runner"]==q["runner"],"different profiles or execution environments")
     require(a["status"]=="PASS","offline run incomplete")
     first=a["steps"][-1]["results"]
-    require(first["deferred"]==sorted(LOCAL_TESTS),"unexpected deferral")
+    require(first["deferred"]==checked_network(),"unexpected deferral")
     result=dict(coverage="HOLD",revision=p["environment"]["revision"],tree=p["environment"]["tree"],
                 offline_tests=first["tests"],offline_skips=first["skip"],network_status=b["status"],
-                pending=sorted(LOCAL_TESTS),discovered=first["tests"]+len(LOCAL_TESTS),
+                pending=checked_network(),discovered=first["tests"]+len(LOCAL_TESTS),
                 scope="PROFILE_ACCOUNTING_ONLY")
     if b["status"]=="PASS":
         second=b["steps"][-1]["results"]

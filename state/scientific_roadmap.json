@@ -211,7 +211,7 @@
         }
       ],
       "latest_evidence": "state/workspace_construction.json#integrated_exact",
-      "next_work": "Qualify the separate R43 developer candidate on verified dispatch. Retain existing thermal and platform gates.",
+      "next_work": "Return R46-A02 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
       "previous_evidence": "state/workspace_construction.json#large_conditioning",
       "nonseparable_fixture": "ASC-S2-NONSEPARABLE-HEAT-1",
       "unequal_diffusivity_fixture": "ASC-S2-UNEQUAL-DIFFUSIVITY-1"
@@ -258,13 +258,14 @@
       "status": "VERIFIED_FIXED_SYNTHETIC_SLICES",
       "parallel_entry": "ASC-WP-011A",
       "does_not_replace_primary": true,
-      "checkpoint": "ASC-CP-20261214-R44",
-      "latest_evidence": "state/workspace_construction.json#large_conditioning"
+      "checkpoint": "ASC-CP-20261215-R45",
+      "latest_evidence": "state/workspace_construction.json#integrated_exact"
     }
   ],
   "review_programs": [
     "Exact engine and specialized routes",
     "Independent laboratories and validation",
     "Reproducible human review"
-  ]
+  ],
+  "active_review": "state/r46_integration.json"
 }

@@ -1,0 +1,43 @@
+{
+  "id": "ASC-WP-20261215-R46-A02",
+  "manager_checkpoint": "ASC-MGR-R46-A01",
+  "accepted_science": "ASC-CP-20261215-R45",
+  "accepted_revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+  "accepted_tree": "90bf1dbd58f162d90fdffced42e5374f1deb5724",
+  "integrated_main": "7520887b4879961bb9b1e790399ef75fa63fd531",
+  "integrated_tree": "d01002851f318c2a74b110a073d8fc02f30dcd77",
+  "integrated_status": "PENDING_INDEPENDENT_ACCEPTANCE",
+  "scope": "R46-A01 registered developer results accepted with findings. Integrated acceptance and independent human review remain outstanding.",
+  "previous_merge_authorization": "UNKNOWN",
+  "merge_authorized": false,
+  "production_enabled": false,
+  "readiness_ms": 3000,
+  "findings": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED",
+    "R44-L-REF-ORDER-01": "CLOSED_REGISTERED_GUARD_ORDER",
+    "REV-R45-001": "OPEN_CPU_CLOCK",
+    "REV-R45-002": "ACCEPTED_PROSPECTIVE_REVIEWED_LAB_ONLY_HISTORICAL_CAUSE_UNKNOWN",
+    "REV-R46-001": "OPEN_CANDIDATE_REVIEW",
+    "REV-R46-002": "OPEN_CANDIDATE_REVIEW",
+    "REV-R46-003": "OPEN_CANDIDATE_REVIEW"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "next_action": "Return R46-A02 to the Manager for independent review. Retain R45 as the accepted scientific baseline and require separate authorization for integration.",
+  "documentation": "ASC-DOC-20261215-012",
+  "published_edition": "ASC-DOC-20261214-010"
+}

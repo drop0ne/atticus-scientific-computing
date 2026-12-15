@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 · R46-A02 candidate
+
+Explicitly enroll the integrated laboratory tests, enforce detached statistical outcomes and restore document-specific guidance. Independent acceptance remains pending.
+
 ## R45 accepted with findings · December 15, 2026
 
 [Exact factorization and X44](docs/INTEGRATED_RESEARCH.md) are accepted in separate registered developer event scopes at [`f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa`](https://github.com/drop0ne/atticus-scientific-computing/commit/f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa). [Scientific acceptance](docs/R45_ACCEPTANCE.md) records the independent review limits. R46-A01 covers laboratory, certificate and validation research. All nine holds remain in force.

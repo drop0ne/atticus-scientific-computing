@@ -754,6 +754,8 @@ def validate_component_checkpoint(root, development, construction, stage):
 
 def validate(root=ROOT):
     """Raise ValueError for inconsistent foundation records; return counts."""
+    from tools.validate_r46 import read_records, validate_records
+    validate_records(read_records(root))
     d = load("development.json", root)
     tasks = load("tasks.json", root)["tasks"]
     caps = load("capabilities.json", root)["capabilities"]

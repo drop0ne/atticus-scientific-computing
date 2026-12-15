@@ -2,6 +2,14 @@
 
 **Experimental developer utility.** An operator controls this offline runner. No service, login, AI account, remote instructions or scientific admission is involved. A profile result covers one approved source, plan and machine. A Debian guest boot decision, independent review and production security remain separate.
 
+## First-run checklist
+
+1. Prepare the disposable Debian guest below. Stage the compiler, linker, runtime and reviewed source before disconnecting. Keep the virtual disk and evidence directory separate from personal files.
+2. Check the approved commit and tree against the fetched objects. Use the absolute PY path from section 2 in each new shell. Stop on a mismatch or missing prerequisite.
+3. From a terminal in the clean checkout, run the guided SDK command in section 2. Compare the plan and limits with your approved inputs. Enter the displayed digest only after review. Any other entry cancels.
+4. Keep the report digest separately. Require PASS, clean shutdown and all 21 contracts. Review the reduced export before sharing. Keep the complete run private and preserve a failed attempt in its original directory.
+5. Independent boot needs its own reviewed evidence. The offline suite is optional and separate from the first SDK run. On this candidate it schedules 790 identities and defers four network controls. No routed peer is authorized.
+
 ## 1. Prepare a clean guest
 
 1. Create a dedicated x86-64 VM. Four to eight vCPUs, 8–16 GiB of RAM and 80–100 GB of disk are suggested starting resources. They are not minimums. Use a dedicated virtual disk with no host shares, credentials, forwarded agents, clipboard bridge or other users' data.
@@ -15,7 +23,7 @@
 During acquisition, obtain a full clean clone and record an independent reviewer's approved commit and tree. Fetch the experimental branch with Git before disconnecting the guest. Check the exact objects. A moving branch is only a locator.
 
 ```sh
-git fetch --no-tags origin refs/heads/asc/independent-laboratory-r46
+git fetch --no-tags origin refs/heads/asc/r46-a02-integration
 REV='<reviewed full commit>'
 TREE='<reviewed full tree>'
 test "$(git rev-parse FETCH_HEAD)" = "$REV" || exit 1
@@ -152,7 +160,7 @@ For dependency profiles, inspect the artifact list with `plan` first. Acquire on
 
 ### Two-profile discovery
 
-See the [registration](LAB_R45_A02_REGISTRATION.md) for the exact split. Each plan uses the same source and interpreter and a different nonce. Prepare and run `foundation_offline` using the SDK planning and approval pattern. Review its explicit deferral of four names. Preserve the printed report digest as `OFF_HASH`. Full `foundation` stays available unchanged for diagnosis and may return a real nonzero socket failure.
+The [original registration](LAB_R45_A02_REGISTRATION.md) is historical. See the [R46 integration review](R46_INTEGRATION.md) for the current split. Each plan uses the same source and interpreter and a different nonce. Prepare and run `foundation_offline` using the SDK planning and approval pattern. Review its explicit deferral of four names. Preserve the printed report digest as `OFF_HASH`. Full `foundation` stays available unchanged for diagnosis and may return a real nonzero socket failure.
 
 Only after separate authorization, on an otherwise disconnected disposable VM with fresh network namespace support, prepare the other four controls. No outside interface or routed peer is needed. Check and hash the new plan personally before using its digest. Use fresh directories for every attempt.
 

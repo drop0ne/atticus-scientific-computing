@@ -1,5 +1,9 @@
 # Developer log
 
+## 2026-12-15 · R46-A02 candidate
+
+Reproduced the offline inventory refusal at 7520887. Registered six preview identities and five integration controls. Keep evidence of the failed historical partition and distinguish reviewed R46 developer work from the accepted R45 checkpoint. Independent acceptance remains pending.
+
 ## R45 accepted with findings · December 15, 2026
 
 [Exact factorization and X44](INTEGRATED_RESEARCH.md) are accepted in separate registered developer event scopes at [`f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa`](https://github.com/drop0ne/atticus-scientific-computing/commit/f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa). [Scientific acceptance](R45_ACCEPTANCE.md) records the independent review limits. R46-A01 covers laboratory, certificate and validation research. All nine holds remain in force.
