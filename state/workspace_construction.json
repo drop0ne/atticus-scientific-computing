@@ -154,8 +154,8 @@
   "additional_acceptance": "Run new targeted tests and document all required control/capability checks. Merge only after verified required gates, expected PR head and unchanged reviewed base. Read back merged revision and post-merge CI. If gates fail, retain authorized branch/PR and evidence. No permission is granted by this record.",
   "documentation": "Maintain public GitHub code, function documentation, state/tasks, state/resumption, developer log, changelog, verification evidence and public Drive checkpoint at each material change. Read live records, not this packet alone. Separate private research. No background synchronization claim.",
   "handoff": "Future agents must resume from live GitHub and public Drive checkpoint, not the original chat. This packet is provider-neutral and remains useful with any authorized workspace.",
-  "checkpoint": "ASC-CP-20261214-R43",
-  "next_action": "Return the separately qualified R43 developer candidate to the Manager. No integration authority.",
+  "checkpoint": "ASC-CP-20261214-R44",
+  "next_action": "Review independent R45, extended conditioning and laboratory evidence. No further integration without operator authorization.",
   "windows_job_trial": {
     "id": "ASC-WIN-JOB-001",
     "scope": "FIXED_CONTROL_TRIAL_ONLY",
@@ -1315,6 +1315,18 @@
       "sha256": "3c7ee4667d7ce6848a5c076f12e68aeec14c1a653f13c9249069aa80fc8543c3"
     },
     "scope": "R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates.",
+    "production_enabled": false
+  },
+  "large_conditioning": {
+    "checkpoint": "ASC-CP-20261214-R44",
+    "revision": "fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80",
+    "tree": "9a1511b26377ed981a21fd6e343aed7fd1e0eeb6",
+    "manager": "ASC-MGR-CP-20261214-R44-ACCEPTED",
+    "record": {
+      "path": "state/r44_acceptance.json",
+      "sha256": "7b6283ed7b2d373fee59f324824b856a2ee65e385c155ed8085af1889f1b132a"
+    },
+    "scope": "Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only.",
     "production_enabled": false
   }
 }

@@ -1,5 +1,9 @@
 # ASC scientific development roadmap — Linux-first
 
+## R44 accepted with findings
+
+Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only. [Scope and limits](R44_ACCEPTANCE.md) · [Qualification](R44_QUALIFICATION.md)
+
 [Accepted R43 scope](R43_ACCEPTANCE.md) · R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. Developer capture only. STAT-03 remains partial.
 
 [R42 acceptance](R42_ACCEPTANCE.md) covers optional provenance for registered synthetic scalar updates. STAT-03 remains partial. Block conditioning requires separate qualification under the [next packet](NEXT_CONSTRUCTION_PACKET.md). The primary thermal milestone and all execution holds remain unchanged.

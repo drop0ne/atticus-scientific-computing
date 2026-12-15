@@ -1,12 +1,14 @@
 # Universal independent resumption — ASC
 
-**R43 accepted with findings.** [PR #47](https://github.com/drop0ne/atticus-scientific-computing/pull/47) merged the block-conditioning candidate at [`540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90`](https://github.com/drop0ne/atticus-scientific-computing/commit/540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/47#issuecomment-7719247780) admits only the registered merged developer capture and its 164 terminal records. Each new invocation needs separate authority. [Acceptance record](docs/R43_ACCEPTANCE.md) · [Next work](docs/NEXT_CONSTRUCTION_PACKET.md)
+## R44 accepted with findings
+
+[PR #48](https://github.com/drop0ne/atticus-scientific-computing/pull/48) merged at [`fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80`](https://github.com/drop0ne/atticus-scientific-computing/commit/fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80). The [Manager decision](https://github.com/drop0ne/atticus-scientific-computing/pull/48#issuecomment-7720981591) admits only the reviewed developer event and its 312 registered terminal records. Each new invocation requires separate authority. [Scope and limits](docs/R44_ACCEPTANCE.md) · [Qualification](docs/R44_QUALIFICATION.md)
 
 **Purpose:** resume this open-source scientific computing project with no access to any prior chat, account memory, particular AI provider, or proprietary ATTICUS runtime. GitHub is canonical for public implementation. Google Drive is the public documentation companion, not an authorization source or execution prerequisite. All code changes must be supported by actual maintainer authority. A fresh AI with read-only access can reconstruct, review and propose; it cannot infer permission to write, install, merge, disclose or run tools.
 
 ## Accepted scientific checkpoint
 
-Use `ASC-CP-20261214-R43` at `540bd9375ebd66cc62bdeb741a3f6fb42c3f6e90`. Read [the decision](docs/R43_ACCEPTANCE.md), [capture scope](state/r43_acceptance.json) and [next work](docs/NEXT_CONSTRUCTION_PACKET.md). REV-R42-001 and REV-R43-001 remain open.
+Use `ASC-CP-20261214-R44` at `fbb6b7380c1b6c5cc2d4256471bec8ef210f9a80`. Read [the decision](docs/R44_ACCEPTANCE.md), [findings](state/r44_findings.json) and [next work](docs/NEXT_CONSTRUCTION_PACKET.md). Resolve the implementation and documentation revisions independently.
 
 ## Start from live state (not a handoff)
 

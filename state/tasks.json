@@ -68,7 +68,7 @@
       "id": "ASC-DEV-011",
       "title": "Probability, statistical and stochastic mathematical foundations",
       "status": "PARTIAL",
-      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models. R41 accepted with findings. Qualified one-coordinate conditioning and independent registered replay. R42 accepted with findings. REV-R40-003 closed for the registered optional sidecar only. R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. Only the specific reviewed R43 event is admitted. REV-R43-001 remains open."
+      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models. R41 accepted with findings. Qualified one-coordinate conditioning and independent registered replay. R42 accepted with findings. REV-R40-003 closed for the registered optional sidecar only. R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. Only the specific reviewed R43 event is admitted. REV-R43-001 remains open. R44 accepted with findings for the registered event only. Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only. R45, laboratory and larger shapes remain under review."
     },
     {
       "id": "ASC-DEV-012",
