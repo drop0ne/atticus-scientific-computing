@@ -8,8 +8,8 @@
 2. Check the approved commit and tree against the fetched objects. Use the absolute PY path from section 2 in each new shell. Stop on a mismatch or missing prerequisite.
 3. From a terminal in the clean checkout, run the guided SDK command in section 2. Compare the plan and limits with your approved inputs. Enter the displayed digest only after review. Any other entry cancels.
 4. Keep the report digest separately. Require PASS, clean shutdown and all 21 contracts. Review the reduced export before sharing. Keep the complete run private and preserve a failed attempt in its original directory.
-5. Independent boot needs its own reviewed evidence. The offline suite is optional and separate from the first SDK run. The A03 inventory contains 804 identities. It schedules 800 offline and defers four network controls. No routed peer is authorized.
-6. Check the 800 selected names against SHA-256 `5eeb96d02ffb4e05406198b801ba5fb5799b50ec307ada2971d765af396f76d3` using sorted ASCII names, each ending in LF. Verify every verbose row, method, identity and approved skip reason. Count passes separately. Compare the count, elapsed-time line and single terminal status with the rows. Keep diagnostics on their assigned stream. Stop on unknown output, added skips or conflicting summaries.
+5. Independent boot needs its own reviewed evidence. The offline suite is optional and separate from the first SDK run. The A04 inventory contains 810 identities. It schedules 806 offline and defers four network controls. No routed peer is authorized.
+6. Check the 806 selected names against SHA-256 `440c87ab4de768d5c285291ef9ee570d144aa3f96499b672663eb486f5f0a7e3` using sorted ASCII names, each ending in LF. Verify every verbose row, method, identity and approved skip reason. Count passes separately. Compare the count, elapsed-time line and single terminal status with the rows. Keep diagnostics on their assigned stream. Stop on unknown output, added skips or conflicting summaries.
 
 ## 1. Prepare a clean guest
 

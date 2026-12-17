@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from tools.validate_index import check_paths, check_rows, validate_index
+from tools.validate_index import END, HEADER, check_paths, check_rows, validate_index
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = json.loads((ROOT / "state/documentation.json").read_bytes())
@@ -59,3 +59,40 @@ class SourceIndex(unittest.TestCase):
                 patch("tools.validate_index.subprocess.check_output", return_value=b"LICENSE\0"):
             with self.assertRaisesRegex(ValueError, "Untracked"):
                 check_paths(ROOT, {"README.md"})
+
+    def wrap(self, opening, closing):
+        start = TEXT.index(HEADER)
+        end = TEXT.index(END, start)
+        block = TEXT[start:end]
+        self.reject(block, opening + "\n" + block + "\n" + closing)
+
+    def test_commented_table(self):
+        self.wrap("<!--", "-->")
+        self.wrap("<!-- review only", "end -->")
+
+    def test_fenced_table(self):
+        for fence in ("~~~", chr(96) * 3, chr(96) * 5):
+            self.wrap(fence + "markdown", fence)
+
+    def test_hidden_table(self):
+        for tag in ("details", "template", "pre", "script"):
+            self.wrap(f"<{tag}>", f"</{tag}>")
+        self.wrap("<div hidden>\n", "\n</div>")
+
+    def test_displaced_table(self):
+        self.reject("## Current source map", "## Superseded material")
+        self.reject(HEADER, "### Archived\n\n" + HEADER)
+        start = TEXT.index(HEADER)
+        end = TEXT.index(END, start)
+        with self.assertRaises(ValueError):
+            check_rows(TEXT[:start] + TEXT[end:] + "\n\n" + TEXT[start:end], DOC["sections"])
+
+    def test_preceding_blocks(self):
+        for opener in ("<!--", "   ~~~~~", "<textarea>", "<details>\n\n<summary>Old</summary>"):
+            self.reject("## Integration review", opener + "\n\n## Integration review")
+
+    def test_invisible_markup(self):
+        for prefix in ("\u200b", "\t", "    ", "> ", "\\"):
+            self.reject(HEADER, prefix + HEADER)
+        self.reject(HEADER, HEADER.replace("| --- |", "| \u200b--- |"))
+        self.reject(A, "<!--" + A + "-->")

@@ -53,7 +53,7 @@
       "id": "ASC-DEV-009",
       "title": "Scientific regression benchmarks",
       "status": "BLOCKED",
-      "progress": "The general solver has an exhaustive 729-system benchmark and a separate 128-system SymPy comparison across all supported shapes. Broader scientific and production gates remain open. R45 exact factorization accepted within its registered event scope. R46-A02 candidate evidence accepted with findings. Review A03 source links and laboratory records.",
+      "progress": "The general solver has an exhaustive 729-system benchmark and a separate 128-system SymPy comparison across all supported shapes. Broader scientific and production gates remain open. R45 exact factorization accepted within its registered event scope. R46-A03 candidate evidence accepted with findings. Review A04 rendered links and numerical variation.",
       "developer_milestone_status": "IMPLEMENTED_BOUNDED_EXACT_AND_SYMBOLIC_TRIAL_BENCHMARKS",
       "production_status": "BLOCKED",
       "long_term_goal": "Independent numerical, physical and empirical evidence for staged simulation workloads; production remains blocked."
@@ -68,10 +68,10 @@
       "id": "ASC-DEV-011",
       "title": "Probability, statistical and stochastic mathematical foundations",
       "status": "PARTIAL",
-      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models. R41 accepted with findings. Qualified one-coordinate conditioning and independent registered replay. R42 accepted with findings. REV-R40-003 closed for the registered optional sidecar only. R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. Only the specific reviewed R43 event is admitted. REV-R43-001 remains open. R44 accepted with findings for the registered event only. Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only. R45 accepted with separate X44 direct conditioning for (7,3), (7,4) and (8,4). Generic projections confer no statistical authority. R46-A02 candidate evidence accepted with findings. Review A03 source links and laboratory records. R46 integration remains pending.",
+      "progress": "Retained 6,144 synthetic vectors, 32 actual Philox restorations and 64 registered comparisons for 3D Gaussian, t6 and both conditional models. R41 accepted with findings. Qualified one-coordinate conditioning and independent registered replay. R42 accepted with findings. REV-R40-003 closed for the registered optional sidecar only. R43 covers direct conditioning of trusted dimensionless Gaussian and Student-t laws in three or four dimensions on exactly two named coordinates. Only the specific reviewed R43 event is admitted. REV-R43-001 remains open. R44 accepted with findings for the registered event only. Direct simultaneous conditioning of trusted dimensionless synthetic Gaussian and Student-t laws with five or six coordinates, two or three distinct named observations and two to four retained coordinates. Restoration covers detached terminals only. R45 accepted with separate X44 direct conditioning for (7,3), (7,4) and (8,4). Generic projections confer no statistical authority. R46-A03 candidate evidence accepted with findings. Review A04 rendered links and numerical variation. R46 integrated acceptance withheld on current main.",
       "accepted_science": "ASC-CP-20261215-R45",
       "active_review": "state/r46_integration.json",
-      "integration_status": "PENDING_INDEPENDENT_ACCEPTANCE"
+      "integration_status": "WITHHELD_MAIN_OFFLINE_REGISTRATION_MISMATCH"
     },
     {
       "id": "ASC-DEV-012",
@@ -86,5 +86,5 @@
       "progress": "The fixed two-entity directed adapter consumes eight verified draws, conditions on held-out scores and exactly restarts the four-tick trace. The broad model contract remains open."
     }
   ],
-  "active_packet": "ASC-WP-20261215-R46-A03"
+  "active_packet": "ASC-WP-20261217-R46-A04"
 }

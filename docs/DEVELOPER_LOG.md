@@ -1,5 +1,9 @@
 # Developer log
 
+## 2026-12-17 · R46-A04 draft
+
+Record the A03 Manager review and preserve R45 scientific acceptance. Main at 7520887 retains six unregistered examples. The reviewed A03 guide accounted for all 194 mappings, but its literal matcher could overlook comments and code fences. Require the table to follow the reviewed top-level introduction, with independent rendering checks. Enroll six visibility controls before discovery. Keep numerical sensitivity, clock attribution and specialist review open.
+
 ## 2026-12-15 · R46-A03 draft
 
 Reproduced 20 missing links across five sections. Restored their order and enrolled the three new source mappings. Registered six documentation controls and four result-stream controls against the reviewed 794 identities before discovery. Require exact method names, reasons, framing and terminal status. R45 remains accepted. Independent verification of the guide and integrated review remain pending. Preserve the earlier attempts, including the rejected integrated schedule.

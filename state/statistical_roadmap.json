@@ -626,13 +626,13 @@
     "production_enabled": false,
     "downstream_original": "evidence/interface_statistics_001/manifest.json"
   },
-  "active_packet": "ASC-WP-20261215-R46-A03",
+  "active_packet": "ASC-WP-20261217-R46-A04",
   "active_review": "state/r46_integration.json",
   "research_sequence": {
     "status": "DESIGN_ONLY",
     "current_limit": "64 observations and eight variables",
     "topics": [
-      "bounded exact covariance and ordered row evidence",
+      "bounded exact covariance architecture, ordered observations and conditional rounding boundaries",
       "reproducible streams and correlated populations",
       "conditional laws and diversity",
       "stochastic transitions and sparse directed networks",

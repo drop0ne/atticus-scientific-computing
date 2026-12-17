@@ -11,10 +11,19 @@ END = "\n\n## Additional technical records\n"
 REGISTERED = "ad55bc48671bae00f971d62e5ff4357de8acc30b94aeee361de83d73ad948cec"
 
 
+# Hash the entire reviewed introduction, including its final blank line.
+# This closed grammar keeps the table outside any surrounding Markdown
+# container, comment or fence without relying on a partial HTML parser.
+# Recheck the rendered table before enrolling any new introduction.
+INTRODUCTION = "661cc765b8757a0e543fc83b87f2381cc47b97c44815924493969054252295ba"
+
+
 def check_rows(text, sections):
     if text.count(HEADER) != 1 or text.count(END) != 1:
         raise ValueError("Missing or duplicate source table")
     before, _, rest = text.partition(HEADER)
+    if hashlib.sha256(before.encode("utf-8")).hexdigest() != INTRODUCTION:
+        raise ValueError("Unreviewed source table context or position")
     table, _, after = rest.partition(END)
     if "|" in before or "|" in after:
         raise ValueError("Source row outside table")

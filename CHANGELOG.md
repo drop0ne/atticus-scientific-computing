@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 · R46-A04 draft
+
+Restrict the documentation table to its reviewed visible context. Preserve the 194 links, all supplementary files and the earlier 804 identities. The A04 laboratory schedules 806 offline cases and keeps four network controls separate. Integrated acceptance remains withheld on the identified main revision.
+
 ## 2026-12-15 · R46-A03 draft
 
 Restored the numbered reading guide and pinned its inventory. Hardened laboratory outcome parsing and separated pass identities from skip evidence. Updated the first-run guide for 800 offline and four separately governed controls. Scientific admission is unchanged.

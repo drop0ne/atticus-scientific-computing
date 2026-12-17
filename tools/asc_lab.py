@@ -820,7 +820,15 @@ test_asc_lab.LaboratoryControls.test_result_framing_and_diagnostics
 test_asc_lab.LaboratoryControls.test_result_summary_and_status
 test_asc_lab.LaboratoryControls.test_result_skip_authority
 """.split())
-ADDED = frozenset(ADDED | A03)
+A04 = frozenset("""
+test_documentation_index.SourceIndex.test_commented_table
+test_documentation_index.SourceIndex.test_fenced_table
+test_documentation_index.SourceIndex.test_hidden_table
+test_documentation_index.SourceIndex.test_displaced_table
+test_documentation_index.SourceIndex.test_preceding_blocks
+test_documentation_index.SourceIndex.test_invisible_markup
+""".split())
+ADDED = frozenset(ADDED | A03 | A04)
 NETWORK_DIGEST = "aa710da161638982b60f298a10d691a882ac7a8c1d19149085ad6f58c9895261"
 NET = "local_controls"
 OFFLINE = "foundation_offline"

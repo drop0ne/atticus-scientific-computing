@@ -35,6 +35,12 @@ Follow [CONTRIBUTING](../CONTRIBUTING.md) for any separately authorized proposal
 
 ## Review the integrated candidate
 
-Use a separately approved source revision. Run the state validator in the reviewed checkout and check the [numbered map](DOCUMENTATION_INDEX.md) independently. In the [Linux laboratory](INDEPENDENT_LAB.md), reconcile 804 names, 800 offline selections and four deferred network controls. Ask for actual outcomes, including every skip. Keep the [Hyper-V procedure](HYPERV_R46.md) bound to its own registered producer.
+Use a separately approved source revision. Run the state validator in the reviewed checkout and check the [numbered map](DOCUMENTATION_INDEX.md) independently. In the [Linux laboratory](INDEPENDENT_LAB.md), reconcile 810 names, 806 offline selections and four deferred network controls. Ask for actual outcomes, including every skip. Keep the [Hyper-V procedure](HYPERV_R46.md) bound to its own registered producer.
 
 For a manufactured rod, a midpoint sensor and an integral can both miss a sign reversal in a second sine mode. Compare temperatures at one quarter and three quarters after removing the moving affine boundary contribution. Check early and late times, then vary grid spacing and time step separately. A smaller combined error may result from cancellation. This is a synthetic review exercise only.
+
+## Check visibility and experimental identity
+
+Open the rendered guide and find the Current source map heading. Confirm one table with 16 visible rows and 194 source links. Compare the order and destinations with the machine inventory. Keep the 163 supplementary objects in the verification inventory. A text search alone can return links inside comments or code.
+
+Distinguish the approved draft from main at 7520887, which lacks six registrations. For a transient rod calculation, record the initial field and sensor response as well as the boundary history. Independently compare partial heat integrals and interior temperatures before inferring full-field agreement. Keep fresh solver runs separate from exact replay of a recorded event.
