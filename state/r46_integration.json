@@ -1,0 +1,63 @@
+{
+  "id": "ASC-WP-20261217-R46-A04",
+  "accepted_science": "ASC-CP-20261215-R45",
+  "accepted_revision": "f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa",
+  "accepted_tree": "90bf1dbd58f162d90fdffced42e5374f1deb5724",
+  "integrated_main": "7520887b4879961bb9b1e790399ef75fa63fd531",
+  "integrated_tree": "d01002851f318c2a74b110a073d8fc02f30dcd77",
+  "integrated_status": "WITHHELD_MAIN_OFFLINE_REGISTRATION_MISMATCH",
+  "scope": "A03 candidate evidence accepted with findings for developer use only. The current main omits six test registrations. A04 review and human specialist review remain pending.",
+  "previous_merge_authorization": "UNKNOWN",
+  "merge_authorized": false,
+  "production_enabled": false,
+  "readiness_ms": 3000,
+  "findings": {
+    "REV-R40-001": "CLOSED_QUALIFIED_DOMAIN",
+    "REV-R40-002": "CLOSED_QUALIFIED_VERIFIER_SCOPE",
+    "REV-R40-003": "CLOSED_OPTIONAL_R42_SIDECAR_DOMAIN",
+    "REV-R41-001": "CLOSED_FINGERPRINTED_REFERENCE_RUNTIME",
+    "REV-R42-001": "OPEN_CAUSE_UNKNOWN",
+    "REV-R43-001": "OPEN_CHARACTERIZED",
+    "R44-L-REF-ORDER-01": "CLOSED_REGISTERED_GUARD_ORDER",
+    "REV-R45-001": "OPEN_CPU_CLOCK",
+    "REV-R45-002": "ACCEPTED_PROSPECTIVE_REVIEWED_LAB_ONLY_HISTORICAL_CAUSE_UNKNOWN",
+    "REV-R46-001": "RESOLVED_REVIEWED_A02_INVENTORY",
+    "REV-R46-002": "RESOLVED_REVIEWED_A03_INDEX",
+    "REV-R46-003": "RESOLVED_FROZEN_386_ONLY"
+  },
+  "holds": [
+    "Production admission",
+    "Formal release",
+    "Dependency admission",
+    "Ordinary native dispatch",
+    "Empirical validation and external datasets",
+    "Independently booted Debian qualification",
+    "Windows routed peer and independent repeat",
+    "FEM execution",
+    "Untrusted execution"
+  ],
+  "next_action": "Return R46-A04 to the Manager for independent candidate review. Keep integrated acceptance withheld on identified main and require separate integration authority.",
+  "documentation": "ASC-DOC-20261215-012",
+  "published_edition": "ASC-DOC-20261214-010",
+  "previous_manager_checkpoint": "ASC-MGR-R46-A03",
+  "reviewed_candidate": "f849d4428f37b332059e7ecadacdc8066f999720",
+  "reviewed_tree": "1a6ac1818a9a7c10f88f8500b4b221e48019f00c",
+  "candidate_decision": "ACCEPTED_WITH_FINDINGS_DEVELOPER_SCOPE",
+  "readiness_budget": "EXHAUSTED",
+  "laboratory": {
+    "total": 810,
+    "offline_count": 806,
+    "offline_sha256": "440c87ab4de768d5c285291ef9ee570d144aa3f96499b672663eb486f5f0a7e3",
+    "prior_offline": "5eeb96d02ffb4e05406198b801ba5fb5799b50ec307ada2971d765af396f76d3",
+    "previous": "bf5124520a8114b7dba425a702e4d961e4b8137b1a05ebaab8e479f7413e516f",
+    "deferred_sha256": "aa710da161638982b60f298a10d691a882ac7a8c1d19149085ad6f58c9895261"
+  },
+  "manager_decision_revision": 2,
+  "main_inventory": {
+    "discovered": 789,
+    "additions": 32,
+    "remainder": 757,
+    "required": 751,
+    "unregistered_examples": 6
+  }
+}

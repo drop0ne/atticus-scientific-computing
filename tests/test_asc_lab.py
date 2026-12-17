@@ -28,6 +28,16 @@ def instance(launch="one", start=4, outer="a"*64, inner="b"*64):
                            unprivileged=True,cpu=120,memory=1536*lab.MiB))
 
 
+def verbose_log(names, skips=None):
+    skips = skips or {}
+    rows = []
+    for name in names:
+        outcome = f"skipped {skips[name]!r}" if name in skips else "ok"
+        rows.append(f"{name.rsplit('.', 1)[1]} ({name}) ... {outcome}")
+    status = f"OK (skipped={len(skips)})" if skips else "OK"
+    return "\n".join([*rows, "", "-"*70, f"Ran {len(rows)} tests in 0.300s", "", status, ""]).encode()
+
+
 class LaboratoryControls(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory()
@@ -263,8 +273,7 @@ class LaboratoryControls(unittest.TestCase):
 
     def test_split_result_binding(self):
         schedule=dict(profile=lab.NET,selected=sorted(lab.LOCAL_TESTS),deferred=[])
-        lines=["test_case ("+key+") ... ok" for key in lab.LOCAL_TESTS]
-        log=("\n".join(lines)+"\nRan 4 tests in 0.3s\nOK\n").encode()
+        log=verbose_log(schedule["selected"])
         self.assertEqual(lab.split_result(lab.NET,log,lab.encode(schedule))["passed"],4)
         err=b'{"network_denials":3}\nwarning: unrelated Git diagnostic\n'
         records={"schedule.json":lab.encode(schedule)}
@@ -277,6 +286,90 @@ class LaboratoryControls(unittest.TestCase):
         schedule["selected"]=schedule["selected"][1:]
         with self.assertRaises(ValueError):
             lab.split_result(lab.NET,log,lab.encode(schedule))
+
+    def parse_network(self, log):
+        schedule = dict(profile=lab.NET, selected=sorted(lab.LOCAL_TESTS), deferred=[])
+        return lab.split_result(lab.NET, log, lab.encode(schedule))
+
+    def test_result_method_and_coverage(self):
+        names = sorted(lab.LOCAL_TESTS)
+        log = verbose_log(names)
+        for bad in (
+            log.replace(b"test_", b"test_wrong_", 1),
+            verbose_log(names[1:]),
+            verbose_log(names + names[:1]),
+            verbose_log(names[1:] + names[1:2]),
+            verbose_log(names[:-1] + ["test_other.Case.test_extra"]),
+            log.split(b"\n", 1)[1],
+        ):
+            with self.subTest(row=bad[:50]), self.assertRaises(ValueError):
+                self.parse_network(bad)
+
+    def test_result_framing_and_diagnostics(self):
+        log = verbose_log(sorted(lab.LOCAL_TESTS))
+        self.assertEqual(self.parse_network(log.replace(b"\n", b"\r\n"))["passed"], 4)
+        for bad in (
+            b"test_broken (?!) ... ok\n" + log,
+            b"diagnostic\n" + log,
+            log.replace(b" ... ok", b" ... ok\nwarning", 1),
+            log.replace(b" ... ok", b" ... ok\r", 1),
+            log.replace(b" ... ok", b" ... ok\x00", 1),
+            log.replace(b" ... ok", b" ... ok\xff", 1),
+            log.replace(b"-"*70, b"-"*69),
+            log + b"\n", log + b"warning\n", log[:-1],
+        ):
+            with self.subTest(size=len(bad)), self.assertRaises(ValueError):
+                self.parse_network(bad)
+
+    def test_result_summary_and_status(self):
+        log = verbose_log(sorted(lab.LOCAL_TESTS))
+        for bad in (
+            b"Ran 4 tests in 0.300s\n" + log, log + log,
+            log.replace(b"Ran 4", b"Ran 3"),
+            log.replace(b"0.300s", b"NaNs"),
+            log.replace(b"0.300s", b"241.000s"),
+            log.replace(b"OK", b"OK (skipped=0)"),
+            log.replace(b"OK", b"OK (skipped=1)"),
+            log.replace(b"OK", b"FAILED (errors=1)\nOK"),
+            log.replace(b"OK", b"OK\nOK"),
+            *(log.replace(b" ... ok", b" ... " + status, 1) for status in
+              (b"FAIL", b"ERROR", b"unexpected success", b"expected failure", b"unknown", b"ok ")),
+        ):
+            with self.subTest(trailer=bad[-50:]), self.assertRaises(ValueError):
+                self.parse_network(bad)
+
+    def test_result_skip_authority(self):
+        names = sorted(lab.LOCAL_TESTS)
+        eligible = "test_windows_default_net.DefaultNetworkTests." \
+                   "test_native_or_mapped_filter_ids_require_controller_endpoint_and_same_window"
+        reason = "native and dual-stack IPv6 loopback required for this control"
+        valid = verbose_log(names, {eligible: reason})
+        result = self.parse_network(valid)
+        self.assertEqual((result["passed"], result["skip"], result["skip_reasons"]),
+                         (3, 1, {eligible: reason}))
+        self.assertEqual(result["passed_sha256"], lab.inventory_digest(set(names)-{eligible}))
+        for bad in (
+            verbose_log(names, {lab.BLOCKED_SOCKETS[0]: reason}),
+            verbose_log(names, {eligible: "fabricated"}),
+            valid.replace(reason.encode(), b""),
+            valid.replace(b"skipped '", b"skipped "),
+            valid.replace(b" (skipped=1)", b""),
+        ):
+            with self.subTest(size=len(bad)), self.assertRaises(ValueError):
+                self.parse_network(bad)
+        mandatory = lab.OFFLINE_SKIPS
+        self.assertEqual(len(mandatory), 26)
+        symlink = "test_indexed_science_archive.IndexedArchiveTests.test_symlinked_capture_refused_before_read"
+        offline = sorted([*mandatory, symlink, "test_example.Case.test_one"])
+        optional = lab.OPTIONAL_SKIPS[lab.OFFLINE]
+        expected = {**mandatory, symlink: "symlinks unavailable"}
+        self.assertEqual(lab.verbose_results(verbose_log(offline, expected), mandatory, optional),
+                         (offline, expected))
+        missing = dict(mandatory)
+        missing.pop(next(iter(missing)))
+        for skips in (missing, dict(mandatory, **{symlink: "Windows PowerShell required"})):
+            with self.assertRaises(ValueError):
+                lab.verbose_results(verbose_log(offline, skips), mandatory, optional)
 
 
 _temporary=tempfile.TemporaryDirectory

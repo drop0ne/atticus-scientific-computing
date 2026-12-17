@@ -59,3 +59,6 @@ evidence/r40_verification/** -text
 # Preserve both R42 preregistrations on Windows.
 research/r42_a01/** text eol=lf
 research/r42_a02/** text eol=lf
+
+# Keep the accepted scientific record byte-identical during R46 state checks.
+state/r45_acceptance.json text eol=lf

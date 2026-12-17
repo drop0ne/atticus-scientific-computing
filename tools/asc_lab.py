@@ -793,6 +793,43 @@ ADDED.update({"test_lab_review.ReviewControls.test_"+suffix for suffix in (
     "signed_source", "integer_types", "sdk_binding", "cleanup_required",
     "no_unapproved_guide", "fixed_lifecycle",
 )})
+# Preserve PREVIOUS and every earlier addition. These are reviewed identities,
+# never a live discovery filter. A single rename requires explicit reenrollment.
+ADDED.update("""
+test_review_examples.ReviewExamples.test_corrupt_regression_despite_cooperating_checker
+test_review_examples.ReviewExamples.test_covariance_substitution
+test_review_examples.ReviewExamples.test_degrees_are_integers
+test_review_examples.ReviewExamples.test_identical_equations_different_residuals
+test_review_examples.ReviewExamples.test_three_examples
+test_review_examples.ReviewExamples.test_witness_normalization_even_if_shared_checker_agrees
+test_lab_inventory.RegisteredInventory.test_repository_discovery
+test_lab_inventory.RegisteredInventory.test_exact_membership
+test_lab_inventory.RegisteredInventory.test_schedule_binding
+test_lab_inventory.RegisteredInventory.test_cross_run_identity
+test_lab_inventory.RegisteredInventory.test_active_records
+""".split())
+A03 = frozenset("""
+test_documentation_index.SourceIndex.test_exact
+test_documentation_index.SourceIndex.test_loss_or_substitution
+test_documentation_index.SourceIndex.test_ordering_and_placement
+test_documentation_index.SourceIndex.test_duplicates
+test_documentation_index.SourceIndex.test_malformed
+test_documentation_index.SourceIndex.test_destinations
+test_asc_lab.LaboratoryControls.test_result_method_and_coverage
+test_asc_lab.LaboratoryControls.test_result_framing_and_diagnostics
+test_asc_lab.LaboratoryControls.test_result_summary_and_status
+test_asc_lab.LaboratoryControls.test_result_skip_authority
+""".split())
+A04 = frozenset("""
+test_documentation_index.SourceIndex.test_commented_table
+test_documentation_index.SourceIndex.test_fenced_table
+test_documentation_index.SourceIndex.test_hidden_table
+test_documentation_index.SourceIndex.test_displaced_table
+test_documentation_index.SourceIndex.test_preceding_blocks
+test_documentation_index.SourceIndex.test_invisible_markup
+""".split())
+ADDED = frozenset(ADDED | A03 | A04)
+NETWORK_DIGEST = "aa710da161638982b60f298a10d691a882ac7a8c1d19149085ad6f58c9895261"
 NET = "local_controls"
 OFFLINE = "foundation_offline"
 
@@ -801,7 +838,16 @@ def inventory_digest(names):
     return digest(("\n".join(sorted(names))+"\n").encode())
 
 
+def checked_network():
+    require(len(LOCAL_TESTS)==len(set(LOCAL_TESTS))==4 and
+            inventory_digest(LOCAL_TESTS)==NETWORK_DIGEST, "network enrollment")
+    return sorted(LOCAL_TESTS)
+
+
 def partition(names):
+    checked_network()
+    require(type(names) in (list, tuple) and all(type(n) is str and n.isascii()
+            and not any(c.isspace() for c in n) for n in names), "malformed identity")
     ids=set(names)
     require(len(names)==len(ids) and ADDED<=ids and set(LOCAL_TESTS)<=ids
             and inventory_digest(ids-ADDED)==PREVIOUS, "unregistered discovery")
@@ -817,7 +863,7 @@ def split_test(profile):
     else:
         require(profile==NET,"split profile")
         sys.path.insert(0,"/src/tests")
-        suite=loader.loadTestsFromNames(LOCAL_TESTS)
+        suite=loader.loadTestsFromNames(checked_network())
 
     def leaves(node):
         if isinstance(node,unittest.TestSuite):
@@ -832,8 +878,8 @@ def split_test(profile):
     if profile==OFFLINE:
         chosen,other=partition(names)
     else:
-        require(sorted(names)==sorted(LOCAL_TESTS),"unexpected loopback discovery")
-        chosen,other=sorted(LOCAL_TESTS),[]
+        require(sorted(names)==checked_network(),"unexpected loopback discovery")
+        chosen,other=checked_network(),[]
     ids=set(chosen)
     selected=unittest.TestSuite(t for t in cases if t.id() in ids)
     create(Path("/art/schedule.json"),encode(dict(profile=profile,selected=chosen,deferred=other)))
@@ -843,24 +889,106 @@ def split_test(profile):
     raise SystemExit(0 if result.wasSuccessful() and result.testsRun==len(ids) else 1)
 
 
+# The offline child stages a Debian x86-64 interpreter without third-party
+# packages. These skips are mandatory there. Bind the reason to the full ID,
+# never to a module prefix, observed result or human-supplied schedule.
+OFFLINE_SKIPS = {
+    "test_elliptical_conditioning.EllipticalContracts.test_zero_key_native_restore_and_falsifications":
+        "Pinned numerical libraries unavailable",
+    "test_student_t_copula.StudentTTests.test_zero_key_actual_worker_restore_and_byte_comparison":
+        "Native numerical wheels unavailable",
+    "test_thermal_control_volume.InternalThermalTests.test_internal_integrator_rejects_nonthermal_operators":
+        "native libraries unavailable",
+    "test_windows_appcontainer.AppContainerTests.test_native_token_file_and_loopback_observations":
+        "Native AppContainer checks require Windows x64",
+    "test_windows_default_transport.DefaultTransportTests.test_real_canary_closed_slot_and_unrelated_pipe":
+        "native Windows handles required",
+    "test_windows_peer_topology.PeerTopologyTests.test_native_script_assesses_synthetic_hyperv_and_routes":
+        "Windows PowerShell required",
+    **dict.fromkeys(("test_windows_combined.WindowsCombinedTests.test_" + suffix for suffix in (
+        "fixed_gcd_and_same_process_observations",
+        "missing_job_prevents_arithmetic",
+        "tagged_exit_alone_cannot_certify_execution",
+        "wrong_result_preserves_math_failure",
+    )), "native Windows x64 required for the combined trial"),
+    **dict.fromkeys(("test_windows_job_trial.WindowsJobTrialTests.test_" + suffix for suffix in (
+        "active_process_limit_denies_descendant",
+        "allocation_larger_than_job_limit_is_denied",
+        "closing_last_job_handle_terminates_worker",
+        "flood_stops_and_reaps_worker",
+        "membership_and_process_count",
+        "missing_job_assignment_denies_trial_and_cleans_up",
+        "timeout_reaps_worker",
+    )), "requires pinned Windows x64 CPython"),
+    **dict.fromkeys(("test_windows_python.WindowsPythonTrialTests.test_" + suffix for suffix in (
+        "failed_job_assignment_stops_before_math",
+        "four_results_staged_image_and_per_process_limits",
+        "wrong_staged_process_image_stops_before_math",
+    )), "requires real Windows x64"),
+    **dict.fromkeys(("test_windows_structured_worker.WindowsTransportTests.test_" + suffix for suffix in (
+        "callers_pre_set_cancellation_event_creates_no_process",
+        "completed_error_replies_bind_exact_bytes",
+        "external_event_cancels_after_real_readiness_bytes",
+        "interrupted_replies_have_no_output_or_terminal_digest",
+        "large_negative_rational_survives_transport_exactly",
+        "semantically_identical_requests_have_distinct_native_digests",
+    )), "native Windows x64 required"),
+}
+OPTIONAL_SKIPS = {
+    OFFLINE: {"test_indexed_science_archive.IndexedArchiveTests.test_symlinked_capture_refused_before_read":
+              "symlinks unavailable"},
+    NET: dict.fromkeys(LOCAL_TESTS[2:], "native and dual-stack IPv6 loopback required for this control"),
+}
+
+
+def verbose_results(log, required, optional):
+    """Consume one bounded CPython verbose success stream, returning IDs and exact skips.
+
+    The caller must independently bind the IDs to its approved inventory.
+    Any extraneous bytes, ambiguous outcome or incomplete trailer fail closed.
+    """
+    text = log.decode("ascii")
+    lines = text.split("\r\n" if text.endswith("\r\n") else "\n")
+    rows, trailer = lines[:-6], lines[-6:]
+    require(rows and trailer[:2] == ["", "-"*70] and trailer[3] == trailer[5] == "",
+            "unittest framing")
+    elapsed = re.fullmatch(rf"Ran {len(rows)} tests in ((?:0|[1-9][0-9]{{0,2}})\.[0-9]{{3}})s", trailer[2])
+    require(elapsed and float(elapsed[1]) <= LIMITS["step_wall_s"], "unittest count or time")
+    names, skips = set(), {}
+    for row in rows:
+        match = re.fullmatch(r"(test_\w+) \(([\w.]+)\) \.\.\. (.+)", row)
+        require(match and match[1] == match[2].rsplit(".", 1)[-1], "unittest method or format")
+        _, name, outcome = match.groups()
+        require(name not in names, "duplicate unittest outcome")
+        names.add(name)
+        if outcome != "ok":
+            reason = required.get(name, optional.get(name))
+            require(reason and outcome == f"skipped {reason!r}", "unregistered unittest outcome")
+            skips[name] = reason
+    terminal = f"OK (skipped={len(skips)})" if skips else "OK"
+    require(trailer[4] == terminal and required.keys() <= skips.keys() and len(skips) < len(rows),
+            "unittest status or skips")
+    return sorted(names), skips
+
+
 def split_result(profile,log,raw):
     schedule=checked(raw)
+    require(set(schedule)=={"profile","selected","deferred"} and
+            all(type(schedule[k]) is list and all(type(s) is str for s in schedule[k])
+                for k in ("selected","deferred")), "schedule fields")
     ids=schedule["selected"]
     other=schedule["deferred"]
     if profile==OFFLINE:
         require((ids,other)==partition(ids+other),"partition mismatch")
     else:
-        require(profile==NET and ids==sorted(LOCAL_TESTS) and other==[],"network partition mismatch")
+        require(profile==NET and ids==checked_network() and other==[],"network partition mismatch")
     require(schedule["profile"]==profile,"schedule scope")
-    lines=re.findall(r"(?m)^test_\w+ \(([\w.]+)\) \.\.\. (.+)$",log.decode())
-    count=re.search(rb"(?m)^Ran (\d+) tests? in ",log)
-    final=re.search(rb"(?m)^OK(?: \(skipped=(\d+)\))?\s*\Z",log)
-    skipped=sum(status.startswith("skipped ") for _,status in lines)
-    require(sorted(t for t,_ in lines)==ids and count and int(count[1])==len(ids)
-            and final and int(final[1] or 0)==skipped and skipped<len(ids)
-            and all(s=="ok" or s.startswith("skipped ") for _,s in lines),"incomplete split")
-    return dict(tests=len(ids),skip=skipped,passed=len(ids)-skipped,deferred=other,
-                executed_sha256=inventory_digest(ids),schedule_sha256=digest(raw))
+    names, skips = verbose_results(log, OFFLINE_SKIPS if profile == OFFLINE else {}, OPTIONAL_SKIPS[profile])
+    require(names == ids, "incomplete split")
+    # Preserve the historical all-record digest. Bind actual passes separately.
+    return dict(tests=len(ids), skip=len(skips), passed=len(ids)-len(skips), deferred=other,
+                executed_sha256=inventory_digest(names), schedule_sha256=digest(raw),
+                passed_sha256=inventory_digest(set(names)-skips.keys()), skip_reasons=skips)
 
 
 def reconcile(offline,local):
@@ -870,10 +998,10 @@ def reconcile(offline,local):
             and p["runner"]==q["runner"],"different profiles or execution environments")
     require(a["status"]=="PASS","offline run incomplete")
     first=a["steps"][-1]["results"]
-    require(first["deferred"]==sorted(LOCAL_TESTS),"unexpected deferral")
+    require(first["deferred"]==checked_network(),"unexpected deferral")
     result=dict(coverage="HOLD",revision=p["environment"]["revision"],tree=p["environment"]["tree"],
                 offline_tests=first["tests"],offline_skips=first["skip"],network_status=b["status"],
-                pending=sorted(LOCAL_TESTS),discovered=first["tests"]+len(LOCAL_TESTS),
+                pending=checked_network(),discovered=first["tests"]+len(LOCAL_TESTS),
                 scope="PROFILE_ACCOUNTING_ONLY")
     if b["status"]=="PASS":
         second=b["steps"][-1]["results"]
@@ -936,6 +1064,7 @@ def summary_for(step, stdout, stderr, records, revision):
             require(result["skip"]==0 and result["tests"]>=21 and
                     re.search(rb"(?m)^test_cancel_during_execution_and_then_run_again .* \.\.\. ok$",log),
                     "lifecycle coverage")
+            regression_results(name,log)
     elif name=="installation":
         raw=records["sdk/qualification.json"]
         receipt=json.loads(raw)
@@ -1148,10 +1277,8 @@ def cases_from(name, stdout):
 
 
 def regression_results(name, log):
-    # Fixed names only. A decorated diagnostic or a duplicate must not become a passing result.
-    names=re.findall(r"(?m)^test_\w+ \(([\w.]+)\) \.\.\. ok$",log.decode())
-    names.sort()
-    require(len(names)==len(set(names)) and inventory_digest(names)==METHODS[name], "test inventory")
+    names, _ = verbose_results(log, {}, {})
+    require(inventory_digest(names)==METHODS[name], "test inventory")
     return [dict(case=case, expected="PASS", observed="PASS") for case in names]
 
 
@@ -1219,7 +1346,8 @@ def review(out, plan, report, anchor):
         key=f"{len(steps)-1:02d}.err"
         data=read(out/key,2*MiB)
         require(digest(data)==steps[-1]["files"][key],"test evidence changed")
-        body["checks"]=regression_results(steps[-1]["name"],data)
+        # verify() has already bound the first stderr line to the entry guard.
+        body["checks"]=regression_results(steps[-1]["name"],data.partition(b"\n")[2])
     return dict(body=body, sha256=digest(encode(body)))
 
 

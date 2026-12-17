@@ -679,17 +679,20 @@
     }
   },
   "active_preparation": {
-    "packet": "ASC-WP-20261215-R46-A01",
-    "disposition": "DEVELOPER_REVIEW_ONLY",
+    "packet": "ASC-WP-20261217-R46-A04",
+    "disposition": "WITHHELD_MAIN_OFFLINE_REGISTRATION_MISMATCH",
     "accepted_record": "state/r45_acceptance.json",
     "open_findings": [
       "REV-R42-001",
       "REV-R43-001",
       "REV-R45-001"
     ],
-    "laboratory_scope": "state/r45_findings.json",
+    "laboratory_scope": "state/r46_integration.json",
     "production_enabled": false,
     "merge_authorized": false,
-    "after_milestone": "RETURN_TO_MANAGER"
-  }
+    "after_milestone": "RETURN_TO_MANAGER",
+    "review": "state/r46_integration.json",
+    "next_action": "Return R46-A04 to the Manager for independent candidate review. Keep integrated acceptance withheld on identified main and require separate integration authority."
+  },
+  "active_packet": "ASC-WP-20261217-R46-A04"
 }

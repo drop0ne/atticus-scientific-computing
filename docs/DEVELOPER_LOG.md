@@ -1,5 +1,19 @@
 # Developer log
 
+## 2026-12-17 · R46-A04 draft
+
+Record the A03 Manager review and preserve R45 scientific acceptance. Main at 7520887 retains six unregistered examples. The reviewed A03 guide accounted for all 194 mappings, but its literal matcher could overlook comments and code fences. Require the table to follow the reviewed top-level introduction, with independent rendering checks. Enroll six visibility controls before discovery. Keep numerical sensitivity, clock attribution and specialist review open.
+
+## 2026-12-15 · R46-A03 draft
+
+Reproduced 20 missing links across five sections. Restored their order and enrolled the three new source mappings. Registered six documentation controls and four result-stream controls against the reviewed 794 identities before discovery. Require exact method names, reasons, framing and terminal status. R45 remains accepted. Independent verification of the guide and integrated review remain pending. Preserve the earlier attempts, including the rejected integrated schedule.
+
+## 2026-12-15 · R46-A02 candidate
+
+Reproduced the offline inventory refusal at 7520887. Registered six preview identities and five integration controls. Keep evidence of the failed historical partition and distinguish reviewed R46 developer work from the accepted R45 checkpoint. Independent acceptance remains pending.
+
+The first A02 draft at 754f4bef8cf9d537fba5f3e4dcfdf6777c6c4359 failed Windows state and symbolic checks. A clean checkout with Git automatic CRLF conversion reproduced the R45 acceptance digest mismatch. Pin LF for that one file in Git attributes. Keep its blob and the exact digest requirement unchanged. Treat the successor as a new qualification event.
+
 ## R45 accepted with findings · December 15, 2026
 
 [Exact factorization and X44](INTEGRATED_RESEARCH.md) are accepted in separate registered developer event scopes at [`f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa`](https://github.com/drop0ne/atticus-scientific-computing/commit/f86b8686ee2df99c9619a4dbd29aeaf02a2b64fa). [Scientific acceptance](R45_ACCEPTANCE.md) records the independent review limits. R46-A01 covers laboratory, certificate and validation research. All nine holds remain in force.

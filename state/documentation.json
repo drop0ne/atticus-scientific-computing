@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "id": "ASC-DOC-20261215-011",
+  "id": "ASC-DOC-20261215-012",
   "status": "CURRENT_SOURCE_MAP",
   "authority": "NOT_INFERRED_FROM_RECORD",
   "last_scientific_checkpoint": "ASC-CP-20261215-R45",
@@ -27,7 +27,9 @@
         "docs/R42_ACCEPTANCE.md",
         "docs/R43_ACCEPTANCE.md",
         "docs/R44_ACCEPTANCE.md",
-        "docs/R45_ACCEPTANCE.md"
+        "docs/R45_ACCEPTANCE.md",
+        "docs/R46_INTEGRATION.md",
+        "state/r46_integration.json"
       ]
     },
     {
@@ -89,7 +91,11 @@
         "research/r44_a01/BOUNDS.md",
         "research/r44_a01/DIRECT.md",
         "docs/R45_EXACT_FACTOR.md",
-        "research/x44/CONTRACT.md"
+        "research/x44/CONTRACT.md",
+        "docs/REVIEW_EXAMPLES.md",
+        "research/statistical_certificate/README.md",
+        "research/statistical_certificate/certificate.py",
+        "research/statistical_certificate/explicit_outcomes.py"
       ]
     },
     {
@@ -147,7 +153,10 @@
         "docs/NUMERICAL_CYCLE.md",
         "docs/DEBIAN_FOUNDATION.md",
         "docs/LINUX_DEVELOPER_PACKAGE.md",
-        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md"
+        "docs/INTERNAL_SCIENTIFIC_COMPONENTS.md",
+        "docs/INDEPENDENT_LAB.md",
+        "docs/REVIEW_START.md",
+        "docs/HYPERV_R46.md"
       ]
     },
     {
@@ -175,7 +184,12 @@
         "research/r42_a02/SUPPLEMENT.md",
         "research/r43_a01/registration.json",
         "research/r44_a01/registration.json",
-        "research/r44_a01/SUPPLEMENT.md"
+        "research/r44_a01/SUPPLEMENT.md",
+        "tools/asc_lab.py",
+        "tools/validate_r46.py",
+        "tools/run_review_examples.py",
+        "docs/REVIEW_BRIEFS.md",
+        "tools/validate_index.py"
       ]
     },
     {
@@ -244,7 +258,16 @@
         "state/r44_qualification.json",
         "docs/R44_QUALIFICATION.md",
         "docs/INTEGRATED_RESEARCH.md",
-        "state/r45_qualification.json"
+        "state/r45_qualification.json",
+        "docs/LAB_R46_REGISTRATION.md",
+        "tests/test_review_examples.py",
+        "tests/test_lab_inventory.py",
+        "tests/test_lab_review.py",
+        "tools/lab_math.py",
+        "tools/lab_batch.py",
+        "tools/lab_regression.py",
+        "tests/test_documentation_index.py",
+        "tests/test_asc_lab.py"
       ]
     },
     {
@@ -451,6 +474,12 @@
   ],
   "archive_policy": "PRESERVE_HISTORICAL_SNAPSHOTS; REVISION_BOUND_CURRENT_COMPANION_AND_SOURCE_INDEX; NO_UNSUPPORTED_MIRROR_OR_SYNC_CLAIM",
   "production_enabled": false,
-  "previous_index_revision": "9871f746fcf762b23b1794608d64a74f16f96b03",
-  "publication": "PREPARED_ONLY"
+  "previous_index_revision": "643fc055989ba61be6d8026bf8c203a46735062c",
+  "publication": "PREPARED_ONLY",
+  "active_review": "state/r46_integration.json",
+  "active_packet": "ASC-WP-20261217-R46-A04",
+  "coverage": {
+    "sections": "EXACT_ORDERED_MARKDOWN",
+    "additional_sources": "TRACKED_COMPANION_INVENTORY_SELECTIVE_MARKDOWN"
+  }
 }
